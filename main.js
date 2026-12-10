@@ -8,6 +8,9 @@ const models = require('./models');
 let win = null, engine = null, engineReady = false;
 const pending = new Map();      // tts id → resolve
 const modelsDir = () => path.join(app.getPath('userData'), 'models');
+const onlineFlagPath = () => path.join(app.getPath('userData'), 'online-voice.flag');
+const hasOnlineFlag = () => { try { return fs.existsSync(onlineFlagPath()); } catch (e) { return false; } };
+const setOnlineFlag = (on) => { try { if (on) fs.writeFileSync(onlineFlagPath(), '1'); else if (fs.existsSync(onlineFlagPath())) fs.unlinkSync(onlineFlagPath()); } catch (e) {} };
 
 /* 단일 인스턴스 + 딥링크 (ocanspic://auth?...) */
 const PROTO = 'ocanspic';
@@ -71,14 +74,15 @@ let engineInitErr = null, initTimer = null, crashTimes = [];
 const INIT_MS = 30000;
 function engineFail(msg) {
   engineInitErr = msg || '음성 엔진을 시작하지 못했습니다.';
+  setOnlineFlag(true);
   clearTimeout(initTimer); initTimer = null;
   const e = engine; engine = null; engineReady = false;
   if (e) { try { e.removeAllListeners('exit'); e.kill(); } catch (x) {} }
   pending.forEach((r) => r({ error: 'engine-failed' })); pending.clear();
-  sendR('engine:exit', { code: -1, initError: engineInitErr });
+  sendR('engine:exit', { code: -1, initError: engineInitErr, onlineFallback: true });
 }
 function startEngine() {
-  if (engine || engineInitErr) return;
+  if (engine || engineInitErr || hasOnlineFlag()) return;
   const me = engine = utilityProcess.fork(path.join(__dirname, 'engine.js'), [], { serviceName: 'ocanspic-speech' });
   me.on('message', (m) => {
     if (engine !== me) return;
@@ -121,8 +125,8 @@ ipcMain.handle('models:ensure', async () => {
     .catch((e) => { downloading = null; throw e; });
   return downloading;
 });
-ipcMain.handle('engine:status', () => ({ ready: engineReady, running: !!engine, error: engineInitErr }));
-ipcMain.handle('engine:start', () => { if (models.status(modelsDir()).ready) startEngine(); return { running: !!engine, error: engineInitErr }; });
+ipcMain.handle('engine:status', () => ({ ready: engineReady, running: !!engine, error: engineInitErr, onlineFallback: hasOnlineFlag() }));
+ipcMain.handle('engine:start', () => { if (!hasOnlineFlag() && models.status(modelsDir()).ready) startEngine(); return { running: !!engine, error: engineInitErr, onlineFallback: hasOnlineFlag() }; });
 let ttsSeq = 0;
 ipcMain.handle('tts:speak', (e, { text, sid, speed }) => new Promise((resolve) => {
   if (!engine || !engineReady) return resolve({ error: 'engine-not-ready' });
@@ -142,6 +146,7 @@ ipcMain.handle('app:resetModels', () => {
   clearTimeout(initTimer); initTimer = null;
   if (engine) { const e = engine; engine = null; engineReady = false; try { e.removeAllListeners('exit'); e.kill(); } catch (x) {} }
   engineInitErr = null; crashTimes = [];
+  setOnlineFlag(false);
   try { fs.rmSync(modelsDir(), { recursive: true, force: true }); } catch (e) {}
   return true;
 });
@@ -209,7 +214,7 @@ app.whenReady().then(() => {
   else Menu.setApplicationMenu(null);
   setupPermissions();
   createWindow();
-  if (models.status(modelsDir()).ready) startEngine();
+  if (!hasOnlineFlag() && models.status(modelsDir()).ready) startEngine();
   setupUpdater();
   refreshShortcut();
   app.on('activate', () => { if (BrowserWindow.getAllWindows().length === 0) createWindow(); });

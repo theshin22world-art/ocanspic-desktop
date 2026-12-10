@@ -6407,18 +6407,18 @@ html:not([data-theme="light"]) #sc-quiz .qzcard{border-radius:11px!important}
 #sc-history .tsr-radc .tsr-rad{margin-top:14px}
 
 /* ===== 2026-12-10 데스크톱 V3 확정 디자인 (900px 이상 전용 · 899px 이하 모바일 하단 탭 및 화면 100% 불변) ===== */
-.tabbar .tb-brand,.tabbar .tb-exam,.tabbar .tb-set-rail,#ocv .ocv-dk{display:none}
+.tabbar .tb-brand,.tabbar .tb-exam,.tabbar .tb-set-rail,.tabbar .tb-coach,#ocv .ocv-dk,#ocv .ocv-fl-ic,#xmvW .wnav{display:none}
 :is(#xmv,#xmvF,#xmvL,#xmvC,#xmvW) .xv-icwrap{margin-left:auto;display:inline-grid;place-items:center;position:relative;width:22px;height:23px;color:#61519d}
 :is(#xmv,#xmvF,#xmvL,#xmvC,#xmvW) .xv-icwrap .xv-play{margin-left:0}
 :is(#xmv,#xmvF,#xmvL,#xmvC,#xmvW) .xv-icwrap .xv-ic-alt{display:none}
 html:not([data-theme="light"]) :is(#xmv,#xmvF,#xmvL,#xmvC,#xmvW) .xv-icwrap{color:#fff}
 
 @media (min-width:900px){
-  /* 1. 좌측 사이드바 레일 (축소된 OCansPic 로고 · 가로 프로필 · 투명 가는 실선 TARGET DATE · 앱 통일 4탭 · 하단 설정) */
+  /* 1. 좌측 사이드바 레일 (축소된 OCansPic 로고 · 가로 프로필 · 투명 가는 실선 TARGET DATE · 앱 통일 4탭 · 컨설팅 6탭 · 코칭 14일 · 교재 목차 · 하단 설정) */
   html .tabbar{width:230px;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;padding:24px 18px 18px;gap:0;background:#FAFAFC;border-right:1px solid #ECEEF3}
   html:not([data-theme="light"]) .tabbar{background:var(--panel);border-right-color:var(--line)}
   html .tabbar .tb-brand{display:flex;align-items:center;margin:0 0 18px;padding:0 4px}
-  html .tabbar .tb-wm{display:inline-flex;align-items:flex-end;font-family:"Pretendard Variable",Pretendard,sans-serif;font-size:17.5px;font-weight:800;letter-spacing:-.045em;line-height:1;color:#20213B}
+  html .tabbar .tb-wm{display:inline-flex;align-items:flex-end;font-family:"Pretendard Variable",Pretendard,sans-serif;font-size:17.5px;font-weight:800;letter-spacing:-0.8px;line-height:1;color:#20213B}
   html .tabbar .tb-wm b{font-weight:900;color:#6E62B4}
   html .tabbar .tb-wm i{display:inline-block;width:5px;height:5px;border-radius:50%;background:#C5E29B;margin:0 0 2px 2px}
   html:not([data-theme="light"]) .tabbar .tb-wm{color:var(--tx)}
@@ -6429,8 +6429,8 @@ html:not([data-theme="light"]) :is(#xmv,#xmvF,#xmvL,#xmvC,#xmvW) .xv-icwrap{colo
   html .tabbar .tb-ava .tb-pen{width:18px;height:18px;right:-2px;top:-2px}
   html .tabbar .tb-ava .tb-pen svg{width:9.5px;height:9.5px}
   html .tabbar .tb-pmeta{display:flex;flex-direction:column;gap:2px;min-width:0}
-  html .tabbar .tb-prof b{font-size:14.5px;font-weight:800;letter-spacing:-.03em;line-height:1.25;color:#171821;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  html .tabbar .tb-goal{display:block;font-size:11.5px;font-weight:500;letter-spacing:-.02em;line-height:1.3;color:#7B7E91;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  html .tabbar .tb-prof b{font-size:14.5px;font-weight:800;letter-spacing:-0.4px;line-height:1.25;color:#171821;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  html .tabbar .tb-goal{display:block;font-size:11.5px;font-weight:500;letter-spacing:-0.2px;line-height:1.3;color:#7B7E91;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   html:not([data-theme="light"]) .tabbar .tb-prof b{color:var(--tx)}
   html:not([data-theme="light"]) .tabbar .tb-goal{color:var(--mut)}
 
@@ -6438,35 +6438,60 @@ html:not([data-theme="light"]) :is(#xmv,#xmvF,#xmvL,#xmvC,#xmvW) .xv-icwrap{colo
   html .tabbar .tb-dd{display:block;margin:0 0 16px;padding:12px 2px;background:transparent!important;border:0;border-top:1px solid #ECEEF3;border-bottom:1px solid #ECEEF3;border-radius:0}
   html:not([data-theme="light"]) .tabbar .tb-dd{border-color:var(--line)}
   html .tabbar .tb-dd .ddtx.center{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;margin:0}
-  html .tabbar .tb-dd .ddtx.center .ddt-date{display:flex;flex-direction:column;align-items:flex-start;gap:3px;font-size:9.5px;font-weight:700;letter-spacing:.06em;color:#6F7285;text-align:left}
-  html .tabbar .tb-dd .ddtx.center .ddt-date b{font-size:11.5px;font-weight:500;letter-spacing:-.02em;color:#8B8FA3}
-  html .tabbar .tb-dd .ddtx.center .ddtext{padding-left:0;font-size:22px;font-weight:800;letter-spacing:-.04em;color:#6E62B4;line-height:1}
+  html .tabbar .tb-dd .ddtx.center .ddt-date{display:flex;flex-direction:column;align-items:flex-start;gap:3px;font-size:9.5px;font-weight:700;letter-spacing:0.6px;color:#6F7285;text-align:left}
+  html .tabbar .tb-dd .ddtx.center .ddt-date b{font-size:11.5px;font-weight:500;letter-spacing:-0.2px;color:#8B8FA3}
+  html .tabbar .tb-dd .ddtx.center .ddtext{padding-left:0;font-size:22px;font-weight:800;letter-spacing:-0.9px;color:#6E62B4;line-height:1}
 
   /* 기본 4탭 (타이틀로 · OCTC · 맞춤 컨설팅 · 실전 모의고사) + 앱 통일 아이콘(.tbn) + 하단 설정 */
-  html:not(.shell-guide):not(.shell-consult) .tabbar .tb-nav{display:flex;flex-direction:column;gap:4px;width:100%}
+  html:not(.shell-guide):not(.shell-consult):not(.shell-coach) .tabbar .tb-nav{display:flex;flex-direction:column;gap:4px;width:100%}
   html .tabbar .tb-nav .tb-set{display:none!important}
   html .tabbar .tb-exam{display:flex}
   html .tabbar .tbi:has(svg.tbn) svg:not(.tbn){display:none}
   html .tabbar .tbi svg.tbn{display:block;width:19px;height:19px;fill:currentColor;stroke:none}
-  html:not(.shell-guide) .tabbar .tb-nav .tb,html .tabbar .tb-set-rail{display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:11px;width:100%;height:42px;margin:0;padding:0 12px;border:0;border-radius:11px;background:transparent;color:#55586B;font-size:14px;font-weight:600;letter-spacing:-.02em;transition:background .16s,color .16s}
+  html:not(.shell-guide) .tabbar .tb-nav .tb,html .tabbar .tb-set-rail{display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:11px;width:100%;height:42px;margin:0;padding:0 12px;border:0;border-radius:11px;background:transparent;color:#55586B;font-size:14px;font-weight:600;letter-spacing:-0.3px;transition:background .16s,color .16s}
   html:not(.shell-guide) .tabbar .tb-nav .tb:hover,html .tabbar .tb-set-rail:hover{background:#F1F2F6;color:#171821}
   html:not(.shell-guide) .tabbar .tb-nav .tb.on{background:#F1F2F6;color:#171821;font-weight:800;border:0}
   html .tabbar .tb-set-rail{display:flex;margin-top:auto;padding-top:0}
   html:not([data-theme="light"]):not(.shell-guide) .tabbar .tb-nav .tb,html:not([data-theme="light"]) .tabbar .tb-set-rail{color:var(--mut)}
   html:not([data-theme="light"]):not(.shell-guide) .tabbar .tb-nav .tb:hover,html:not([data-theme="light"]):not(.shell-guide) .tabbar .tb-nav .tb.on,html:not([data-theme="light"]) .tabbar .tb-set-rail:hover{background:rgba(255,255,255,.08);color:var(--tx)}
 
-  /* 컨설팅 모드 사이드바 (6탭 + OCTC로 + 하단 설정 유지) */
+  /* 컨설팅 모드 사이드바 (진단 리포트 · 학습 추적 · 주제별 답안 · 나만의 답안 · 내 노트 · 최근 결과/모아보기 + OCTC로) */
   html.shell-consult .tabbar .tb-cons{margin-top:2px}
   html.shell-consult .tabbar .tbc-ttl{font-size:11.5px;font-weight:700;color:#8B8FA3;margin:0 0 8px;padding:0 10px}
   html.shell-consult .tabbar .tbc-toc{gap:3px;width:100%}
   html.shell-consult .tabbar .tbc-i{width:100%;padding:9px 12px;border:0;border-radius:10px;font-size:13.5px;font-weight:600;color:#55586B}
   html.shell-consult .tabbar .tbc-i:hover{background:#F1F2F6;color:#171821}
   html.shell-consult .tabbar .tbc-i.on{background:#F1F2F6;color:#171821;font-weight:800;border:0}
-  html.shell-consult .tabbar .tbc-out{display:inline-flex;align-items:center;gap:5px;margin-top:12px;padding:12px 10px 8px;border-top:1px solid #ECEEF3;font-size:13px;font-weight:600;color:#6F7285}
-  html.shell-consult .tabbar .tbc-out svg{width:15px;height:15px}
+  html.shell-consult .tabbar .tbc-out,html.shell-coach .tabbar #tbchOut{display:inline-flex;align-items:center;gap:5px;margin-top:12px;padding:12px 10px 8px;border:0;border-top:1px solid #ECEEF3;border-radius:0;background:transparent;font:inherit;font-size:13px;font-weight:600;color:#6F7285;cursor:pointer;text-align:left}
+  html.shell-consult .tabbar .tbc-out:hover,html.shell-coach .tabbar #tbchOut:hover{color:#171821}
+  html.shell-consult .tabbar .tbc-out svg,html.shell-coach .tabbar #tbchOut svg{width:15px;height:15px;flex:none}
+  html:not([data-theme="light"]).shell-consult .tabbar .tbc-i{color:var(--mut)}
+  html:not([data-theme="light"]).shell-consult .tabbar .tbc-i:hover,html:not([data-theme="light"]).shell-consult .tabbar .tbc-i.on{background:rgba(255,255,255,.08);color:var(--tx)}
+  html:not([data-theme="light"]).shell-consult .tabbar .tbc-out,html:not([data-theme="light"]).shell-coach .tabbar #tbchOut{border-top-color:var(--line);color:var(--mut)}
   html.shell-consult #rp2Top,html.shell-consult #cBody .cchev.big{display:none!important}
   html.shell-consult #cBody .haschev:not(.hd){padding-left:0}
   html.shell-consult .rp2{padding-top:40px}
+
+  /* 오달이 14일 코칭 모드 사이드바 (코칭 수업 | 자유 질문 세그먼트 + Day 1..14 스크롤 리스트 + OCTC로) */
+  html.shell-coach .tabbar .tb-nav{display:none!important}
+  html.shell-coach .tabbar .tb-coach{display:flex;flex-direction:column;flex:1;min-height:0;width:100%;margin-top:2px}
+  html.shell-coach .tabbar .tbch-seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:3px;border-radius:9999px;background:#F1F2F6;margin-bottom:10px;flex:none}
+  html.shell-coach .tabbar .tbch-seg button{border:0;height:30px;border-radius:9999px;background:transparent;color:#55586B;font:inherit;font-size:12px;font-weight:650;cursor:pointer;padding:0 6px}
+  html.shell-coach .tabbar .tbch-seg button.on{background:#FFFFFF;color:#171821;font-weight:800;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+  html.shell-coach .tabbar .tbch-days{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:2px;padding-right:2px;scrollbar-width:thin}
+  html.shell-coach .tabbar .tbch-d{width:100%;border:0;background:transparent;padding:8px 10px;border-radius:9px;display:flex;align-items:center;justify-content:space-between;gap:6px;font:inherit;font-size:12.5px;color:#55586B;text-align:left;cursor:pointer;transition:background .15s,color .15s}
+  html.shell-coach .tabbar .tbch-d:hover{background:#F1F2F6;color:#171821}
+  html.shell-coach .tabbar .tbch-d.on{background:#F1F2F6;color:#171821;font-weight:800}
+  html.shell-coach .tabbar .tbch-d.locked{opacity:.52}
+  html.shell-coach .tabbar .tbch-tx{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  html.shell-coach .tabbar .tbch-d b{font-weight:800;margin-right:6px}
+  html.shell-coach .tabbar .tbch-d em{font-style:normal;font-size:11px;color:#8B8FA3;flex:none;display:inline-flex;align-items:center}
+  html.shell-coach .tabbar .tbch-d.on em{color:#6E62B4;font-weight:800}
+  html:not([data-theme="light"]).shell-coach .tabbar .tbch-seg{background:rgba(255,255,255,.06)}
+  html:not([data-theme="light"]).shell-coach .tabbar .tbch-seg button{color:var(--mut)}
+  html:not([data-theme="light"]).shell-coach .tabbar .tbch-seg button.on{background:var(--panel2);color:var(--tx)}
+  html:not([data-theme="light"]).shell-coach .tabbar .tbch-d{color:var(--mut)}
+  html:not([data-theme="light"]).shell-coach .tabbar .tbch-d:hover,html:not([data-theme="light"]).shell-coach .tabbar .tbch-d.on{background:rgba(255,255,255,.08);color:var(--tx)}
 
   /* 2주스퍼트 교재 모드 사이드바 (축소 로고 · 미니 책 · 목차 · 4아이콘 줄 · 하단 설정) */
   html.shell-guide .tabbar{width:252px;padding:24px 18px 18px}
@@ -6478,123 +6503,213 @@ html:not([data-theme="light"]) :is(#xmv,#xmvF,#xmvL,#xmvC,#xmvW) .xv-icwrap{colo
   html.shell-guide .tabbar .tb-nav .tb.on{background:#ECE9F8;color:#6E62B4}
   html.shell-guide .tabbar .tb-set-rail{margin-top:0;height:38px}
 
-  /* 2. OCTC 데스크톱 V3 (#F3F4F6 배경 · 필요한 훈련 위에 박스 없는 3D 2주 스퍼트 + 교재 펼치기 알약 · 5열 원형 그래프 카드) */
-  html[data-theme="light"] body:has(#sc-learn.on.ocv-on){background:#F3F4F6!important;background-image:none!important}
-  html[data-theme="light"] body:has(#sc-learn.on.ocv-on) .appbg{display:none!important}
+  /* 2. OCTC 데스크톱 V3 (라벤더+라임 오로라 메쉬 배경 복원 · 좌우 비대칭 2단 와이드 그리드 · cqw 전면 px 고정 · 3열 원형 링 훈련 카드) */
+  html[data-theme="light"] body:has(#sc-learn.on.ocv-on){background:#FFFFFF!important}
+  html[data-theme="light"] body:has(#sc-learn.on.ocv-on) .appbg{display:block!important}
   body:has(#sc-learn.on.ocv-on) .wrap{max-width:none!important;padding:0!important;margin:0!important}
-  #sc-learn.ocv-on #ocv{display:flex;flex-direction:column;max-width:1040px;width:100%;margin:0 auto;padding:30px 38px 48px;container-type:normal}
-  #ocv .ocv-hd{order:1;height:auto;margin:0 0 18px;padding:0}
-  #ocv h1.octt{font-size:26px;letter-spacing:-.04em}
-  #ocv .streak{height:34px;padding:0 14px;border-radius:999px;font-size:13px;display:inline-flex;align-items:center;box-shadow:0 2px 8px rgba(20,22,35,.06)}
-  #ocv .week{order:2;height:78px;margin:0 0 14px;padding:0 16px;gap:8px;background:var(--ocv-card);border-radius:16px;box-shadow:0 2px 10px rgba(20,22,35,.04)}
-  #ocv .week button{width:auto;flex:1;height:62px;gap:5px;font-size:12px;border-radius:12px}
-  #ocv .week span{width:36px;height:36px;font-size:12px;letter-spacing:-.02em;border-width:1.5px}
-  #ocv .week .live span::before{inset:-1.5px;padding:1.5px}
-  #ocv .survey{order:3;width:100%;height:54px;margin:0 0 14px;padding:0 22px;gap:12px;border-radius:14px;font-size:15px;letter-spacing:-.02em;box-shadow:0 2px 10px rgba(20,22,35,.04)}
-  #ocv .survey svg{width:18px;height:20px}
-  #ocv .survey em{padding:4px 11px;border-radius:999px;font-size:12px;font-weight:700}
-  #ocv .arr{width:7px;height:7px;border-width:0 1.8px 1.8px 0}
-  #ocv .coaching{order:4;width:100%;height:126px;margin:0 0 24px;padding:0 28px;border-radius:18px;box-shadow:0 4px 16px rgba(20,22,35,.05)}
-  #ocv .coaching strong{font-size:21px;letter-spacing:-.03em}
-  #ocv .coaching small{font-size:13.5px;margin-top:6px}
-  #ocv .dial{width:96px;height:96px;margin-right:18px}
-  #ocv .count{font-size:16px}
-  #ocv .count small{font-size:12.5px;margin-top:3px}
+  #sc-learn.ocv-on #ocv{display:grid;grid-template-columns:minmax(0,1.48fr) minmax(300px,0.92fr);grid-template-rows:auto auto auto auto auto 1fr auto;column-gap:22px;row-gap:16px;align-items:start;max-width:1060px;width:100%;margin:0 auto;padding:28px 34px 44px;container-type:normal;--ocv-sh:0 2px 10px rgba(24,25,45,.06),0 1px 3px rgba(24,25,45,.04)}
+  html:not([data-theme="light"]) #sc-learn.ocv-on #ocv{--ocv-sh:0 0 0 1px var(--line)}
+  #ocv .ocv-hd{grid-column:1/-1;grid-row:1;height:auto;margin:0 0 6px;padding:0}
+  #ocv h1.octt{font-size:30px;font-weight:800;letter-spacing:-0.9px}
+  #ocv .streak{height:36px;padding:0 16px;border-radius:9999px;border:0;font-size:13px;font-weight:700;gap:6px;display:inline-flex;align-items:center;white-space:nowrap;box-shadow:var(--ocv-sh)}
+  #ocv .streak .ocv-fl-em{display:none}
+  #ocv .streak .ocv-fl-ic{display:block;width:15px;height:15px;flex:none}
 
-  /* 박스 없는 3D 개념서: 필요한 훈련을 해보세요 바로 위 배치 */
-  #ocv .surface.book{order:5;width:100%;height:auto;min-height:118px;margin:0 0 22px;padding:6px 10px;gap:24px;background:transparent!important;box-shadow:none!important;border:0!important;border-radius:0;overflow:visible}
+  /* 좌측 열 1: 박스 없는 주간 캘린더 링 (모든 모바일 cqw 테두리 · 그림자 px 덮어쓰기) */
+  #ocv .week{grid-column:1;grid-row:2;display:grid;grid-template-columns:repeat(7,1fr);gap:6px;height:auto;margin:0;padding:6px 2px;background:transparent!important;border:0!important;border-radius:0;box-shadow:none!important}
+  #ocv .week button{width:100%;height:auto;padding:8px 0;gap:7px;font-size:12.5px;font-weight:500;border-radius:22px;background:transparent;box-shadow:none}
+  #ocv .week span{width:42px;height:42px;aspect-ratio:auto;border-radius:50%;border:1.5px dashed #CFD0D8;font-size:13px;font-weight:600;letter-spacing:-0.2px;box-shadow:none}
+  #ocv .week .future span{border:1.5px solid #EDEEF1;color:#94939C}
+  #ocv .week .today{background:var(--ocv-card);border-radius:22px;box-shadow:var(--ocv-sh);font-weight:800}
+  #ocv .week .today span{border:1.5px solid #EDEEF1;font-weight:800}
+  #ocv .week .done span{border:1.5px solid #44454F}
+  #ocv .week .dday span{border:1.5px solid #000000;background:#000000;color:#FFFFFF;font-size:11px;font-weight:700;letter-spacing:-0.3px}
+  #ocv .week .live span{position:relative;border:1.5px solid transparent}
+  #ocv .week .live span::before{inset:-1.5px;padding:2px;border-radius:50%}
+  html:not([data-theme="light"]) #ocv .week span{border-color:var(--line)}
+  html:not([data-theme="light"]) #ocv .week .future span,html:not([data-theme="light"]) #ocv .week .today span{border-color:var(--line)}
+  html:not([data-theme="light"]) #ocv .week .done span{border-color:var(--mut)}
+  html:not([data-theme="light"]) #ocv .week .dday span{background:var(--tx);border-color:var(--tx);color:var(--bg)}
+
+  /* 좌측 열 2: 오달이 14일 일일 코칭 다이얼 카드 */
+  #ocv .coaching{grid-column:1;grid-row:3;width:100%;height:auto;min-height:138px;margin:0;padding:18px 24px;border:0;border-radius:18px;box-shadow:var(--ocv-sh);transition:transform .15s ease}
+  #ocv .coaching:hover{transform:translateY(-1px)}
+  #ocv .coaching strong{font-size:22px;font-weight:800;letter-spacing:-0.9px}
+  #ocv .coaching small{display:flex;align-items:center;gap:6px;font-size:13.5px;margin-top:8px}
+  #ocv .coaching small i{margin-left:2px;font-size:10px}
+  #ocv .dial{width:112px;height:112px;margin-left:auto;margin-right:16px}
+  #ocv .dial::before{inset:8px}
+  #ocv .portrait{width:84px;height:84px}
+  #ocv .count{font-size:15px;font-weight:750;min-width:48px}
+  #ocv .count small{display:block;font-size:13px;margin-top:4px}
+
+  /* 좌측 열 3: 박스 없는 3D 2주 스퍼트 개념서 + 우측 끝 다크 네이비 알약 + SVG 꺽쇠 */
+  #ocv .surface.book{grid-column:1;grid-row:4;width:100%;height:auto;min-height:102px;margin:0;padding:8px 4px;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:18px;background:transparent!important;box-shadow:none!important;border:0!important;border-radius:0;overflow:visible}
+  #ocv .stage{--w:66px;--h:86px;--d:9px;width:72px;height:92px;margin:0;align-self:center;perspective:420px;flex:none}
+  #ocv .volume{transition:transform .65s cubic-bezier(.22,.65,.2,1);filter:drop-shadow(0 12px 18px rgba(23,27,54,.22))}
+  #ocv .surface.book:hover .volume{transform:rotateY(10deg) translateY(-2px)}
   #ocv .ocv-mb{display:none!important}
-  #ocv .ocv-dk{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
-  #ocv .ocv-dk-t{font-size:19px;font-weight:800;letter-spacing:-.03em;color:#171821}
-  #ocv .ocv-dk-d{font-size:13.5px;font-weight:500;color:#5E6075;letter-spacing:-.01em}
-  #ocv .ocv-dk-pill{display:inline-flex;align-items:center;justify-content:center;margin-top:6px;height:36px;padding:0 18px;border-radius:999px;background:#20213B;color:#FFFFFF;font-size:13px;font-weight:700;letter-spacing:-.02em;transition:background .16s,transform .16s}
-  #ocv .surface.book:hover .ocv-dk-pill{background:#313358;transform:translateY(-1px)}
+  #ocv .ocv-dk{display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:18px;flex:1;min-width:0}
+  #ocv .ocv-dk-copy{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-width:0}
+  #ocv .ocv-dk-t{font-size:18px;font-weight:800;letter-spacing:-0.5px;color:#14151C}
+  #ocv .ocv-dk-d{font-size:13.5px;font-weight:500;color:#555765;letter-spacing:-0.2px}
+  #ocv .ocv-dk-pill{margin-left:auto;flex-shrink:0;display:inline-flex;align-items:center;justify-content:center;gap:7px;height:42px;padding:0 20px;border:0;border-radius:9999px;background:#20213B;color:#FFFFFF;font-size:13.5px;font-weight:750;letter-spacing:-0.3px;white-space:nowrap;transition:opacity .15s,transform .14s}
+  #ocv .ocv-dk-pill svg{width:14px;height:14px;flex:none}
+  #ocv .surface.book:hover .ocv-dk-pill{opacity:.92;transform:translateY(-1px)}
   html:not([data-theme="light"]) #ocv .ocv-dk-t{color:var(--tx)}
   html:not([data-theme="light"]) #ocv .ocv-dk-d{color:var(--mut)}
-  html:not([data-theme="light"]) #ocv .ocv-dk-pill{background:#ECEAF8;color:#20213B}
-  #ocv .stage{--w:74px;--h:94px;--d:9px;width:82px;height:94px;margin:0 0 0 6px;align-self:center;perspective:320px}
+  html:not([data-theme="light"]) #ocv .ocv-dk-pill{background:#ECEAF8;color:#171822}
 
-  /* 필요한 훈련을 해보세요 + 원형 그래프 5열 카드 */
-  #ocv .training{order:6;font-size:18.5px;letter-spacing:-.03em;margin:0 0 12px 2px}
-  #ocv .cards{order:7;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin:0 0 28px;padding:0;overflow:visible}
-  #ocv .card{flex:none;width:100%;height:212px;padding:18px 16px 16px;border-radius:16px;box-shadow:0 3px 12px rgba(20,22,35,.045);transition:transform .18s cubic-bezier(.2,.7,.2,1),box-shadow .18s}
+  /* 좌측 열 4·5: 필요한 훈련을 해보세요 + 원형 그래프 3열 카드 (윗줄 3장 + 아랫줄 2장) */
+  #ocv .training{grid-column:1;grid-row:5;font-size:18.5px;font-weight:800;letter-spacing:-0.6px;margin:4px 0 -4px 2px}
+  #ocv .cards{grid-column:1;grid-row:6;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0;padding:0;overflow:visible}
+  #ocv .card{flex:none;width:100%;height:auto;min-height:182px;padding:16px 15px 15px;border:0;border-radius:16px;box-shadow:var(--ocv-sh);transition:transform .18s cubic-bezier(.2,.7,.2,1),box-shadow .18s}
   #ocv .card:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(20,22,35,.09)}
   #ocv .card b,#ocv .card small{margin-left:0;margin-right:0}
-  #ocv .card b{font-size:15px;letter-spacing:-.03em}
-  #ocv .cards .card small{font-size:12px;line-height:1.4;margin-top:5px}
-  #ocv .ring{width:88px;height:88px;margin:auto auto 0}
-  #ocv .ring i{gap:3px;font-size:12px;font-weight:700;padding-top:3px}
-  #ocv .ring i svg{width:20px;height:20px}
+  #ocv .card b{font-size:15.5px;font-weight:750;letter-spacing:-0.5px}
+  #ocv .cards .card small{font-size:12px;line-height:1.38;margin:5px 0 14px;color:#555765}
+  html:not([data-theme="light"]) #ocv .cards .card small{color:var(--mut)}
+  #ocv .ring{width:84px;height:84px;margin:auto auto 0}
+  #ocv .ring i{gap:3px;font-size:11.5px;font-weight:700;padding-top:2px}
+  #ocv .ring i svg{width:19px;height:19px}
   #ocv .ring circle[pathLength]{animation:ocvRingFill .85s cubic-bezier(.22,.65,.25,1) both}
   @keyframes ocvRingFill{from{stroke-dasharray:0 100}}
 
-  /* 오늘의 퀘스트 */
-  #ocv .quests{order:8;margin:0;padding:24px 28px;background:var(--ocv-card);border-radius:18px;box-shadow:0 3px 12px rgba(20,22,35,.04)}
-  #ocv .quests h2{font-size:18px;letter-spacing:-.03em;gap:12px;margin:0 0 20px}
-  #ocv .quests time{font-size:12.5px}
-  #ocv .quest{width:100%;margin:0 0 0 8px;padding:0 28px 22px 22px;font-size:14.5px;letter-spacing:-.02em}
-  #ocv .quest:before{left:-6px;top:3px;width:11px;height:11px;border-width:2px}
-  #ocv .quest .arr{right:6px;top:6px}
-  #ocv .chips{gap:6px;margin-top:10px}
-  #ocv .chips span{font-size:11.5px;padding:4px 10px;border-radius:999px}
-  #ocv .legal{order:9;margin:28px 0 8px}
+  /* 우측 열: 내 오픽 배경 서베이(54px) + 오늘의 퀘스트(16px 간격 = margin-top 70px) */
+  #ocv .survey{grid-column:2;grid-row:2/7;align-self:start;width:100%;height:54px;margin:0;padding:0 18px;gap:12px;border:0;border-radius:16px;font-size:15px;letter-spacing:-0.3px;box-shadow:var(--ocv-sh)}
+  #ocv .survey svg{width:19px;height:21px}
+  #ocv .survey em{height:25px;padding:0 11px;display:inline-flex;align-items:center;border-radius:9999px;font-size:12px;font-weight:700}
+  #ocv .arr{width:7px;height:7px;border-width:0 1.8px 1.8px 0}
+  #ocv .quests{grid-column:2;grid-row:2/7;align-self:start;width:100%;margin:70px 0 0;padding:20px 20px 22px;background:var(--ocv-card);border:0;border-radius:18px;box-shadow:var(--ocv-sh)}
+  #ocv .quests h2{font-size:18px;font-weight:800;letter-spacing:-0.5px;justify-content:space-between;gap:8px;margin:0 0 18px}
+  #ocv .quests time{font-size:12px}
+  #ocv .quest{width:auto;margin:0 0 0 8px;padding:0 24px 20px 18px;font-size:14px;font-weight:650;line-height:1.38;letter-spacing:-0.3px;transition:color .15s}
+  #ocv .quest:hover{color:#6E62B4}
+  #ocv .quest:last-child{padding-bottom:2px}
+  #ocv .quest:before{left:-5.5px;top:3px;width:10px;height:10px;border-width:2px}
+  #ocv .quest .arr{right:2px;top:4px}
+  #ocv .quest .glass{top:-6px;left:6px;right:-4px;bottom:14px;border-radius:10px}
+  #ocv .quest:last-child .glass{bottom:-6px}
+  #ocv .chips{gap:6px;margin-top:9px}
+  #ocv .chips span{height:23px;padding:0 10px;display:inline-flex;align-items:center;font-size:11.5px;font-weight:650;border-radius:9999px}
+  #ocv .legal{grid-column:1/-1;grid-row:7;margin:18px 0 4px}
 
-  /* 3. 필수표현(#xmv) · 문제 집중 공략(#xmvF) · 듣기(#xmvL) · 내 대본(#xmvC) · 틀린 문제(#xmvW): 화이트 배경 + 와이드 가로 카드 + 호버 아이콘 모션 */
+  /* 3. 필수표현(#xmv) · 집중 공략(#xmvF) · 듣기(#xmvL) · 내 대본(#xmvC) · 틀린 문제(#xmvW): --xvp 호버/스크롤 아코디언 + 풀폭 하단 액션 바 */
   html[data-theme="light"] :is(#xmv,#xmvF,#xmvL,#xmvC,#xmvW){background:#FFFFFF}
-  :is(#xmv,#xmvF,#xmvL,#xmvC,#xmvW) .xv-app{--pad:40px;width:100%;max-width:1120px;box-shadow:none;container-type:normal;background:#FFFFFF}
+  :is(#xmv,#xmvF,#xmvL,#xmvC,#xmvW) .xv-app{--pad:32px;width:100%;max-width:1060px;box-shadow:none;container-type:normal;background:#FFFFFF}
   html:not([data-theme="light"]) :is(#xmv,#xmvF,#xmvL,#xmvC,#xmvW) .xv-app{background:var(--bg)}
-  :is(#xmv,#xmvF,#xmvL,#xmvC,#xmvW) .xv-header{padding:32px 40px 24px}
+  :is(#xmv,#xmvF,#xmvL,#xmvC,#xmvW) .xv-header{padding:28px 32px 22px}
   :is(#xmv,#xmvF,#xmvL,#xmvC,#xmvW) .xv-back{height:34px}
-  :is(#xmv,#xmvF,#xmvL,#xmvC,#xmvW) .xv-h1{font-size:26px;letter-spacing:-.04em}
-  :is(#xmv,#xmvF,#xmvL,#xmvC,#xmvW) .xv-hp,:is(#xmv,#xmvF,#xmvL,#xmvC,#xmvW) .xv-sub{font-size:14px}
-  :is(#xmv,#xmvF,#xmvL,#xmvC,#xmvW) .xv-intro{margin:0 40px;padding:0 0 14px}
-  :is(#xmv,#xmvF,#xmvL,#xmvC,#xmvW) .xv-intro h2{font-size:19.5px;letter-spacing:-.035em}
-  :is(#xmv,#xmvF) .xv-group{--xvp:1!important;margin:0 0 32px}
-  :is(#xmv,#xmvF) .xv-rail{display:grid;grid-template-columns:repeat(auto-fill,minmax(236px,1fr));gap:18px;padding:4px 40px 16px;overflow:visible}
-  :is(#xmv,#xmvF,#xmvL,#xmvC) .xv-card{flex:none;width:100%;border-radius:14px;transition:transform .2s cubic-bezier(.2,.8,.2,1),box-shadow .2s}
-  :is(#xmv,#xmvF,#xmvL,#xmvC) .xv-card:hover{transform:translateY(-4px);box-shadow:0 12px 28px rgba(23,24,43,.13),inset 0 0 0 1px rgba(110,98,180,.22)}
-  :is(#xmv,#xmvF,#xmvL) .xv-cover{height:152px}
-  :is(#xmv,#xmvF,#xmvL,#xmvC) .xv-num{font-size:16px;opacity:1}
-  :is(#xmv,#xmvF,#xmvL,#xmvC) .xv-body{padding:13px 15px 15px}
-  :is(#xmv,#xmvF,#xmvL,#xmvC) .xv-line h3{font-size:15px}
-  :is(#xmv,#xmvF,#xmvL) .xv-mini{opacity:0}
-  :is(#xmv,#xmvF,#xmvL) .xv-detail{height:auto;opacity:1;overflow:visible}
-  :is(#xmv,#xmvF,#xmvL,#xmvC) .xv-detail p{font-size:12.5px;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+  :is(#xmv,#xmvF,#xmvL,#xmvC,#xmvW) .xv-h1{font-size:26px;font-weight:750;letter-spacing:-1.3px}
+  :is(#xmv,#xmvF,#xmvL,#xmvC,#xmvW) .xv-hp,:is(#xmv,#xmvF,#xmvL,#xmvC,#xmvW) .xv-sub{font-size:13.9px;letter-spacing:-0.4px}
+  :is(#xmv,#xmvF,#xmvL,#xmvC,#xmvW) .xv-intro{margin:0 32px;padding:0 0 13px}
+  :is(#xmv,#xmvF,#xmvL,#xmvC,#xmvW) .xv-intro h2{font-size:19.5px;font-weight:750;letter-spacing:-0.95px}
+
+  :is(#xmv,#xmvF) .xv-group{margin:0 0 26px;transition:--xvp 240ms cubic-bezier(.2,.85,.3,1)}
+  :is(#xmv,#xmvF) .xv-rail{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;padding:4px 32px 14px;overflow:visible;align-items:start}
+  :is(#xmv,#xmvF,#xmvL,#xmvC) .xv-card{flex:none;width:100%;border:0;border-radius:14px;box-shadow:0 1px 2px rgba(23,24,43,.04),0 4px 12px rgba(35,36,50,.09);transition:transform .18s cubic-bezier(.2,.8,.2,1),box-shadow .18s}
+  :is(#xmv,#xmvF,#xmvL,#xmvC) .xv-card:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(23,24,43,.13)}
+  html:not([data-theme="light"]) :is(#xmv,#xmvF,#xmvL,#xmvC) .xv-card{box-shadow:0 0 0 1px var(--line)}
+  :is(#xmv,#xmvF) .xv-cover{height:calc(114px + 66px * var(--xvp))}
+  :is(#xmv,#xmvF) .xv-num{font-size:16px;opacity:var(--xvp)}
+  :is(#xmv,#xmvF) .xv-mini{font-size:11.5px;opacity:calc(1 - var(--xvp))}
+  :is(#xmv,#xmvF) .xv-body{padding:calc(10px + 3px * var(--xvp)) 14px calc(11px + 4px * var(--xvp))}
+  :is(#xmv,#xmvF) .xv-line h3{font-size:calc(14px + 1px * var(--xvp));letter-spacing:-0.6px}
+  #xmv .xv-detail{height:calc(74px * var(--xvp));opacity:var(--xvp);overflow:hidden}
+  #xmvF .xv-detail{height:calc(52px * var(--xvp));opacity:var(--xvp);overflow:hidden}
+  :is(#xmv,#xmvF,#xmvL,#xmvC) .xv-detail p{font-size:12.2px;line-height:1.42;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
   :is(#xmv,#xmvF,#xmvL,#xmvC) .xv-progress,#xmvF .xv-cnt,#xmvC .xv-see{font-size:11.5px}
 
-  /* 듣기 트레이닝: 가로 2열 카드 배치 */
-  #xmvL .xv-groups{align-items:flex-start;justify-content:flex-start;padding-top:12px}
+  /* 듣기 트레이닝: 가로 2열 와이드 카드 (420px · 커버 210px) */
+  #xmvL .xv-groups{align-items:flex-start;justify-content:flex-start;padding-top:8px}
   #xmvL .xv-group{width:100%}
-  #xmvL .xv-rail{display:grid;grid-template-columns:repeat(2,minmax(260px,340px));flex-direction:row;gap:20px;padding:4px 40px 20px}
+  #xmvL .xv-rail{display:grid;grid-template-columns:repeat(2,minmax(0,420px));flex-direction:row;gap:22px;padding:4px 32px 20px;align-items:start}
   #xmvL .xv-card{width:100%}
+  #xmvL .xv-cover{height:210px}
+  #xmvL .xv-num{font-size:16px;opacity:1}
+  #xmvL .xv-mini{opacity:0}
+  #xmvL .xv-body{padding:13px 15px 15px}
+  #xmvL .xv-line h3{font-size:15px}
+  #xmvL .xv-detail{height:56px;opacity:1;overflow:hidden}
 
-  /* 내 대본 말하기: 카드 가로 펼침 */
-  #xmvC .xv-rail{display:grid;grid-template-columns:repeat(auto-fill,minmax(256px,300px));flex-direction:row;align-items:stretch;gap:20px;padding:4px 40px 20px}
+  /* 내 대본 말하기: 가로 3열 카드 (커버 224px) */
+  #xmvC .xv-rail{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));flex-direction:row;align-items:start;gap:18px;padding:4px 32px 20px}
   #xmvC .xv-card{width:100%}
-  #xmvC .xv-cover{height:176px}
-  #xmvC .xv-detail{height:auto;opacity:1}
+  #xmvC .xv-cover{height:224px}
+  #xmvC .xv-num{font-size:16px;opacity:1}
+  #xmvC .xv-body{padding:13px 15px 15px}
+  #xmvC .xv-line h3{font-size:15px}
+  #xmvC .xv-detail{height:58px;opacity:1;overflow:hidden}
 
-  /* 하단 액션 바 + 마우스 호버 시 아이콘 전환 모션 */
-  :is(#xmv,#xmvF,#xmvL,#xmvC,#xmvW) .xv-foot{padding:8px 40px 18px;box-shadow:none;background:transparent}
-  :is(#xmv,#xmvF,#xmvL,#xmvC,#xmvW) .xv-action{width:100%;max-width:520px;margin:0 auto;min-height:52px;padding:8px 18px;font-size:15.5px;border-radius:14px;transition:transform .18s,box-shadow .18s}
-  :is(#xmv,#xmvF,#xmvL,#xmvC,#xmvW) .xv-action.is-hover-card{transform:translateY(-2px);box-shadow:0 10px 24px rgba(97,81,157,.22)}
-  :is(#xmv,#xmvF,#xmvL,#xmvC,#xmvW) .xv-icwrap .xv-ic-def,:is(#xmv,#xmvF,#xmvL,#xmvC,#xmvW) .xv-icwrap .xv-ic-alt{grid-area:1/1;display:block;transition:opacity .2s ease,transform .24s cubic-bezier(.2,.8,.2,1)}
-  :is(#xmv,#xmvF,#xmvL,#xmvC,#xmvW) .xv-icwrap .xv-ic-alt{opacity:0;transform:scale(.7) rotate(-25deg)}
-  :is(#xmv,#xmvF,#xmvL,#xmvC,#xmvW) .xv-action.is-hover-card .xv-ic-def,:is(#xmv,#xmvF,#xmvL,#xmvC,#xmvW) .xv-action:hover .xv-ic-def{opacity:0;transform:scale(.7) rotate(25deg)}
-  :is(#xmv,#xmvF,#xmvL,#xmvC,#xmvW) .xv-action.is-hover-card .xv-ic-alt,:is(#xmv,#xmvF,#xmvL,#xmvC,#xmvW) .xv-action:hover .xv-ic-alt{opacity:1;transform:scale(1) rotate(0deg)}
+  /* 하단 플로팅 액션 바 (오달이 FAB 간섭 회피 우측 96px 여백 + 슬라이드 아이콘 교차 + 썸네일 팝) */
+  :is(#xmv,#xmvF,#xmvL,#xmvC) .xv-foot{padding:10px 96px 18px 40px;box-shadow:none;background:linear-gradient(180deg,rgba(255,255,255,0) 0%,#FFFFFF 35%)}
+  html:not([data-theme="light"]) :is(#xmv,#xmvF,#xmvL,#xmvC) .xv-foot{background:linear-gradient(180deg,rgba(22,28,33,0) 0%,var(--bg) 35%)}
+  #xmvW .xv-foot{padding:10px 0 18px;max-width:560px;width:100%;margin:0 auto;box-shadow:none;background:linear-gradient(180deg,rgba(255,255,255,0) 0%,#FFFFFF 35%)}
+  html:not([data-theme="light"]) #xmvW .xv-foot{background:linear-gradient(180deg,rgba(22,28,33,0) 0%,var(--bg) 35%)}
+  :is(#xmv,#xmvF,#xmvL,#xmvC,#xmvW) .xv-action{width:100%;max-width:none;margin:0;min-height:54px;padding:8px 18px 8px 14px;font-size:16.5px;font-weight:700;letter-spacing:-0.6px;border:0;border-radius:14px;box-shadow:0 5px 14px rgba(32,32,53,.153),0 1px 4px rgba(24,21,38,.04);transition:transform .18s cubic-bezier(.2,.8,.2,1),box-shadow .18s}
+  :is(#xmv,#xmvF,#xmvL,#xmvC,#xmvW) .xv-action:hover,:is(#xmv,#xmvF,#xmvL,#xmvC,#xmvW) .xv-action.is-hover-card{transform:translateY(-2px);box-shadow:0 10px 24px rgba(97,81,157,.2)}
+  #xmvF .xv-thumb{width:38px;height:38px;border-radius:8px}
+  #xmvF .xv-thumb.pop{animation:xvThumbPop .26s cubic-bezier(.22,.85,.32,1.1)}
+  @keyframes xvThumbPop{from{opacity:.35;transform:scale(.86)}to{opacity:1;transform:scale(1)}}
+  :is(#xmv,#xmvF,#xmvL,#xmvC,#xmvW) .xv-icwrap{width:26px;height:26px}
+  :is(#xmv,#xmvF,#xmvL,#xmvC,#xmvW) .xv-icwrap .xv-ic-def,:is(#xmv,#xmvF,#xmvL,#xmvC,#xmvW) .xv-icwrap .xv-ic-alt{grid-area:1/1;display:block;transition:opacity .22s ease,transform .22s cubic-bezier(.2,.8,.2,1)}
+  :is(#xmv,#xmvF,#xmvL,#xmvC,#xmvW) .xv-icwrap .xv-ic-alt{opacity:0;transform:translateX(-6px)}
+  :is(#xmv,#xmvF,#xmvL,#xmvC,#xmvW) .xv-action.is-hover-card .xv-ic-def,:is(#xmv,#xmvF,#xmvL,#xmvC,#xmvW) .xv-action:hover .xv-ic-def{opacity:0;transform:translateX(6px)}
+  :is(#xmv,#xmvF,#xmvL,#xmvC,#xmvW) .xv-action.is-hover-card .xv-ic-alt,:is(#xmv,#xmvF,#xmvL,#xmvC,#xmvW) .xv-action:hover .xv-ic-alt{opacity:1;transform:translateX(0)}
 
-  /* 틀린 문제: 한 화면에 카드 1장만 정중앙 노출 */
+  /* 4. 틀린 문제(#xmvW): 3중 1해당 준수 (테두리 1px solid #E4E3F0 + 직각 border-radius:0 + 좌우 이동 꺽쇠) */
   #xmvW .wsel,#xmvW .wcount{max-width:560px;width:100%;margin-left:auto;margin-right:auto}
   #xmvW .wsel{margin-top:4px}
-  #xmvW .wcount{margin-top:16px;margin-bottom:10px;font-size:14.5px}
-  html #sc-wrong #xmvW .wl-stage{max-width:560px;width:100%;margin:0 auto 24px;padding:18px 22px 28px;border-radius:16px;border:1px solid #ECEEF3;box-shadow:0 12px 32px -18px rgba(32,33,59,.18)}
-  html #sc-wrong #xmvW .wl-stage .cv{border-radius:10px;margin-bottom:22px}
+  html[data-theme="light"] #xmvW .wbar{border:0!important;border-radius:12px!important;background:#FFFFFF!important;box-shadow:0 1px 3px rgba(23,24,43,.09),0 6px 16px rgba(23,24,43,.05)!important}
+  html #sc-wrong #xmvW .wl-stage .tag{border-radius:9999px!important;padding:0 10px}
+  #xmvW .wcount{margin-top:16px;margin-bottom:10px;display:flex;align-items:center;justify-content:flex-end;gap:6px;font-size:14.5px}
+  #xmvW .wnav{display:inline-grid;place-items:center;width:28px;height:28px;padding:0;border:0;border-radius:0;background:transparent;color:#6F717B;transition:color .15s,opacity .15s}
+  #xmvW .wnav:hover:not(:disabled){color:#20213B}
+  #xmvW .wnav:disabled{opacity:.32;cursor:default}
+  html:not([data-theme="light"]) #xmvW .wnav:hover:not(:disabled){color:var(--tx)}
+  html #sc-wrong #xmvW .wl-stage{max-width:560px;width:100%;margin:0 auto 24px;padding:14px 14px 26px;border-radius:0!important;border:1px solid #E4E3F0!important;box-shadow:0 22px 44px -26px rgba(32,33,59,.42)}
+  html:not([data-theme="light"]) #sc-wrong #xmvW .wl-stage{border-color:var(--line)!important}
+  html #sc-wrong #xmvW .wl-stage .cv{border-radius:0!important;aspect-ratio:508/222;margin-bottom:22px}
   html #sc-wrong #xmvW .wl-stage .ko{font-size:21px}
 
-  /* 4. 오달이 14일 코칭: 상단 진행바 헤더를 대화창 열(560px)과 정확히 일치 */
-  html body #sc-coach .obph{max-width:560px;margin:0 auto;padding:16px 20px 36px}
-  html body #sc-coach .obtop{margin:0 0 4px;padding:0 12px;border-radius:0}
-  html body #sc-coach .ocseg{margin:0 0 8px;padding:0}
+  /* 5. 오달이 14일 코칭(#sc-coach): 좌측 코칭 레일 연동 + 780px 와이드 본문 */
+  html body #sc-coach .obph{max-width:780px;width:100%;margin:0 auto;padding:0 32px 40px}
+  html body #sc-coach .obtop{max-width:780px;width:100%;margin:0 auto 6px;padding:0 4px;border-radius:0;box-shadow:none}
+  html.shell-coach body #sc-coach .ocseg{display:none!important}
+
+  /* 6. 내 노트(html.nv-on · html.cu-nv-on) + 컨설팅 최근 시험 결과/모아보기 + 타이틀 홈 + 설정 모달 */
+  html.nv-on.shell body,html.cu-nv-on.shell body{padding-left:230px!important}
+  html.shell-consult :is(#sc-history,#sc-result){max-width:980px;width:100%;margin:0 auto;padding:28px 32px 44px}
+  #sc-title .hm-card{border-radius:12px;border:0;padding:48px 44px 38px}
+  #sc-title .hm-kebab{right:32px;top:32px}
+  #sc-title .ddl{padding-right:30px}
+  #sc-title .ddl b{font-size:24px}
+  #sc-title .ddl span:last-child{font-size:15px}
+  #sc-title .ddn{font-size:70px;padding-left:30px;letter-spacing:-2px}
+  #sc-title .hsv{margin-top:38px;padding:22px 0}
+  #sc-title .hsv-h{font-size:15.5px}
+  #sc-title .hsv-h b{font-size:16px}
+  #sc-title .hsv-n{font-size:14px}
+  #sc-title .hsv-s{margin-top:8px;font-size:14.5px}
+  #sc-title .hsv-bar{margin:0 10px;height:14px}
+  #sc-title .hsv-btn{height:38px;padding:0 16px 0 20px;font-size:14.5px}
+  #sc-title .hm-btns{margin-top:34px;gap:16px}
+  #sc-title #svTopHome:not([hidden])+.hm-btns{margin-top:28px}
+  #sc-title .hm-btn{height:54px;font-size:17.5px}
+  #sc-title .hm-row{height:64px;margin-top:16px;border-radius:12px;border:0}
+  #sc-title .hm-row button{gap:12px;padding:0 34px 0 28px;font-size:16px}
+  #sc-title .hm-row button+button{padding-left:30px;padding-right:34px}
+  #sc-title .hm-row button+button::before{height:24px}
+  #sc-title .hm-row .hr-ic{width:20px;height:20px}
+  #mask .modal.st-modal{max-width:680px;border-radius:20px!important;border:0!important}
+  #mask .modal.st-modal>.hd.st-top{padding:12px 22px 8px!important}
+  #mask .st-pane{padding:10px 32px 38px}
+}
+@media (min-width:900px) and (max-width:1120px){
+  :is(#xmv,#xmvF) .xv-rail{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (min-width:900px) and (max-width:1060px){
+  #xmvC .xv-rail{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 </style>
 
@@ -7350,6 +7465,11 @@ html:not([data-theme="light"]) :is(#xmv,#xmvF,#xmvL,#xmvC,#xmvW) .xv-icwrap{colo
             <span class="st-val" id="stAcctVal"></span>
             <span class="st-ch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span>
           </button>
+          <button type="button" class="st-row" id="stSyncNow">
+            <span class="st-ic c-violet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 0-15.4-6.4L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 15.4 6.4L21 16"/><path d="M16 16h5v5"/></svg></span>
+            <span class="st-main"><span class="st-lb">학습 기록 지금 동기화</span><small class="st-sub" id="stSyncMeta">기기 간 학습 기록 동기화</small></span>
+            <span class="st-ch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span>
+          </button>
         </div>
       </div>
 
@@ -7507,6 +7627,10 @@ html:not([data-theme="light"]) :is(#xmv,#xmvF,#xmvL,#xmvC,#xmvW) .xv-icwrap{colo
           </div>
           <div class="st-row st-static">
             <span class="st-main"><span class="st-lb">로그인 계정</span><small class="st-sub" id="setAccInfo"></small></span>
+          </div>
+          <div class="st-row st-static">
+            <span class="st-main"><span class="st-lb">학습 기록 동기화</span><small class="st-sub" id="setSyncMeta">기기 간 학습 기록 동기화</small></span>
+            <button type="button" class="st-pillbtn" id="setSyncNow">지금 동기화</button>
           </div>
         </div>
       </div>
@@ -7976,8 +8100,18 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
 /* ===== 08_version.js ===== */
 /* ===== 버전 · 변경 내역 ===== */
 window.APP_NAME = '오캔스픽';
-window.APP_VERSION = '1.5.3';
+window.APP_VERSION = '1.5.5';
 window.CHANGELOG = [
+  { v: '1.5.5', d: '2026-12-10', items: [
+    '데스크톱 음성 엔진 무중단 자동 전환: 오프라인 엔진 비호환 PC에서 오류 화면 없이 즉시 고품질 온라인 음성(클라우드 Kokoro 음성팩 · Whisper)으로 영구 전환',
+    '데스크톱 온라인 음성 모드 말하기 퀴즈 · 모의고사 · 마이크 점검 인식 정상화 및 TTS 재귀 오류 수정',
+    '데스크톱 자동 로그인 유지 보강 · PC 온보딩 스포트라이트 정밀 배치 · 고객지원 안내 이메일 단일화'
+  ] },
+  { v: '1.5.4', d: '2026-12-10', items: [
+    '계정 학습 기록 기기 간 무손실 실시간 동기화: 서베이 · 모의고사 기록 합집합 보존 · 학습 시간 및 연속 출석 즉시 반영 · 설정 내 지금 동기화 버튼 추가',
+    '데스크톱(Windows · Mac) V3 목업 100% 정합화: OCTC 2단 비대칭 대시보드 · 라벤더+라임 오로라 배경 · 필수표현/집중공략 그룹 호버 아코디언 · 14일 코칭 전용 사이드바 · 오답노트 슬라이드 모션',
+    '데스크톱 앱 자동 업데이트 주기적 점검 강화 (30분 주기 및 창 포커스 복귀 시 자동 확인)'
+  ] },
   { v: '1.5.3', d: '2026-12-10', items: [
     '데스크톱(Windows · Mac) 전면 와이드 V3 UI 개편: 좌측 동적 사이드바 · OCTC · 필수표현 · 문제 집중 공략 · 내 대본 말하기 · 틀린 문제 · 산타형 설정',
     '데스크톱 음성 엔진 준비 화면 개선: 무한 대기 방지 및 온라인 음성 모드(클라우드 신경망 음성팩 · Whisper) 즉시 시작 지원',
@@ -9686,6 +9820,7 @@ window.surpriseTopics = function () {
     } catch (e) {}
   }
   var recent = null;
+  document.addEventListener('opic:sync', function () { recent = null; });
   function isRecent(id) {
     if (!recent) recent = new Set(history());
     return recent.has(id);
@@ -9916,6 +10051,9 @@ window.surpriseTopics = function () {
      파형 · 녹음 · 말 끝 감지(VAD)에 같이 쓰고, 받아쓰기는 녹음 파일을 서버 Whisper(transcribe)로 보낸다.
      규칙: 안드로이드에서는 getUserMedia 가 켜져 있는 동안 SpeechRecognition 을 절대 같이 켜지 않는다. */
   window.IS_ANDROID = /Android/i.test(UA) && !window.IS_DESKTOP;
+  /* 데스크톱 온라인 음성 모드(오프라인 sherpa-onnx 비활성 PC)도 안드로이드와 동일하게 단일 마이크(andMic) + VAD + 서버 Whisper 파이프라인을 쓴다 */
+  function isWhisperOnly() { return !!(window.IS_ANDROID || window.DESKTOP_ONLINE_VOICE); }
+  window.isWhisperOnly = isWhisperOnly;
   /* 2026-12-03 getUserMedia 시간 제한: 권한 창을 띄운 채 앱을 내렸다 오거나 웹뷰가 다시 만들어지면 약속이 끝나지 않을 수 있다.
      끝나지 않은 요청을 계속 재사용하면 모든 마이크 요청이 같이 멈추므로, 시간이 지나면 실패(TimeoutError)로 끝낸다.
      권한이 이미 허용(granted)이면 8초, 권한 창이 뜰 수 있는 상태면 사용자가 고를 시간을 주려고 30초. 늦게 도착한 스트림은 바로 끈다 */
@@ -9983,7 +10121,7 @@ window.surpriseTopics = function () {
   };
   window.MicVad = Vad;
   // 모바일 Chrome은 continuous 인식이 사실상 동작하지 않아 문항 단위로만 켠다
-  window.STT_SUPPORTED = (!!SR && (!window.IS_IOS || !!window.IS_IOS_APP)) || (window.IS_ANDROID && !!window.MediaRecorder);   // 아이폰 사파리는 불안정해 제외, iOS 앱은 네이티브 셸이라 지원
+  window.STT_SUPPORTED = (!!SR && (!window.IS_IOS || !!window.IS_IOS_APP)) || (isWhisperOnly() && !!window.MediaRecorder);   // 아이폰 사파리는 불안정해 제외, iOS 앱은 네이티브 셸이라 지원
   window.MIC_BLOCKED_REASON = (function () {
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
       return location.protocol === 'file:' && window.IS_MOBILE
@@ -10021,7 +10159,7 @@ window.surpriseTopics = function () {
         return true;
       });
     }
-    return (window.IS_ANDROID ? window.andMic.get().then(function (s) { self._and = true; return s; }) : gumT({
+    return (isWhisperOnly() ? window.andMic.get().then(function (s) { self._and = true; return s; }) : gumT({
       audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: false }
     })).then(function (s) {
       self.stream = s;
@@ -10099,8 +10237,8 @@ window.surpriseTopics = function () {
         return false;
       });
       /* 2026-12-02 안드로이드: 녹음을 서버 Whisper 로 올리므로 32kbps(말소리에 충분)로 줄여 전송을 빠르게 한다 */
-      var ro = mime ? { mimeType: mime } : {}; if (window.IS_ANDROID) ro.audioBitsPerSecond = 32000;
-      self.rec = new MediaRecorder(self.stream, (mime || window.IS_ANDROID) ? ro : undefined);
+      var ro = mime ? { mimeType: mime } : {}; if (isWhisperOnly()) ro.audioBitsPerSecond = 32000;
+      self.rec = new MediaRecorder(self.stream, (mime || isWhisperOnly()) ? ro : undefined);
       self.rec.ondataavailable = function (e) { if (e.data && e.data.size) self.chunks.push(e.data); };
       self.rec.start(1000);
     } catch (e) { self.rec = null; }
@@ -10165,7 +10303,7 @@ window.surpriseTopics = function () {
 
   Recorder.prototype._startRecog = function () {
     var self = this;
-    if (window.IS_ANDROID) return;   /* 2026-12-02 녹음(getUserMedia) 중에는 브라우저 인식을 켜지 않는다: 받아쓰기는 멈춘 뒤 Whisper 로 */
+    if (isWhisperOnly()) return;   /* 2026-12-02 녹음(getUserMedia) 중에는 브라우저 인식을 켜지 않는다: 받아쓰기는 멈춘 뒤 Whisper 로 */
     try {
       var r = new SR();
       r.lang = 'en-US';
@@ -10415,7 +10553,7 @@ window.surpriseTopics = function () {
     if (this.log.length > 120) this.log.shift();
   };
 
-  SttStream.prototype.supported = function () { return !!SR || !!(window.IS_ANDROID && window.MediaRecorder); };   /* 2026-12-02 안드로이드는 브라우저 인식이 없어도 녹음 + Whisper 로 받아 적는다 */
+  SttStream.prototype.supported = function () { return !!SR || !!(isWhisperOnly() && window.MediaRecorder); };   /* 2026-12-02 안드로이드 · 데스크톱 온라인 모드는 녹음 + Whisper 로 받아 적는다 */
 
   /* 2026-10-29 문항별 분리: 앞 문항에서 시작돼 아직 “최종”이 안 난 발화(중간 결과)를 다음 문항이 이어받지 않게,
      듣기 시작 시점의 중간 결과 단어 수만큼 앞부분을 잘라 낸다 (인식기가 앞 단어를 조금 고쳐도 60% 이상 같으면 같은 말로 본다) */
@@ -10937,7 +11075,7 @@ window.surpriseTopics = function () {
         if (raf) { cancelAnimationFrame(raf); raf = null; }
         try { if (an) an.disconnect(); } catch (e) {}
         if (anG) { try { anG.release(); } catch (e) {} anG = null; if (stream && window.iosMic) window.iosMic.drop(); }   /* 2026-11-19 iOS: 분석기만 떼고 공용 컨텍스트는 닫지 않는다 */
-        else if (window.IS_ANDROID) { andGen++; try { if (ctx) ctx.close(); } catch (e) {} if (andHeld) { andHeld = false; window.andMic.drop(); } }   /* 공용 스트림은 쓰는 곳이 없을 때만 꺼진다 */
+        else if (isWhisperOnly()) { andGen++; try { if (ctx) ctx.close(); } catch (e) {} if (andHeld) { andHeld = false; window.andMic.drop(); } }   /* 공용 스트림은 쓰는 곳이 없을 때만 꺼진다 */
         else {
           try { if (stream) stream.getTracks().forEach(function (t) { t.stop(); }); } catch (e) {}
           try { if (ctx) ctx.close(); } catch (e) {}
@@ -10953,10 +11091,10 @@ window.surpriseTopics = function () {
     /* 마지막 발화 임시 녹음: 저장하지 않는다. 새로 녹음하거나 문항이 바뀌면 사라진다 */
     var mr = null, chunks = [], lastUrl = null, lastBlob = null, ready = null;
     function ensureStream() {
-      if (stream && window.IS_ANDROID) { var lt = stream.getAudioTracks()[0]; if (!lt || lt.readyState !== 'live') window.micMeter.release(); }   /* 2026-12-02 끊긴 공용 스트림은 버리고 다시 연다 */
+      if (stream && isWhisperOnly()) { var lt = stream.getAudioTracks()[0]; if (!lt || lt.readyState !== 'live') window.micMeter.release(); }   /* 2026-12-02 끊긴 공용 스트림은 버리고 다시 연다 */
       if (stream) return Promise.resolve(stream);
       if (window.__andSrOnly || !usable() || failed) return Promise.reject(new Error('no-mic'));   /* 기기 기본 인식 중에는 스트림을 열지 않는다 */
-      if (window.IS_ANDROID) {
+      if (isWhisperOnly()) {
         /* 2026-12-02 안드로이드: 공용 마이크를 빌려 쓴다. 기다리는 사이 release() 가 불렸으면(세대 번호가 바뀜) 바로 돌려준다 */
         if (!ready) {
           var g = andGen;
@@ -10982,8 +11120,8 @@ window.surpriseTopics = function () {
             var mime = '';   /* 2026-11-19 iOS 는 audio/mp4 만 지원: 순서대로 확인 */
             ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4'].some(function (m) { if (MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(m)) { mime = m; return true; } return false; });
             try { st.getAudioTracks().forEach(function (t) { t.enabled = true; }); } catch (e) {}
-            var ro = mime ? { mimeType: mime } : {}; if (window.IS_ANDROID) ro.audioBitsPerSecond = 32000;   /* 2026-12-02 안드로이드: 서버로 올리는 녹음은 32kbps */
-            mr = new MediaRecorder(st, (mime || window.IS_ANDROID) ? ro : undefined);
+            var ro = mime ? { mimeType: mime } : {}; if (isWhisperOnly()) ro.audioBitsPerSecond = 32000;   /* 2026-12-02 안드로이드 · 데스크톱 온라인: 서버로 올리는 녹음은 32kbps */
+            mr = new MediaRecorder(st, (mime || isWhisperOnly()) ? ro : undefined);
             mr.ondataavailable = function (e) { if (e.data && e.data.size) chunks.push(e.data); };
             mr.start(250);
             return true;
@@ -11069,7 +11207,7 @@ window.surpriseTopics = function () {
     /* 2026-12-03 20명 동시 대비: 시도마다 시간 제한 + 바쁨(429) · 서버 오류 · 끊김은 최대 2번 더(대기 시간은 점점 길게 + 무작위), 전체 상한 안에서만.
        안드로이드 · 시험 녹음은 시도당 14초, 전체 20초. 다른 기기의 짧은 구제(quiz)는 5초 · 전체 6초.
        서버가 바쁘다고 표시된 동안(wDown)은 1번만 짧게 시도한다: 문항마다 20초씩 다시 기다리지 않게 */
-    var android = window.IS_ANDROID, down = wDown();
+    var android = isWhisperOnly(), down = wDown();
     if (down && !android && !opts.bg) return Promise.resolve(null);   /* 다른 기기는 브라우저 인식 결과가 있으니 바쁠 때는 기다리지 않는다 */
     var per = android || mode !== 'quiz' ? 14000 : 5000;   /* 서버 쪽 예산(13초: Groq 재시도 · OpenAI 예비 포함)보다 조금 길게 */
     var cap = opts.cap || (android || mode !== 'quiz' ? 20000 : 6000);
@@ -11153,7 +11291,7 @@ window.surpriseTopics = function () {
 
   /* 2026-12-02 안드로이드: Recorder 로 녹음한 결과(r)는 받아쓰기가 비어 있다(녹음 중 브라우저 인식을 켜지 않으므로) → 멈춘 뒤 Whisper 로 채운다 */
   window.recWhisper = function (r, opts) {
-    if (!window.IS_ANDROID || !r || String(r.transcript || '').trim() || !r.blob) return Promise.resolve(r);
+    if (!isWhisperOnly() || !r || String(r.transcript || '').trim() || !r.blob) return Promise.resolve(r);
     /* 음량을 잴 수 있었는데(peak > 0) 말소리가 없었으면 보내지 않는다: 긴 무음에서 Whisper 가 문장을 지어내는 것 방지 */
     var ac = window.analyzeAcoustic(r.env || [], r.dt || 0.02, r.peak, r.clipRatio);
     if (r.peak > 0 && (ac.tooQuiet || ac.speechSec < 0.35)) return Promise.resolve(r);
@@ -11295,6 +11433,16 @@ window.surpriseTopics = function () {
         if (a.over) return;
         if (w) { a.fin({ transcript: w.text, confidence: w.confidence || null, whisper: true }); return; }
         if (!navigator.onLine) { andSay('오프라인이에요. 인터넷에 연결한 뒤 다시 말해 주세요.'); a.fin({ transcript: '', confidence: null, offline: true, sttError: 'offline' }); return; }
+        /* 데스크톱 온라인 모드는 별도 OS 음성인식기가 없으므로 짧게 1회 재전송한 뒤 안내하고 끝낸다(무한 루프 차단) */
+        if (window.IS_DESKTOP && window.DESKTOP_ONLINE_VOICE) {
+          window.whisperTranscribe(blob, { mode: a.mode, hint: a.hint, once: true, cap: 7000, bg: true }).then(function (w2) {
+            if (a.over) return;
+            if (w2 && w2.text) { a.fin({ transcript: w2.text, confidence: w2.confidence || null, whisper: true }); return; }
+            var msg = window.whisperFailMsg(); andSay(msg);
+            a.fin({ transcript: '', confidence: null, sttError: msg, whisperFail: true });
+          });
+          return;
+        }
         /* 2026-12-03 서버가 바쁨 · 느림 · 오류: 빈 답으로 끝내지 않는다. 녹음은 남겨 두고(a.keep, micRec.blob 도 그대로),
            마이크 스트림을 완전히 내린 뒤 기기 음성 인식(앱: OS SpeechRecognizer, 크롬: 브라우저 인식)으로 한 번 더 듣는다 */
         var fc = (window.whisperLastFail && window.whisperLastFail.code) || 'server';
@@ -11313,7 +11461,17 @@ window.surpriseTopics = function () {
       hint: isLong ? null : (opts.hint || window.__sttHint || null), over: false };
     return new Promise(function (resolve) {
       a.fin = function (res) { if (a.over) return; a.over = true; if (AV === a) AV = null; andQuiet(a); try { if (window.stt.state === 'live') window.stt._set('idle'); } catch (e) {} resolve(res); };
-      if (!window.whisperReady() || !navigator.onLine || wDown()) {   /* 2026-12-03 서버가 바쁨으로 표시된 동안(90초~10분)은 바로 기기 인식: 문항마다 서버를 20초씩 기다리지 않는다 */
+      if (window.IS_DESKTOP && window.DESKTOP_ONLINE_VOICE) {
+        if (!navigator.onLine) {
+          andSay('오프라인이에요. 인터넷에 연결한 뒤 다시 말해 주세요.');
+          a.fin({ transcript: '', confidence: null, offline: true, sttError: 'offline' });
+          return;
+        }
+        if (!window.whisperReady()) {
+          a.fin({ transcript: '', confidence: null, sttError: 'consent' });
+          return;
+        }
+      } else if (!window.whisperReady() || !navigator.onLine || wDown()) {   /* 2026-12-03 서버가 바쁨으로 표시된 동안(90초~10분)은 바로 기기 인식: 문항마다 서버를 20초씩 기다리지 않는다 */
         if (!navigator.onLine) andSay('오프라인이에요. 인터넷에 연결되면 더 정확하게 들어요.');
         andSr(a); return;
       }
@@ -11371,16 +11529,28 @@ window.surpriseTopics = function () {
     start: function (maxSec, opts) {
       this.on = true; this.since = Date.now(); this._lg('start');
       try { if (window.iosMic && window.iosMic.prime) window.iosMic.prime(); } catch (e) {}   /* 2026-11-17 iOS: 탭 제스처 안에서 오디오 컨텍스트를 깨운다 */
-      if (window.IS_ANDROID) {
+      if (isWhisperOnly()) {
+        if (window.IS_DESKTOP && window.DESKTOP_ONLINE_VOICE && !window.whisperReady() && window.cloud && window.cloud.enabled && window.aiConsentPopup) {
+          var declined = false; try { declined = localStorage.getItem('opic_ai_ok') === '0'; } catch (e) {}
+          if (!declined) {
+            var selfV = this;
+            return new Promise(function (resolve) {
+              window.aiConsentPopup(
+                function () { if (!selfV.on) { resolve({ transcript: '', confidence: null, cancelled: true }); return; } andStart(maxSec, opts).then(resolve); },
+                function () { selfV.on = false; resolve({ transcript: '', confidence: null, sttError: 'consent' }); }
+              );
+            });
+          }
+        }
         /* 동의 질문은 녹음을 시작하는 순간이 아니라 화면이 쉬는 때 한 번 (79_upgrade aiLegacyAsk · codex 마이크 P2-7 · P2-8) */
-        return andStart(maxSec, opts);   /* 2026-12-02 안드로이드: 마이크 하나 + 말 끝 감지 + 서버 Whisper */
+        return andStart(maxSec, opts);   /* 2026-12-02 안드로이드 · 데스크톱 온라인: 마이크 하나 + 말 끝 감지 + 서버 Whisper */
       }
       window.stt.open();
       if (window.micRec && window.micRec.usable()) window.micRec.start();
       return window.stt.listen(maxSec, opts);
     },
     /* ■ 또는 ↓ 를 다시 눌렀을 때: 지금까지 들은 것으로 바로 채점 */
-    finishNow: function () { this._lg('finish'); if (window.IS_ANDROID) { if (AV) andSeal(AV, true); return; } try { window.stt._finish(true); } catch (e) {} },
+    finishNow: function () { this._lg('finish'); if (isWhisperOnly()) { if (AV) andSeal(AV, true); return; } try { window.stt._finish(true); } catch (e) {} },
     stop: function (keepRec) {
       var wasOn = this.on;
       this.on = false; this._lg(keepRec ? 'stop(keep)' : 'stop(drop)');
@@ -11717,7 +11887,8 @@ window.SPK_ICON = '<svg class="spkic" viewBox="0 0 1024 1024" aria-hidden="true"
       } catch (e) { window.__ttsBusy = false; res(false); }
     });
   }
-  window.ttsSpeak = function (text, opts) {
+  /* 순수 웹 TTS 인터페이스(데스크톱 native-bridge 온라인 폴백 전용: 전역 window.tts* 덮어쓰기와 무관하게 무한 재귀 원천 차단) */
+  var webSpeak = function (text, opts) {
     opts = opts || {};
     var viaPack = pkWant() && Object.keys(PK.packs).length ? pkFind(text).catch(function () { return null; }) : Promise.resolve(null);
     return viaPack.then(function (blob) {
@@ -11725,6 +11896,7 @@ window.SPK_ICON = '<svg class="spkic" viewBox="0 0 1024 1024" aria-hidden="true"
       return speakSys(text, opts);
     });
   };
+  window.ttsSpeak = webSpeak;
   /* 여러 문장을 이어서 (모범 답안): 팩 문장은 한 문장씩 파일이 있으므로 문장 단위로 */
   window.ttsSpeakSeq = function (list, opts) {
     var i = 0, stop = false; window.__ttsSeqStop = function () { stop = true; };
@@ -11768,14 +11940,16 @@ window.SPK_ICON = '<svg class="spkic" viewBox="0 0 1024 1024" aria-hidden="true"
   };
 
   /* 다음 문장을 미리 준비: 내장 엔진(데스크톱)에서만 의미가 있고 브라우저에서는 아무것도 하지 않는다 */
-  window.ttsPrefetch = window.ttsPrefetch || function () {};
+  var webNoopPrefetch = function () {};
+  window.ttsPrefetch = window.ttsPrefetch || webNoopPrefetch;
 
-  window.ttsCancel = function () {
+  var webCancel = function () {
     try { speechSynthesis.cancel(); } catch (e) {}
     if (window.__ttsSeqStop) window.__ttsSeqStop();
     if (curAudio) { try { curAudio.pause(); } catch (e) {} }
     settle();
   };
+  window.ttsCancel = webCancel;
 
   /* 녹음이 시작되면 어떤 경우에도 인식 차단을 풀어 준다 */
   window.ttsRelease = settle;
@@ -11805,6 +11979,18 @@ window.SPK_ICON = '<svg class="spkic" viewBox="0 0 1024 1024" aria-hidden="true"
     }
     out.push('<b>Chrome</b>에서는 “Google US English”가 가장 낫습니다. 네트워크 음성이라 인터넷이 연결돼 있어야 나옵니다.');
     return out;
+  };
+  window.__ocanWebTts = {
+    voices: window.ttsVoices,
+    voice: window.ttsVoice,
+    rank: window.ttsRank,
+    label: window.ttsLabel,
+    status: window.ttsStatus,
+    advice: window.ttsAdvice,
+    cancel: webCancel,
+    release: settle,
+    prefetch: webNoopPrefetch,
+    speak: webSpeak
   };
 })();
 
@@ -13931,17 +14117,20 @@ window.TOSS_BANK = {
   }
   var DB = load();
   document.addEventListener('opic:mode', function () { DB = load(); });   /* 2026-11-07 오픽 ↔ 토스: 그 시험의 트레이닝 기록으로 (03_mode) */
+  document.addEventListener('opic:sync', function () { DB = load(); });
 
   var GRAD_DAYS = [1, 3, 7, 16, 35, 70];
 
   window.trainStore = {
     all: function () { return DB; },
+    reload: function () { DB = load(); return DB; },
     card: function (id) {
       if (!DB.cards[id]) DB.cards[id] = { st: 0, reps: 0, ok: 0, ng: 0, due: 0, grad: 0, best: 0 };
       return DB.cards[id];
     },
     peek: function (id) { return DB.cards[id] || null; },
     save: function () {
+      if (window.__acctSwitch) return false;
       try { localStorage.setItem(KEY, JSON.stringify(DB)); return true; }
       catch (e) { return false; }
     },
@@ -15043,6 +15232,13 @@ window.koOf = function (en) {
       $('qzMic').classList.remove('rec');
       
       if (r && r.cancelled) { window.voice.stop(false); return; }
+      if (window.DESKTOP_ONLINE_VOICE && r && r.sttError === 'consent') {
+        window.voice.stop(false);
+        Q.judge = 'self';
+        Q.micNote = '<span style="color:var(--mut)">AI 음성인식 미동의 상태라 내 녹음을 들어 보고 직접 판정합니다. (설정 › AI 동의에서 켤 수 있어요)</span>';
+        renderQ();
+        return;
+      }
       /* 결과가 나왔다 = 정답이 공개된다 → 먼저 마이크를 완전히 끄고, 그다음 채점 화면 (2026-11-13: 1차 불합격이면 Whisper 구제) */
       var go = function () { rescueJudge(r, tok); };
       window.voice.stop(true).then(go, go);
@@ -15994,7 +16190,14 @@ window.koOf = function (en) {
   window.store = {
     get: function () { return DB; },
     s: function () { return DB.settings; },
+    reload: function () {
+      var fresh = load();
+      Object.keys(DB).forEach(function (k) { if (!(k in fresh)) delete DB[k]; });
+      Object.keys(fresh).forEach(function (k) { DB[k] = fresh[k]; });
+      return DB;
+    },
     save: function () {
+      if (window.__acctSwitch) return false;
       try { localStorage.setItem(KEY, JSON.stringify(DB)); return true; }
       catch (e) {
         // 용량 초과 시 오래된 세션부터 정리
@@ -16022,6 +16225,7 @@ window.koOf = function (en) {
       return JSON.stringify({ exportedAt: new Date().toISOString(), survey: DB.survey, sessions: DB.sessions }, null, 2);
     }
   };
+  document.addEventListener('opic:sync', function () { window.store.reload(); });
 
   /* ---- 녹음 파일: IndexedDB (최근 3세션만 보관) ---- */
   var audioDB = {
@@ -16106,7 +16310,9 @@ window.koOf = function (en) {
     /* 2026-12-05 오답 재시도 안내 «다시 보지않기» */
     'opic_retry_note_hide',
     /* 2026-12-05 주제별 모범답안 검색: 최근 본 문항 */
-    'opic_topic_recents_v1'];   // 계정 데이터 전부 (기기 설정 · 녹음 · 로그인 기록만 기기에 남음)   // 계정(opic_auth_v1)은 기기 간 이동 대상이 아니라 제외
+    'opic_topic_recents_v1',
+    /* 2026-12-10 누락 보조 키 동기화: 홈 모드 · 대본 노트 글자크기 · 검색 기록 */
+    'opic_home_mode', 'opic_cunote_fs', 'opic_search'];   // 계정 데이터 전부 (기기 설정 · 녹음 · 로그인 기록만 기기에 남음)   // 계정(opic_auth_v1)은 기기 간 이동 대상이 아니라 제외
   if (window.MODE_KEYS) KEYS = KEYS.concat(window.MODE_KEYS.all);   /* 2026-11-02: 토스 모드 기록(…_toss)도 계정에 같이 올린다 */
   window.PROGRESS_KEYS = KEYS;
 
@@ -16433,10 +16639,12 @@ window.koOf = function (en) {
 
   var cache = load();
   document.addEventListener('opic:mode', function () { cache = load(); });   /* 오픽 ↔ 토스 전환: 그 모드의 기록으로 */
-  /* 2026-12-03 사고 5: 여기서는 5초마다 기기에만 저장한다. 서버 동기화(76_cloud)는 이 키를 저장 감시에서 빼고 1분 타이머 · 화면 숨김 때만 올린다.
+  document.addEventListener('opic:sync', function () { cache = load(); });   /* 클라우드 실시간 병합 직후 메모리 캐시 갱신 */
+  /* 2026-12-03 사고 5 · 2026-12-10 보강: 5초마다 최신 저장소 기준으로 더하고, 76_cloud 가 20초 스로틀 및 300초(일일 출석) 돌파 즉시 서버에 올린다.
      기기끼리 합칠 때는 날짜별 큰 값 (76_cloud MAXK) */
   setInterval(function () {
-    if (!studying()) return;
+    if (!studying() || window.__acctSwitch) return;
+    cache = load();
     var k = key();
     cache.days[k] = (cache.days[k] || 0) + STEP;
     save(cache);
@@ -16451,6 +16659,7 @@ window.koOf = function (en) {
   }
 
   window.studyTime = {
+    reload: function () { cache = load(); return cache; },
     today: function () { return load().days[key()] || 0; },
     day: function (k) { return load().days[k] || 0; },
     week: function () {           // 최근 7일
@@ -16556,6 +16765,7 @@ window.koOf = function (en) {
     try { paintSvBars(); } catch (e) {}   /* 2026-11-13 내 오픽 배경 서베이 바 */
     if (window.paintMockLeft) window.paintMockLeft();   /* 2026-11-14 남은 실전 모의고사 N / 7회 */
   }
+  window.refreshTitle = refreshTitle;
 
   /* ================= 설정 (2026-12-09 산타형 허브 · 사용자 설정 동기화) ================= */
   var PANE_TITLE = { root: '설정', exam: '모의고사 · 타이머 설정', conv: '사용자 설정', acct: '계정 · 이용권', adm: '관리자' };
@@ -16618,7 +16828,9 @@ window.koOf = function (en) {
       var PN = { google: 'Google', naver: '네이버', apple: 'Apple', email: '이메일' };
       $('stAcctVal').textContent = u ? (PN[u.provider] || u.provider || '') : '';
     }
+    if (window.cloud && window.cloud.paintSyncMeta) window.cloud.paintSyncMeta();
   }
+  window.paintSantaHub = paintSantaHub;
   function showPane(name) {
     document.querySelectorAll('.setpane').forEach(function (p) { p.style.display = p.dataset.pane === name ? '' : 'none'; });
     $('setTitle').textContent = PANE_TITLE[name] || '설정';
@@ -16632,6 +16844,7 @@ window.koOf = function (en) {
     if (isRoot) paintSantaHub();
     if (name === 'conv' && window.paintMicState) window.paintMicState();
     if ((name === 'acct' || isRoot) && window.paintHello) window.paintHello();
+    if ((name === 'acct' || isRoot) && window.cloud && window.cloud.paintSyncMeta) window.cloud.paintSyncMeta();
     var paneEl = $('mask').querySelector('.setpane[data-pane="' + name + '"]'); if (paneEl) paneEl.scrollTop = 0;
   }
   function openSettings(pane) {
@@ -16701,6 +16914,8 @@ window.koOf = function (en) {
   if ($('stRowDday')) $('stRowDday').onclick = function () { var d = $('setDday'); if (d) d.click(); };
   if ($('stRowSurvey')) $('stRowSurvey').onclick = function () { var r = $('setResurvey'); if (r) r.click(); };
   if ($('stRowRestore')) $('stRowRestore').onclick = function () { var rf = $('setLicRefresh'); if (rf) rf.click(); };
+  if ($('stSyncNow')) $('stSyncNow').onclick = function () { if (window.cloud && window.cloud.syncNow) window.cloud.syncNow(); };
+  if ($('setSyncNow')) $('setSyncNow').onclick = function () { if (window.cloud && window.cloud.syncNow) window.cloud.syncNow(); };
   document.addEventListener('opic:license', function () { if ($('mask') && $('mask').classList.contains('on')) paintSantaHub(); });
   $('setBack').onclick = function () { showPane('root'); };
   window.applyTheme = function () { document.documentElement.setAttribute('data-theme', S.s().theme === 'light' ? 'light' : 'dark'); };
@@ -17119,7 +17334,8 @@ window.koOf = function (en) {
            이 약속(ckWarm)이 끝나기 전에는 «마이크 테스트 시작»이 마이크를 열지 않는다 (같은 순간 두 스트림 · 권한 창 겹침 방지) */
         ckWarm = Promise.race([window.micPermState(), new Promise(function (r) { setTimeout(function () { r("unknown"); }, 1500); })]).then(function (st) {   /* 권한 조회가 끝나지 않는 웹뷰 대비 1.5초 (hound 3차 경미-1) */
           if (st === 'granted') return;
-          var p = window.IS_ANDROID && window.andMic
+          var wOnly0 = !!(window.isWhisperOnly ? window.isWhisperOnly() : (window.IS_ANDROID || window.DESKTOP_ONLINE_VOICE));
+          var p = wOnly0 && window.andMic
             ? window.andMic.get().then(function () { window.andMic.drop(); })
             : (window.gumTimeout || function (c) { return navigator.mediaDevices.getUserMedia(c); })({ audio: true }).then(function (ms) { ms.getTracks().forEach(function (t) { t.stop(); }); });
           return p.then(null, function (e) {
@@ -17148,13 +17364,15 @@ window.koOf = function (en) {
       rec.stop().then(function (r) {
         /* 2026-12-02 안드로이드: 녹음 중에는 브라우저 인식을 켜지 않으므로, 멈춘 뒤 녹음을 서버 Whisper 로 받아 적는다 */
         $('ckMeter').style.width = '0%';
-        if (!window.IS_ANDROID || !window.recWhisper) return r;
+        var wOnly = !!(window.isWhisperOnly ? window.isWhisperOnly() : (window.IS_ANDROID || window.DESKTOP_ONLINE_VOICE));
+        if (!wOnly || !window.recWhisper) return r;
         $('ckStatus').textContent = '말한 내용을 확인하는 중…';
         return window.recWhisper(r, { mode: 'mic_check' });
       }).then(function (r) {
-        if (window.IS_ANDROID && r.transcript) $('ckLive').innerHTML = '<b>' + esc(r.transcript) + '</b>';
-        /* 2026-12-03 hound 중대-3: 갤럭시 미동의(서버 받아쓰기 안 씀)면 글자는 없으므로 소리 크기 · 말한 길이로 마이크 상태만 알려 준다 (79k_consent 첫 점검과 같은 기준) */
-        if (!r.transcript && window.IS_ANDROID && !(window.whisperReady && window.whisperReady())) {
+        var wOnly2 = !!(window.isWhisperOnly ? window.isWhisperOnly() : (window.IS_ANDROID || window.DESKTOP_ONLINE_VOICE));
+        if (wOnly2 && r.transcript) $('ckLive').innerHTML = '<b>' + esc(r.transcript) + '</b>';
+        /* 2026-12-03 hound 중대-3: 미동의(서버 받아쓰기 안 씀)면 글자는 없으므로 소리 크기 · 말한 길이로 마이크 상태만 알려 준다 (79k_consent 첫 점검과 같은 기준) */
+        if (!r.transcript && wOnly2 && !(window.whisperReady && window.whisperReady())) {
           var lok = false; try { var ac = window.analyzeAcoustic(r.env || [], r.dt || 0.02, r.peak, r.clipRatio); lok = r.peak > 0 && !ac.tooQuiet && ac.speechSec >= 0.35; } catch (e) {}
           if (lok) { $('ckStatus').textContent = '마이크가 정상입니다. 지금은 기기 기본 인식으로 연습합니다.'; $('ckMeter').style.width = '0%'; return; }
         }
@@ -17230,8 +17448,9 @@ window.koOf = function (en) {
     if (window.aiConsentFirst && window.aiConsentFirst(function () { window.__singleQuestionOnce = single; startExam(); })) return;   /* 2026-11-14 첫 시험 전 AI 동의 1회 · (codex P2) 지정 문항 유지 */
     /* 2026-12-03 갤럭시: 모의고사 녹음은 서버 받아쓰기로만 글자가 된다 (녹음 중 기기 인식을 같이 켤 수 없음). 동의 전이면 시작 전에 동의 창,
        「기기 기본 인식으로만 연습」을 고르면 빈 답(0점) 시험을 시작하지 않고 기본 연습을 안내한다 */
-    if (window.IS_ANDROID && window.cloud && window.cloud.enabled && window.aiConsentPopup && !(window.aiConsent && window.aiConsent.get())) {
-      var tellNo = function () { if (window.tell) window.tell('갤럭시에서 실전 모의고사는 고정밀 AI 음성인식으로 답변을 받아 적어요.'+String.fromCharCode(10)+'동의하지 않아도 필수표현 · 트레이닝 퀴즈 같은 기본 말하기 연습은 기기 기본 인식으로 그대로 할 수 있어요.', '확인'); };
+    if ((window.IS_ANDROID || window.DESKTOP_ONLINE_VOICE) && window.cloud && window.cloud.enabled && window.aiConsentPopup && !(window.aiConsent && window.aiConsent.get())) {
+      var envName = window.IS_DESKTOP ? '온라인 음성 모드에서' : '갤럭시에서';
+      var tellNo = function () { if (window.tell) window.tell(envName + ' 실전 모의고사는 고정밀 AI 음성인식으로 답변을 받아 적어요.'+String.fromCharCode(10)+'동의하지 않아도 기본 말하기 연습은 자가 판정 녹음으로 이용할 수 있어요.', '확인'); };
       var keepMode = window.__modeOnce, keepFocus = window.__focusOnce, keepOb = window.__obExamOnce;
       var goExam = function () { window.__modeOnce = keepMode; window.__focusOnce = keepFocus; window.__obExamOnce = keepOb; window.__singleQuestionOnce = single; startExam(); };
       /* 2026-12-03 사용자 확정: 첫날 온보딩 «첫 모의고사»에서 거절하면 퀘스트는 통과 처리하고 안내만. «AI 동의하기» 를 누르면 동의 창을 다시, X 는 그냥 다음으로 */
@@ -17377,7 +17596,7 @@ window.koOf = function (en) {
     $('exState').textContent = '지금 답변하세요.';
     $('exRec').style.display = 'block';
     $('exStt').innerHTML = EX.micFailed ? exMic('off')   /* 감리 H-경미-2: 마이크 준비 실패면 «마이크 꺼짐» */
-      : window.IS_ANDROID
+      : (window.IS_ANDROID || window.DESKTOP_ONLINE_VOICE)
       ? exMic('on')   /* 2026-12-03 왼쪽 «녹음 중» 라벨과 겹쳐 같은 말이 두 번 보였다 (GPT 시각 감리 경미) · 2026-12-02 안드로이드: 답변이 끝나면 녹음을 서버 Whisper 로 받아 적는다 (녹음 중 실시간 글자 없음) */
       : window.STT_SUPPORTED
       ? exMic('idle')
@@ -17439,7 +17658,7 @@ window.koOf = function (en) {
     speak(EX.items[EX.i].en).then(function () {
       $('exAva').classList.remove('talk');
       $('exState').textContent = '지금 답변하세요.';
-      if (wasRec) { $('exRecLabel').textContent = '녹음 중'; $('exStt').innerHTML = exMic(EX && EX.micFailed ? 'off' : window.IS_ANDROID ? 'on' : 'idle'); rec.resumeCapture(); }
+      if (wasRec) { $('exRecLabel').textContent = '녹음 중'; $('exStt').innerHTML = exMic(EX && EX.micFailed ? 'off' : (window.IS_ANDROID || window.DESKTOP_ONLINE_VOICE) ? 'on' : 'idle'); rec.resumeCapture(); }
     });
   };
   $('exNext').onclick = function () { nextQuestion(); };
@@ -17480,7 +17699,7 @@ window.koOf = function (en) {
         if (r.blob && S.s().keepAudio) audioDB.put(EX.id, it.no, r.blob);
         /* 2026-11-13 서버 Whisper 정밀 인식: 무음이면 부르지 않고, 말했으면 뒤에서 돌리고 바로 다음 문항으로 (시험 끝에서 모아 기다린다)
            무음 판정이어도 브라우저 인식이 글자를 받았으면 그대로 둔다 (소리 측정이 안 되는 기기에서 답이 지워지는 것 방지) */
-        var blind = window.IS_ANDROID && !(r.peak > 0);   /* 2026-12-02 안드로이드에서 음량을 못 잰 경우(오디오 컨텍스트가 잠듦)는 무음으로 단정하지 않고 서버 인식에 맡긴다: 받아쓰기가 Whisper 뿐이라 여기서 빼면 미응답이 된다 */
+        var blind = (window.IS_ANDROID || window.DESKTOP_ONLINE_VOICE) && !(r.peak > 0);   /* 2026-12-02 안드로이드에서 음량을 못 잰 경우(오디오 컨텍스트가 잠듦)는 무음으로 단정하지 않고 서버 인식에 맡긴다: 받아쓰기가 Whisper 뿐이라 여기서 빼면 미응답이 된다 */
         var silent = !r.blob || r.blob.size < 1200 || (!blind && (ac.tooQuiet || ac.speechSec < 0.35));
         if (silent) {
           if (!String(r.transcript || '').trim()) it.transcript = '';
@@ -17746,7 +17965,9 @@ window.koOf = function (en) {
     $('resRow').style.display = fromHistory ? 'none' : '';
     floatIn($('sc-result'));
     nav('sc-result');
+    if (window.runReportMotion) setTimeout(window.runReportMotion, 30);
   }
+  window.renderResult = renderResult;
   /* 2026-10-29: 결과 화면도 진단 리포트 “현재 위치”와 같은 틀 — 숫자 띠(.metrics) + 두 줄 막대(.skill-grid) */
   function rptMetrics(list) {
     return '<div class="metrics rptm n' + list.length + '">' + list.map(function (x) { return '<div class="metric"><strong>' + x[0] + '</strong><span>' + x[1] + '</span></div>'; }).join('') + '</div>';
@@ -17860,7 +18081,7 @@ window.koOf = function (en) {
     keys.forEach(function (_, i) { var p = pt(i, 100); h += '<line x1="' + cx + '" y1="' + cy + '" x2="' + p[0].toFixed(1) + '" y2="' + p[1].toFixed(1) + '" stroke="#E4E4EA" stroke-width="0.5"/>'; });
     h += '<polygon points="' + rg(c(IHv)) + '" fill="none" stroke="#2F7E4F" stroke-width="0.75" stroke-dasharray="4 3"/>';
     h += '<polygon points="' + rg(c(ALv)) + '" fill="none" stroke="#44455C" stroke-width="1"/>';
-    h += '<polygon points="' + rg(function (k) { return Math.max(0, Math.min(100, agg[k] || 0)); }) + '" fill="url(#hrgF)" stroke="url(#hrgB)" stroke-width="1.1"/>';
+    h += '<polygon class="rp-poly" points="' + rg(function (k) { return Math.max(0, Math.min(100, agg[k] || 0)); }) + '" fill="url(#hrgF)" stroke="url(#hrgB)" stroke-width="1.1"/>';
     keys.forEach(function (k, i) {
       var p = pt(i, 124), dx = i === 1 || i === 2 ? 14 : i === 4 || i === 5 ? -14 : 0, y = i === 0 ? p[1] - 6 : i === 3 ? p[1] + 6 : p[1];
       h += '<text x="' + (p[0] + dx).toFixed(1) + '" y="' + y.toFixed(1) + '" text-anchor="middle" dominant-baseline="middle" font-size="1em" font-weight="600" fill="currentColor">' + esc(SUBLABEL[k]) + '</text>'
@@ -17919,7 +18140,9 @@ window.koOf = function (en) {
         if (sess) renderResult(sess, true);
       };
     });
+    if (window.runReportMotion) setTimeout(window.runReportMotion, 30);
   }
+  window.renderHistory = renderHistory;
 
   /* 2026-11-26 등급 추이: 눈금이 찌그러지지 않게 실제 픽셀로 그린다. 한 화면에 최신 10회(오른쪽이 최신), 그 이전은 옆으로 밀어서 본다. 세로 눈금(AL · IH · IM2 · IL)은 왼쪽에 고정 */
   function drawChart(sessions) {
@@ -18128,7 +18351,7 @@ window.koOf = function (en) {
 
   /* ---------- ③ 숫자 카운터 (목업 구현 + 분모 고정) ---------- */
   var CNT_SEL = '.gauge-value strong,.total-value,.metric strong,.skill-line b,.training-row b,.streak-num,.bar-tag,.xstat strong,#sc-result .bigscore,.qzdone .bigscore'
-    + ',.rp-dc>span,.rp-dsub b,.rp-tc .h b,.rp-kv b,.rp-bar .l b,.rp-ring svg text,.rp-radar text[font-weight="700"],.rp-trend span,.rp-colb em,.tsr-bar em,.tk-ring .c b,.oq-ring span,.rp2 .r2-cnt';   /* 2026-11-26 리포트 · 학습 추적 · 결과 막대 · 퀘스트 원의 숫자까지 */
+    + ',.rp-dc>span,.rp-dsub b,.rp-tc .h b,.rp-kv b,.rp-bar .l b,.rp-ring svg text,.rp-radar text[font-weight="700"],.rp-trend span,.rp-colb em,.tsr-bar em,.tk-ring .c b,.oq-ring span,.rp2 .r2-cnt,#sc-history .tsr-strip b,#sc-history .hr-svg text[font-weight="800"],#sc-result .tsr-strip b';   /* 2026-11-26 리포트 · 학습 추적 · 결과 막대 · 퀘스트 원의 숫자까지 */
   var ioCnt = hasIO ? new IntersectionObserver(function (en) {
     en.forEach(function (x) {
       if (!x.isIntersecting) return;
@@ -18347,6 +18570,7 @@ window.koOf = function (en) {
     setTimeout(scan, 30);
   });
   window.motionScan = scan;
+  window.runReportMotion = scan;
 })();
 
 /* ===== 95_guide_ui.js ===== */
@@ -21235,7 +21459,7 @@ window.OCTC_ODAL_IMG = 'data:image/webp;base64,UklGRm57AABXRUJQVlA4WAoAAAAQAAAAL
   }
 
   var reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  var sections = [], stops = [], frame = 0, active = 0, anchor = 0, serial = 0, hoverCat = null;
+  var sections = [], stops = [], frame = 0, active = 0, anchor = 0, serial = 0, hoverCat = null, hoverGroup = null;
   var pad = function (n) { return String(n).padStart(2, '0'); };
 
   function render() {
@@ -21245,10 +21469,20 @@ window.OCTC_ODAL_IMG = 'data:image/webp;base64,UklGRm57AABXRUJQVlA4WAoAAAAQAAAAL
     $('xvSub').textContent = window.EXP.length.toLocaleString() + '개 표현 · 외운 표현 ' + all.done + '개 · 진도 ' + all.pct + '%';
     $('xvReviewT').textContent = '오답노트 ' + wrong + '개로 시작';
     $('xvReview').disabled = !wrong;
-    groups.replaceChildren(); serial = 0;
-    sections = window.EXP_CATS.map(function (g) {
+    groups.replaceChildren(); serial = 0; hoverGroup = null;
+    sections = window.EXP_CATS.map(function (g, gi) {
       var s = document.createElement('section'); s.className = 'xv-group';
       s.innerHTML = '<div class="xv-intro"><h2>' + esc(g.g) + '</h2>' + (g.note ? '<p class="xv-sub">' + esc(g.note) + '</p>' : '') + '</div><div class="xv-rail" aria-label="' + esc(g.g) + '"></div>';
+      s.addEventListener('mouseenter', function () {
+        if (window.innerWidth < 900) return;
+        hoverGroup = gi;
+        active = gi;
+        if (stops.length > gi) anchor = stops[gi];
+        sections.forEach(function (sec, idx) {
+          sec.style.transition = reduced.matches ? 'none' : '--xvp 240ms cubic-bezier(.2,.85,.3,1)';
+          sec.style.setProperty('--xvp', idx === gi ? '1' : '0');
+        });
+      });
       groups.append(s);
       var rail = s.lastElementChild;
       g.items.forEach(function (c) {
@@ -21332,9 +21566,17 @@ window.OCTC_ODAL_IMG = 'data:image/webp;base64,UklGRm57AABXRUJQVlA4WAoAAAAQAAAAL
     $('xvTail').style.height = '0px';
     var max = main.scrollHeight - main.clientHeight + grow;
     for (var j = stops.length - 1; j > 0; j--) stops[j] = Math.max(stops[j - 1] + 1, Math.min(stops[j], max - (stops.length - 1 - j) * 48));
-    active = stops.reduce(function (a, v, i) { return Math.abs(v - y) < Math.abs(stops[a] - y) ? i : a; }, 0); anchor = stops[active]; paint();
+    active = (window.innerWidth >= 900 && hoverGroup != null && hoverGroup < sections.length)
+      ? hoverGroup
+      : stops.reduce(function (a, v, i) { return Math.abs(v - y) < Math.abs(stops[a] - y) ? i : a; }, 0);
+    anchor = stops[active];
+    if (window.innerWidth >= 900 && hoverGroup != null) {
+      sections.forEach(function (sec, idx) { sec.style.setProperty('--xvp', idx === active ? '1' : '0'); });
+    } else {
+      paint();
+    }
   }
-  main.addEventListener('scroll', function () { if (!frame) frame = requestAnimationFrame(paint); }, { passive: true });
+  main.addEventListener('scroll', function () { hoverGroup = null; if (!frame) frame = requestAnimationFrame(paint); }, { passive: true });
   if (window.ResizeObserver) { new ResizeObserver(function () { place(); measure(); }).observe(main); var tb = $('tabbar'); if (tb) new ResizeObserver(place).observe(tb); }   /* 탭바 높이(--safe-bottom)가 나중에 바뀌어도 다시 맞춤 */
   window.addEventListener('resize', place);
   reduced.addEventListener && reduced.addEventListener('change', paint);
@@ -21370,7 +21612,9 @@ window.OCTC_ODAL_IMG = 'data:image/webp;base64,UklGRm57AABXRUJQVlA4WAoAAAAQAAAAL
   /* 2026-12-05 새 화면 (사용자 시안 OCTC-Wrong-v2 그대로): 제목 · «카테고리 선택» 바(누르면 테두리 없는 하얀 드롭다운) · «1 / N» ·
      카드 한 장(카테고리 그림 + 지금 카드 디자인) · 하단 «틀린 문제 N개 전체 시작». 원래 화면(.xm-card)은 숨기고 뒤로는 원래 wlBack 을 쓴다.
      카테고리: 필수표현은 문장의 필수표현 카테고리(EXP.cat), 그 밖은 종류(나만의 노트 · 답변 골격 · 모범 답안). 그림은 필수표현 마스터 그림(XMV_ART) */
-  var PLAY = '<svg class="xv-play" width="20" height="23" viewBox="0 0 22 24"><path d="M3 3q0-2 2-1l15 9q2 1 0 3L5 22q-2 1-2-1z" fill="currentColor"/></svg>';
+  var PLAY = '<span class="xv-icwrap"><svg class="xv-play xv-ic-def" width="20" height="23" viewBox="0 0 22 24"><path d="M3 3q0-2 2-1l15 9q2 1 0 3L5 22q-2 1-2-1z" fill="currentColor"/></svg><svg class="xv-play xv-ic-alt" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m10 8 5 4-5 4"/></svg></span>';
+  var NAV_PREV = '<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3.5 5.5 8l4.5 4.5"/></svg>';
+  var NAV_NEXT = '<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg>';
   var OTHER = { custom: ['k:custom', '나만의 노트', 't_b3'], sent: ['k:sent', '답변 골격', 'past_tell'], chunk: ['k:chunk', '바로 쓰는 표현', 'phone'], ans: ['k:ans', '모범 답안', 'feel'] };
   var expCatOf = null;
   function catOf(it) {
@@ -21419,11 +21663,48 @@ window.OCTC_ODAL_IMG = 'data:image/webp;base64,UklGRm57AABXRUJQVlA4WAoAAAAQAAAAL
     $('wStage').addEventListener('pointerup', function (e) {
       if (sx == null) return; var d = e.clientX - sx; sx = null; if (Math.abs(d) < 50) return; step(d < 0 ? 1 : -1);
     });
+    $('wCount').addEventListener('click', function (e) {
+      var nb = e.target.closest('.wnav');
+      if (nb && !nb.disabled) step(+nb.dataset.dir);
+    });
     if (window.ResizeObserver) { var tb = $('tabbar'); if (tb) new ResizeObserver(place).observe(tb); new ResizeObserver(place).observe(root.querySelector('.xv-main')); }
     document.addEventListener('opic:nav', function (e) { if (e.detail && e.detail.id === 'sc-wrong') requestAnimationFrame(place); else drop(false); });
     window.addEventListener('resize', place);
   }
-  function step(dir) { if (pend) return; var n = cur().length; if (n < 2) return; W.idx = (W.idx + (dir > 0 ? 1 : n - 1)) % n; window.renderWrongList(); }
+  var sliding = false;
+  function step(dir) {
+    if (pend || sliding) return;
+    var n = cur().length; if (n < 2) return;
+    var stg = $('wStage') && $('wStage').querySelector('.wl-stage');
+    var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!stg || reduce) {
+      W.idx = (W.idx + (dir > 0 ? 1 : n - 1)) % n;
+      window.renderWrongList();
+      return;
+    }
+    sliding = true;
+    var outX = dir > 0 ? '-44px' : '44px', inX = dir > 0 ? '44px' : '-44px';
+    stg.style.transition = 'transform 160ms cubic-bezier(.4,0,.6,1), opacity 160ms ease';
+    stg.style.transform = 'translateX(' + outX + ')';
+    stg.style.opacity = '0';
+    setTimeout(function () {
+      W.idx = (W.idx + (dir > 0 ? 1 : n - 1)) % n;
+      window.renderWrongList();
+      var nxt = $('wStage') && $('wStage').querySelector('.wl-stage');
+      if (!nxt) { sliding = false; return; }
+      nxt.style.transition = 'none';
+      nxt.style.transform = 'translateX(' + inX + ')';
+      nxt.style.opacity = '0';
+      void nxt.offsetWidth;
+      nxt.style.transition = 'transform 220ms cubic-bezier(.22,.72,.24,1), opacity 200ms ease';
+      nxt.style.transform = 'translateX(0)';
+      nxt.style.opacity = '1';
+      setTimeout(function () {
+        if (nxt) { nxt.style.transition = ''; nxt.style.transform = ''; nxt.style.opacity = ''; }
+        sliding = false;
+      }, 230);
+    }, 160);
+  }
   /* 폰 뒤로(<): 목록이 열려 있으면 목록만 닫는다 (79d_back.js) */
   window.wrongDropOpen = function () { var d = $('wDrop'); return !!(d && !d.hidden && $('sc-wrong').classList.contains('on')); };
   window.wrongDropClose = function () { drop(false); };
@@ -21444,7 +21725,11 @@ window.OCTC_ODAL_IMG = 'data:image/webp;base64,UklGRm57AABXRUJQVlA4WAoAAAAQAAAAL
       return '<button type="button" role="option" data-c="' + esc(c.id) + '" class="' + (c.id === W.cat ? 'on' : '') + '" aria-selected="' + (c.id === W.cat) + '"><span>' + esc(c.n) + '</span><em>' + c.k + '</em></button>';
     }).join('');
     [].forEach.call($('wDrop').querySelectorAll('button'), function (b) { b.onclick = function () { W.cat = b.dataset.c; W.idx = 0; drop(false); window.renderWrongList(); }; });
-    $('wCount').textContent = list.length ? (W.idx + 1) + ' / ' + list.length : '';
+    $('wCount').innerHTML = list.length
+      ? '<button type="button" class="wnav" data-dir="-1" aria-label="이전 문장"' + (list.length < 2 ? ' disabled' : '') + '>' + NAV_PREV + '</button>'
+        + '<span class="wnum">' + (W.idx + 1) + ' / ' + list.length + '</span>'
+        + '<button type="button" class="wnav" data-dir="1" aria-label="다음 문장"' + (list.length < 2 ? ' disabled' : '') + '>' + NAV_NEXT + '</button>'
+      : '';
     root.querySelector('.xv-actT').textContent = '틀린 문제 ' + all.length + '개 전체 시작';
     $('wAll').disabled = !all.length;
     var it = list[W.idx];
@@ -23825,12 +24110,13 @@ window.OCTC_ODAL_IMG = 'data:image/webp;base64,UklGRm57AABXRUJQVlA4WAoAAAAQAAAAL
       + '<div class="tb-prof" id="tbProf"><button type="button" class="tb-ava" id="tbAva" aria-label="프로필 사진 바꾸기"><img class="gavatar" alt=""><span class="tb-pen" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4z"/></svg></span></button><div class="tb-pmeta"><b id="tbName"></b><small class="tb-goal" id="tbGoal">목표 등급 IH · 2주 스퍼트</small></div></div><div class="tb-dd" data-ocdd="center"></div>'
       + '<div class="tb-guide"><button type="button" class="tbg-back" aria-label="뒤로"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.5 4.5L8 12l7.5 7.5"/></svg></button><div class="tbg-book" id="tbgBook"></div><div class="tbg-ttl" id="tbgTtl"></div><div class="tbg-toc" id="tbgToc"></div></div>'
       + '<div class="tb-cons"><div class="tbc-ttl">전략 · 개인 맞춤 컨설팅</div><div class="tbc-toc" id="tbcToc"></div><button type="button" class="tbc-out" id="tbcOut"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>OCTC로</span></button></div>'
+      + '<div class="tb-coach"><div class="tbch-seg"><button type="button" class="on" data-cseg="lesson">코칭 수업</button><button type="button" data-cseg="free">자유 질문</button></div><div class="tbch-days" id="tbchDays"></div><button type="button" class="tbc-out" id="tbchOut"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>OCTC로</span></button></div>'
       + '<div class="tb-nav">' + TABS.map(function (t) { return '<button type="button" class="tb" data-tab="' + t.id + '"><span class="tbi">' + t.ic + t.ic2 + '</span><span class="tbt">' + t.t + '</span></button>'; }).join('')
       + '<button type="button" class="tb tb-exam" data-tab="exam"><span class="tbi">' + EXAM_IC + '</span><span class="tbt">실전 모의고사</span></button>'
       + '<button type="button" class="tb tb-set" data-tab="settings"><span class="tbi">' + SET_IC + '</span><span class="tbt">설정</span></button></div>'
       + '<button type="button" class="tb tb-set-rail" data-tab="settings"><span class="tbi">' + SET_IC + '</span><span class="tbt">설정</span></button>';
     document.body.appendChild(bar);
-    var ct = $('cTabs'); if (ct && window.MutationObserver) new MutationObserver(syncCons).observe(ct, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] });
+    var ct = $('cTabs'); if (ct && window.MutationObserver) new MutationObserver(function () { syncCons(); }).observe(ct, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] });
     /* 2026-11-07 컨설팅 넓은 화면: 위 머리를 숨겨서 뒤로 가기가 없다 → 본문 첫 제목 왼쪽에 같은 꺽쇠 (누르면 원래 cBack) */
     var cb = $('cBody');
     /* 꺽쇠 자리: 두 줄 제목(진단 리포트 · 학습 추적 · 오늘의 퀘스트)은 제목 덩어리 왼쪽, 상자로 시작하는 탭(주제별 답안 · 나만의 답안 · 내 노트)은 상자 안 제목 줄 맨 앞 */
@@ -23849,8 +24135,37 @@ window.OCTC_ODAL_IMG = 'data:image/webp;base64,UklGRm57AABXRUJQVlA4WAoAAAAQAAAAL
       if (t) { var o = document.querySelector('#gTabs button[data-t="' + t.dataset.t + '"]'); if (o) o.click(); return; }
       /* 컨설팅: 기둥 메뉴 = 원래 위 탭(#cTabs)을 대신 누른다 */
       var ci = e.target.closest('.tbc-i');
-      if (ci) { var oc = document.querySelector('#cTabs button[data-t="' + ci.dataset.t + '"]'); if (oc) oc.click(); return; }
-      if (e.target.closest('#tbcOut')) { var cb = $('cBack'); if (cb) cb.click(); return; }
+      if (ci) {
+        var dt = ci.dataset.t, oc = document.querySelector('#cTabs button[data-t="' + dt + '"]');
+        if (oc) oc.click();
+        if (dt !== 'recent' && dt !== 'history') {
+          var cs = $('sc-consult');
+          if (cs && !cs.classList.contains('on')) nav('sc-consult');
+        }
+        return;
+      }
+      if (e.target.closest('#tbcOut')) {
+        var cScr = $('sc-consult');
+        if (cScr && cScr.classList.contains('on')) { var cb2 = $('cBack'); if (cb2) { cb2.click(); return; } }
+        if (window.renderLearnHub) window.renderLearnHub();
+        nav('sc-learn');
+        return;
+      }
+      /* 오달이 14일 코칭 왼쪽 기둥 (900px 이상) */
+      var csb = e.target.closest('[data-cseg]');
+      if (csb) {
+        if (csb.dataset.cseg === 'free') { if (window.odalOpen) window.odalOpen(); }
+        else if (window.odalIsOpen && window.odalIsOpen() && window.odalClose) window.odalClose();
+        return;
+      }
+      var cday = e.target.closest('.tbch-d');
+      if (cday) { if (window.odalCoachView) window.odalCoachView(+cday.dataset.d); return; }
+      if (e.target.closest('#tbchOut')) {
+        var obk = $('ocBack');
+        if (obk) obk.click();
+        else { if (window.renderLearnHub) window.renderLearnHub(); nav('sc-learn'); }
+        return;
+      }
       var bk = e.target.closest('.tbg-book .bk3d, .tbg-back');   /* 2026-11-14 책 왼쪽 꺽쇠도 뒤로 */
       if (bk) { var gb = $('gBack') || document.querySelector('#sc-guide .lbackchev, #sc-guide [data-back]'); if (gb) gb.click(); else { window.renderLearnHub(); nav('sc-learn'); } return; }   /* 2026-11-08 교재 넓은 화면엔 뒤로 버튼이 없어서 책 그림 = 뒤로 */
       if (e.target.closest('#tbAva')) { if (window.openAvatarView) window.openAvatarView(); return; }   /* 2026-11-08 프로필 사진을 누르면 보기 화면(연필 = 편집 · 체크 = 저장) (79g_avatar) */
@@ -23861,25 +24176,44 @@ window.OCTC_ODAL_IMG = 'data:image/webp;base64,UklGRm57AABXRUJQVlA4WAoAAAAQAAAAL
   }
   function paint(id) {
     var tab = ALL[id];
-    document.documentElement.classList.toggle('shell', !!tab);
+    var isCoachDesk = id === 'sc-coach' && window.innerWidth >= 900;
+    var isCons = id === 'sc-consult' || id === 'sc-history' || id === 'sc-result' || id === 'sc-thistory' || id === 'sc-tresult';
+    document.documentElement.classList.toggle('shell', !!tab || isCoachDesk);
     document.documentElement.classList.toggle('shell-guide', id === 'sc-guide');
-    document.documentElement.classList.toggle('shell-consult', id === 'sc-consult');   /* 넓은 화면: 기둥 메뉴 자리에 컨설팅 탭 · 위 머리 없앰 (00_head) */   /* 넓은 화면: 기둥이 넓어지고 책 · 목차 (00_head) */
-    if (!tab) return;
-    document.querySelectorAll('#tabbar .tb').forEach(function (b) { b.classList.toggle('on', b.dataset.tab === tab); });
+    document.documentElement.classList.toggle('shell-consult', isCons);
+    document.documentElement.classList.toggle('shell-coach', isCoachDesk);
+    if (!tab && !isCoachDesk) return;
+    var effTab = tab || (isCoachDesk ? 'train' : '');
+    document.querySelectorAll('#tabbar .tb').forEach(function (b) { b.classList.toggle('on', b.dataset.tab === effTab); });
     var n = $('tbName');
     if (n) {
-      var rawN = (window.auth && window.auth.name && window.auth.name()) || '학습자';
+      var rawN = (window.auth && window.auth.name && window.auth.name()) || (window.store && window.store.s && window.store.s().userName) || '학습자';
       n.textContent = /님$/.test(rawN) ? rawN : rawN + '님';
     }
     var g = $('tbGoal');
     if (g) {
-      var gg = (window.store && window.store.s && (window.store.s().goalGrade || window.store.s().targetGrade)) || 'IH';
+      var gg = (window.goalLevel && window.goalLevel()) || (window.store && window.store.s && (window.store.s().goalGrade || window.store.s().targetGrade)) || 'IH';
       g.textContent = '목표 등급 ' + gg + ' · 2주 스퍼트';
     }
     if (window.paintAvatar) window.paintAvatar();
     if (window.paintOcDday) window.paintOcDday();   /* 기둥의 D-day 도 같이 그린다 */
+    if (isCons) syncCons(id);
+    if (isCoachDesk) syncCoach();
   }
+  window.paintShell = function () { var on = document.querySelector('section.screen.on'); if (on) paint(on.id); };
   document.addEventListener('opic:nav', function (e) { if (e.detail && e.detail.id) paint(e.detail.id); });
+  document.addEventListener('opic:coach', function () { syncCoach(); });
+  document.addEventListener('opic:sync', function () { window.paintShell(); });
+  document.addEventListener('opic:odal', function (e) {
+    var open = !!(e && e.detail && e.detail.open);
+    document.querySelectorAll('#tabbar [data-cseg]').forEach(function (b) {
+      b.classList.toggle('on', b.dataset.cseg === (open ? 'free' : 'lesson'));
+    });
+  });
+  window.addEventListener('resize', function () {
+    var on = document.querySelector('section.screen.on');
+    if (on && on.id === 'sc-coach') paint(on.id);
+  });
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', build); else build();
   /* 첫 그리기: 지금 켜진 화면 기준 */
   setTimeout(function () { var on = document.querySelector('section.screen.on'); if (on) paint(on.id); }, 0);
@@ -23903,11 +24237,40 @@ window.OCTC_ODAL_IMG = 'data:image/webp;base64,UklGRm57AABXRUJQVlA4WAoAAAAQAAAAL
   });
 
   /* ---------- 컨설팅: 기둥에 위 탭(#cTabs)을 그대로 옮겨 그린다 (900px 이상에서만 보인다) ---------- */
-  function syncCons() {
+  function syncCons(activeId) {
     var toc = $('tbcToc'); if (!toc) return;
-    toc.innerHTML = [].map.call(document.querySelectorAll('#cTabs button[data-t]'), function (b) {
-      return '<button type="button" class="tbc-i' + (b.classList.contains('on') ? ' on' : '') + '" data-t="' + b.dataset.t + '">' + b.innerHTML + '</button>';
+    var btns = document.querySelectorAll('#cTabs button[data-t]');
+    if (!btns.length && window.renderConsult && (activeId === 'sc-history' || activeId === 'sc-result' || activeId === 'sc-thistory' || activeId === 'sc-tresult')) {
+      try { window.renderConsult('diag'); } catch (e) {}
+      btns = document.querySelectorAll('#cTabs button[data-t]');
+    }
+    var curOn = document.querySelector('section.screen.on');
+    var scId = activeId || (curOn ? curOn.id : '');
+    var forceTab = (scId === 'sc-result' || scId === 'sc-tresult') ? 'recent' : ((scId === 'sc-history' || scId === 'sc-thistory') ? 'history' : '');
+    toc.innerHTML = [].map.call(btns, function (b) {
+      var isOn = forceTab ? (b.dataset.t === forceTab) : b.classList.contains('on');
+      return '<button type="button" class="tbc-i' + (isOn ? ' on' : '') + '" data-t="' + b.dataset.t + '">' + b.innerHTML + '</button>';
     }).join('');
+  }
+  var CHK_SM = '<svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.2 8.4 6.5 11.6 12.8 4.8"/></svg>';
+  function escCh(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function syncCoach() {
+    var box = $('tbchDays'); if (!box || !window.odalCoachState) return;
+    var S = window.odalCoachState(); if (!S || !S.days) return;
+    var start = (S.cur === 0 || S.max === 0) ? 0 : 1, h = '';
+    for (var i = start; i <= 14; i++) {
+      if (!S.days[i]) continue;
+      var unlocked = i <= S.max, done = !!(S.st(i) && S.st(i).main), isOn = i === S.cur;
+      var lb = i === 0 ? '첫날' : 'Day ' + i;
+      var sub = S.days[i].title || '';
+      var tag = done ? CHK_SM : (unlocked ? (i === S.today ? '진행' : '') : '잠김');
+      h += '<button type="button" class="tbch-d' + (isOn ? ' on' : '') + (unlocked ? '' : ' locked') + '" data-d="' + i + '">'
+        + '<span class="tbch-tx"><b>' + lb + '</b><span>' + escCh(sub) + '</span></span>'
+        + (tag ? '<em>' + tag + '</em>' : '') + '</button>';
+    }
+    box.innerHTML = h;
+    var act = box.querySelector('.tbch-d.on');
+    if (act && act.scrollIntoView) { try { act.scrollIntoView({ block: 'nearest' }); } catch (e) {} }
   }
 
   /* ---------- 2026-11-07 뒤로 가기 = 제목 앞 꺽쇠 (보라 동그라미 “←” 대신). 버튼 id · 동작은 그대로, 자리와 모양만 바꾼다 ---------- */
@@ -24311,17 +24674,36 @@ window.OCTC_ODAL_IMG = 'data:image/webp;base64,UklGRm57AABXRUJQVlA4WAoAAAAQAAAAL
       root.style.bottom = (vis && !side ? Math.max(0, Math.round(window.innerHeight - r.top)) : 0) + 'px';
     }
     var reduced = matchMedia('(prefers-reduced-motion: reduce)');
-    var sections = [], stops = [], frame = 0, active = 0, anchor = 0, cur = null;
+    var sections = [], stops = [], frame = 0, active = 0, anchor = 0, cur = null, hoverGroup = null;
     var pad = function (n) { return String(n).padStart(2, '0'); };
+    function setThumb(src) {
+      var th = q('.xv-thumb'); if (!th || !src) return;
+      var prev = th.getAttribute('src');
+      th.src = src;
+      if (prev && prev !== src && window.innerWidth >= 900 && !reduced.matches) {
+        th.classList.remove('pop'); void th.offsetWidth; th.classList.add('pop');
+      }
+    }
 
     function render() {
       var d = o.data(), y = main.scrollTop, serial = 0;
       q('.xv-h1').textContent = d.title; q('.xv-hp').textContent = d.sub;
       if (!o.thumb) q('.xv-actT').textContent = d.action;
-      groups.replaceChildren(); cur = null;
-      sections = d.groups.map(function (g) {
+      groups.replaceChildren(); cur = null; hoverGroup = null;
+      sections = d.groups.map(function (g, gi) {
         var s = document.createElement('section'); s.className = 'xv-group';
         s.innerHTML = '<div class="xv-intro"><h2>' + esc(g.t) + '</h2>' + (g.sub ? '<p class="xv-sub">' + esc(g.sub) + '</p>' : '') + '</div><div class="xv-rail" aria-label="' + esc(g.t) + '"></div>';
+        s.addEventListener('mouseenter', function () {
+          if (window.innerWidth < 900 || sections.length < 2) return;
+          hoverGroup = gi;
+          active = gi;
+          if (stops.length > gi) anchor = stops[gi];
+          sections.forEach(function (sec, idx) {
+            sec.style.transition = reduced.matches ? 'none' : '--xvp 240ms cubic-bezier(.2,.85,.3,1)';
+            sec.style.setProperty('--xvp', idx === gi ? '1' : '0');
+          });
+          pick();
+        });
         groups.append(s);
         var rail = s.lastElementChild;
         g.cards.forEach(function (c) {
@@ -24339,7 +24721,7 @@ window.OCTC_ODAL_IMG = 'data:image/webp;base64,UklGRm57AABXRUJQVlA4WAoAAAAQAAAAL
             action.classList.add('is-hover-card');
             if (o.thumb) {
               cur = b;
-              var im = b.querySelector('img'); if (im) q('.xv-thumb').src = im.src;
+              var im = b.querySelector('img'); if (im) setThumb(im.src);
               q('.xv-actT').textContent = c.name + '로 시작';
             } else if (!o.plus) {
               q('.xv-actT').textContent = c.name + ' 시작';
@@ -24375,7 +24757,7 @@ window.OCTC_ODAL_IMG = 'data:image/webp;base64,UklGRm57AABXRUJQVlA4WAoAAAAQAAAAL
       var x0 = cs[0].offsetLeft;
       var c = cs.reduce(function (a, b) { return Math.abs(b.offsetLeft - x0 - rail.scrollLeft) < Math.abs(a.offsetLeft - x0 - rail.scrollLeft) ? b : a; }, cs[0]);
       if (c === cur) return; cur = c;
-      q('.xv-thumb').src = c.querySelector('img').src;
+      setThumb(c.querySelector('img').src);
       q('.xv-actT').textContent = c.querySelector('h3').textContent + '로 시작';
     }
     function paint() {
@@ -24416,9 +24798,17 @@ window.OCTC_ODAL_IMG = 'data:image/webp;base64,UklGRm57AABXRUJQVlA4WAoAAAAQAAAAL
       q('.xv-tail').style.height = '0px';
       var max = main.scrollHeight - main.clientHeight + grow;
       for (var j = stops.length - 1; j > 0; j--) stops[j] = Math.max(stops[j - 1] + 1, Math.min(stops[j], max - (stops.length - 1 - j) * 48));
-      active = stops.reduce(function (a, v, i) { return Math.abs(v - y) < Math.abs(stops[a] - y) ? i : a; }, 0); anchor = stops[active]; paint();
+      active = (window.innerWidth >= 900 && hoverGroup != null && hoverGroup < sections.length)
+        ? hoverGroup
+        : stops.reduce(function (a, v, i) { return Math.abs(v - y) < Math.abs(stops[a] - y) ? i : a; }, 0);
+      anchor = stops[active];
+      if (window.innerWidth >= 900 && hoverGroup != null) {
+        sections.forEach(function (sec, idx) { sec.style.setProperty('--xvp', idx === active ? '1' : '0'); });
+      } else {
+        paint();
+      }
     }
-    main.addEventListener('scroll', function () { if (!frame) frame = requestAnimationFrame(function () { paint(); pick(); }); }, { passive: true });
+    main.addEventListener('scroll', function () { hoverGroup = null; if (!frame) frame = requestAnimationFrame(function () { paint(); pick(); }); }, { passive: true });
     if (window.ResizeObserver) { new ResizeObserver(function () { place(); measure(); pick(); }).observe(main); var tb = $('tabbar'); if (tb) new ResizeObserver(place).observe(tb); }
     window.addEventListener('resize', place);
     reduced.addEventListener && reduced.addEventListener('change', paint);
@@ -24806,7 +25196,7 @@ window.OCV_ART = {
       + '<button type="button" class="surface survey" data-act="survey"><i class="ocv-ic">' + icon('clip') + '</i><b>내 오픽 배경 서베이</b><em></em><i class="arr"></i></button>'
       + '<button type="button" class="surface coaching" data-oc="lcOdal"><span><strong>오달이 14일 일일 코칭</strong><small></small></span><span class="dial"><span class="portrait"><img src="' + (ART.odal || '') + '" alt="노란 책을 읽는 오달이"></span></span><span class="count"></span></button>'
       + '<h2 class="training">필요한 훈련을 해보세요</h2><div class="cards"></div>'
-      + '<button type="button" class="surface book" data-oc="lc-guide"><span class="stage"><span class="volume"><span class="face front"><img src="' + (ART.front || '') + '" alt="오캔오픽 2주스퍼트 앞표지" draggable="false"></span><span class="face back"><img src="' + (ART.back || '') + '" alt="오캔오픽 2주스퍼트 뒷표지" draggable="false"></span><span class="face spine"><img src="' + (ART.spine || '') + '" alt="오캔오픽 2주스퍼트 책등" draggable="false"></span><span class="face pages"></span></span></span><span class="ocv-mb"><b>오캔오픽 2주스퍼트</b><small>교재로 학습하기 ›</small></span><span class="ocv-dk"><strong class="ocv-dk-t">오캔오픽 2주 스퍼트</strong><span class="ocv-dk-d">입에서 말이 터져 나올 때까지 훈련시킵니다</span><span class="ocv-dk-pill">교재 펼치기</span></span></button>'
+      + '<button type="button" class="surface book" data-oc="lc-guide"><span class="stage"><span class="volume"><span class="face front"><img src="' + (ART.front || '') + '" alt="오캔오픽 2주스퍼트 앞표지" draggable="false"></span><span class="face back"><img src="' + (ART.back || '') + '" alt="오캔오픽 2주스퍼트 뒷표지" draggable="false"></span><span class="face spine"><img src="' + (ART.spine || '') + '" alt="오캔오픽 2주스퍼트 책등" draggable="false"></span><span class="face pages"></span></span></span><span class="ocv-mb"><b>오캔오픽 2주스퍼트</b><small>교재로 학습하기 ›</small></span><span class="ocv-dk"><span class="ocv-dk-copy"><strong class="ocv-dk-t">오캔오픽 2주 스퍼트</strong><span class="ocv-dk-d">입에서 말이 터져 나올 때까지 훈련시킵니다</span></span><span class="ocv-dk-pill"><span>교재 펼치기</span><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 3 4 4-4 4"/></svg></span></span></button>'
       + '<section class="quests" id="ocvQ"><h2>오늘의 퀘스트 <time></time></h2><div class="qlist"></div></section>'
       + '<div class="legal"><a href="https://www.ocanspic.com/terms" target="_blank" rel="noopener">이용약관</a><span>·</span><a href="https://www.ocanspic.com/privacy" target="_blank" rel="noopener">개인정보처리방침</a></div>';
     var old = sc.querySelector('.octc'); sc.insertBefore(root, old ? old.nextSibling : null);
@@ -24822,7 +25212,7 @@ window.OCV_ART = {
     root.hidden = false; sc.classList.add('ocv-on');
     /* 연속 · 요일바 */
     var W = weekHTML();
-    root.querySelector('.streak').textContent = '🔥  ' + W.streak + '일 연속';
+    root.querySelector('.streak').innerHTML = '<span class="ocv-fl-em">🔥  </span><svg class="ocv-fl-ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#FF6B2C" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c1.5 3.2 5 5.1 5 9.4a5 5 0 0 1-10 0c0-2.4 1.3-4.3 2.6-5.7.3 1.5 1.2 2.4 2.2 2.6-.3-2.1.1-4.3 2.2-6.3Z"/></svg><span>' + W.streak + '일 연속</span>';
     root.querySelector('.week').innerHTML = W.html;
     /* 서베이 */
     var g = null; try { g = window.getSurveySummary ? window.getSurveySummary() : null; } catch (e) {}
@@ -24916,6 +25306,7 @@ window.OCV_ART = {
   document.addEventListener('opic:nav', function (e) { if (e.detail && e.detail.id === 'sc-learn') setTimeout(function () { try { paint(); } catch (x) {} }, 0); });
   document.addEventListener('opic:mode', function () { setTimeout(function () { try { paint(); } catch (x) {} }, 0); });
   document.addEventListener('opic:commit', function () { if (window.ocvOn()) setTimeout(function () { try { paint(); } catch (x) {} }, 0); });
+  document.addEventListener('opic:sync', function () { if (window.ocvOn()) setTimeout(function () { try { paint(); } catch (x) {} }, 0); });
   document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible' && window.ocvOn()) { try { paint(); } catch (x) {} } });
   try { paint(); } catch (e) {}
 })();
@@ -25555,7 +25946,15 @@ window.OCV_ART = {
     fit();
     if (mob() !== lastMob) { lastMob = mob(); var on = document.querySelector('#cTabs button.on'); if (document.documentElement.classList.contains('rp2-on') && on) window.renderConsult(on.dataset.t); }   /* 폰 ↔ PC 경계를 넘으면 차트 크기를 다시 그린다 */
   });
-  document.addEventListener('opic:nav', function (e) { if (!(e.detail && e.detail.id === 'sc-consult')) setOn(false); });
+  document.addEventListener('opic:nav', function (e) {
+    if (e.detail && e.detail.id === 'sc-consult') {
+      var on = document.querySelector('#cTabs button.on'), t = on && on.dataset.t;
+      var toss = window.homeMode && window.homeMode() === 'toss';
+      var ok = !toss && (t === 'diag' || t === 'track');
+      setOn(ok);
+      if (ok && window.runReportMotion) setTimeout(window.runReportMotion, 25);
+    } else setOn(false);
+  });
 
   function bind(box) {
     var ex = $('r2Exam'); if (ex) ex.onclick = function () { var s = $('btn-start'); if (s) s.click(); };
@@ -25584,7 +25983,8 @@ window.OCV_ART = {
     if (!box || toss || (t !== 'diag' && t !== 'track')) { setOn(false); return r; }
     if (t === 'track' && !document.querySelector('#sc-consult.on')) { ui.mon = 0; ui.per = 'week'; }
     box.innerHTML = t === 'diag' ? diag(window.buildConsult()) : track();
-    setOn(true); bind(box);
+    setOn(!!document.querySelector('#sc-consult.on')); bind(box);
+    if (window.runReportMotion) setTimeout(window.runReportMotion, 25);
     return r;
   };
 })();
@@ -26253,16 +26653,23 @@ window.OCV_ART = {
     coach.style.top = '0px';
     var ch = coach.offsetHeight;
     var above = r.top - ch - 18;
-    /* 2026-11-17 링 윗면이 화면 위와 가까워 «오달이(말풍선 위 58px) + 말풍선 + 간격 18px» 이 들어갈 자리가 없으면: 꼬리 없는 말풍선을 오달이와 함께 화면 정중앙에 */
+    /* 2026-11-17 링 윗면이 화면 위와 가까워 «오달이(말풍선 위 58px) + 말풍선 + 간격 18px» 이 들어갈 자리가 없으면:
+       먼저 대상 바로 아래 자리가 충분한지 확인하고(데스크톱 OCTC 우측 퀘스트 줄 등), 위·아래 모두 자리가 없을 때만 화면 정중앙에 둔다 */
     var need = safeTop() + 8 + HANG_H + ch + 18;
+    var fitsBelow = r.bottom + 18 + ch <= window.innerHeight - 8;
     if (y < need) {
+      if (fitsBelow) {
+        coach.style.top = (r.bottom + 18) + 'px'; coach.classList.add('below');
+        coach.querySelector('.arrow').style.left = Math.max(16, Math.min(coach.offsetWidth - 30, r.left + Math.min(r.width / 2, 60) - left)) + 'px';
+        return;
+      }
       coach.classList.add('center');
       coach.style.left = Math.round((window.innerWidth - coach.offsetWidth) / 2) + 'px';
       coach.style.top = Math.round(Math.max(safeTop() + 8 + HANG_H, (window.innerHeight - (ch + HANG_H)) / 2 + HANG_H)) + 'px';
       return;
     }
     if (st.pos === 'above' && above >= 8) { coach.style.top = above + 'px'; coach.classList.add('above'); }
-    else if (r.bottom + 18 + ch <= window.innerHeight - 8) { coach.style.top = (r.bottom + 18) + 'px'; coach.classList.add('below'); }
+    else if (fitsBelow) { coach.style.top = (r.bottom + 18) + 'px'; coach.classList.add('below'); }
     else { coach.style.top = Math.max(8, above) + 'px'; coach.classList.add('above'); }
     coach.querySelector('.arrow').style.left = Math.max(16, Math.min(coach.offsetWidth - 30, r.left + Math.min(r.width / 2, 60) - left)) + 'px';
     /* 대상이 화면 밖이면 보이게 */
@@ -26616,9 +27023,9 @@ window.OCV_ART = {
     });
   }
   A.paintRecent = paintRecent;
-  /* 자동 로그인: 체크했을 때만 다음 실행에서 로그인 화면을 건너뛴다 */
+  /* 자동 로그인: 사용자가 명시적으로 끄지('0') 않은 한 기본 활성화로 유지해 앱 재실행 시 반복 로그인을 막는다 */
   var AUTOK = 'opic_autologin';
-  function autoLogin() { try { return localStorage.getItem(AUTOK) === '1'; } catch (e) { return false; } }
+  function autoLogin() { try { return localStorage.getItem(AUTOK) !== '0'; } catch (e) { return true; } }
   function setAutoLogin(v) { try { localStorage.setItem(AUTOK, v ? '1' : '0'); } catch (e) {} }
   A.autoLogin = autoLogin;
   function autoBox() { var c = $('lgAuto'); return c ? c.checked : true; }
@@ -26681,6 +27088,7 @@ window.OCV_ART = {
     /* 자동 로그인을 끈 상태에서 세션만 복원된 경우: 로그인 화면에 머물고 “이어서 시작”만 보여 준다 */
     if (silent && !autoLogin() && onLogin) { paintResume(u); return; }
     if (!silent) setAutoLogin(autoBox());
+    else { try { if (localStorage.getItem(AUTOK) == null) setAutoLogin(true); } catch (e) {} }
     var waited = A.bootWait; A.bootWait = false;   /* 2026-11-06: 부팅 때 화면을 비워 두고 기다렸으면 여기서 처음 연다 */
     /* 2026-11-06: 로그인 전에 상담실을 끝낸 사람(첫 화면 “시작하기” · 상담실 · 로그인). 이 기기에서 정한 닉네임을 계정에 올리고 홈으로 */
     var pre = preDone();
@@ -27266,8 +27674,7 @@ window.OCV_ART = {
       + '<label class="sup-lbl" for="supBody">문의 내용</label>'
       + '<textarea class="sup-ta" id="supBody" placeholder="어떤 화면에서 어떤 불편이 있었는지 적어 주세요."></textarea>'
       + '<div class="sup-contacts">'
-      + '<div class="sup-crow"><span>이메일 <b>wichonl@vibivi.co.kr</b></span><button type="button" class="sup-cp" id="supCpMail">이메일 복사</button></div>'
-      + '<div class="sup-crow"><span>문자 · 전화 <b>010-7107-0246</b></span><button type="button" class="sup-cp" id="supCpTel">번호 복사</button></div>'
+      + '<div class="sup-crow"><span>고객지원 이메일 <b>wichonl@vibivi.co.kr</b></span><button type="button" class="sup-cp" id="supCpMail">이메일 복사</button></div>'
       + '</div>'
       + '<div class="sup-msg" id="supMsg"></div>'
       + '</div>'
@@ -27278,7 +27685,6 @@ window.OCV_ART = {
     supEl.addEventListener('click', function (e) { if (e.target === supEl) closeSupport(); });
     $('supClose').onclick = closeSupport;
     $('supCpMail').onclick = function () { copyText('wichonl@vibivi.co.kr', '이메일 주소가 복사되었습니다.'); };
-    $('supCpTel').onclick = function () { copyText('010-7107-0246', '고객지원 번호가 복사되었습니다.'); };
     $('supSubmit').onclick = submitSupport;
     document.addEventListener('keydown', function (e) {
       if (supEl && supEl.classList.contains('on') && e.key === 'Escape') { e.preventDefault(); closeSupport(); }
@@ -27346,7 +27752,7 @@ window.OCV_ART = {
         if (window.toast) window.toast('1:1 문의가 정상 접수되었습니다.');
       } else {
         msgEl.className = 'sup-msg';
-        msgEl.textContent = (okClip ? '문의 내용이 클립보드에 복사되었습니다. ' : '') + '이메일(wichonl@vibivi.co.kr) 또는 문자(010-7107-0246)로 붙여 넣어 보내 주시면 즉시 확인해 드립니다.';
+        msgEl.textContent = (okClip ? '문의 내용이 클립보드에 복사되었습니다. ' : '') + '이메일(wichonl@vibivi.co.kr)로 붙여 넣어 보내 주시면 빠르게 확인 후 답변드리겠습니다.';
       }
     });
   }
@@ -27674,6 +28080,222 @@ window.OCV_ART = {
   }
   window.paintMockLeft = paintMockLeft;
 
+  /* ---------- 3방향 무손실 병합 엔진 (로컬 · 자동 테스트 모드에서도 cloud.__sync 노출) ---------- */
+  var META = 'opic_sync_meta';
+  function meta() { try { return JSON.parse(localStorage.getItem(META) || '{}'); } catch (e) { return {}; } }
+  function setMeta(m) { try { localStorage.setItem(META, JSON.stringify(m)); } catch (e) {} }
+  function hash(s) { var h = 0; for (var i = 0; i < s.length; i++) { h = (h * 31 + s.charCodeAt(i)) | 0; } return String(h); }
+  function h53(str) {
+    var h1 = 0xdeadbeef, h2 = 0x41c6ce57;
+    for (var i = 0, ch; i < str.length; i++) { ch = str.charCodeAt(i); h1 = Math.imul(h1 ^ ch, 2654435761); h2 = Math.imul(h2 ^ ch, 1597334677); }
+    h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+    h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+    return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(36);
+  }
+  var own = function (o, k) { return Object.prototype.hasOwnProperty.call(o, k); };
+  function H(v) { return v === undefined ? 'u' : h53(JSON.stringify(v)); }
+  function isObj(v) { return !!v && typeof v === 'object' && !Array.isArray(v); }
+  function idOk(x) { return isObj(x) && (typeof x.id === 'string' || typeof x.id === 'number'); }
+  function idArrs(a, b) { return Array.isArray(a) && Array.isArray(b) && a.length + b.length > 0 && a.every(idOk) && b.every(idOk); }
+  function uniq(a, b) { var o = a.slice(); b.forEach(function (k) { if (o.indexOf(k) < 0) o.push(k); }); return o; }
+  function parseV(s) { try { return JSON.parse(s); } catch (e) { return s; } }
+  function isSimKey(k) { return k === 'opic_sim_v1' || k === 'opic_sim_v1_toss'; }
+  function isSessField(k, f) { return isSimKey(k) && (f === 'sessions' || f === 'tossSessions' || f === 'tossDrills'); }
+  function shrinkRecent() { try { return Date.now() - Number(localStorage.getItem('opic_sync_shrink_ok') || 0) < 864e5; } catch (e) { return false; } }
+  function sessKey(x, idx) {
+    if (!isObj(x)) return '';
+    if (x.id !== undefined && x.id !== null && x.id !== '') return String(x.id);
+    var dt = x.date || x.at || x.ts || x.createdAt || '';
+    if (dt || x.mode || x.focus) return String(dt) + '_' + String(x.mode || '') + '_' + String(x.focus || '');
+    return 'idx_' + String(idx || 0) + '_' + H(x);
+  }
+  function sessTime(x) {
+    if (!isObj(x)) return 0;
+    var t = Number(x.updatedAt || x.gradedAt || x.at || 0);
+    if (t > 0) return t;
+    var p = x.date ? Date.parse(x.date) : NaN;
+    return isNaN(p) ? 0 : p;
+  }
+  function sessBetter(a, b, pref) {
+    var aiA = (a && (a.ai || a.aiGrade)) ? 1 : 0, aiB = (b && (b.ai || b.aiGrade)) ? 1 : 0;
+    if (aiA !== aiB) return aiB > aiA ? b : a;
+    var smA = (a && a.summary) ? 1 : 0, smB = (b && b.summary) ? 1 : 0;
+    if (smA !== smB) return smB > smA ? b : a;
+    var ansA = Array.isArray(a && a.items) ? a.items.filter(function (it) { return it && (it.result || it.transcript); }).length : 0;
+    var ansB = Array.isArray(b && b.items) ? b.items.filter(function (it) { return it && (it.result || it.transcript); }).length : 0;
+    if (ansA !== ansB) return ansB > ansA ? b : a;
+    var lenA = Array.isArray(a && a.items) ? a.items.length : 0, lenB = Array.isArray(b && b.items) ? b.items.length : 0;
+    if (lenA !== lenB) return lenB > lenA ? b : a;
+    var tA = sessTime(a), tB = sessTime(b);
+    if (tA !== tB) return tB > tA ? b : a;
+    return pref === 'remote' ? b : a;
+  }
+  function mergeSessArr(L, R, bt, pref) {
+    var ba = bt && bt.a, allowDrop = !!(ba && shrinkRecent());
+    var byR = {}, rOrder = [], seen = {}, out = [];
+    R.forEach(function (x, i) {
+      if (!isObj(x)) return;
+      var k = sessKey(x, i);
+      byR[k] = x; rOrder.push(k);
+    });
+    L.forEach(function (x, i) {
+      if (!isObj(x)) return;
+      var k = sessKey(x, i), bf = ba ? ba[k] : undefined;
+      if (seen[k]) return;
+      seen[k] = 1;
+      if (own(byR, k)) {
+        var rx = byR[k];
+        if (H(x) === H(rx)) { out.push(x); return; }
+        if (bf !== undefined) {
+          if (H(x) === hOf(bf)) { out.push(rx); return; }
+          if (H(rx) === hOf(bf)) { out.push(x); return; }
+        }
+        out.push(sessBetter(x, rx, pref));
+      } else {
+        if (allowDrop && bf !== undefined && H(x) === hOf(bf)) return;
+        out.push(x);
+      }
+    });
+    rOrder.forEach(function (k) {
+      if (seen[k]) return;
+      seen[k] = 1;
+      var rx = byR[k], bf = ba ? ba[k] : undefined;
+      if (allowDrop && bf !== undefined && H(rx) === hOf(bf)) return;
+      out.push(rx);
+    });
+    out.sort(function (a, b) {
+      var ta = sessTime(a), tb = sessTime(b);
+      if (ta && tb && ta !== tb) return ta - tb;
+      return 0;
+    });
+    return out;
+  }
+  var MAXD = 3, MAXC = 4000;
+  function tree(v, d, key, field) {
+    var h = H(v); if (d >= MAXD) return h;
+    if (isObj(v)) {
+      var ks = Object.keys(v);
+      if (ks.length && ks.length <= MAXC) {
+        var c = {};
+        ks.forEach(function (k) { c[k] = tree(v[k], d + 1, key, d === 1 ? k : field); });
+        return { h: h, c: c };
+      }
+    } else if (Array.isArray(v) && v.length && v.length <= MAXC) {
+      if (isSessField(key, field) && v.every(isObj)) {
+        var sa = {};
+        v.forEach(function (x, i) { sa[sessKey(x, i)] = tree(x, d + 1, key, field); });
+        return { h: h, a: sa };
+      }
+      if (v.every(idOk)) {
+        var a = {};
+        v.forEach(function (x) { a[String(x.id)] = tree(x, d + 1, key, field); });
+        return { h: h, a: a };
+      }
+    }
+    return h;
+  }
+  function hOf(t) { return t == null ? undefined : typeof t === 'string' ? t : t.h; }
+  function blobTree(b) { var c = {}; Object.keys(b).forEach(function (k) { c[k] = tree(parseV(b[k]), 1, k, null); }); return { c: c }; }
+  var MAXK = { opic_study_v1: 1, opic_study_v1_toss: 1 };
+  function merge3(L, R, B, pref, key, d, field) {
+    if (isSimKey(key) && field === 'survey') {
+      var lOk = isObj(L) && Object.keys(L).length > 0;
+      var rOk = isObj(R) && Object.keys(R).length > 0;
+      if (!lOk && rOk) return R;
+      if (lOk && !rOk) return L;
+      if (!lOk && !rOk) return isObj(R) ? R : L;
+      if (H(L) === H(R)) return L;
+      var shb = hOf(B);
+      if (shb !== undefined) { if (H(L) === shb) return R; if (H(R) === shb) return L; }
+      var lAt = Number(L.updatedAt || L.at || 0), rAt = Number(R.updatedAt || R.at || 0);
+      if (lAt && rAt && lAt !== rAt) return rAt > lAt ? R : L;
+      return pref === 'remote' ? R : L;
+    }
+    if (isSessField(key, field) && Array.isArray(L) && Array.isArray(R)) {
+      if (H(L) === H(R)) return L;
+      return mergeSessArr(L, R, (B && typeof B === 'object') ? B : null, pref);
+    }
+    if (key === 'opic_hist' && d === 1 && Array.isArray(L) && Array.isArray(R)) {
+      if (H(L) === H(R)) return L;
+      if ((L.length && isObj(L[0])) || (R.length && isObj(R[0]))) return mergeSessArr(L, R, (B && typeof B === 'object') ? B : null, pref);
+      return uniq(L, R).slice(-500);
+    }
+    var hl = H(L), hr = H(R); if (hl === hr) return L;
+    var hb = hOf(B);
+    if (hb !== undefined) { if (hl === hb) return R; if (hr === hb) return L; }
+    if (d >= 2 && isObj(L) && isObj(R) && typeof L.at === 'number' && typeof R.at === 'number') return L.at >= R.at ? L : R;
+    var bt = (B && typeof B === 'object') ? B : null;
+    if (isObj(L) && isObj(R)) {
+      var o = {}, bc = bt && bt.c;
+      uniq(Object.keys(L), Object.keys(R)).forEach(function (f) {
+        var inL = own(L, f), inR = own(R, f), bf = bc ? bc[f] : undefined;
+        if (inL && inR) { o[f] = merge3(L[f], R[f], bf, pref, key, d + 1, d === 1 ? f : field); return; }
+        var v = inL ? L[f] : R[f];
+        var keepField = isSimKey(key) && (f === 'survey' || f === 'sessions' || f === 'settings' || f === 'tossSessions' || f === 'tossDrills');
+        if (!keepField && bf !== undefined && H(v) === hOf(bf)) return;
+        o[f] = v;
+      });
+      return o;
+    }
+    if (idArrs(L, R)) {
+      var ba = bt && bt.a, byR = {}, seen = {}, out = [];
+      R.forEach(function (x) { byR[String(x.id)] = x; });
+      L.forEach(function (x) {
+        var id = String(x.id), bf = ba ? ba[id] : undefined; seen[id] = 1;
+        if (own(byR, id)) out.push(merge3(x, byR[id], bf, pref, key, d + 1, field));
+        else if (!(bf !== undefined && H(x) === hOf(bf))) out.push(x);
+      });
+      R.forEach(function (x) {
+        var id = String(x.id), bf = ba ? ba[id] : undefined; if (seen[id]) return; seen[id] = 1;
+        if (!(bf !== undefined && H(x) === hOf(bf))) out.push(x);
+      });
+      return out;
+    }
+    if (typeof L === 'number' && typeof R === 'number' && MAXK[key]) return Math.max(L, R);
+    return pref === 'remote' ? R : L;
+  }
+  var KEEP = { opic_custom_v1: 1, opic_custom_v1_toss: 1, opic_myans_v1: 1, opic_myans_v1_toss: 1, opic_sim_v1: 1, opic_sim_v1_toss: 1, opic_study_v1: 1, opic_study_v1_toss: 1, opic_quest_v1: 1, opic_quest_v1_toss: 1, opic_odal_plan_v1: 1 };
+  function mergeBlob(Ls, Rs, B, pref) {
+    var out = {}, bc = B && B.c;
+    uniq(Object.keys(Ls), Object.keys(Rs)).forEach(function (k) {
+      var inL = own(Ls, k), inR = own(Rs, k), bk = bc ? bc[k] : undefined;
+      if (!inL || !inR) {
+        var v = inL ? Ls[k] : Rs[k];
+        if (bk !== undefined && H(parseV(v)) === hOf(bk) && !KEEP[k]) return;
+        out[k] = v; return;
+      }
+      if (Ls[k] === Rs[k]) { out[k] = Ls[k]; return; }
+      var pl = parseV(Ls[k]), pr = parseV(Rs[k]), m = merge3(pl, pr, bk, pref, k, 1, null), sm = JSON.stringify(m);
+      out[k] = sm === JSON.stringify(pl) ? Ls[k] : sm === JSON.stringify(pr) ? Rs[k] : (typeof m === 'string' ? m : sm);
+    });
+    return out;
+  }
+  function sameBlob(a, b) { var ka = Object.keys(a), kb = Object.keys(b); return ka.length === kb.length && ka.every(function (k) { return own(b, k) && a[k] === b[k]; }); }
+  function cleanRemote(raw) {
+    var o = {}, KS = window.PROGRESS_KEYS || Object.keys(raw || {});
+    KS.forEach(function (k) { if (k === 'opic_metrics_v1' || !raw || !own(raw, k) || raw[k] == null) return; o[k] = typeof raw[k] === 'string' ? raw[k] : JSON.stringify(raw[k]); });
+    return o;
+  }
+  function fmtSyncAt(ts) {
+    if (!ts) return '동기화 대기 중';
+    var d = new Date(ts), now = new Date();
+    if (now.getTime() - ts < 45000) return '방금 동기화됨';
+    var hh = String(d.getHours()).padStart(2, '0'), mm = String(d.getMinutes()).padStart(2, '0');
+    if (d.toDateString() === now.toDateString()) return '오늘 ' + hh + ':' + mm + ' 동기화됨';
+    return (d.getMonth() + 1) + '월 ' + d.getDate() + '일 ' + hh + ':' + mm + ' 동기화됨';
+  }
+  cloud.__sync = { merge3: merge3, mergeBlob: mergeBlob, blobTree: blobTree };
+  cloud.paintSyncMeta = function () {
+    var txt = enabled ? '로그인하면 다른 기기와 학습 기록이 동기화됩니다' : '이 기기에 로컬 저장 중';
+    ['stSyncMeta', 'setSyncMeta'].forEach(function (id) { var el = $(id); if (el) el.textContent = txt; });
+  };
+  cloud.syncNow = function () {
+    if (!enabled) { if (window.toast) window.toast('로컬 저장 모드로 실행 중입니다.'); return Promise.resolve(false); }
+    if (window.auth && window.auth.loginSheet) window.auth.loginSheet({ title: '로그인하고 학습 기록 동기화', sub: '로그인하면 휴대폰과 PC의 학습 기록이 하나로 이어집니다.' });
+    else if (window.toast) window.toast('로그인 후 학습 기록을 동기화할 수 있습니다.');
+    return Promise.resolve(false);
+  };
+
   /* ---------- 부팅 게이트 ----------
      계정의 플래그(온보딩 완료·Day 진행)와 진도를 받기 전에는 코치·스포트라이트·일일 팝업을 띄우지 않는다.
      안 그러면 새 기기(또는 새 주소)에서 첫날 온보딩 말풍선이 잠깐 떴다가 사라지고 나서 Day 팝업이 뜬다. */
@@ -27866,7 +28488,7 @@ window.OCV_ART = {
         var f = {}; try { f = JSON.parse(localStorage.getItem('opic_ob_v1') || '{}'); } catch (e) {}
         var fk = {}; ['consultDone', 'goalLevel', 'examFirst', 'obStep'].forEach(function (k) { if (f[k] != null) fk[k] = f[k]; });
         o.opic_ob_v1 = JSON.stringify(fk);
-        ['opic_goal_level', 'opic_exam_first', 'opic_preob'].forEach(function (k) { var v = localStorage.getItem(k); if (v != null) o[k] = v; });
+        ['opic_goal_level', 'opic_exam_first', 'opic_preob', 'opic_goal_v1'].forEach(function (k) { var v = localStorage.getItem(k); if (v != null) o[k] = v; });
         sessionStorage.setItem('ocan_ob_snap', JSON.stringify(o));
       });
     } catch (e) {}
@@ -27906,7 +28528,7 @@ window.OCV_ART = {
     cloud.refreshLicense().then(function () { return cloud.registerDevice(); }).then(function () { return sync.pull(); })   /* 2026-11-05: 이용권(등급)을 먼저 읽어야 기기 대수(플러스 2 · 다이나믹 플러스 3)를 안다 */
       .then(function () { return window.pullFlags ? window.pullFlags() : null; })
       .then(function () { if (window.auth && window.auth.afterSync) window.auth.afterSync(); if (payBack != null) { payBack = null; payDone(); } })   /* 2026-11-26 A-4 · A-3 */
-      .then(function () { syncReady = true; startTimers(); window.metric && window.metric('signin', { p: (u.app_metadata && u.app_metadata.provider) || 'email' }); })
+      .then(function () { syncReady = true; startTimers(); window.metric && window.metric(silent ? 'session_restore' : 'signin', { p: (u.app_metadata && u.app_metadata.provider) || 'email' }); })
       .catch(function (e) { console.warn('cloud init', e); if (window.auth && window.auth.afterSync) return window.auth.afterSync(); })
       .then(bootDone);
   }
@@ -28091,8 +28713,8 @@ window.OCV_ART = {
   document.addEventListener('click', function (e) { if (e.target && e.target.id === 'setBuy') { if (playOK()) { $('mask').classList.remove('on'); var sb1 = storeB(); sb1.buy().then(function () { window.toast && window.toast('이용권이 확인됐습니다.'); return sb1.afterPurchase(); }).catch(function (x) { if (!x.cancelled) window.tell('결제를 마치지 못했습니다.\n' + (x && x.message || x)); }); } else window.goBuy(); } if (e.target && e.target.id === 'setLicRefresh') { if (window.IS_IOS_APP && window.appleBilling) { window.appleBilling.restore().then(function () { window.toast && window.toast(window.isPro() ? '구매를 복원했습니다. 이용권이 확인됐습니다.' : '이 계정에 복원할 이용권이 없습니다.'); }, function (x) { window.tell('복원에 실패했습니다.\n' + (x && x.message || x)); }); return; } (window.IS_ANDROID_APP && window.androidBilling ? window.androidBilling.restore() : cloud.refreshLicense()).then(function () { window.toast && window.toast('이용권 상태를 새로 확인했습니다.'); }); } });   /* 2026-12-03 안드로이드 앱: 승인 대기 · 확인 실패했던 Play 구매를 다시 서버 확인 (ocan-hound 중대 5) */
 
   /* ---------- 기기 제한 ---------- */
-  /* 동시 기기 대수: 오캔 다이나믹 플러스(tier dyn) 3대 · 그 밖 2대 */
-  function maxDev() { var l = cloud.lic; return (l && l.active && l.tier === 'dyn') ? 3 : (C.maxDevices || 2); }
+  /* 동시 기기 대수: 오캔 다이나믹 플러스(tier dyn) 4대 · 그 밖 3대 (휴대폰 + PC 앱 + 웹 동시 이용 보장) */
+  function maxDev() { var l = cloud.lic; return (l && l.active && l.tier === 'dyn') ? 4 : (C.maxDevices || 3); }
   cloud.maxDevices = maxDev;
   cloud.registerDevice = function () {
     return sb.rpc('register_device', { p_device_id: deviceId(), p_label: deviceLabel(), p_platform: desktop ? 'desktop' : 'web', p_max: maxDev() }).then(function (r) {
@@ -28115,170 +28737,168 @@ window.OCV_ART = {
   }
 
   /* ---------- 진도 동기화 ---------- */
-  /* 2026-12-03 동기화 보호 (감사 03_backend 사고 4 · 5): 옛 기록 · 빈 기록이 새 기록을 덮지 못하게
-     ① 이번 실행에서 서버 기록 받기(pull)에 성공하기 전에는 절대 올리지 않는다 (force 도 마찬가지)
-     ② 서버 읽기 오류면 올리지 않고 1분 뒤 다시 받기
-     ③ 통째 덮어쓰기 대신 3방향 병합: 마지막으로 서버와 맞춘 상태의 지문(base)과 비교해 한쪽만 바뀐 값은 바뀐 쪽,
-        둘 다 바뀐 값은 항목 단위(id · 키)로 합친다. 대본 · 나만의 답안은 항목별, 답안처럼 at 이 있는 항목은 더 늦은 쪽, 공부 시간은 날짜별 큰 값
-     ④ 서버 updated_at 을 버전 번호로 쓴다: «내가 마지막으로 본 버전일 때만» 고쳐 쓴다(조건부 update). 기기 시계로 최신 여부를 판단하지 않는다
-     ⑤ 밀려난 기기는 올리지 않는다 ⑥ 올리기 · 받기는 한 줄로 세워 동시에 달리지 않는다
-     ⑦ 서버 기록이 큰데 올릴 기록이 30% 아래로 줄면 올리지 않는다 (마지막 안전장치) */
-  var META = 'opic_sync_meta';
-  function meta() { try { return JSON.parse(localStorage.getItem(META) || '{}'); } catch (e) { return {}; } }
-  function setMeta(m) { try { localStorage.setItem(META, JSON.stringify(m)); } catch (e) {} }
-  function hash(s) { var h = 0; for (var i = 0; i < s.length; i++) { h = (h * 31 + s.charCodeAt(i)) | 0; } return String(h); }
+  /* 2026-12-03 동기화 보호 + 2026-12-10 무중단 실시간 병합:
+     ① 이번 실행에서 서버 기록 받기(pull)에 성공하기 전에는 절대 올리지 않는다
+     ② 서버 읽기 오류면 올리지 않고 다시 받기
+     ③ 3방향 무손실 병합(상단 merge3 / mergeBlob): 서베이 null 덮어쓰기 원천 차단 + 모의고사 세션 합집합 보존 + 공부 시간 날짜별 최댓값
+     ④ 서버 updated_at 조건부 update 로 동시 충돌 방지
+     ⑤ 밀려난 기기는 올리지 않는다 ⑥ 올리기 · 받기는 직렬 큐로 실행
+     ⑦ 실제 시험 · 녹음 · 퀴즈 진행 중(inActiveSession)이 아니면 어느 화면(OCTC · 컨설팅 · 타이틀 · 단어장 등)에서도 새로고침 없이 즉시 반영 */
   function localBlob() { var d = window.exportProgress().data; delete d.opic_metrics_v1; return d; }
   function localWeight(d) { var n = 0; Object.keys(d).forEach(function (k) { n += (d[k] || '').length; }); return n; }
   var syncReady = false;   // 로그인 직후 서버 기록을 받기 전에는 올리지 않는다 (타이머 · 저장 감시용)
-  var pulled = false;      /* 2026-12-03 ①: 이번 실행에서 서버 기록을 받아 병합까지 끝났는지. false 면 어떤 경로로도 올리지 않는다 */
+  var pulled = false;      /* 이번 실행에서 서버 기록을 받아 병합까지 끝났는지. false 면 어떤 경로로도 올리지 않는다 */
+  var applyingSync = false;
   var CONFLICT = 'conflict';
-  /* 2026-12-03 53비트 지문 (항목 수천 개를 비교해도 우연히 같을 일이 거의 없게) */
-  function h53(str) {
-    var h1 = 0xdeadbeef, h2 = 0x41c6ce57;
-    for (var i = 0, ch; i < str.length; i++) { ch = str.charCodeAt(i); h1 = Math.imul(h1 ^ ch, 2654435761); h2 = Math.imul(h2 ^ ch, 1597334677); }
-    h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
-    h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
-    return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(36);
-  }
-  var own = function (o, k) { return Object.prototype.hasOwnProperty.call(o, k); };
-  function H(v) { return v === undefined ? 'u' : h53(JSON.stringify(v)); }
-  function isObj(v) { return !!v && typeof v === 'object' && !Array.isArray(v); }
-  function idOk(x) { return isObj(x) && (typeof x.id === 'string' || typeof x.id === 'number'); }
-  function idArrs(a, b) { return Array.isArray(a) && Array.isArray(b) && a.length + b.length > 0 && a.every(idOk) && b.every(idOk); }
-  function uniq(a, b) { var o = a.slice(); b.forEach(function (k) { if (o.indexOf(k) < 0) o.push(k); }); return o; }
-  function parseV(s) { try { return JSON.parse(s); } catch (e) { return s; } }
-  /* base 지문 나무: 3단계(키 → 필드 · id → 항목)까지. 잎은 지문 문자열 */
-  var MAXD = 3, MAXC = 4000;
-  function tree(v, d) {
-    var h = H(v); if (d >= MAXD) return h;
-    if (isObj(v)) { var ks = Object.keys(v); if (ks.length && ks.length <= MAXC) { var c = {}; ks.forEach(function (k) { c[k] = tree(v[k], d + 1); }); return { h: h, c: c }; } }
-    else if (Array.isArray(v) && v.length && v.length <= MAXC && v.every(idOk)) { var a = {}; v.forEach(function (x) { a[String(x.id)] = tree(x, d + 1); }); return { h: h, a: a }; }
-    return h;
-  }
-  function hOf(t) { return t == null ? undefined : typeof t === 'string' ? t : t.h; }
-  function blobTree(b) { var c = {}; Object.keys(b).forEach(function (k) { c[k] = tree(parseV(b[k]), 1); }); return { c: c }; }
-  var MAXK = { opic_study_v1: 1, opic_study_v1_toss: 1 };   // 공부 시간: 날짜별 큰 값 (두 기기에서 센 시간이 서로를 지우지 않게)
-  /* 3방향 병합: L = 이 기기, R = 서버, B = 마지막으로 맞춘 서버 상태의 지문, pref = 둘 다 바뀐 단일 값에서 이길 쪽 */
-  function merge3(L, R, B, pref, key, d) {
-    var hl = H(L), hr = H(R); if (hl === hr) return L;
-    var hb = hOf(B);
-    if (hb !== undefined) { if (hl === hb) return R; if (hr === hb) return L; }
-    if (d >= 2 && isObj(L) && isObj(R) && typeof L.at === 'number' && typeof R.at === 'number') return L.at >= R.at ? L : R;   // 항목 통째: 더 늦게 쓴 쪽
-    var bt = (B && typeof B === 'object') ? B : null;
-    if (isObj(L) && isObj(R)) {
-      var o = {}, bc = bt && bt.c;
-      uniq(Object.keys(L), Object.keys(R)).forEach(function (f) {
-        var inL = own(L, f), inR = own(R, f), bf = bc ? bc[f] : undefined;
-        if (inL && inR) { o[f] = merge3(L[f], R[f], bf, pref, key, d + 1); return; }
-        var v = inL ? L[f] : R[f];
-        if (bf !== undefined && H(v) === hOf(bf)) return;   // 다른 쪽이 지웠고 이쪽은 그대로 → 지운다
-        o[f] = v;   // 새로 생겼거나(추가) 이쪽에서 고친 것 → 남긴다
-      });
-      return o;
-    }
-    if (idArrs(L, R)) {
-      var ba = bt && bt.a, byR = {}, seen = {}, out = [];
-      R.forEach(function (x) { byR[String(x.id)] = x; });
-      L.forEach(function (x) {
-        var id = String(x.id), bf = ba ? ba[id] : undefined; seen[id] = 1;
-        if (own(byR, id)) out.push(merge3(x, byR[id], bf, pref, key, d + 1));
-        else if (!(bf !== undefined && H(x) === hOf(bf))) out.push(x);
-      });
-      R.forEach(function (x) {
-        var id = String(x.id), bf = ba ? ba[id] : undefined; if (seen[id]) return; seen[id] = 1;
-        if (!(bf !== undefined && H(x) === hOf(bf))) out.push(x);
-      });
-      return out;
-    }
-    if (typeof L === 'number' && typeof R === 'number' && MAXK[key]) return Math.max(L, R);
-    return pref === 'remote' ? R : L;
-  }
-  /* 대본 · 나만의 답안 · 시험 기록은 앱이 키를 통째로 지우는 일이 없다 (항목만 지움). 키가 통째로 없으면 저장소 유실로 보고 있는 쪽을 살린다 */
-  var KEEP = { opic_custom_v1: 1, opic_custom_v1_toss: 1, opic_myans_v1: 1, opic_myans_v1_toss: 1, opic_sim_v1: 1 };
-  function mergeBlob(Ls, Rs, B, pref) {
-    var out = {}, bc = B && B.c;
-    uniq(Object.keys(Ls), Object.keys(Rs)).forEach(function (k) {
-      var inL = own(Ls, k), inR = own(Rs, k), bk = bc ? bc[k] : undefined;
-      if (!inL || !inR) {
-        var v = inL ? Ls[k] : Rs[k];
-        if (bk !== undefined && H(parseV(v)) === hOf(bk) && !KEEP[k]) return;   // 다른 쪽이 키를 지웠고 이쪽은 그대로 → 지운다
-        out[k] = v; return;
-      }
-      if (Ls[k] === Rs[k]) { out[k] = Ls[k]; return; }
-      var pl = parseV(Ls[k]), pr = parseV(Rs[k]), m = merge3(pl, pr, bk, pref, k, 1), sm = JSON.stringify(m);
-      out[k] = sm === JSON.stringify(pl) ? Ls[k] : sm === JSON.stringify(pr) ? Rs[k] : (typeof m === 'string' ? m : sm);
-    });
-    return out;
-  }
-  function sameBlob(a, b) { var ka = Object.keys(a), kb = Object.keys(b); return ka.length === kb.length && ka.every(function (k) { return own(b, k) && a[k] === b[k]; }); }
-  /* 서버 기록 정리: 진도 키만, 값은 문자열로 (예전 덩어리 · SQL 로 넣은 값 호환) */
-  function cleanRemote(raw) {
-    var o = {}, KS = window.PROGRESS_KEYS || Object.keys(raw || {});
-    KS.forEach(function (k) { if (k === 'opic_metrics_v1' || !raw || !own(raw, k) || raw[k] == null) return; o[k] = typeof raw[k] === 'string' ? raw[k] : JSON.stringify(raw[k]); });
-    return o;
-  }
-  /* 한 줄 세우기: 올리기와 받기가 겹치면 느린 망에서 순서가 뒤집혀 옛 기록이 덮는다 */
   var qTail = Promise.resolve();
   function queue(fn) { var p = qTail.then(fn, fn); qTail = p.then(null, function () {}); return p; }
   var retryT = null;
   function retryLater(ms) { clearTimeout(retryT); retryT = setTimeout(function () { if (okState()) queue(function () { return doPull(0, false); }).catch(function () {}); }, ms || 60000); }
-  function inExam() { var ex = document.getElementById('sc-exam'); return !!(ex && ex.classList.contains('on')); }
+  function inActiveSession() {
+    var ids = ['sc-exam', 'sc-texam', 'sc-tdrill', 'sc-grading', 'sc-quiz', 'sc-speed', 'sc-check', 'sc-survey', 'sc-level', 'sc-ob'];
+    for (var i = 0; i < ids.length; i++) {
+      var el = document.getElementById(ids[i]);
+      if (el && el.classList.contains('on')) return true;
+    }
+    var ls = document.getElementById('sc-listen');
+    if (ls && ls.classList.contains('on')) {
+      var lp = document.getElementById('lsPlay');
+      if (lp && lp.style.display !== 'none' && !lp.hidden) return true;
+    }
+    if (document.querySelector('.mic.rec, .ocmic.on, .rec-on')) return true;
+    if (window.stt && window.stt.active) return true;
+    var ae = document.activeElement;
+    if (ae && (ae.id === 'nText' || ae.id === 'nTitle' || ae.id === 'cuNvText' || ae.id === 'cuIn')) return true;
+    return false;
+  }
   function okState() { return !!cur && !cloud.kicked && !window.__acctSwitch; }
-  function onTitle() { var t = document.getElementById('sc-title'); return !!(t && t.classList.contains('on')); }
-  /* 서버에 쓰기: prevRev 가 있으면 «서버가 아직 그 버전일 때만» 고친다. 그 사이 다른 기기가 올렸으면 CONFLICT */
+  cloud.paintSyncMeta = function (overrideText) {
+    var txt = overrideText;
+    if (!txt) {
+      if (!cur) txt = '로그인하면 다른 기기와 학습 기록이 동기화됩니다';
+      else {
+        var em = cur.email || (window.auth && window.auth.user && window.auth.user() && window.auth.user().email) || '연결된 계정';
+        txt = em + ' · ' + fmtSyncAt(meta().at);
+      }
+    }
+    ['stSyncMeta', 'setSyncMeta'].forEach(function (id) { var el = $(id); if (el) el.textContent = txt; });
+  };
+  /* 서버에 쓰기: prevRev 가 있으면 서버가 아직 그 버전일 때만 고친다. 그 사이 다른 기기가 올렸으면 CONFLICT */
   function writeRemote(M, prevRev, srvW) {
     if (!okState()) return Promise.resolve(false);
     var w = localWeight(M);
-    /* 2026-12-03 (GPT P1-2) 사용자가 직접 기록을 지운 뒤(70_store removeSession · clearAll 이 표시, 24시간 유효)에는 크기 감소를 막지 않는다: 지운 기록이 다른 기기에서 되살아나지 않게 */
-    var shrinkOk = false; try { shrinkOk = Date.now() - Number(localStorage.getItem('opic_sync_shrink_ok') || 0) < 864e5; } catch (e) {}
+    var shrinkOk = shrinkRecent();
     if (!shrinkOk && srvW > 4000 && w < srvW * 0.3) { console.warn('sync push blocked: shrink', w, srvW); window.metric && window.metric('sync_shrink_block', { w: w, s: srvW }); return Promise.resolve(false); }
-    var t = Date.now(), pt = prevRev ? Date.parse(prevRev) : NaN; if (!isNaN(pt) && t <= pt) t = pt + 1;   // 버전 표시는 늘 앞으로 (비교는 같음 여부로만)
+    var t = Date.now(), pt = prevRev ? Date.parse(prevRev) : NaN; if (!isNaN(pt) && t <= pt) t = pt + 1;
     var row = { data: M, device_id: deviceId(), updated_at: new Date(t).toISOString() };
     var q = prevRev
       ? sb.from('progress').update(row).eq('user_id', cur.id).eq('updated_at', prevRev).select('updated_at')
       : sb.from('progress').insert({ user_id: cur.id, data: M, device_id: row.device_id, updated_at: row.updated_at }).select('updated_at');
     return q.then(function (r) {
       if (r.error) {
-        if (!prevRev && (r.error.code === '23505' || r.status === 409)) return CONFLICT;   // 그 사이 다른 기기가 첫 기록을 만듦
+        if (!prevRev && (r.error.code === '23505' || r.status === 409)) return CONFLICT;
         console.warn('sync push', r.error); return false;
       }
       var got = r.data && r.data[0];
-      if (!got || !got.updated_at) return CONFLICT;   // 0줄 = 서버 버전이 바뀜
+      if (!got || !got.updated_at) return CONFLICT;
       setMeta({ at: Date.now(), hash: hash(JSON.stringify(M)), rev: got.updated_at, w: w, base: blobTree(M) });
       if (shrinkOk) { try { localStorage.removeItem('opic_sync_shrink_ok'); } catch (e) {} }
+      cloud.paintSyncMeta();
       return true;
     });
   }
+  function refreshVisibleUI() {
+    try { if (window.applyTheme) window.applyTheme(); } catch (e) {}
+    try { if (window.dday && window.dday.paint) window.dday.paint(); } catch (e) {}
+    try { if (window.paintOcDday) window.paintOcDday(); } catch (e) {}
+    try { if (window.paintHello) window.paintHello(); } catch (e) {}
+    try { if (window.paintAvatar) window.paintAvatar(); } catch (e) {}
+    try { if (window.refreshTitle) window.refreshTitle(); else if (window.refreshTitleBar) window.refreshTitleBar(); } catch (e) {}
+    try { if (window.paintMockLeft) window.paintMockLeft(); } catch (e) {}
+    try { if (window.paintSantaHub && $('mask') && $('mask').classList.contains('on')) window.paintSantaHub(); } catch (e) {}
+    try { cloud.paintSyncMeta(); } catch (e) {}
+    try { if (window.paintShell) window.paintShell(); } catch (e) {}
+    if (window.auth && window.auth.syncWait) return;
+    var on = document.querySelector('section.screen.on');
+    var id = on ? on.id : '';
+    try {
+      if (id === 'sc-learn' && window.renderLearnHub) window.renderLearnHub();
+      else if (id === 'sc-consult' && window.renderConsult) {
+        var actTab = document.querySelector('#cTabs [data-t].on');
+        var tk = actTab ? actTab.getAttribute('data-t') : 'diag';
+        if (!document.documentElement.classList.contains('nv-on')) window.renderConsult(tk);
+      }
+      else if (id === 'sc-history' && window.renderHistory) window.renderHistory();
+      else if (id === 'sc-exp' && window.renderExpHub) window.renderExpHub();
+      else if (id === 'sc-focus' && window.renderFocus) window.renderFocus();
+      else if (id === 'sc-listen' && window.renderListen && !inActiveSession()) window.renderListen();
+      else if (id === 'sc-custom' && window.renderCustom && !document.documentElement.classList.contains('cu-nv-on')) window.renderCustom();
+      else if (id === 'sc-wrong' && window.renderWrongList) window.renderWrongList();
+    } catch (e) { console.warn('sync ui refresh', e); }
+    try { if (window.refreshMission) window.refreshMission(); } catch (e) {}
+  }
+  function applyMergedLive(M, localD, remote, rev, rw, again) {
+    applyingSync = true;
+    try {
+      var R = window.MODE_KEYS ? window.MODE_KEYS.raw : function (fn) { return fn(); };
+      R(function () {
+        Object.keys(M).forEach(function (k) { if (M[k] !== localD[k]) try { localStorage.setItem(k, M[k]); } catch (e) {} });
+        Object.keys(localD).forEach(function (k) { if (!own(M, k)) try { localStorage.removeItem(k); } catch (e) {} });
+        if (window.TOSS_OFF && localStorage.getItem('opic_home_mode') === 'toss') {
+          localStorage.setItem('opic_home_mode', 'opic');
+          M.opic_home_mode = 'opic';
+        }
+      });
+    } finally {
+      applyingSync = false;
+    }
+    try { if (window.store && window.store.reload) window.store.reload(); } catch (e) {}
+    try { if (window.studyTime && window.studyTime.reload) window.studyTime.reload(); } catch (e) {}
+    try { if (window.trainStore && window.trainStore.reload) window.trainStore.reload(); } catch (e) {}
+    try { document.dispatchEvent(new CustomEvent('opic:sync')); } catch (e) {}
+    pulled = true;
+    if (sameBlob(M, remote)) {
+      setMeta({ at: Date.now(), hash: hash(JSON.stringify(M)), rev: rev, w: rw, base: blobTree(remote) });
+      refreshVisibleUI();
+      return true;
+    }
+    setMeta({ at: Date.now(), hash: null, rev: rev, w: rw, base: blobTree(remote) });
+    refreshVisibleUI();
+    return writeRemote(M, rev, rw).then(again);
+  }
   /* 받기 + 병합 (반드시 queue 안에서) */
-  /* allowReload: 부팅 · 앱 복귀 때의 받기만 화면을 다시 불러와도 된다. 올리다 충돌한 경우 등은 타이틀 화면일 때만 (공부 도중 새로고침 방지) */
   function doPull(n, allowReload) {
     n = n || 0;
     if (!okState()) return Promise.resolve(false);
     return sb.from('progress').select('data, updated_at, device_id').eq('user_id', cur.id).maybeSingle().then(function (r) {
       if (!okState()) return false;
-      if (r.error) { console.warn('sync pull', r.error); retryLater(); return false; }   // ② 읽기 오류 = 올리지 않음
-      if (!r.data) { pulled = true; return writeRemote(localBlob(), null, 0).then(again); }   // 서버에 줄이 없음 = 이 계정 첫 기록
+      if (r.error) { console.warn('sync pull', r.error); retryLater(); return false; }
+      if (!r.data) { pulled = true; return writeRemote(localBlob(), null, 0).then(again); }
       var row = r.data, remote = cleanRemote(row.data), localD = localBlob(), m = meta(), B = m.base || null;
       var rw = localWeight(remote), lw = localWeight(localD);
       var finish = function (pref, fresh) {
-        if (fresh) { localD = localBlob(); lw = localWeight(localD); }   /* 2026-12-03 (GPT P1-3) 선택창이 열려 있던 동안 저장한 것까지 다시 읽어 병합 */
+        if (fresh) { localD = localBlob(); lw = localWeight(localD); }
         var M = mergeBlob(localD, remote, B, pref);
         if (!sameBlob(M, localD)) {
-          if (inExam() || (!allowReload && !onTitle())) { pulled = false; retryLater(); return false; }   // 시험 · 공부 도중에는 다시 불러오지 않고 미룬다 (그동안 올리기도 멈춤: 이 기기 기록은 기기에 그대로 남음)
-          return applyMerged(M, localD, remote, row.updated_at, rw);
+          if (inActiveSession()) { pulled = false; retryLater(25000); return false; }
+          return applyMergedLive(M, localD, remote, row.updated_at, rw, again);
         }
         pulled = true;
-        if (sameBlob(M, remote)) { setMeta({ at: Date.now(), hash: hash(JSON.stringify(localD)), rev: row.updated_at, w: rw, base: blobTree(remote) }); return false; }
+        if (sameBlob(M, remote)) {
+          setMeta({ at: Date.now(), hash: hash(JSON.stringify(localD)), rev: row.updated_at, w: rw, base: blobTree(remote) });
+          cloud.paintSyncMeta();
+          return false;
+        }
         return writeRemote(M, row.updated_at, rw).then(again);
       };
       function again(x) { if (x !== CONFLICT) return x; if (n < 2) return doPull(n + 1, allowReload); retryLater(); return false; }
-      if (!m.at) {   // 이 기기 첫 동기화 (또는 로그아웃 · 계정 전환으로 비운 뒤)
+      if (!m.at) {
         if (lw > 2000 && rw > 2000) {
           return window.ask('이 기기에도 학습 기록이 있고, 계정에도 다른 기기의 기록이 있습니다.\n두 기록을 합칠게요. 겹치는 부분은 어느 쪽을 우선할까요?', '계정 기록 우선', '이 기기 기록 우선', { foot: true }).then(function (useRemote) { if (!okState()) return false; return finish(useRemote ? 'remote' : 'local', true); });
         }
         return finish(rw >= lw ? 'remote' : 'local');
       }
-      if (!B) {   // 2026-12-03 이전 형식(hash · at 만): 이 기기가 마지막 동기화 뒤 그대로면 서버 쪽 변화를 받는다
+      if (!B) {
         if (hash(JSON.stringify(localD)) === m.hash) B = blobTree(localD);
         return finish((row.device_id !== deviceId() && new Date(row.updated_at).getTime() > (m.at || 0)) ? 'remote' : 'local');
       }
@@ -28287,13 +28907,12 @@ window.OCV_ART = {
   }
   var sync = cloud.sync = {
     push: function (force) {
-      if (!okState() || !pulled) return Promise.resolve(false);   // ① ⑤
+      if (!okState() || !pulled) return Promise.resolve(false);
       return queue(function () {
         if (!okState() || !pulled) return false;
         var d = localBlob(), m = meta();
         if (!force && m.hash === hash(JSON.stringify(d))) return false;
         if (!m.base || !m.rev) return doPull(0, false);
-        /* 빠른 길: 서버가 내가 마지막으로 본 버전 그대로면(조건부) 이 기기 기록 = 병합 결과. 바뀌었으면 받아서 병합 */
         return writeRemote(d, m.rev, m.w || 0).then(function (x) { return x === CONFLICT ? doPull(1, false) : x; });
       });
     },
@@ -28302,27 +28921,41 @@ window.OCV_ART = {
       return queue(function () { return doPull(0, true); });
     }
   };
-  cloud.__sync = { merge3: merge3, mergeBlob: mergeBlob, blobTree: blobTree };   /* 2026-12-03 자동 테스트용 */
-  /* 병합 결과를 이 기기에 쓰고 새로고침. base 는 «받은 서버 상태», 새로고침 뒤 받기에서 이 기기 쪽 차이가 올라간다 */
-  function applyMerged(M, localD, remote, rev, rw) {
-    /* 새로고침 고리 방지: 1분 안에 두 번 넘게 다시 불러왔으면 멈추고 나중에 */
-    var hist = []; try { hist = JSON.parse(sessionStorage.getItem('opic__applyAt') || '[]').filter(function (t) { return Date.now() - t < 60000; }); } catch (e) {}
-    if (hist.length >= 2) { console.warn('sync apply loop guard'); pulled = false; retryLater(5 * 60000); return false; }
-    hist.push(Date.now()); try { sessionStorage.setItem('opic__applyAt', JSON.stringify(hist)); } catch (e) {}
-    window.__acctSwitch = true;   // 새로고침 전까지 올리기 금지
-    var R = window.MODE_KEYS ? window.MODE_KEYS.raw : function (fn) { return fn(); };
-    R(function () {
-      Object.keys(M).forEach(function (k) { if (M[k] !== localD[k]) try { localStorage.setItem(k, M[k]); } catch (e) {} });
-      Object.keys(localD).forEach(function (k) { if (!own(M, k)) try { localStorage.removeItem(k); } catch (e) {} });
-    });
-    setMeta({ at: Date.now(), hash: null, rev: rev, w: rw, base: blobTree(remote) });
-    /* 새로고침 직전에 화면이 옛 상태를 다시 저장해도, 부팅 첫 단계(04_boot)에서 병합 기록을 한 번 더 덮어쓴다 */
-    try { sessionStorage.setItem('opic__apply', JSON.stringify(M)); } catch (e) {}
-    var fastBoot = !!(window.auth && window.auth.syncWait);
-    if (!fastBoot && window.toast) window.toast('다른 기기에서 공부한 기록을 가져왔습니다. 화면을 다시 불러옵니다.');
-    setTimeout(function () { location.reload(); }, fastBoot ? 60 : 700);
-    return true;
-  }
+  var syncBusy = false;
+  cloud.syncNow = function () {
+    if (!cur) {
+      if (window.auth && window.auth.loginSheet) window.auth.loginSheet({ title: '로그인하고 학습 기록 동기화', sub: '로그인하면 휴대폰과 PC의 학습 기록이 하나로 이어집니다.' });
+      else if (window.toast) window.toast('로그인 후 학습 기록을 동기화할 수 있습니다.');
+      return Promise.resolve(false);
+    }
+    if (syncBusy) return Promise.resolve(false);
+    syncBusy = true;
+    var em = cur.email || '연결된 계정';
+    cloud.paintSyncMeta(em + ' · 동기화 중...');
+    ['stSyncNow', 'setSyncNow'].forEach(function (id) { var b = $(id); if (b) b.disabled = true; });
+    return sync.pull()
+      .then(function () { return window.pullFlags ? window.pullFlags() : null; })
+      .then(function () { return sync.push(true); })
+      .then(function () {
+        var mm = meta();
+        if (pulled && mm && mm.rev) { mm.at = Date.now(); setMeta(mm); }
+        refreshVisibleUI();
+        if (window.toast) window.toast('계정 학습 기록이 최신 상태로 동기화되었습니다.');
+        return true;
+      })
+      .catch(function (e) {
+        console.warn('manual sync', e);
+        cloud.paintSyncMeta();
+        if (window.toast) window.toast('동기화에 실패했습니다. 네트워크 연결을 확인해 주세요.');
+        return false;
+      })
+      .then(function (res) {
+        syncBusy = false;
+        ['stSyncNow', 'setSyncNow'].forEach(function (id) { var b = $(id); if (b) b.disabled = false; });
+        cloud.paintSyncMeta();
+        return res;
+      });
+  };
 
   /* ---------- 지표 업로드 ---------- */
   function pushMetrics() {
@@ -28356,27 +28989,90 @@ window.OCV_ART = {
   });
   window.addEventListener('beforeunload', function () { if (window.__acctSwitch || !syncReady) return; try { sync.push(false); } catch (e) {} });
   document.addEventListener('opic:commit', function () { clearTimeout(window.__syncSoon); window.__syncSoon = setTimeout(function () { sync.push(false); }, 4000); });
-  /* 기기에 무엇이 저장되든(설정 · 시험 기록 · 트레이닝 · 듣기 · 퀘스트 …) 3초 뒤 서버로 올린다 */
+  /* 기기에 무엇이 저장되든 3초 뒤 서버로 올리고, 공부 시간(72_study)은 20초 스로틀 + 오늘 5분(300초) 달성 순간 1.5초 내 즉시 올린다 */
   (function () {
     var KEYS = {}; (window.PROGRESS_KEYS || []).forEach(function (k) { KEYS[k] = 1; }); delete KEYS.opic_metrics_v1;
-    /* 2026-12-03 사고 5: 공부 시간(72_study)은 5초마다 기기에 저장되므로 저장 감시에서 뺀다. 서버에는 1분 타이머 · 화면 숨김 · 다른 저장 때 같이 올라감 */
     KEYS.opic_study_v1 = 2; KEYS.opic_study_v1_toss = 2;
-    var soon = function () { if (!cur || !syncReady || window.__acctSwitch) return; clearTimeout(window.__syncSoon); window.__syncSoon = setTimeout(function () { sync.push(false); }, 3000); };
+    var lastStudyPush = 0, studyTimer = null, streakMilestoneDay = '';
+    function todayKey() {
+      var d = new Date();
+      return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    }
+    try {
+      var initSt = JSON.parse(localStorage.getItem('opic_study_v1') || '{}');
+      var initTd = todayKey();
+      if (initSt && Number(initSt[initTd] || 0) >= 300) streakMilestoneDay = initTd;
+    } catch (e) {}
+    var soon = function () {
+      if (!cur || !syncReady || window.__acctSwitch || applyingSync) return;
+      clearTimeout(window.__syncSoon);
+      window.__syncSoon = setTimeout(function () { sync.push(false); }, 3000);
+    };
+    var onStudy = function (v) {
+      if (!cur || !syncReady || window.__acctSwitch || applyingSync) return;
+      var td = todayKey(), hit300 = false;
+      try {
+        var obj = typeof v === 'string' ? JSON.parse(v) : null;
+        if (obj && Number(obj[td] || 0) >= 300 && streakMilestoneDay !== td) {
+          streakMilestoneDay = td;
+          hit300 = true;
+        }
+      } catch (e) {}
+      if (hit300) {
+        clearTimeout(studyTimer); studyTimer = null;
+        lastStudyPush = Date.now();
+        clearTimeout(window.__syncSoon);
+        window.__syncSoon = setTimeout(function () { sync.push(false); }, 1500);
+        return;
+      }
+      var elapsed = Date.now() - lastStudyPush;
+      if (elapsed >= 20000) {
+        clearTimeout(studyTimer); studyTimer = null;
+        lastStudyPush = Date.now();
+        clearTimeout(window.__syncSoon);
+        window.__syncSoon = setTimeout(function () { sync.push(false); }, 1500);
+      } else if (!studyTimer) {
+        studyTimer = setTimeout(function () {
+          studyTimer = null;
+          if (!cur || !syncReady || window.__acctSwitch || applyingSync) return;
+          lastStudyPush = Date.now();
+          sync.push(false);
+        }, Math.max(1500, 20000 - elapsed));
+      }
+    };
     try {
       var P = Storage.prototype, _set = P.setItem, _rm = P.removeItem;
-      P.setItem = function (k, v) { _set.call(this, k, v); if (this === window.localStorage && KEYS[k] === 1) soon(); };
-      P.removeItem = function (k) { _rm.call(this, k); if (this === window.localStorage && KEYS[k] === 1) soon(); };
+      P.setItem = function (k, v) {
+        _set.call(this, k, v);
+        if (this !== window.localStorage || applyingSync) return;
+        if (KEYS[k] === 1) soon();
+        else if (KEYS[k] === 2) onStudy(v);
+      };
+      P.removeItem = function (k) {
+        _rm.call(this, k);
+        if (this === window.localStorage && !applyingSync && KEYS[k] === 1) soon();
+      };
     } catch (e) {}
   })();
-  /* 다른 기기에서 공부한 기록: 앱으로 돌아올 때마다 서버를 확인한다 (시험 중에는 건너뜀) */
+  /* 다른 기기에서 공부한 기록: 창 복귀 · 포커스 · 주요 화면(OCTC · 컨설팅 · 타이틀) 이동 시 20초 간격 자동 확인 */
   var lastPull = 0;
-  document.addEventListener('visibilitychange', function () {
-    if (document.hidden || !cur || !syncReady) return;
-    if (Date.now() - lastPull < 30000) return; lastPull = Date.now();
-    var ex = document.getElementById('sc-exam'); if (ex && ex.classList.contains('on')) return;
-    /* 2026-12-03: 화면 숨김 때 예약된 올리기와 이 받기는 queue 로 한 줄로 서서, 받기 → 병합 → 조건부 올리기 순서로만 돈다 */
+  function maybeAutoPull(gap) {
+    if (!cur || !syncReady || window.__acctSwitch || inActiveSession()) return;
+    var now = Date.now();
+    if (now - lastPull < (gap || 20000)) return;
+    lastPull = now;
     clearTimeout(window.__syncSoon);
     sync.pull().catch(function () {});
+  }
+  document.addEventListener('visibilitychange', function () {
+    if (!document.hidden) maybeAutoPull(20000);
+  });
+  window.addEventListener('focus', function () {
+    maybeAutoPull(20000);
+  });
+  document.addEventListener('opic:nav', function (e) {
+    var id = e && e.detail && e.detail.id;
+    if (id === 'sc-learn' || id === 'sc-consult' || id === 'sc-title') maybeAutoPull(20000);
   });
   /* iOS 는 앱을 닫을 때 beforeunload 가 안 올 수 있다 */
   window.addEventListener('pagehide', function () { if (window.__acctSwitch || !syncReady) return; try { sync.push(false); } catch (e) {} });
@@ -29430,7 +30126,8 @@ window.OCV_ART = {
   /* 2026-12-04 갤럭시: 예전 동의('1', 버전 없음)만 있거나 답한 적 없는 로그인 계정은 새 통합 동의를 한 번 묻는다.
      녹음을 시작하는 순간이 아니라 화면이 쉬는 때(다른 팝업 · 시험 · 녹음 없음)에만 띄운다. 묻지 않으면 조용히 기기 기본 인식으로 빠진다 */
   function aiLegacyAsk() {
-    if (!window.IS_ANDROID || aiOK() || !aiEnabled() || aiAsked() || window.__aiLegacyAsked) return;
+    var wOnly = !!(window.IS_ANDROID || window.DESKTOP_ONLINE_VOICE);
+    if (!wOnly || aiOK() || !aiEnabled() || aiAsked() || window.__aiLegacyAsked) return;
     if (!(window.cloud.user && window.cloud.user())) return;   /* (hound 경미-6) 로그인한 계정만 (로그아웃이면 서버 받아쓰기도 못 씀) */
     var ok = null; try { ok = localStorage.getItem('opic_ai_ok'); } catch (e) {}
     if (ok === '0') return;   /* 분명히 거절한 사람은 다시 묻지 않는다 */
@@ -29443,8 +30140,9 @@ window.OCV_ART = {
   window.aiLegacyAsk = aiLegacyAsk;
   document.addEventListener('app:ready', function () { setTimeout(aiLegacyAsk, 2500); });
   document.addEventListener('opic:nav', function () { setTimeout(aiLegacyAsk, 1200); });
+  document.addEventListener('ocan:onlinevoice', function () { setTimeout(aiLegacyAsk, 900); });
   /* (codex 마이크 3차 P2-5) 다른 팝업 때문에 건너뛴 경우: 팝업을 닫고 같은 화면에 머물러도 다시 묻도록 4초마다 조건만 확인한다 (물어봤거나 해당 없으면 멈춤) */
-  if (window.IS_ANDROID) { var aiLegIv = setInterval(function () { if (window.__aiLegacyAsked || aiOK() || aiAsked()) { clearInterval(aiLegIv); return; } aiLegacyAsk(); }, 4000); }
+  if (window.IS_ANDROID || window.IS_DESKTOP) { var aiLegIv = setInterval(function () { if (window.__aiLegacyAsked || aiOK() || aiAsked()) { clearInterval(aiLegIv); return; } aiLegacyAsk(); }, 4000); }
   window.aiGradeWire = function (sess, rerender, fromHistory) {
     var justDeclined = window.__aiDeclinedAt && Date.now() - window.__aiDeclinedAt < 2 * 3600e3;   /* 방금 시험 전에 건너뛰었으면 결과에서 또 묻지 않는다 */
     /* 2026-12-03 사용자 확정: 동의 창은 «AI 채점» 버튼을 누를 때만 연다 (결과 화면에서 저절로 뜨지 않음) */
@@ -29503,7 +30201,7 @@ window.OCV_ART = {
     var s = sb(); if (!s) return Promise.resolve(me);
     return s.rpc('my_profile').then(function (r) {
       if (r.error || !r.data) return me;
-      var local = me.nickname, localAt = me.changed_at;
+      var local = me.nickname || authName(), localAt = me.changed_at;
       Object.assign(me, r.data); me.loaded = true;
       if (me.nickname) { cacheNick(); return me; }
       /* 계정에는 아직 없고 이 기기에서 먼저 정한 닉네임이 있으면 계정에 올린다(잠금 시각도 그대로) */
@@ -29901,6 +30599,7 @@ window.OCV_ART = {
   function fill() { D.logs = D.logs || {}; D.hist = D.hist || {}; D.stamps = D.stamps || []; D.queue = D.queue || []; D.refund = D.refund || { seen: false, turn: 0, reason: false }; }
   fill();
   document.addEventListener('opic:mode', function () { D = load(); fill(); });   /* 2026-11-07 오픽 ↔ 토스: 오달이 대화도 시험별로 (03_mode) */
+  document.addEventListener('opic:sync', function () { D = load(); fill(); });
   function save() {
     try {
       var ks = Object.keys(D.logs).map(Number).sort(function (a, b) { return a - b; });
@@ -30347,7 +31046,10 @@ window.OCV_ART = {
     if (on) { var cc = $('sc-coach'); if (cc && cc.classList.contains('on')) on = false; }   /* 2026-11-13 오달이 코칭 화면에선 숨김 */
     /* 2026-10-29: 전략·개인 맞춤 컨설팅엔 미션·목표 버튼이 없다 → 오달이만, 미션 버튼 자리에 */
     var cs = $('sc-consult'), solo = !!(cs && cs.classList.contains('on'));
-    if (solo) on = !!(window.store && window.store.s().userName) && !document.querySelector('.mask.on') && !(window.quest && window.quest.obDone && !window.quest.obDone());
+    if (solo) {
+      var hasNm = !!((window.store && window.store.s().userName) || (window.auth && window.auth.name && window.auth.name()));
+      on = hasNm && !document.querySelector('.mask.on') && !(window.quest && window.quest.obDone && !window.quest.obDone());
+    }
     if (fab) fab.classList.toggle('solo', solo);
     showFab(on);
   };
@@ -31055,6 +31757,11 @@ window.DEFAV = [
   var KEY = 'opic_mynote_v1', MAX = 8, FS_MIN = 12, FS_MAX = 28, FS_STEP = 2;
   var D = null, cur = 0, saveT = null;
   document.addEventListener('opic:mode', function () { clearTimeout(saveT); D = null; cur = 0; });   /* 오픽 ↔ 토스 노트는 따로. 2026-12-04: 남은 저장 타이머가 다른 모드 칸에 null 을 쓰지 않게 */
+  document.addEventListener('opic:sync', function () {
+    var ae = document.activeElement;
+    if (ae && (ae.id === 'nText' || ae.id === 'nTitle')) return;
+    clearTimeout(saveT); saveT = null; D = null;
+  });
   function flush() { if (saveT) { clearTimeout(saveT); saveT = null; save(); } }   /* 2026-12-04: 입력 400ms 안에 앱을 닫거나 새로고침해도 마지막 입력 저장 */
   window.addEventListener('pagehide', flush);
   document.addEventListener('visibilitychange', function () { if (document.hidden) flush(); });
@@ -31068,7 +31775,7 @@ window.DEFAV = [
     D.fs = Math.min(FS_MAX, Math.max(FS_MIN, +D.fs || 16));
     return D;
   }
-  function save() { if (!D) return; try { localStorage.setItem(KEY, JSON.stringify(D)); } catch (e) {} }
+  function save() { if (!D || window.__acctSwitch) return; try { localStorage.setItem(KEY, JSON.stringify(D)); } catch (e) {} }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 
   /* 검정 프로스트글라스 토스트 */
@@ -32355,9 +33062,10 @@ window.DEFAV = [
       if (rec !== myRec || run !== myRun) { try { myRec.release(); } catch (e) {} return; }   /* (codex 마이크 P2-5) 권한 응답을 기다리는 사이 화면을 떠났으면 늦게 열린 마이크를 바로 돌려준다 */
       granted = true; testing = true; if (endT) { clearTimeout(endT); } endT = null;
       st('말해 보세요… (10초)');
-      if (go) { go.textContent = window.IS_ANDROID ? '다 읽었어요' : '다시 시도'; go.disabled = false; }
-      /* 2026-12-02 안드로이드: 녹음 중에는 브라우저 인식을 켜지 않는다 → 말이 끝나고 조용해지면(VAD) 멈추고 녹음을 서버 Whisper 로 받아 적는다 */
-      vad = window.IS_ANDROID && window.MicVad ? new window.MicVad(2600) : null;   /* 2026-12-04 숨 쉬는 틈에 끊기지 않게 2.6초 */
+      var wOnly = !!(window.isWhisperOnly ? window.isWhisperOnly() : (window.IS_ANDROID || window.DESKTOP_ONLINE_VOICE));
+      if (go) { go.textContent = wOnly ? '다 읽었어요' : '다시 시도'; go.disabled = false; }
+      /* 2026-12-02 안드로이드 · 데스크톱 온라인: 녹음 중에는 브라우저 인식을 켜지 않는다 → 말이 끝나고 조용해지면(VAD) 멈추고 녹음을 서버 Whisper 로 받아 적는다 */
+      vad = wOnly && window.MicVad ? new window.MicVad(2600) : null;   /* 2026-12-04 숨 쉬는 틈에 끊기지 않게 2.6초 */
       var r1 = rec;
       rec.onLevel = function (v) {
         window.__qzLvl = Math.min(1, v * 5);
@@ -32386,7 +33094,8 @@ window.DEFAV = [
       try { r0.release(); } catch (e) {}
       if (rec === r0) rec = null;
       window.__qzLvl = 0;
-      if (!window.IS_ANDROID || !said || !window.recWhisper) return r;
+      var wOnly = !!(window.isWhisperOnly ? window.isWhisperOnly() : (window.IS_ANDROID || window.DESKTOP_ONLINE_VOICE));
+      if (!wOnly || !said || !window.recWhisper) return r;
       /* 2026-12-03 서버 전송에 동의하지 않은 갤럭시: 녹음을 보내지 않고, 목소리 크기(음향 분석)로만 마이크가 정상인지 본다 */
       if (!(window.whisperReady && window.whisperReady())) {
         try { var ac = window.analyzeAcoustic(r.env || [], r.dt || 0.02, r.peak, r.clipRatio); r.__localOk = r.peak > 0 && !ac.tooQuiet && ac.speechSec >= 0.35; } catch (e) { r.__localOk = false; }
@@ -32398,7 +33107,8 @@ window.DEFAV = [
     }).then(function (r) {
       if (my !== run) return;   /* 그 사이 다시 시도 · 이전 화면으로 갔으면 버린다 */
       var go = $('cgGo');
-      if (r.transcript && window.IS_ANDROID) { var lv = $('cgLive'); if (lv) lv.innerHTML = '<b>' + esc(r.transcript) + '</b>'; }
+      var wOnly2 = !!(window.isWhisperOnly ? window.isWhisperOnly() : (window.IS_ANDROID || window.DESKTOP_ONLINE_VOICE));
+      if (r.transcript && wOnly2) { var lv = $('cgLive'); if (lv) lv.innerHTML = '<b>' + esc(r.transcript) + '</b>'; }
       if (!r.transcript && r.__localOk) {
         okText = '(voice)';
         st('마이크가 정상입니다. 지금은 기기 기본 인식으로 연습합니다.');
@@ -32425,7 +33135,7 @@ window.DEFAV = [
   function startDownload() {
     if (dlStarted) return; dlStarted = true;
     var T = window.ttsPack; if (!T) return;
-    if (chk.voice && !T.wanted() && !window.IS_DESKTOP) { try { window.store.s().voicePack = true; window.store.save(); } catch (e) {} }   /* 2026-11-26 PC 브라우저도 동의했으면 실제로 내려받는다 (데스크톱 앱은 내장 엔진) */
+    if (chk.voice && !T.wanted() && (!window.IS_DESKTOP || window.DESKTOP_ONLINE_VOICE)) { try { window.store.s().voicePack = true; window.store.save(); } catch (e) {} }   /* 2026-11-26 PC 브라우저 · 데스크톱 온라인 모드도 동의했으면 실제로 내려받는다 */
     if (!T.wanted()) return;
     if (T.has('core')) { try { T.ensure(['sound'], { toast: false }); } catch (e) {} dlSt('영어 음성 엔진 준비 완료', 1); return; }
     window.__vpAuto = true;
@@ -33991,6 +34701,7 @@ window.DEFAV = [
     var st = P.st(n);
     $('ocSegC').innerHTML = '오늘의 코칭 · Day ' + n + (!st.main ? '<i class="dot"></i>' : '');
     paintGift();
+    try { document.dispatchEvent(new CustomEvent('opic:coach', { detail: { cur: n, today: P.day() } })); } catch (e) {}
   }
   function paintGift() {
     var open = !!P.load().gift, g = $('ocGift');
@@ -34271,7 +34982,7 @@ window.DEFAV = [
       window.ttsSpeak(R.q).then(function () {
         if (my !== t) return;
         var t0 = Date.now(), heard = false, can = !!(window.micMeter && navigator.mediaDevices);
-        if (can && window.voice) { if (window.IS_ANDROID) { window.voice.on = true; window.voice.since = Date.now(); } else window.voice.start(6).catch(function () {}); }   /* 2026-12-02 여기서는 소리 크기만 본다: 안드로이드는 받아쓰기(서버 전송) 없이 아래 미터만 켜고, 끌 때는 똑같이 voice.stop 으로 마이크를 반납한다 */
+        if (can && window.voice) { if (window.IS_ANDROID || window.DESKTOP_ONLINE_VOICE) { window.voice.on = true; window.voice.since = Date.now(); } else window.voice.start(6).catch(function () {}); }   /* 2026-12-02 여기서는 소리 크기만 본다: Whisper 전용 모드는 받아쓰기(서버 전송) 없이 아래 미터만 켜고, 끌 때는 똑같이 voice.stop 으로 마이크를 반납한다 */
         setTimeout(function () { try { if (window.micMeter.usable && window.micMeter.usable()) window.micMeter.start(function (lv) { if (my === t && lv * 5 > 0.35) heard = true; window.__qzLvl = Math.min(1, lv * 5); }); } catch (e) {} }, 200);
         body.insertAdjacentHTML('beforeend', '<div class="octip"><b>3초 생존 스위치 문장</b><p>' + esc(hint) + '</p>' + (R.to ? '<small>' + esc(R.to) + '</small>' : '') + '</div>' + ring(3) + '<div class="row" style="display:flex;justify-content:center;gap:8px"><button type="button" class="ocp" data-self>3초 안에 소리 내어 말했어</button></div>');
         var sb = body.querySelector('[data-self]'); if (sb) sb.onclick = function () { heard = true; };
@@ -34334,6 +35045,23 @@ window.DEFAV = [
     goSub: function () { var n = P.day(); if (!payGate(n)) return; if (!P.st(n).brief) { open(); return; } goSub(n); },
     goMain: function () { var n = P.day(); if (!payGate(n)) return; if (DAYS[n].v2) { goMain(n); return; } if (!P.st(n).brief) { open(); return; } goMain(n); },
     pending: function () { var n = P.day(); return !P.st(n).main; }
+  };
+  window.odalCoachState = function () {
+    var d = P.load(), td = P.day(), mx = Math.max(d.max || 0, td);
+    return { cur: cur != null ? cur : td, today: td, max: Math.min(14, mx), days: DAYS, st: function (i) { return P.st(i); } };
+  };
+  window.odalCoachView = function (k) {
+    k = +k;
+    if (isNaN(k) || !DAYS[k]) return false;
+    var d = P.load(), td = P.day(), mx = Math.max(d.max || 0, td);
+    if (k > mx) { toast('이전 일차 코칭을 마치면 순서대로 열려요'); return false; }
+    closeSheet();
+    if (!payGate(k)) return false;
+    viewN = k === td ? null : k;
+    if (!($('sc-coach') && $('sc-coach').classList.contains('on'))) nav('sc-coach');
+    window.scrollTo(0, 0);
+    render();
+    return true;
   };
 })();
 

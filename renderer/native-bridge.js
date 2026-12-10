@@ -4,42 +4,66 @@
   'use strict';
   if (!window.ocan || !window.ocan.desktop) return;
   var O = window.ocan;
+  var ONL_KEY = 'ocan_desktop_online_voice';
+  var savedOnline = false;
+  try { savedOnline = localStorage.getItem(ONL_KEY) === '1'; } catch (e) {}
   window.IS_DESKTOP = true;
-  window.DESKTOP_ONLINE_VOICE = false;
+  window.DESKTOP_ONLINE_VOICE = savedOnline;
 
   /* ---------- 엔진 준비 상태 ---------- */
-  var engineReady = false, readyWaiters = [], engineErr = null;
-  function canUseOnline() { return !engineReady && (!!window.DESKTOP_ONLINE_VOICE || !!engineErr); }
+  var engineReady = false, readyWaiters = [], engineErr = null, packWarmed = false;
+  function canUseOnline() { return !engineReady; }
   function whenEngine() { return (engineReady || engineErr || window.DESKTOP_ONLINE_VOICE) ? Promise.resolve() : new Promise(function (r) { readyWaiters.push(r); }); }
   function flushWaiters() { readyWaiters.splice(0).forEach(function (f) { f(); }); }
 
-  function enterOnlineMode(silent) {
+  function warmOnlineVoicePacks() {
+    if (packWarmed) return;
+    var T = window.ttsPack;
+    if (!T) { setTimeout(warmOnlineVoicePacks, 600); return; }
+    packWarmed = true;
+    var wait = function (n) { return (T.ready && T.ready() || n <= 0) ? Promise.resolve() : new Promise(function (r) { setTimeout(r, 250); }).then(function () { return wait(n - 1); }); };
+    wait(20).then(function () {
+      try { T.ensure(['sound'], { toast: false }).catch(function () {}); } catch (e) {}
+      if (!T.has('core') && T.installCore) { T.installCore(function () {}).catch(function () {}); }
+    });
+  }
+
+  function enterOnlineMode(silent, persist) {
     window.DESKTOP_ONLINE_VOICE = true;
+    if (persist !== false) { try { localStorage.setItem(ONL_KEY, '1'); } catch (e) {} }
     flushWaiters();
     if (setupEl) { setupEl.remove(); setupEl = null; }
+    warmOnlineVoicePacks();
+    try { document.dispatchEvent(new CustomEvent('ocan:onlinevoice')); } catch (e) {}
+    try { syncVoiceRow(); } catch (e2) {}
     if (!silent && window.toast) window.toast('온라인 음성 모드로 바로 학습을 시작합니다.');
+  }
+  if (savedOnline) {
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', warmOnlineVoicePacks);
+    else setTimeout(warmOnlineVoicePacks, 300);
   }
 
   O.engine.onReady(function () {
-    var wasOnline = !!window.DESKTOP_ONLINE_VOICE;
-    engineReady = true; engineErr = null; window.DESKTOP_ONLINE_VOICE = false;
+    engineReady = true; engineErr = null;
+    if (!savedOnline) window.DESKTOP_ONLINE_VOICE = false;
     flushWaiters(); paintSetup();
-    if (wasOnline && window.toast) window.toast('내장 음성 엔진 준비가 완료되어 고품질 오프라인 음성으로 전환되었습니다.');
-    setTimeout(function () { try { var v = chosen(); O.tts.speak('Hi, welcome back.', v.sid, 1).catch(function () {}); } catch (e) {} }, 400);
+    try { syncVoiceRow(); } catch (e) {}
+    setTimeout(function () { try { if (!window.DESKTOP_ONLINE_VOICE) { var v = chosen(); O.tts.speak('Hi, welcome back.', v.sid, 1).catch(function () {}); } } catch (e) {} }, 400);
   });
   O.engine.onExit(function (m) {
     engineReady = false;
-    if (m && m.initError) {
-      engineErr = m.initError;
-      flushWaiters();
-      if (!window.DESKTOP_ONLINE_VOICE) showEngineErr();
+    if ((m && (m.initError || m.onlineFallback)) || window.DESKTOP_ONLINE_VOICE) {
+      engineErr = (m && m.initError) || engineErr || 'offline-unavailable';
+      /* 오류 화면으로 학습자를 가로막지 않고 즉시 온라인 음성 모드로 영구 전환 */
+      enterOnlineMode(true, true);
       return;
     }
-    setTimeout(function () { O.engine.start(); }, 1500);
+    setTimeout(function () { if (!window.DESKTOP_ONLINE_VOICE) O.engine.start(); }, 1500);
   });
   O.engine.status().then(function (s) {
+    if (s.onlineFallback || savedOnline) { enterOnlineMode(true, true); return; }
     if (s.ready) { engineReady = true; window.DESKTOP_ONLINE_VOICE = false; flushWaiters(); }
-    else if (s.error) { engineErr = s.error; flushWaiters(); if (!window.DESKTOP_ONLINE_VOICE) showEngineErr(); }
+    else if (s.error) { engineErr = s.error; enterOnlineMode(true, true); }
   });
 
   /* ---------- 음성 인식: 내장 Whisper + 온라인 클라우드 Whisper 자동 폴백 ---------- */
@@ -100,7 +124,7 @@
       var sum = 0; for (var i = 0; i < buf.length; i++) sum += buf[i] * buf[i];
       var rms = Math.sqrt(sum / buf.length), now = Date.now(), dt = Math.max(10, now - lastT); lastT = now;
       if (rms > 0.02 && !spokeOnce) { spokeOnce = true; self.onspeechstart && self.onspeechstart({}); }
-      if (vad && !self.continuous) {
+      if (vad) {
         if (vad.feed(rms, now, dt) === 'end') self.stop();
       }
     }, 40);
@@ -234,40 +258,51 @@
       curSrc = s; s.onended = fin; s.start();
     });
   }
+  function getWebTts() { return window.__ocanWebTts || webTts; }
   function installTts() {
-    if (!webTts && window.ttsSpeak && !window.ttsSpeak.__nativeKokoro) {
+    if (window.__ocanWebTts) {
+      webTts = window.__ocanWebTts;
+    } else if (!webTts && window.ttsSpeak && !window.ttsSpeak.__nativeKokoro) {
       webTts = {
-        voices: window.ttsVoices, voice: window.ttsVoice, rank: window.ttsRank, label: window.ttsLabel,
-        status: window.ttsStatus, advice: window.ttsAdvice, cancel: window.ttsCancel,
-        release: window.ttsRelease, prefetch: window.ttsPrefetch, speak: window.ttsSpeak
+        voices: window.ttsVoices && !window.ttsVoices.__nativeKokoro ? window.ttsVoices : null,
+        voice: window.ttsVoice && !window.ttsVoice.__nativeKokoro ? window.ttsVoice : null,
+        rank: window.ttsRank && !window.ttsRank.__nativeKokoro ? window.ttsRank : null,
+        label: window.ttsLabel && !window.ttsLabel.__nativeKokoro ? window.ttsLabel : null,
+        status: window.ttsStatus && !window.ttsStatus.__nativeKokoro ? window.ttsStatus : null,
+        advice: window.ttsAdvice && !window.ttsAdvice.__nativeKokoro ? window.ttsAdvice : null,
+        cancel: window.ttsCancel && !window.ttsCancel.__nativeKokoro ? window.ttsCancel : null,
+        release: window.ttsRelease && !window.ttsRelease.__nativeKokoro ? window.ttsRelease : null,
+        prefetch: null,
+        speak: window.ttsSpeak
       };
     }
-    window.ttsVoices = function () { return canUseOnline() && webTts && webTts.voices ? webTts.voices() : VOICES.slice(); };
-    window.ttsVoice = function () { return canUseOnline() && webTts && webTts.voice ? webTts.voice() : chosen(); };
-    window.ttsRank = function (v) { return canUseOnline() && webTts && webTts.rank ? webTts.rank(v) : 100; };
-    window.ttsLabel = function (v) { return canUseOnline() && webTts && webTts.label ? webTts.label(v) : { name: v.name + ' (' + (v.d || v.lang) + ')', tag: '신경망 · 오프라인', q: 100 }; };
-    window.ttsStatus = function () {
-      if (canUseOnline() && webTts && webTts.status) { var st = webTts.status(); st.usable = true; return st; }
+    var fnVoices = function () { var w = getWebTts(); return canUseOnline() && w && w.voices ? w.voices() : VOICES.slice(); };
+    var fnVoice = function () { var w = getWebTts(); return canUseOnline() && w && w.voice ? w.voice() : chosen(); };
+    var fnRank = function (v) { var w = getWebTts(); return canUseOnline() && w && w.rank ? w.rank(v) : 100; };
+    var fnLabel = function (v) { var w = getWebTts(); return canUseOnline() && w && w.label ? w.label(v) : { name: v.name + ' (' + (v.d || v.lang) + ')', tag: '신경망 · 오프라인', q: 100 }; };
+    var fnStatus = function () {
+      var w = getWebTts();
+      if (canUseOnline() && w && w.status) { var st = w.status(); st.usable = true; return st; }
       return { supported: true, ready: engineReady, count: VOICES.length, voice: chosen(), usable: true };
     };
-    window.ttsAdvice = function () {
+    var fnAdvice = function () {
       if (canUseOnline()) return ['<b>현재 온라인 음성 모드로 동작 중입니다.</b> 오캔스픽 클라우드 신경망 음성팩과 시스템 영어 음성을 함께 사용합니다.'];
       return ['<b>오캔스픽 데스크톱은 내장 신경망 음성(Kokoro)을 씁니다.</b> 인터넷이 없어도 재생되고, 위 목록에서 목소리를 고를 수 있습니다.'];
     };
-    window.ttsCancel = function () {
+    var fnCancel = function () {
       curToken++; try { if (curSrc) curSrc.stop(); } catch (e) {} curSrc = null; window.__ttsBusy = false;
-      if (webTts && webTts.cancel) { try { webTts.cancel(); } catch (e) {} }
+      var w = getWebTts(); if (w && w.cancel && !w.cancel.__nativeKokoro) { try { w.cancel(); } catch (e) {} }
     };
-    window.ttsRelease = function () { window.__ttsBusy = false; if (webTts && webTts.release) { try { webTts.release(); } catch (e) {} } };
-    window.ttsPrefetch = function (text) {
-      if (!text) return;
-      if (canUseOnline()) { if (webTts && webTts.prefetch) webTts.prefetch(text); return; }
+    var fnRelease = function () { window.__ttsBusy = false; var w = getWebTts(); if (w && w.release && !w.release.__nativeKokoro) { try { w.release(); } catch (e) {} } };
+    var fnPrefetch = function (text) {
+      if (!text || canUseOnline()) return;
       var v = chosen(), rate = window.store ? (window.store.s().rate || 0.95) : 0.95;
       whenEngine().then(function () { if (!engineReady) return; splitSentences(text).forEach(function (s) { O.tts.speak(s, v.sid, rate).catch(function () {}); }); });
     };
     var speakFn = function (text, opts) {
       opts = opts || {};
-      if (canUseOnline() && webTts && webTts.speak) return webTts.speak(text, opts);
+      var w = getWebTts();
+      if (canUseOnline() && w && w.speak && !w.speak.__nativeKokoro) return w.speak(text, opts);
       var v = chosen(), rate = opts.rate || (window.store ? (window.store.s().rate || 0.95) : 0.95);
       window.ttsCancel();
       var token = ++curToken;
@@ -276,9 +311,10 @@
       var reqs = sents.map(function () { return null; });
       function req(i) { if (i < sents.length && !reqs[i]) reqs[i] = O.tts.speak(sents[i], v.sid, rate); return reqs[i]; }
       return whenEngine().then(function () {
+        var w2 = getWebTts();
         if (!engineReady) {
           window.__ttsBusy = false;
-          return (webTts && webTts.speak) ? webTts.speak(text, opts) : false;
+          return (w2 && w2.speak && !w2.speak.__nativeKokoro) ? w2.speak(text, opts) : false;
         }
         req(0);
         var chain = Promise.resolve(true);
@@ -294,9 +330,18 @@
         });
         return chain;
       }).then(function (ok) { if (token === curToken) window.__ttsBusy = false; return !!ok; })
-        .catch(function () { window.__ttsBusy = false; return (webTts && webTts.speak) ? webTts.speak(text, opts) : false; });
+        .catch(function () { window.__ttsBusy = false; var w3 = getWebTts(); return (w3 && w3.speak && !w3.speak.__nativeKokoro) ? w3.speak(text, opts) : false; });
     };
-    speakFn.__nativeKokoro = true;
+    [fnVoices, fnVoice, fnRank, fnLabel, fnStatus, fnAdvice, fnCancel, fnRelease, fnPrefetch, speakFn].forEach(function (fn) { fn.__nativeKokoro = true; });
+    window.ttsVoices = fnVoices;
+    window.ttsVoice = fnVoice;
+    window.ttsRank = fnRank;
+    window.ttsLabel = fnLabel;
+    window.ttsStatus = fnStatus;
+    window.ttsAdvice = fnAdvice;
+    window.ttsCancel = fnCancel;
+    window.ttsRelease = fnRelease;
+    window.ttsPrefetch = fnPrefetch;
     window.ttsSpeak = speakFn;
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', installTts); else installTts();
@@ -306,7 +351,7 @@
   var setupEl = null, lastP = null, setupErr = null, setupDone = false;
   function fmtMB(b) { return (b / 1048576).toFixed(b > 100e6 ? 0 : 1) + 'MB'; }
   function supportLineHTML() {
-    return '<div class="ocs-help">도움이 필요하신가요? <button type="button" class="ocs-link" id="ocsCopyHelp">고객지원 연락처 복사 (wichonl@vibivi.co.kr · 010-7107-0246)</button></div>';
+    return '<div class="ocs-help">도움이 필요하신가요? <button type="button" class="ocs-link" id="ocsCopyHelp">고객지원 이메일 복사 (wichonl@vibivi.co.kr)</button></div>';
   }
   function paintSetup() {
     if (!setupEl) return;
@@ -343,22 +388,22 @@
     }
     h += '</div>';
     setupEl.innerHTML = h;
-    var onl = document.getElementById('ocsOnline'); if (onl) onl.onclick = function () { enterOnlineMode(false); };
+    var onl = document.getElementById('ocsOnline'); if (onl) onl.onclick = function () { enterOnlineMode(false, true); };
     var rb = document.getElementById('ocsRetry'); if (rb) rb.onclick = function () { setupErr = null; lastP = null; autoTries = 0; paintSetup(); runSetup(); };
     var ri = document.getElementById('ocsReinstall'); if (ri) ri.onclick = function () {
       ri.disabled = true;
+      try { localStorage.removeItem(ONL_KEY); savedOnline = false; window.DESKTOP_ONLINE_VOICE = false; } catch (e) {}
       O.models.reset().catch(function () {}).then(function () { engineErr = null; setupDone = false; setupErr = null; lastP = null; autoTries = 0; paintSetup(); runSetup(); });
     };
     var ch = document.getElementById('ocsCopyHelp'); if (ch) ch.onclick = function () {
-      var info = 'wichonl@vibivi.co.kr / 010-7107-0246';
+      var info = 'wichonl@vibivi.co.kr';
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(info).then(function () { ch.textContent = '복사 완료: wichonl@vibivi.co.kr · 010-7107-0246'; });
+        navigator.clipboard.writeText(info).then(function () { ch.textContent = '복사 완료: wichonl@vibivi.co.kr'; });
       }
     };
   }
-  function showEngineErr() { if (!setupEl && document.body) mountSetup(); else paintSetup(); }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '"': '&quot;', '>': '&gt;' }[c]; }); }
-  var autoTries = 0, AUTO_WAIT = [5000, 15000];
+  var autoTries = 0, AUTO_WAIT = [5000];
   function runSetup() {
     O.models.ensure().then(function () { setupDone = true; paintSetup(); O.engine.start(); }).catch(function (e) {
       var msg = (e && e.message) || String(e);
@@ -370,7 +415,9 @@
         setTimeout(runSetup, w);
         return;
       }
-      setupErr = msg; paintSetup();
+      /* 모델 다운로드 실패 시에도 오류 화면에 가두지 않고 온라인 음성 모드로 자동 전환 */
+      setupErr = msg;
+      enterOnlineMode(false, true);
     });
   }
   var cssDone = false;
@@ -409,29 +456,51 @@
   O.models.onProgress(function (p) { lastP = p; paintSetup(); });
   O.engine.status().then(function (s) { if (s.ready) paintSetup(); });
   function boot() {
+    if (window.DESKTOP_ONLINE_VOICE) {
+      warmOnlineVoicePacks();
+      shortcutBoot();
+      syncVoiceRow();
+      return;
+    }
     O.models.status().then(function (st) {
+      if (window.DESKTOP_ONLINE_VOICE) { shortcutBoot(); syncVoiceRow(); return; }
       if (st.ready) {
         setupDone = true;
+        /* 모델이 이미 받아진 PC는 흰 대기 화면 없이 백그라운드에서 엔진을 깨우고, 6초 안에 응답이 없으면 온라인 음성 모드로 무중단 전환 */
         O.engine.start();
-        if (!engineReady && !window.DESKTOP_ONLINE_VOICE) {
-          mountSetup();
-          /* 12초가 지나도 오프라인 엔진이 응답하지 않으면 막아 두지 않고 자동으로 온라인 음성 모드로 진입 */
-          setTimeout(function () {
-            if (!engineReady && !window.DESKTOP_ONLINE_VOICE && setupEl && setupDone && !engineErr) {
-              enterOnlineMode(false);
-            }
-          }, 12000);
-        }
+        setTimeout(function () {
+          if (!engineReady && !window.DESKTOP_ONLINE_VOICE) {
+            enterOnlineMode(true, true);
+          }
+        }, 6000);
       } else {
         mountSetup(); runSetup();
       }
       shortcutBoot();
+      syncVoiceRow();
     });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 
-  /* ---------- 바탕화면 바로가기 (Windows) ---------- */
+  /* ---------- 바탕화면 바로가기 (Windows) · 오프라인 엔진 재시도 ---------- */
   function sayToast(m) { if (window.toast) window.toast(m); }
+  function syncVoiceRow() {
+    var pane = document.querySelector('.setpane[data-pane="conv"]'); if (!pane) return;
+    var list = pane.querySelector('.st-flatlist'); if (!list) return;
+    var ex = document.getElementById('setRetryOfflineEngine');
+    if (!window.DESKTOP_ONLINE_VOICE) { if (ex) ex.remove(); return; }
+    if (ex) return;
+    var btn = document.createElement('button');
+    btn.type = 'button'; btn.className = 'st-flat st-flat-btn'; btn.id = 'setRetryOfflineEngine';
+    btn.innerHTML = '<span class="st-main"><span class="st-lb">오프라인 음성 엔진 다시 시도</span><span class="st-sb">현재 클라우드 온라인 음성 모드로 정상 동작 중입니다</span></span><span class="st-ch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span>';
+    var bug = document.getElementById('setBug');
+    if (bug && bug.parentNode === list) list.insertBefore(btn, bug); else list.appendChild(btn);
+    btn.onclick = function () {
+      var m = document.getElementById('mask'); if (m) m.classList.remove('on');
+      try { localStorage.removeItem(ONL_KEY); savedOnline = false; window.DESKTOP_ONLINE_VOICE = false; } catch (e) {}
+      O.models.reset().catch(function () {}).then(function () { engineErr = null; setupDone = false; setupErr = null; lastP = null; autoTries = 0; mountSetup(); runSetup(); });
+    };
+  }
   function makeShortcut() {
     return O.shortcut.create().then(function (r) {
       if (r && r.ok) { sayToast('바탕화면에 오캔스픽 아이콘을 만들었어요!'); return true; }
