@@ -17,8 +17,7 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           REPO: ${{ github.repository }}
         run: |
-          TAG="${{ github.event.workflow_run.head_branch }}"
-          REL_ID=$(gh api "repos/${REPO}/releases?per_page=10" --jq ".[] | select(.draft == true and .tag_name == \"${TAG}\" and (.assets | length) >= 3) | .id" | head -n 1)
+          REL_ID=$(gh api "repos/${REPO}/releases?per_page=10" --jq '[.[] | select(.draft == true and (.assets | length) >= 2)] | first | .id // empty')
           if [ -n "$REL_ID" ]; then
             gh api -X PATCH "repos/${REPO}/releases/${REL_ID}" -f draft=false -f make_latest=true
             echo "Published release id=${REL_ID}"

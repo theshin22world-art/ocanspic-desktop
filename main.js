@@ -205,6 +205,7 @@ function setupUpdater() {
   try {
     const { autoUpdater } = require('electron-updater');
     autoUpdater.autoDownload = true;
+    autoUpdater.autoInstallOnAppQuit = true;
     autoUpdater.on('update-downloaded', (info) => {
       sendR('app:update-ready', { version: info.version });
     });
