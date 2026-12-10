@@ -8226,8 +8226,13 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
 /* ===== 08_version.js ===== */
 /* ===== 버전 · 변경 내역 ===== */
 window.APP_NAME = '오캔스픽';
-window.APP_VERSION = '1.5.9';
+window.APP_VERSION = '1.6.0';
 window.CHANGELOG = [
+  { v: '1.6.0', d: '2026-12-11', items: [
+    '공식 웹 이용권 2플랜 개편 연동: 주력 [오캔 다이나믹 플러스](90일 · 실전 모의고사 30회 풀세트 · 오달이 무제한 질문/첨삭 · 5만 원 페이백 · 영어면접 마스터북 · 오캔토스 무료 해금) 및 [오캔 14일 패스](기본 14일 + 2주 차 7일 무료 연장 · 실전 모의고사 3회 · 오달이 일 5회 질문)',
+    '오캔 14일 패스 수강 2주 차(8일~14일 차) +7일 무료 연장권 즉시 사용 버튼(홈 배너 · 설정 이용권 카드) 및 14일 이내 다이나믹 플러스 차액 전환 버튼 연동',
+    '플랜별 실전 15문항 모의고사 잔여 횟수(30회 / 3회, 기존 다이나믹 결제자 무제한 유지) 정밀 표시 · 영어면접 변환 마스터북 다이나믹 전용 잠금 · 과외쌤 오달이 플랜별 질문 한도 안내 정합화'
+  ] },
   { v: '1.5.9', d: '2026-12-10', items: [
     '말하기 퀴즈 같은 문항 2회 · 3회 연속 재시도 시 실크 파형 정지 버그 근본 수리 및 음성인식 동시 연동 보강 · PC 화살표 아래 키 즉시 인식 완료 최적화',
     '시험 전 마이크 점검 화면을 온보드 마이크 점검 디자인 · 실크 파형으로 통일 · OCTC 및 교재 2주스퍼트 3D 북(opic-front-flat 표지) 전면 적용',
@@ -8389,19 +8394,21 @@ window.CLOUD = {
   vapidPublic: 'BHC4YqEAptlfwwCFv6Gx2_BbJaG55AF8ebFossqKfMNbw4PUDW90Tpt70WZptgQJ59ccbbcvLHiZ9Mki6rxjdd4',   // 웹푸시 공개키 (비밀키는 Supabase 함수 시크릿 VAPID_PRIVATE_KEY)
   pushHour: 20,                    // 매일 알림 시각 (KST)
   price: 111600, pricePlay: 160000, planMonths: 3, planName: '오캔플러스 3개월', planDays: 90,   // 앱 안 표시 기준 = 오캔플러스
-  plans: {   /* 요금제표 (docs/오캔스픽-요금제.xlsx): 웹 web / 스토어 store */
-    dyn:  { name: '오캔 다이나믹 플러스', web: 146700, store: 299000, monthlyWeb: 48900, sku: 'dyn_3m', days: 90 },   /* 2026-11-14 웹 146,700 · 기준 정가 299,000 (표시용, 실제 스토어 청구액은 콘솔 설정가) */
-    plus: { name: '오캔플러스',         web: 111600, store: 160000, monthlyWeb: 37200, sku: 'plus_3m', days: 90 },
-    pass28: { name: '28일 패스', sub: '단기 졸업 집중 패스', list: 158000, web: 99000, coupon: 78000, kakaoOff: 5000, couponHours: 24, days: 28 },   /* 2026-12-09: 주력 단기 패스 (웹 전용 · 상시 99,000 · 진단 24시간 쿠폰 78,000 · 카카오페이 결제 시 5,000 추가할인) */
-    up:   { name: '플러스 → 다이나믹 업그레이드', web: 35100, store: 139000, sku: 'up_dyn', days: 0 }   /* 2026-12-02 차액: 웹 146,700 - 111,600 · 스토어 299,000 - 160,000 (실제 청구액은 Play Console 가격) */
+  plans: {   /* 요금제표 (2026-12-11 확정 2플랜 디코이): 웹 web / 스토어 store */
+    dyn:    { name: '오캔 다이나믹 플러스', web: 146700, store: 299000, monthlyWeb: 48900, sku: 'dyn_3m', days: 90 },
+    pass14: { name: '오캔 14일 패스', sub: '단기 시험 직전 점검용', web: 84000, couponWeb: 79000, kakaoCouponOff: 5000, days: 14, maxDays: 21 },
+    up14:   { name: '14일 패스 다이나믹 전환', web: 62700, days: 0 },
+    plus:   { name: '오캔플러스', web: 111600, store: 160000, monthlyWeb: 37200, sku: 'plus_3m', days: 90 },
+    up:     { name: '플러스 다이나믹 업그레이드', web: 35100, store: 139000, sku: 'up_dyn', days: 0 }
   },
-  /* 2026-12-06 오버나잇 운영자 선택 스위치 (아침 결재용). 기본값은 가장 보수적인 쪽 */
   promo: {
-    pass28Primary: true,      // 웹 요금제 창 · 홈페이지에서 28일 패스를 첫 카드 · 기본 선택으로
-    showListStrike: false,    // 정가 158,000원 취소선 표시. 표시광고법(종전 거래가격) 확인 전까지 끔
-    couponTimer: true,        // 진단 완료 24시간 쿠폰 남은 시간 표시 (서버도 DIAG_COUPON_ENFORCE=1 로 실제 만료)
-    storePass28: false,       // 스토어 앱(Play · App Store)에서 28일 패스 판매. 콘솔에 상품을 만들기 전까지 끔
+    pass28Primary: false,
+    decoyPass14: true,
+    showListStrike: false,
+    couponTimer: false,
+    storePass28: false,
     slogan: 'AI 가 채점하는 시험, 연습도 AI 채점으로',
+    socialProof: '비교해 본 수험생은 망설이지 않습니다 · 압도적 대다수가 모의고사 30회와 5만 원 페이백까지 다 챙기는 [오캔 다이나믹 플러스]로 직행합니다',
     position: '2~4주 안에 IH 를 따야 하는 사람의 답변을 고쳐 주고 끝까지 끌고 가는 단기 답변 교정 프로그램'
   }
 };
@@ -28308,15 +28315,15 @@ window.OCV_ART = {
 
   /* ---------- 이용권 판정 (로컬 모드 = 제한 없음) ---------- */
   window.isPro = function () { if (!enabled) return true; return !!(cloud.lic && cloud.lic.active); };
-  /* 요금제 등급: 'dyn'(오캔다이나믹플러스 · 구 3m 포함) | 'plus'(오캔플러스) | null. AL패스·영숙어패스 페이지는 'dyn' 만 연다 */
-  window.planTier = function () { if (!enabled) return 'dyn'; var l = cloud.lic; if (!l || !l.active) return null; return l.tier || ((l.plan === 'plus' || l.plan === 'pass28') ? 'plus' : 'dyn'); };   /* 2026-12-06 28일 패스 = 오캔플러스 기능 */
+  /* 요금제 등급: 'dyn'(오캔 다이나믹 플러스 · 구 3m 포함) | 'pass14'(오캔 14일 패스) | 'plus'(오캔플러스) | null */
+  window.planTier = function () { if (!enabled) return 'dyn'; var l = cloud.lic; if (!l || !l.active) return null; if (l.plan === 'pass14' || l.tier === 'pass14') return 'pass14'; return l.tier || ((l.plan === 'plus' || l.plan === 'pass28') ? 'plus' : 'dyn'); };
   window.isDynamic = function () { return window.planTier() === 'dyn'; };
   window.proEnds = function () { return cloud.lic && cloud.lic.active ? cloud.lic.ends_at : null; };
   window.buyUrl = function () { return (C.site || '') + (C.buyPath || '/buy'); };
-  /* 2026-11-26 지령서 TASK #002: 홈페이지 결제창으로 갈 때 이 앱의 마지막 로그인 수단을 실어 보낸다 (결제창 로그인 버튼의 「최근 사용」 말풍선) */
+  /* 2026-11-26 지령서 TASK #002: 홈페이지 결제창으로 갈 때 이 앱의 마지막 로그인 수단을 실어 보낸다 */
   window.buyLink = function (plan) {
     var lp = window.auth && window.auth.lastProvider ? window.auth.lastProvider() : '';
-    var q = []; if (plan) q.push('plan=' + encodeURIComponent(plan)); if (plan === 'pass28' && window.diagCoupon && window.diagCoupon.eligible()) q.push('coupon=diag24');   /* 2026-12-06 진단 완료 24시간 쿠폰 (금액은 서버 create_order 가 다시 확인) */ if (lp) q.push('last_provider=' + encodeURIComponent(lp));
+    var q = []; if (plan) q.push('plan=' + encodeURIComponent(plan)); if (lp) q.push('last_provider=' + encodeURIComponent(lp));
     return window.buyUrl() + (q.length ? '?' + q.join('&') : '');
   };
   /* 2026-11-26 지령서 TASK #003·#004 A-3: 앱 → 홈페이지 결제창
@@ -28413,55 +28420,56 @@ window.OCV_ART = {
   /* ---------- 이용권 안내 (2026-11-15: 홈페이지 www.ocanspic.com 요금제 카드와 같은 내용. 스타일 75b_paywall_img.js) ----------
      웹 · 데스크톱: 두 요금제를 위 세그먼트로 골라 보고(기본 오캔 다이나믹 플러스) 홈페이지 결제 페이지로 간다.
      스토어 앱(Google Play · App Store): 2026-11-26 두 요금제 비교(혜택)는 함께 보여 주되, 가격 · 구매 버튼은 앱에서 파는 오캔플러스에만(스토어 실제 청구액). 웹 가격 · 할인율 · 홈페이지 결제 링크는 넣지 않는다(스토어 정책). */
-  var PLAN_TXT = {   /* 2026-11-26 홈페이지 #pricing 과 같은 문구 · 금액 */
-    pass28: { tab: '28일 패스', seg: '28일 패스', chip: '단기 집중', save: '', list: 158000, def: '2~4주 안에 IH 를 따야 하는 사람의 답변을 고쳐 주고 끝까지 끌고 가는 단기 답변 교정 프로그램',
-      feats: ['오달이 14일 일일 코칭 + 매일 답변 교정 · 녹음 훈련', '15문항 실전 AI 모의고사 총 7회 (문항별 교정 문장)', '7문항 진단의 나머지 문항 교정 · 약점 리포트 전체', '2주스퍼트 교재 · OCTC 훈련소 · 필수표현 말하기 채점', '동시 2대 기기 연동 (PC 1 + 모바일 1)'],
+  var PLAN_TXT = {   /* 2026-12-11 공식 웹 2플랜 디코이(dyn vs pass14) + 스토어 앱 전용(dyn vs plus) 분리 */
+    dyn: { tab: '오캔 다이나믹 플러스', seg: '다이나믹 플러스', chip: '★ 압도적 최다 선택 · 주력 추천', storeChip: '추천', save: '최대 15,000원 중복 할인', list: 299000,
+      def: '90일 풀트랙으로 IH · AL 끝내고 5만 원 페이백과 영어면접까지 다 챙기는 주력 패스',
+      feats: ['수강 기간 90일 넉넉한 풀트랙', '15문항 실전 AI 모의고사 30회 풀세트 제공 (14일 패스의 10배)', '과외쌤 오달이 AI 무제한 질문 · 내 경험 맞춤 대본 첨삭', 'IH · AL 승급 풀트랙 + 영어면접 변환 마스터북(PDF) 제공', '오캔토스 출시 시 평생 무료 자동 해금', 'IH · AL 달성 시 50,000원 현금 페이백 자격 (달성 조건 충족 시)', '동시 3대 기기 자유 연동 (PC + 태블릿 + 스마트폰)'],
+      storeFeats: ['15문항 실전 AI 모의고사 30회 풀세트 제공 (5대 족보별 정밀 채점)', '오달이 1:1 전담 과외 ＆ "내 경험 맞춤 4단 영작 · 돌려막기 컨설팅" 무제한', '목표 달성 응시료 장학금 50,000원 현금 환급 자격', '"오픽 대본 그대로 돌려쓰는 대기업 · 외국계 영어면접 변환 마스터북(PDF)" 제공', '차후 신규 자격증(오캔토스 등) 오픈 시 무료 해금 특전', '동시 3대 기기 자유 연동 (집 PC + 태블릿 + 스마트폰)'],
       no: [] },
-    dyn: { tab: '오캔 다이나믹 플러스', chip: '추천', save: '51% 할인', list: 299000, def: '2주 만에 IH·AL 끝내고 응시료 5만 원과 영어면접까지 챙기는 고속 티켓',
-      feats: ['15문항 실전 AI 모의고사 전 기간 무제한 응시 (5대 족보별 정밀 채점)', '오달이 1:1 전담 과외 & "내 경험 맞춤 4단 영작·돌려막기 컨설팅" 무제한', '목표 달성 응시료 장학금 50,000원 현금 환급 자격', '"오픽 대본 그대로 돌려쓰는 대기업·외국계 영어면접 변환 마스터북(PDF)" 제공', '차후 신규 자격증(오캔토스 등) 오픈 시 1개월 무료 이용권', '동시 3대 기기 자유 연동 (집 PC + 노트북/태블릿 + 스마트폰) & D-3 시크릿 무기 2종 포함'], no: [] },
-    plus: { tab: '오캔플러스', chip: '실속형', save: '41% 절감', list: 188700, def: '오픽 IH 기본기를 가볍게 연습하는 실속형 이용권',
-      feats: ['오달이 14일 일일 코칭(IH 표준 트랙) + 2주스퍼트 교재 + OCTC 훈련소', '15문항 실전 AI 모의고사 총 7회 응시권 제한', '오달이 1:1 전담 과외 & "내 경험 맞춤 4단 영작·돌려막기 컨설팅" 무제한', '"오픽 대본 그대로 돌려쓰는 대기업·외국계 영어면접 변환 마스터북(PDF)" 제공', '동시 2대 기기 연동 (PC 1 + 모바일 1) & D-3 시크릿 무기 2종'],
-      no: ['AL 하이패스 마스터 트랙 미포함', '응시료 장학금 50,000원 환급 자격 미포함', '신규 자격증 1개월 무료 이용권 미포함'] }
+    pass14: { tab: '오캔 14일 패스', seg: '14일 패스', chip: '단기 시험 직전 점검용', save: '플친 쿠폰 시 79,000원', list: 84000,
+      def: '오픽 1회 응시료(84,000원)와 같은 금액으로 실전 모의고사 3회 치고 시험장 가는 단기 패스',
+      feats: ['기본 14일 + 2주 차 7일 무료 연장 기회 (최대 21일)', '15문항 실전 AI 모의고사 3회 응시', '과외쌤 오달이 AI 코칭 일 5회 질문 가능', '기본 실전 발화 학습 + IH · AL 핵심 트랙 · 동시 2대 기기 연동', '결제 후 14일 이내 차액 결제 시 다이나믹 플러스 전환 가능 (총 90일)'],
+      no: ['오캔파트너스 10,000원 추천코드 할인 미적용', 'IH · AL 달성 50,000원 페이백 및 영어면접 마스터북(PDF) 미포함', '오캔토스 출시 시 평생 무료 해금 미포함'] },
+    plus: { tab: '오캔플러스', seg: '플러스', chip: '실속형', save: '실속 구성', list: 188700, def: '오픽 IH 기본기를 가볍게 연습하는 실속형 이용권',
+      feats: ['오달이 14일 일일 코칭(IH 표준 트랙) + 2주스퍼트 교재 + OCTC 훈련소', '15문항 실전 AI 모의고사 총 7회 응시권 제한', '오달이 1:1 전담 과외 ＆ "내 경험 맞춤 4단 영작 · 돌려막기 컨설팅" 무제한', '"오픽 대본 그대로 돌려쓰는 대기업 · 외국계 영어면접 변환 마스터북(PDF)" 제공', '동시 2대 기기 연동 (PC 1 + 모바일 1)'],
+      no: ['AL 하이패스 마스터 트랙 미포함', '응시료 장학금 50,000원 환급 자격 미포함', '신규 자격증 무료 해금 특전 미포함'] }
   };
   function wonS(n) { return Number(n).toLocaleString(); }
-  /* 2026-11-26 웹 · 데스크톱 · 로컬: 두 요금제를 함께. 넓은 화면(700px~)은 두 카드를 나란히, 폰은 위 세그먼트로 골라 아래 카드 한 장.
-     카드 = 배지 · 이름 · 한 줄 설명 · 정가 → 월 금액 · 3개월 총액 · 혜택(미포함은 연회색) · 「이용권 구매하기」(그 요금제로 홈페이지 결제 페이지) */
-  /* store = 스토어 앱(2026-11-26 대표 결정: 두 요금제 비교는 보여 주되 가격 · 구매는 앱에서 파는 오캔플러스만 · 스토어 실제 청구액 · 웹 가격 · 할인율 · 홈페이지 링크 없음) */
   function pwWeb(cur, label, store) {
-    var li = function (a, cls) { return a.map(function (x) { return '<li' + (cls ? ' class="' + cls + '"' : '') + '>' + esc(x) + '</li>'; }).join(''); };
-    var price = function (k) { var w = (C.plans && C.plans[k]) || {}; return { total: w.web || 0, mo: w.monthlyWeb || Math.round((w.web || 0) / 3 / 100) * 100 }; };
-    /* 폰: 위 세그먼트(오캔 다이나믹 플러스 | 오캔플러스)로 골라 아래 카드 한 장. 넓은 화면에서는 숨김 (두 카드 나란히) */
-    var P = C.promo || {}, KEYS = (!store && P.pass28Primary) || (store && P.storePass28) ? ['pass28', 'dyn', 'plus'] : ['dyn', 'plus'];   /* 2026-12-06 28일 패스 (웹 · 스토어는 스위치) */
+    var li = function (a, cls) { return (a || []).map(function (x) { return '<li' + (cls ? ' class="' + cls + '"' : '') + '>' + esc(x) + '</li>'; }).join(''); };
+    var P = C.promo || {}, KEYS = store ? ['dyn', 'plus'] : ['dyn', 'pass14'];
     if (KEYS.indexOf(cur) < 0) cur = KEYS[0];
     var tabs = '<div class="pwx-seg" role="group" aria-label="요금제 선택">' + KEYS.map(function (k) {
-      return '<button type="button" class="pwx-sb' + (k === cur ? ' on' : '') + '" data-plan="' + k + '" aria-pressed="' + (k === cur) + '">' + esc(KEYS.length > 2 ? (PLAN_TXT[k].seg || ({ dyn: '다이나믹', plus: '플러스' })[k]) : PLAN_TXT[k].tab) + (KEYS.length > 2 ? '' : '<i>' + esc(PLAN_TXT[k].chip) + '</i>') + '</button>';
+      var chipTxt = store && k === 'dyn' ? (PLAN_TXT[k].storeChip || PLAN_TXT[k].chip) : (PLAN_TXT[k].seg || PLAN_TXT[k].tab);
+      return '<button type="button" class="pwx-sb' + (k === cur ? ' on' : '') + '" data-plan="' + k + '" aria-pressed="' + (k === cur) + '">' + esc(PLAN_TXT[k].tab) + (store ? '<i>' + esc(chipTxt) + '</i>' : '') + '</button>';
     }).join('') + '</div>';
     var cards = KEYS.map(function (k) {
-      var t = PLAN_TXT[k], p = price(k);
-      if (k === 'pass28' && !store) return pass28Card(t, cur, label);
+      var t = PLAN_TXT[k];
+      if (!store && k === 'pass14') return pass14Card(t, cur, label);
+      var w = (C.plans && C.plans[k]) || {}, total = w.web || 146700;
+      var strike = (!store && P.showListStrike && t.list) ? '<s>정가 ' + wonS(t.list) + '원</s>' : '';
       var pay = store ? (k === 'plus' ? pwPay(pwBuyBtn(label), k) : '<p class="pw2-na">이 앱에서는 판매하지 않는 이용권입니다</p>')
-        : '<div class="pw2-price"><s>정가 ' + wonS(t.list) + '원</s><div class="pw2-mo"><b>' + wonS(p.mo) + '</b><span>원</span><em>/ 1개월</em></div><p class="pw2-note">*3개월 이용권 ' + wonS(p.total) + '원 일시 결제 · 부가세 포함</p></div>';
-      return '<div class="pw2-card ' + k + (k === cur ? ' sel' : '') + '"><div class="pw2-bds"><span class="pw2-chip">' + esc(t.chip) + '</span>' + (store ? '' : '<span class="pw2-save">' + esc(t.save) + '</span>') + '</div>'
+        : '<div class="pw2-price">' + strike + '<div class="pw2-mo"><b>' + wonS(total) + '</b><span>원</span><em>/ 90일</em></div><p class="pw2-note">*파트너 추천코드(-10,000원) + 카카오 플친 쿠폰(-5,000원) 중복 시 최저 131,700원 · 부가세 포함</p></div>';
+      var chip = store && t.storeChip ? t.storeChip : t.chip;
+      var feats = store && t.storeFeats ? t.storeFeats : t.feats;
+      return '<div class="pw2-card ' + k + (k === cur ? ' sel' : '') + '"><div class="pw2-bds"><span class="pw2-chip">' + esc(chip) + '</span>' + (store ? '' : '<span class="pw2-save">' + esc(t.save) + '</span>') + '</div>'
         + '<h4>' + esc(t.tab) + '</h4><p class="pw2-def">' + esc(t.def) + '</p>'
         + (store ? '' : pay)
-        + '<ul class="pw2-ft">' + li(t.feats) + li(t.no, 'no') + '</ul>'
+        + '<ul class="pw2-ft">' + li(feats) + li(t.no, 'no') + '</ul>'
         + (store ? pay : '<button type="button" class="pw2-buy" data-buy="' + k + '">' + esc(label) + '</button>') + '</div>';
     }).join('');
     return tabs + '<div class="pw2-cards">' + cards + '</div>';
   }
-  /* 2026-12-06 28일 패스 카드 (웹). 정가 취소선은 C.promo.showListStrike 일 때만 · 쿠폰은 서버가 확인한 진단 완료 24시간 안에서만 */
-  function pass28Card(t, cur, label) {
-    var w = (C.plans && C.plans.pass28) || {}, P = C.promo || {}, dc = window.diagCoupon, cp = !!(dc && dc.eligible());
-    var li = function (a, cls) { return a.map(function (x) { return '<li' + (cls ? ' class="' + cls + '"' : '') + '>' + esc(x) + '</li>'; }).join(''); };
-    var strike = cp ? '<s>' + wonS(w.web) + '원</s>' : (P.showListStrike && w.list ? '<s>정가 ' + wonS(w.list) + '원</s>' : '');
-    var amt = cp ? w.coupon : w.web;
-    var note = cp ? '*진단 완료 쿠폰 적용가' + (P.couponTimer ? ' · <span class="pw2-left" data-left>' + esc(dc.leftText()) + '</span> 남음' : '') + ' · 카카오페이 결제 시 5,000원 추가할인 · 부가세 포함'
-      : '*28일 이용권 일시 결제 · 카카오페이 결제 시 5,000원 추가할인 · 부가세 포함';
-    return '<div class="pw2-card dyn pass28' + (cur === 'pass28' ? ' sel' : '') + '"><div class="pw2-bds"><span class="pw2-chip">' + esc(t.chip) + '</span>' + (cp ? '<span class="pw2-save">진단 완료 쿠폰</span>' : '') + '</div>'
+  /* 2026-12-11 오캔 14일 패스 카드 (웹 · 데스크톱 전용) */
+  function pass14Card(t, cur, label) {
+    var w = (C.plans && C.plans.pass14) || {}, amt = w.web || 84000;
+    var li = function (a, cls) { return (a || []).map(function (x) { return '<li' + (cls ? ' class="' + cls + '"' : '') + '>' + esc(x) + '</li>'; }).join(''); };
+    var note = '*카카오 플친 5,000원 쿠폰 입력 시 ' + wonS(w.couponWeb || 79000) + '원 (파트너 추천코드 적용 불가) · 부가세 포함';
+    return '<div class="pw2-card pass14' + (cur === 'pass14' ? ' sel' : '') + '"><div class="pw2-bds"><span class="pw2-chip">' + esc(t.chip) + '</span><span class="pw2-save">' + esc(t.save) + '</span></div>'
       + '<h4>' + esc(t.tab) + '</h4><p class="pw2-def">' + esc(t.def) + '</p>'
-      + '<div class="pw2-price">' + strike + '<div class="pw2-mo"><b>' + wonS(amt) + '</b><span>원</span><em>/ 28일</em></div><p class="pw2-note">' + note + '</p></div>'
-      + '<ul class="pw2-ft">' + li(t.feats) + '</ul>'
-      + '<button type="button" class="pw2-buy" data-buy="pass28">' + esc(label) + '</button></div>';
+      + '<div class="pw2-price"><div class="pw2-mo"><b>' + wonS(amt) + '</b><span>원</span><em>/ 14일+7일</em></div><p class="pw2-note">' + note + '</p></div>'
+      + '<ul class="pw2-ft">' + li(t.feats) + li(t.no, 'no') + '</ul>'
+      + '<button type="button" class="pw2-buy" data-buy="pass14">' + esc(label) + '</button></div>';
   }
   /* 결제 박스: 가격 + 버튼들(btns = 버튼 HTML). k = 웹 요금제 키(스토어 앱에서는 무시) */
   function pwPay(btns, k) {
@@ -28469,10 +28477,12 @@ window.OCV_ART = {
     /* iOS: 실제 결제 금액(3개월 총액)을 가장 크게 (App Store 3.1.2 · 청구 금액이 가장 눈에 띄어야 함) */
     if (!noBuy && isIOS() && pi.play) return '<div class="pwx-pay"><div class="pwx-big"><span class="pwx-grad">' + (pi.krw ? wonS(pi.total) : esc(pi.disp || pi.total)) + '</span>' + (pi.krw ? '<span class="pwx-won">원</span>' : '') + '<span class="pwx-per">/ ' + pi.months + '개월</span></div>'
       + '<div class="pwx-note">*' + (pi.krw ? '월 ' + wonS(pi.monthly) + '원 꼴 · ' : '') + '자동 갱신 없음 · App Store 결제</div><div class="pwx-btns">' + btns + '</div></div>';
-    if (!window.IS_STORE_APP) {   /* 웹 · 데스크톱: 홈페이지 결제 페이지 가격 (09_config plans) */
-      var w = (C.plans && C.plans[k]) || {}, total = w.web || C.price || 111600, mo = w.monthlyWeb || Math.round(total / 3 / 100) * 100;
-      return '<div class="pwx-pay"><div class="pwx-big"><span class="pwx-grad">' + wonS(total) + '</span><span class="pwx-won">원</span><span class="pwx-per">/ 3개월</span></div>'
-        + '<div class="pwx-note">*월 환산 ' + wonS(mo) + '원 (부가세 포함) · 홈페이지에서 결제 · 카카오페이 결제 시 5,000원 추가할인</div><div class="pwx-btns">' + btns + '</div></div>';
+    if (!window.IS_STORE_APP) {   /* 웹 · 데스크톱: 홈페이지 결제 페이지 가격 */
+      var is14 = k === 'pass14', w = (C.plans && C.plans[is14 ? 'pass14' : 'dyn']) || {}, total = w.web || (is14 ? 84000 : 146700);
+      var per = is14 ? '/ 14일+7일' : '/ 90일';
+      var note = is14 ? '*카카오 플친 5,000원 쿠폰 입력 시 79,000원 · 공식 홈페이지에서 결제' : '*추천코드(-10,000원) + 카카오 플친 쿠폰(-5,000원) 중복 시 최저 131,700원 · 공식 홈페이지에서 결제';
+      return '<div class="pwx-pay"><div class="pwx-big"><span class="pwx-grad">' + wonS(total) + '</span><span class="pwx-won">원</span><span class="pwx-per">' + per + '</span></div>'
+        + '<div class="pwx-note">' + note + '</div><div class="pwx-btns">' + btns + '</div></div>';
     }
     var head = noBuy ? '' : '<div class="pwx-big"><span class="pwx-grad">' + wonS(pi.monthly) + '</span><span class="pwx-won">원</span><span class="pwx-per">/ 1개월</span></div>'
       + '<div class="pwx-note">*' + pi.months + '개월 이용권 ' + wonS(pi.total) + '원 일시 결제 · ' + storeName() + ' 결제</div>';
@@ -28481,15 +28491,15 @@ window.OCV_ART = {
   }
   function pwBuyBtn(label) { if (playOK()) return '<button class="pwx-b pri" id="pwBuyPlay">' + label + ' (' + storeName() + ')</button>'; if (window.IS_STORE_APP) return ''; return '<button class="pwx-b pri" id="pwBuy">' + label + '</button>'; }
   function pwHead(title, sub) {
-    return '<div style="text-align:center;padding:0 0 6px">'   /* 2026-11-26 「OCANSPIC PASS」 줄 삭제 */
+    return '<div style="text-align:center;padding:0 0 6px">'
       + '<h3 class="ocp-t" style="font-size:20px;margin:0 0 ' + (sub ? '4px' : '14px') + ';word-break:keep-all;line-height:1.4">' + title + '</h3>' + (sub ? '<p class="ocp-b" style="margin:0 0 12px;font-size:12.5px;color:var(--mut)">' + sub + '</p>' : '') + '</div>';
   }
-  var pwPlan = (C.promo && C.promo.pass28Primary) ? 'pass28' : 'dyn', pwPlanS = (C.promo && C.promo.storePass28) ? 'pass28' : 'plus';   /* 세그먼트 선택 (창을 다시 열어도 유지) · 스토어 앱은 앱에서 파는 오캔플러스부터 */
+  var pwPlan = 'dyn', pwPlanS = 'plus';   /* 웹/데스크톱 기본 선택 = 오캔 다이나믹 플러스 · 스토어 앱 = 오캔플러스 */
   function paywall(what, opts) {
     opts = opts || {};
-    var m = $('qsMask'); if (!m) { window.ask((what || '이 기능') + eun(what || '이 기능') + ' 이용권이 있어야 쓸 수 있습니다.', '이용권 구매하기', '확인', { cta: 'red' }).then(function (ok) { if (ok !== true) return; if (playOK()) { var sb0 = storeB(); sb0.buy().then(function () { return sb0.afterPurchase(); }).catch(function (x) { if (!x.cancelled) window.tell('결제를 마치지 못했습니다.\n' + (x && x.message || x)); }); } else if (!window.IS_IOS_APP) window.goBuy(); }); return; }   /* 2026-12-05 사용자 지시: 가운데 빨간 "이용권 구매하기" (PC · 폰 공통). 아이폰 앱은 홈페이지 결제를 열지 않음 */
+    var m = $('qsMask'); if (!m) { window.ask((what || '이 기능') + eun(what || '이 기능') + ' 이용권이 있어야 쓸 수 있습니다.', '이용권 구매하기', '확인', { cta: 'red' }).then(function (ok) { if (ok !== true) return; if (playOK()) { var sb0 = storeB(); sb0.buy().then(function () { return sb0.afterPurchase(); }).catch(function (x) { if (!x.cancelled) window.tell('결제를 마치지 못했습니다.\n' + (x && x.message || x)); }); } else if (!window.IS_IOS_APP) window.goBuy(); }); return; }
     var st = window.licState(), store = !!window.IS_STORE_APP;
-    var md = m.querySelector('.modal'); md.className = 'modal ocp'; md.style.maxWidth = '';   /* 2026-12-05 48차 팝업 규격(.ocp): PC · 폰 모두 276px, 카드 하나 + 위 선택 바 */
+    var md = m.querySelector('.modal'); md.className = 'modal ocp'; md.style.maxWidth = '';
     function render() {
       var k = store ? pwPlanS : pwPlan, body;
       var sec = isIOS() ? '<button class="pwx-b" id="pwRestore">구매 복원</button>' : playOK() ? '<button class="pwx-b" id="pwWeb">오캔스픽?</button>' : '<button class="pwx-b" id="pwHave">' + (st.s === 'expired' ? '지금 연장했어요' : '이미 구매했어요 · 이용권 확인') + '</button>';
@@ -28502,7 +28512,8 @@ window.OCV_ART = {
           + '<div class="pwx pwx2"><div class="pwx-lead">' + esc(fmtDate(st.ends)) + '에 종료됐습니다. 학습 기록·오답 노트·시험 기록은 그대로 남아 있으니, 연장하면 바로 이어서 할 수 있습니다. 연장은 오늘부터 고른 이용권 기간이 새로 붙습니다.</div>'
           + pwWeb(k, '연장하기', store) + '<div class="pw2-foot">' + sec + '</div></div>';
       } else {
-        body = (store ? pwHead('오캔스픽 3개월 이용권') : (C.promo && C.promo.pass28Primary) ? pwHead('오캔스픽 이용권', esc(C.promo.slogan || '')) : pwHead('오캔스픽 3개월 이용권', '10명 중 8명이 오캔 다이나믹 플러스를 선택합니다'))
+        var sp = esc((C.promo && C.promo.socialProof) || '비교해 본 수험생은 망설이지 않습니다 · 압도적 대다수가 모의고사 30회와 5만 원 페이백까지 다 챙기는 [오캔 다이나믹 플러스]로 직행합니다');
+        body = (store ? pwHead('오캔스픽 3개월 이용권') : pwHead('오캔스픽 이용권', sp))
           + '<div class="pwx pwx2">' + pwWeb(k, '이용권 구매하기', store) + '<div class="pw2-foot">' + sec + '</div></div>';
       }
       md.innerHTML = '<div class="ocp-in ocp-top">' + body + '</div><div class="ocp-ft"><span></span><button id="pwClose">닫기</button></div>';   /* 48차: X 대신 아래 줄 «닫기» */
@@ -28535,43 +28546,48 @@ window.OCV_ART = {
      센다: 15문항 풀세트(mode 'full')를 10문항 이상 답하고 끝낸 것. 7문항 · 집중 공략 · 단문항(코칭 즉석 평가 · 콤보)은 세지 않는다.
      2026-11-15: 오달이 코칭(Day 11 첫 풀세트 · Day 14 파이널 라운지)에서 연 풀세트도 예외 없이 센다.
      기록: opic_mock_cap_v1 = [{i: 세션 id, t: 끝난 시각 ms}] (PROGRESS_KEYS 로 계정 동기화). 서버 조회 실패 시에는 막지 않는다. */
-  var POLICY_V2_AT = Date.parse('2026-11-14T00:00:00+09:00'), MOCK_CAP = 7, MCK = 'opic_mock_cap_v1';
-  cloud.plusSince = null;   /* 제한 대상이면 가장 최근 플러스 이용권 발급 시각(ms), 아니면 null */
+  var POLICY_V2_AT = Date.parse('2026-11-14T00:00:00+09:00'), POLICY_1211_AT = Date.parse('2026-12-11T00:00:00+09:00'), MOCK_CAP = 7, MCK = 'opic_mock_cap_v1';
+  cloud.plusSince = null; cloud.mockSince = null; cloud.mockLimit = null;
   function mcList() { try { var a = JSON.parse(localStorage.getItem(MCK) || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
   window.mockCap = {
     total: MOCK_CAP,
-    left: function () { if (!cloud.plusSince || window.planTier() !== 'plus') return null; var n = mcList().filter(function (x) { return x && x.t >= cloud.plusSince; }).length; return Math.max(0, MOCK_CAP - n); },
+    cap: function () { return cloud.mockLimit || null; },
+    left: function () { if (!cloud.mockSince || !cloud.mockLimit) return null; var n = mcList().filter(function (x) { return x && x.t >= cloud.mockSince; }).length; return Math.max(0, cloud.mockLimit - n); },
     blocked: function (mode) { if (mode !== 'full') return false; var l = this.left(); return l !== null && l <= 0; },
     record: function (sess) {
-      if (!sess || sess.mode !== 'full' || !cloud.plusSince) return;
+      if (!sess || sess.mode !== 'full' || !cloud.mockSince || !cloud.mockLimit) return;
       var done = (sess.items || []).filter(function (it) { return !it.skipped; }).length; if (done < 10) return;
       var a = mcList(); if (a.some(function (x) { return x && x.i === sess.id; })) return;
       a.push({ i: sess.id, t: Date.now() }); try { localStorage.setItem(MCK, JSON.stringify(a)); } catch (e) {}
       paintMockLeft();
     },
     modal: function () {
-      var pnm = (cloud.lic && cloud.lic.plan === 'pass28') ? '28일 패스' : '오캔플러스 이용권';
-      var m = $('qsMask'); if (!m) { window.tell(pnm + '의 15문항 실전 모의고사 ' + MOCK_CAP + '회를 모두 응시했어요.'); return; }
-      var md = m.querySelector('.modal'); md.className = 'modal ocp'; md.style.maxWidth = '';   /* 2026-12-05 48차 3 사용자 지시: 규격(.ocp) 적용 · X 대신 아래 줄 오른쪽 확인 */
-      var web = !window.IS_STORE_APP, and = !web && !isIOS() && playOK();
-      md.innerHTML = '<div class="ocp-in"><h3 class="ocp-t">실전 모의고사 ' + MOCK_CAP + '회를 모두 응시했어요</h3>'
-        + '<p class="ocp-b">' + pnm + '의\n15문항 실전 모의고사 ' + MOCK_CAP + '회를\n모두 사용했습니다.\n7문항 워밍업 · 문제 집중 공략 ·\n오달이 일일 코칭 평가는\n이용 기간 동안 계속 이용할 수 있어요.</p>'
-        + (isIOS() ? '' : '<div class="ocp-list mcl"><b>오캔 다이나믹 플러스</b><ul><li>15문항 실전 모의고사 무제한</li><li>IH·AL 달성 시 응시료 장학금 50,000원</li><li>차후 신규 자격증(오캔토스 등) 오픈 시 1개월 무료 이용권</li></ul></div>')
-        + (web ? '<button class="ocp-go" id="mcDyn">다이나믹 플러스 알아보기</button>' : and ? '<button class="ocp-go" id="mcWeb">오캔스픽?</button>' : '') + '</div>'
+      var cap = cloud.mockLimit || MOCK_CAP, pl = (cloud.lic && cloud.lic.plan) || '';
+      var pnm = pl === 'pass14' ? '오캔 14일 패스' : pl === 'dyn' ? '오캔 다이나믹 플러스' : pl === 'pass28' ? '28일 패스' : '오캔플러스 이용권';
+      var m = $('qsMask'); if (!m) { window.tell(pnm + '의 15문항 실전 모의고사 ' + cap + '회를 모두 응시했어요.'); return; }
+      var md = m.querySelector('.modal'); md.className = 'modal ocp'; md.style.maxWidth = '';
+      var web = !window.IS_STORE_APP, and = !web && !isIOS() && playOK(), isDyn = pl === 'dyn' || pl === '3m';
+      var up14 = pl === 'pass14' && cloud.lic && cloud.lic.up14_eligible;
+      var upTxt = up14 ? '다이나믹 플러스 차액 전환 (' + wonS(cloud.lic.up14_amount || 62700) + '원)' : '다이나믹 플러스 알아보기';
+      md.innerHTML = '<div class="ocp-in"><h3 class="ocp-t">실전 모의고사 ' + cap + '회를 모두 응시했어요</h3>'
+        + '<p class="ocp-b">' + pnm + '의\n15문항 실전 모의고사 ' + cap + '회를\n모두 사용했습니다.\n7문항 워밍업 · 문제 집중 공략 ·\n오달이 일일 코칭 평가는\n이용 기간 동안 계속 이용할 수 있어요.</p>'
+        + (isIOS() || isDyn ? '' : '<div class="ocp-list mcl"><b>오캔 다이나믹 플러스</b><ul><li>15문항 실전 모의고사 30회 풀세트 제공</li><li>IH · AL 달성 시 50,000원 현금 페이백</li><li>영어면접 변환 마스터북(PDF) · 오캔토스 무료 해금</li></ul></div>')
+        + (isDyn ? '' : web ? '<button class="ocp-go" id="mcDyn">' + esc(upTxt) + '</button>' : and ? '<button class="ocp-go" id="mcWeb">오캔스픽?</button>' : '') + '</div>'
         + '<div class="ocp-ft"><span></span><button id="mcOk">확인</button></div>';
       m.classList.add('on');
       var close = function () { m.classList.remove('on'); };
       $('mcOk').onclick = close;
-      if ($('mcDyn')) $('mcDyn').onclick = function () { close(); window.goBuy('dyn'); };
+      if ($('mcDyn')) $('mcDyn').onclick = function () { close(); window.goBuy(up14 ? 'up14' : 'dyn'); };
       if ($('mcWeb')) $('mcWeb').onclick = function () { close(); openExternal(C.site || 'https://www.ocanspic.com'); };
     }
   };
-  /* 홈 «오픽 모의고사» 버튼 아래: 남은 실전 모의고사 N / 7회 (대상자만) */
+  /* 홈 오픽 모의고사 버튼 아래: 남은 실전 모의고사 N / 한도회 (대상자만) */
   function paintMockLeft() {
     var b = $('btn-start'), box = b && b.parentNode; if (!box) return;
     var el = $('mockLeft'); if (!el) { el = document.createElement('p'); el.id = 'mockLeft'; el.className = 'mock-left'; box.parentNode.insertBefore(el, box.nextSibling); }
-    var l = window.mockCap.left(); el.hidden = l === null || (window.homeMode && window.homeMode() === 'toss');
-    if (l !== null) el.innerHTML = '남은 실전 모의고사 <b>' + l + '</b> / ' + MOCK_CAP + '회';
+    var l = window.mockCap.left(), cap = window.mockCap.cap() || MOCK_CAP;
+    el.hidden = l === null || (window.homeMode && window.homeMode() === 'toss');
+    if (l !== null) el.innerHTML = '남은 실전 모의고사 <b>' + l + '</b> / ' + cap + '회';
   }
   window.paintMockLeft = paintMockLeft;
 
@@ -29080,7 +29096,7 @@ window.OCV_ART = {
     var fb = cloud.lic && cloud.lic.active && cloud.lic.starts_at ? Date.parse(cloud.lic.starts_at) : NaN;
     cloud.licStart = isNaN(fb) ? null : fb;
     if (!cur || !cloud.lic || !cloud.lic.active) { try { localStorage.removeItem('opic_lic_start'); } catch (e) {} return Promise.resolve(); }
-    return sb.from('licenses').select('starts_at').eq('user_id', cur.id).neq('plan', 'up').is('revoked_at', null).gt('ends_at', new Date().toISOString())
+    return sb.from('licenses').select('starts_at').eq('user_id', cur.id).not('plan', 'in', '("up","up14")').is('revoked_at', null).gt('ends_at', new Date().toISOString())
       .then(function (r) {
         var ts = ((r && r.data) || []).map(function (x) { return Date.parse(x.starts_at); }).filter(function (t) { return !isNaN(t); });
         if (ts.length) cloud.licStart = Math.min.apply(null, ts);
@@ -29091,16 +29107,39 @@ window.OCV_ART = {
     if (cloud.licStart) return cloud.licStart;
     try { var v = +localStorage.getItem('opic_lic_start'); return v || null; } catch (e) { return null; }
   };
-  /* 오캔플러스 · 28일 패스 7회 대상인지: 내 유효한 플러스 · 28일 패스 이용권(licenses, 본인 읽기 허용)의 발급 시각. 하나라도 2026-11-14 전이면 무제한 */
+  /* 2026-12-11 플랜별 실전 15문항 모의고사 한도: pass14(3회) · 신규 dyn(30회, 2026-12-11 이전 결제자는 무제한) · 구 plus/pass28(7회) */
   function loadPlusSince() {
-    cloud.plusSince = null;
-    if (!cur || window.planTier() !== 'plus') return Promise.resolve();
-    return sb.from('licenses').select('created_at').eq('user_id', cur.id).in('plan', ['plus', 'pass28']).is('revoked_at', null).gt('ends_at', new Date().toISOString())
-      .then(function (r) {
-        var ts = ((r && r.data) || []).map(function (x) { return Date.parse(x.created_at); }).filter(function (t) { return !isNaN(t); });
-        if (!ts.length || Math.min.apply(null, ts) < POLICY_V2_AT) return;
-        cloud.plusSince = Math.max.apply(null, ts);
-      }).catch(function () { cloud.plusSince = null; });
+    cloud.plusSince = null; cloud.mockSince = null; cloud.mockLimit = null;
+    var l = cloud.lic;
+    if (!cur || !l || !l.active) return Promise.resolve();
+    var applyRows = function (rows) {
+      var pl = l.plan || '';
+      if (pl === 'pass14') {
+        var s14 = Date.parse(l.starts_at || '') || Date.now();
+        (rows || []).forEach(function (x) { if (x.plan === 'pass14') { var t = Date.parse(x.starts_at || x.created_at || ''); if (!isNaN(t)) s14 = t; } });
+        cloud.mockLimit = 3; cloud.mockSince = s14; cloud.plusSince = s14;
+      } else if (pl === 'dyn') {
+        var dRows = (rows || []).filter(function (x) { return x.plan === 'dyn' || x.plan === '3m' || x.plan === 'pass14'; });
+        var hasLegacyUnlim = (rows || []).some(function (x) { return x.plan === '3m' || (x.plan === 'dyn' && Date.parse(x.created_at || x.starts_at || '') < POLICY_1211_AT); });
+        var fbStart = Date.parse(l.starts_at || '');
+        if (!dRows.length && !isNaN(fbStart) && fbStart < POLICY_1211_AT) hasLegacyUnlim = true;
+        if (!hasLegacyUnlim) {
+          var stList = dRows.map(function (x) { return Date.parse(x.starts_at || x.created_at || ''); }).filter(function (t) { return !isNaN(t); });
+          var sDyn = stList.length ? Math.min.apply(null, stList) : (!isNaN(fbStart) ? fbStart : Date.now());
+          cloud.mockLimit = 30; cloud.mockSince = sDyn; cloud.plusSince = sDyn;
+        }
+      } else if (window.planTier() === 'plus') {
+        var pTs = (rows || []).filter(function (x) { return x.plan === 'plus' || x.plan === 'pass28'; }).map(function (x) { return Date.parse(x.created_at || ''); }).filter(function (t) { return !isNaN(t); });
+        if (pTs.length && Math.min.apply(null, pTs) >= POLICY_V2_AT) {
+          var sPlus = Math.max.apply(null, pTs);
+          cloud.mockLimit = 7; cloud.mockSince = sPlus; cloud.plusSince = sPlus;
+        }
+      }
+      window.mockCap.total = cloud.mockLimit || MOCK_CAP;
+    };
+    return sb.from('licenses').select('plan,starts_at,created_at').eq('user_id', cur.id).not('plan', 'in', '("up","up14")').is('revoked_at', null).gt('ends_at', new Date().toISOString())
+      .then(function (r) { applyRows((r && r.data) || []); })
+      .catch(function () { applyRows([]); });
   }
   /* ---------- 오캔플러스 = 시험 하나 (2026-11-06) ----------
      등급 'plus' 면 처음 한 번 오픽 / 토익스피킹 중 하나를 고르게 하고 서버 plus_exam 표에 저장한다.
@@ -29160,7 +29199,7 @@ window.OCV_ART = {
     } else el.classList.add('on');
     function pick(x, sure) {
       el.classList.remove('on');
-      (sure ? Promise.resolve(true) : window.ask(EXN[x] + '으로 정할까요?\n정한 뒤에는 앱에서 바꿀 수 없어요. 꼭 바꿔야 하면 설정 › 문의로 알려 주세요.', '정하기', '다시 고르기')).then(function (ok) {
+      (sure ? Promise.resolve(true) : window.ask(EXN[x] + '으로 정할까요?\n정한 뒤에는 앱에서 바꿀 수 없어요. 꼭 바꿔야 하면 설정 · 문의로 알려 주세요.', '정하기', '다시 고르기')).then(function (ok) {
         if (!ok) { el.classList.add('on'); return; }
         sb.rpc('set_plus_exam', { p_exam: x }).then(function (r) {
           pxBusy = false;
@@ -29173,30 +29212,73 @@ window.OCV_ART = {
   }
   document.addEventListener('opic:license', pxLoad);
   cloud.pxAsk = pxAsk;   /* 자동 테스트용 */
+  /* 2026-12-11 오캔 14일 패스 수강 2주 차(8일~14일 차) +7일 무료 연장권 즉시 실행 */
+  window.claimPass14Ext7 = function (btn) {
+    if (!sb || !cur) return Promise.resolve(false);
+    var oldTxt = btn ? btn.textContent : '';
+    if (btn) { btn.disabled = true; btn.textContent = '연장 처리 중...'; }
+    return sb.rpc('extend_pass14_license').then(function (r) {
+      var d = r && r.data;
+      if (r.error || !d || !d.ok) {
+        var code = (d && d.error) || (r.error && r.error.message) || '';
+        var msg = code === 'already_extended' ? '이미 +7일 무료 연장권을 사용했습니다.' : code === 'not_yet_week2' ? '수강 2주 차(8일 차)부터 +7일 무료 연장권을 사용할 수 있습니다.' : '연장 처리를 완료하지 못했습니다. 잠시 후 다시 시도해 주세요.';
+        if (btn) { btn.disabled = false; btn.textContent = oldTxt; }
+        window.tell && window.tell(msg);
+        return false;
+      }
+      return cloud.refreshLicense().then(function () {
+        paintLicense(); paintBanner();
+        window.toast && window.toast('수강 기간이 7일 무료 연장되었습니다!');
+        return true;
+      });
+    }).catch(function () {
+      if (btn) { btn.disabled = false; btn.textContent = oldTxt; }
+      window.tell && window.tell('연장 처리를 완료하지 못했습니다. 네트워크를 확인한 뒤 다시 시도해 주세요.');
+      return false;
+    });
+  };
   function paintLicense() {
     var row = $('setLicRow'); if (row) row.style.display = '';
-    var rf = $('setLicRefresh'); if (rf && window.IS_IOS_APP) rf.textContent = '구매 복원';   /* 2026-11-03: 아이폰은 설정에서도 구매 복원 */
+    var rf = $('setLicRefresh'); if (rf && window.IS_IOS_APP) rf.textContent = '구매 복원';
     var el = $('setLicInfo'); if (!el) return;
-    var st = window.licState();
-    el.innerHTML = st.s === 'active' ? '<b style="color:var(--ac2)">이용권 사용 중</b> · ' + esc(fmtDate(st.ends)) + '까지' + (st.days <= 7 ? ' <span style="color:var(--warn)">(' + st.days + '일 남음)</span>' : '')
+    var st = window.licState(), l = cloud.lic, pl = (l && l.plan) || '';
+    var pTitle = pl === 'pass14' ? '오캔 14일 패스 사용 중' : (pl === 'dyn' || pl === '3m') ? '오캔 다이나믹 플러스 사용 중' : '이용권 사용 중';
+    var extInfo = '';
+    if (st.s === 'active' && pl === 'pass14' && l) {
+      if (l.ext7_used) extInfo = ' · +7일 무료 연장 적용됨';
+      else if (l.ext7_eligible) extInfo = ' <button class="btn sm" id="setExt7" style="margin-left:8px">+ 7일 무료 연장권 사용하기</button>';
+      else if (l.ext7_opens_at) extInfo = ' · 2주 차(' + esc(fmtDate(l.ext7_opens_at)) + '부터) +7일 무료 연장권 활성화';
+    }
+    el.innerHTML = st.s === 'active' ? '<b style="color:var(--ac2)">' + esc(pTitle) + '</b> · ' + esc(fmtDate(st.ends)) + '까지' + (st.days <= 7 ? ' <span style="color:var(--warn)">(' + st.days + '일 남음)</span>' : '') + extInfo
       : st.s === 'expired' ? '<b style="color:var(--dan)">이용권 만료</b> · ' + esc(fmtDate(st.ends)) + ' 종료'
       : st.s === 'paused' ? '<b style="color:var(--warn)">이용권 쉬는 중</b> · 남은 ' + st.days + '일 보관 <button class="btn sm" id="setResume" style="margin-left:8px">이어서 시작하기</button>'
       : '<b style="color:var(--warn)">체험 중</b> · 이용권 없음';
     var rs = $('setResume'); if (rs) rs.onclick = function () { rs.disabled = true; rs.textContent = '처리 중…'; window.licenseResume().then(function () { paintLicense(); }); };
+    var ex7 = $('setExt7'); if (ex7) ex7.onclick = function () { window.claimPass14Ext7(ex7); };
     var b = $('setBuy'); if (b) { b.style.display = ((window.IS_STORE_APP && !playOK()) || (st.s === 'active' && st.days > 7)) ? 'none' : ''; b.textContent = st.s === 'none' ? '이용권 구매' : '연장하기'; }
-    /* 2026-12-02 오캔플러스 → 다이나믹 업그레이드: 구글 플레이 앱은 인앱 상품(up_dyn), 데스크톱 · 웹은 홈페이지 차액 결제. 아이폰은 아직 열지 않음 */
-    var ub = $('setUpgrade'); if (ub) ub.style.display = (st.s === 'active' && cloud.lic && cloud.lic.tier === 'plus' && cloud.lic.plan !== 'pass28' && ((window.playBilling && window.playBilling.available()) || !window.IS_STORE_APP)) ? '' : 'none';
+    var ub = $('setUpgrade');
+    if (ub) {
+      var isUp14 = !window.IS_STORE_APP && st.s === 'active' && l && pl === 'pass14' && l.up14_eligible;
+      var isUpLegacy = st.s === 'active' && l && l.tier === 'plus' && pl !== 'pass28' && pl !== 'pass14' && ((window.playBilling && window.playBilling.available()) || !window.IS_STORE_APP);
+      ub.style.display = (isUp14 || isUpLegacy) ? '' : 'none';
+      ub.textContent = isUp14 ? '다이나믹 플러스로 업그레이드 (차액 ' + wonS(l.up14_amount || 62700) + '원)' : '다이나믹 플러스로 업그레이드';
+    }
   }
-  /* 타이틀 배너: 만료 7일 전부터, 그리고 만료 후 */
+  /* 타이틀 배너: 14일 패스 2주 차 +7일 무료 연장권 활성화 또는 만료 7일 전부터 */
   function paintBanner() {
     var host = $('ddBigWrap'); if (!host) return;
     var old = $('licBanner'); if (old) old.remove();
-    var st = window.licState(), html = '';
-    if (st.s === 'active' && st.days <= 7) html = '<span>⏳ 이용권이 <b>' + st.days + '일 뒤</b>(' + esc(fmtDate(st.ends)) + ') 끝납니다. 남은 날짜 뒤에 ' + (C.planDays || 90) + '일이 이어 붙습니다.</span><button class="btn sm" id="licBannerBtn">연장하기</button>';
+    var st = window.licState(), l = cloud.lic, html = '';
+    if (st.s === 'active' && l && l.plan === 'pass14' && l.ext7_eligible) {
+      html = '<span>수강 2주 차 혜택 · <b>+7일 무료 연장권</b>이 열렸습니다 (' + esc(fmtDate(st.ends)) + ' 종료 전 클릭 시 즉시 7일 연장)</span><button class="btn sm" id="licExt7Btn">+ 7일 무료 연장권 사용하기</button>';
+    } else if (st.s === 'active' && st.days <= 7) {
+      html = '<span>이용권이 <b>' + st.days + '일 뒤</b>(' + esc(fmtDate(st.ends)) + ') 끝납니다. 남은 날짜 뒤에 ' + (C.planDays || 90) + '일이 이어 붙습니다.</span><button class="btn sm" id="licBannerBtn">연장하기</button>';
+    }
     if (!html) return;
-    if (window.IS_STORE_APP && !playOK()) html = html.replace(/<button[^>]*>연장하기<\/button>/, '').replace('남은 날짜 뒤에 ' + (C.planDays || 90) + '일이 이어 붙습니다.', '').replace('연장하면 바로 이어서 할 수 있습니다.', '');
+    if (window.IS_STORE_APP && !playOK() && !($('licExt7Btn') || /licExt7Btn/.test(html))) html = html.replace(/<button[^>]*>연장하기<\/button>/, '').replace('남은 날짜 뒤에 ' + (C.planDays || 90) + '일이 이어 붙습니다.', '').replace('연장하면 바로 이어서 할 수 있습니다.', '');
     var d = document.createElement('div'); d.id = 'licBanner'; d.className = 'licbanner' + (st.s === 'expired' ? ' exp' : ''); d.innerHTML = html;
     host.parentNode.insertBefore(d, host.nextSibling);
+    if ($('licExt7Btn')) $('licExt7Btn').onclick = function () { window.claimPass14Ext7($('licExt7Btn')); };
     if ($('licBannerBtn')) $('licBannerBtn').onclick = function () { if (playOK()) { var sb1 = storeB(); sb1.buy().then(function () { window.toast && window.toast('연장됐습니다.'); return sb1.afterPurchase(); }).catch(function (e) { if (!e.cancelled) window.tell('결제를 마치지 못했습니다.\n' + (e && e.message || e)); }); } else window.goBuy(); };
   }
   /* 만료 팝업: 배너 대신 타이틀에 들어올 때 한 번(세션당) “이용권이 끝났습니다” 창을 띄운다 */
@@ -29228,7 +29310,7 @@ window.OCV_ART = {
   document.addEventListener('opic:license', function () { setTimeout(maybeExpiredPopup, 400); });
   document.addEventListener('click', function (e) {
     if (!(e.target && e.target.id === 'setUpgrade')) return;
-    if (!(window.playBilling && window.playBilling.available())) { window.goBuy('up'); return; }
+    if (!(window.playBilling && window.playBilling.available())) { window.goBuy(cloud.lic && cloud.lic.plan === 'pass14' ? 'up14' : 'up'); return; }
     window.ask('다이나믹 플러스로 업그레이드할까요?\n남은 이용 기간은 그대로 두고, 차액만 결제돼요.', '업그레이드', '닫기').then(function (ok) {
       if (!ok) return;
       $('mask').classList.remove('on');
@@ -31436,6 +31518,18 @@ window.OCV_ART = {
     }).catch(function (e) { return { error: e && e.message || '연결 실패' }; });
   }
 
+  /* ================= 플랜별 질문 한도 판별 ================= */
+  function isPass14() { var c = window.cloud; return !!(c && c.enabled && c.lic && c.lic.active && c.lic.plan === 'pass14'); }
+  function isDynUnlim() { var c = window.cloud; if (!(c && c.enabled)) return true; var l = c.lic; return !!(l && l.active && (l.plan === 'dyn' || l.plan === '3m' || l.tier === 'dyn')); }
+  function kstYmd(ms) { var d = new Date((ms || Date.now()) + 9 * 3600e3); return d.toISOString().slice(0, 10); }
+  var PASS14_DAILY_LINE = '앗 오늘 14일 패스 질문 5개를 다 썼어! 밤 12시(자정) 지나면 다시 5개 열리니까 그동안 오늘 배운 표현 입으로 소리 내서 연습하구 있엉! 횟수 제한 없이 무제한 질문 · 대본 첨삭 받고 싶으면 설정에서 다이나믹 플러스로 업그레이드해두 돼ㅎㅎ';
+  function syncTip() {
+    var t = $('odTip'); if (!t) return;
+    t.textContent = isDynUnlim() ? '다이나믹 플러스 수강생은 횟수 제한 없이 무제한으로 질문하고 내 경험 맞춤 대본 첨삭을 받을 수 있습니다.'
+      : isPass14() ? '오캔 14일 패스는 하루(자정 기준) 5개까지 질문할 수 있습니다. 다이나믹 플러스는 무제한 질문 · 대본 첨삭이 가능합니다.'
+      : '첫 대화는 10개 질문, 이후 1시간에 5개씩만 질문이 가능합니다.';
+  }
+
   /* ================= 패널 ================= */
   var fab, dim, panel, logEl, inp, tabsEl, open = false, curDay = null, hourTimer = null;
   function build() {
@@ -31444,14 +31538,14 @@ window.OCV_ART = {
     fab.innerHTML = '<div class="odface odav">' + FACE_ANIM + '</div><div class="odx"><i><svg viewBox="0 0 24 24" fill="none" stroke="#1b1d26" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></i></div>';
     dim = document.createElement('div'); dim.className = 'oddim';
     panel = document.createElement('div'); panel.className = 'odpanel'; panel.id = 'odalPanel';
-    panel.innerHTML = '<div class="odhd"><img alt="OCansPic" src="' + A.logo + '"><span>과외쌤 오달이한테 질문하기</span><button type="button" class="odqm" id="odQm" aria-label="안내">?</button><div class="odtip" id="odTip">첫 대화는 10개 질문, 이후 1시간에 5개씩만 질문이 가능합니다.</div></div>'
+    panel.innerHTML = '<div class="odhd"><img alt="OCansPic" src="' + A.logo + '"><span>과외쌤 오달이한테 질문하기</span><button type="button" class="odqm" id="odQm" aria-label="안내">?</button><div class="odtip" id="odTip">다이나믹 플러스 수강생은 횟수 제한 없이 무제한으로 질문하고 내 경험 맞춤 대본 첨삭을 받을 수 있습니다.</div></div>'
       + '<div class="odtabs" id="odTabs"></div><div class="odpbody"><div class="odlog" id="odLog"></div>'
       + '<div class="odinp"><div class="odbar"><textarea id="odIn" placeholder="메시지 입력" rows="1" enterkeyhint="send"></textarea><button type="button" id="odSend" aria-label="보내기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button></div></div></div>';
     document.body.appendChild(dim); document.body.appendChild(panel); document.body.appendChild(fab);
     logEl = $('odLog'); inp = $('odIn'); tabsEl = $('odTabs');
     fab.onclick = function () { if (open) { close(); return; } tryOpen(); };
     dim.onclick = close;
-    $('odQm').onclick = function (e) { e.stopPropagation(); $('odTip').classList.toggle('on'); };
+    $('odQm').onclick = function (e) { e.stopPropagation(); syncTip(); $('odTip').classList.toggle('on'); };
     document.addEventListener('click', function () { var t = $('odTip'); if (t) t.classList.remove('on'); });
     $('odSend').onclick = send;
     inp.addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.isComposing && !e.shiftKey) { e.preventDefault(); send(); } });
@@ -31594,9 +31688,9 @@ window.OCV_ART = {
     openPanel();
   }
   function openPanel() {
-    open = true; hideHint(); paintNote(); fab.classList.add('open'); dim.classList.add('on'); place(); panel.classList.add('on');
-    setTimeout(function () { ensureToday(); eyesStart(); if (inp && window.innerWidth > 560 && !TOUCH) inp.focus(); }, 300);   /* 터치 기기는 자동 포커스 안 함(키패드가 먼저 올라와 창이 밀림) */
-    clearInterval(hourTimer); hourTimer = setInterval(function () { prune(); if (!D.stamps.length && D.queue.length) flushQueue(); }, 30000);
+    open = true; syncTip(); hideHint(); paintNote(); fab.classList.add('open'); dim.classList.add('on'); place(); panel.classList.add('on');
+    setTimeout(function () { ensureToday(); eyesStart(); if (inp && window.innerWidth > 560 && !TOUCH) inp.focus(); }, 300);
+    clearInterval(hourTimer); hourTimer = setInterval(function () { prune(); if (!isPass14() && !D.stamps.length && D.queue.length) flushQueue(); }, 30000);
     document.dispatchEvent(new CustomEvent('opic:odal', { detail: { open: true } }));
   }
   function close() {
@@ -31738,12 +31832,16 @@ window.OCV_ART = {
     var th = paint('bot', '', null, { think: true });
     call({ kind: kind }).then(function (r) {
       th.remove();
+      if (r.error === 'plan_no_ext30' || r.error === 'plan_no_pause') {
+        add('sys', '오캔 14일 패스는 수강 2주 차에 설정 · 내 상품 · 이용권에서 +7일 무료 연장권을 사용할 수 있어요');
+        return;
+      }
       if (kind === 'extend') {
         if (r.ok) { add('sys', '이용권이 30일 연장되었습니다'); hist().push({ role: 'user', content: '(앱 안내: 학생이 한달 연장하기 버튼을 눌렀고 연장이 완료됐다, 고마운 마음으로 짧게 받아라)' }); }
         else if (r.error === 'used') { add('sys', '한 달 연장은 이미 사용한 계정이에요'); hist().push({ role: 'user', content: '(앱 안내: 학생이 한달 연장하기 버튼을 눌렀지만 이미 사용한 계정이라 처리되지 않았다, 미안해하며 무제한 연기를 안내해라)' }); }
         else { add('err', '연장 처리를 못 했어요: ' + (r.error || '')); return; }
       } else {
-        if (r.ok) { add('sys', '이용권이 무제한 연기되었습니다, 설정 > 계정 > 이용권에서 언제든 이어서 시작할 수 있어요'); hist().push({ role: 'user', content: '(앱 안내: 학생이 무제한 연기하기 버튼을 눌렀고 연기가 완료됐다, 언제든 돌아오라고 짧게 인사해라)' }); }
+        if (r.ok) { add('sys', '이용권이 무제한 연기되었습니다, 설정 · 계정 · 이용권에서 언제든 이어서 시작할 수 있어요'); hist().push({ role: 'user', content: '(앱 안내: 학생이 무제한 연기하기 버튼을 눌렀고 연기가 완료됐다, 언제든 돌아오라고 짧게 인사해라)' }); }
         else { add('err', '연기 처리를 못 했어요: ' + (r.error || '')); return; }
       }
       save();
@@ -31751,8 +31849,11 @@ window.OCV_ART = {
     });
   }
 
-  /* ---- 앱 쪽 처리: 욕설 1차 / 횟수 제한 / 환불 사유 저장 ---- */
-  function prune() { var t = Date.now(); D.stamps = D.stamps.filter(function (s) { return t - s < 36e5; }); }
+  /* ---- 앱 쪽 처리: 욕설 1차 / 플랜별 횟수 제한 / 환불 사유 저장 ---- */
+  function prune() {
+    if (isPass14()) { var td = kstYmd(); D.stamps = D.stamps.filter(function (s) { return kstYmd(s) === td; }); return; }
+    var t = Date.now(); D.stamps = D.stamps.filter(function (s) { return t - s < 36e5; });
+  }
   function flushQueue() {
     if (!D.queue.length) return Promise.resolve();
     var q = D.queue.splice(0); D.over = false; save();
@@ -31766,15 +31867,20 @@ window.OCV_ART = {
     if (/환불/.test(text) && !D.refund.seen) { D.refund = { seen: true, turn: 0, reason: true }; }
     else if (D.refund.seen && !opt.free) D.refund.turn = (D.refund.turn || 0) + 1;
     var count = !D.refund.seen && !opt.free;
-    if (count) {
+    if (count && !isDynUnlim()) {
       prune();
-      if (!D.stamps.length && D.queue.length) { D.queue.push(text); save(); return flushQueue(); }
-      var cap = D.firstDone ? 5 : 10, n = D.stamps.length;
-      if (n >= cap) {
-        if (!D.over) { D.over = true; save(); return botSay(BUSY[n % 2], { noHist: true }); }
-        D.queue.push(text); save(); return Promise.resolve();
+      if (isPass14()) {
+        if (D.stamps.length >= 5) { save(); return botSay(PASS14_DAILY_LINE, { noHist: true }); }
+        D.stamps.push(Date.now());
+      } else {
+        if (!D.stamps.length && D.queue.length) { D.queue.push(text); save(); return flushQueue(); }
+        var cap = D.firstDone ? 5 : 10, n = D.stamps.length;
+        if (n >= cap) {
+          if (!D.over) { D.over = true; save(); return botSay(BUSY[n % 2], { noHist: true }); }
+          D.queue.push(text); save(); return Promise.resolve();
+        }
+        D.stamps.push(Date.now());
       }
-      D.stamps.push(Date.now());
     }
     hist().push({ role: 'user', content: text }); save();
     return askAI({ count: count });
@@ -31788,8 +31894,11 @@ window.OCV_ART = {
     }).then(function (r) {
       th.remove();
       if (r.first_done) D.firstDone = true;
-      if (r.over != null) D.refund.exceeded = !!r.over;   /* 환불 기준 초과 사용(서버 판정): 조치 버튼을 내는 단계가 달라진다 */
-      if (r.busy) { D.over = true; var bl = busyLine(); save(); return botSay(bl, { noHist: true }); }
+      if (r.over != null) D.refund.exceeded = !!r.over;
+      if (r.busy) {
+        if (r.daily_cap || isPass14()) { save(); return botSay(PASS14_DAILY_LINE, { noHist: true }); }
+        D.over = true; var bl = busyLine(); save(); return botSay(bl, { noHist: true });
+      }
       if (r.error) {
         var msg = r.error === 'consent' ? '동의하지 않아 메시지를 보내지 않았어요: 다시 보내면 동의 창이 한 번 더 열려요' : r.error === 'offline' ? '서버에 연결돼 있지 않아요 (로그인 상태에서만 대화할 수 있어요)' : r.error === 'license' ? '이용권이 있어야 오달이 과외를 받을 수 있어요' : r.error === 'login' ? '다시 로그인해 주세요' : '오달이가 잠깐 자리를 비웠어요: ' + r.error;
         add('err', msg); return;
@@ -33391,9 +33500,29 @@ window.DEFAV = [
   }
   mb.close = function () { var el = $('mbSheet'); if (el) el.classList.remove('on'); document.documentElement.classList.remove('mb-open'); };
   function show() { sheetEl().classList.add('on'); document.documentElement.classList.add('mb-open'); var pg = document.querySelector('#mbSheet .mbpage'); if (pg) pg.scrollTop = 0; window.metric && window.metric('masterbook_open'); }
-  /* 열람: 이용권 보유자만. 첫 열람은 동의 뒤 기록 */
+  function isPass14Only() {
+    var c = window.cloud;
+    return !!(c && c.enabled && c.lic && c.lic.active && c.lic.plan === 'pass14');
+  }
+  /* 열람: 다이나믹 플러스(및 구 플러스 · 3m) 보유자만. 오캔 14일 패스는 전용 업그레이드 안내 */
   mb.open = function () {
     if (window.isPro && !window.isPro()) { if (window.paywall) window.paywall('영어면접 변환 마스터북', {}); return; }
+    if (isPass14Only()) {
+      var c = window.cloud || {}, l = c.lic || {}, web = !window.IS_STORE_APP && !window.IS_IOS_APP;
+      var up14 = !!l.up14_eligible, amt = Number(l.up14_amount || 62700).toLocaleString();
+      var ctaTxt = up14 ? '다이나믹 플러스 차액 전환 (' + amt + '원)' : '다이나믹 플러스 알아보기';
+      if (window.upPopup) {
+        window.upPopup('<div class="ocp-in"><h3 class="ocp-t">다이나믹 플러스 전용 특전이에요</h3>'
+          + '<p class="ocp-b">영어면접 변환 마스터북(PDF)은\n[오캔 다이나믹 플러스] 전용 부록입니다.\n전환 시 실전 모의고사 30회 풀세트와\n5만 원 페이백 자격까지 함께 열립니다.</p>'
+          + (web ? '<button class="ocp-go" type="button" id="mbUpGo">' + esc(ctaTxt) + '</button>' : '') + '</div>'
+          + '<div class="ocp-ft"><span></span><button type="button" id="mbUpX">닫기</button></div>', { cls: 'ocp' });
+        if ($('mbUpX')) $('mbUpX').onclick = function () { window.upPopupClose(); };
+        if ($('mbUpGo')) $('mbUpGo').onclick = function () { window.upPopupClose(); if (window.goBuy) window.goBuy(up14 ? 'up14' : 'dyn'); };
+      } else if (window.tell) {
+        window.tell('영어면접 변환 마스터북(PDF)은 [오캔 다이나믹 플러스] 전용 부록입니다.');
+      }
+      return;
+    }
     if (mb.opened()) { show(); return; }
     window.ask(CONSENT, '마스터북 열람하기', '닫기', { html: CONSENT_HTML }).then(function (ok) {
       if (!ok) return;
@@ -33404,11 +33533,12 @@ window.DEFAV = [
   };
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') mb.close(); });
 
-  /* ---------- 설정 › 이용권 버튼 ---------- */
+  /* ---------- 설정 · 이용권 버튼 ---------- */
   function paintBtn() {
     var row = $('setLicRow'); if (!row) return;
     var b = $('setMasterbook');
-    if (!b) { b = document.createElement('button'); b.type = 'button'; b.className = 'btn ghost sm'; b.id = 'setMasterbook'; b.textContent = '영어면접 변환 마스터북 열람 · 저장'; row.appendChild(b); b.onclick = function () { var m = $('mask'); if (m) m.classList.remove('on'); mb.open(); }; }
+    if (!b) { b = document.createElement('button'); b.type = 'button'; b.className = 'btn ghost sm'; b.id = 'setMasterbook'; row.appendChild(b); b.onclick = function () { var m = $('mask'); if (m) m.classList.remove('on'); mb.open(); }; }
+    b.textContent = isPass14Only() ? '영어면접 변환 마스터북 (다이나믹 전용)' : '영어면접 변환 마스터북 열람 · 저장';
     b.style.display = (window.isPro && window.isPro()) ? '' : 'none';
   }
   document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('#btn-settings')) setTimeout(paintBtn, 60); });
@@ -33872,13 +34002,10 @@ window.DEFAV = [
 })();
 
 /* ===== 79r_freeresult.js ===== */
-/* ===== 2026-12-06 오버나잇: 무료 7문항 진단 결과 한 장 + 진단 완료 24시간 쿠폰 (운영자 지시서 1단계) =====
+/* ===== 무료 7문항 진단 결과 한 장 + 공식 웹 2플랜 디코이(오캔 다이나믹 플러스 vs 오캔 14일 패스) 연결 =====
    - 7문항을 끝내면 결제 예고창 대신 이 화면: ① 예상 등급 ② 가장 큰 약점 1개(침묵 · 발화 속도 · 과제 적합도 등 구체 원인) ③ 1문항 교정 샘플(내 답변 vs IH 버전).
-   - 나머지 문항 교정 · 코칭은 잠금 줄로만 보여 주고, 28일 패스 결제(웹: 진단 완료 24시간 쿠폰 78,000원 · 카카오페이 결제 시 5,000원 추가할인)로 잇는다.
-   - 로그인 안 한 사람은 로그인부터 (답변은 79p_free7 이 보관 · 로그인 뒤 같은 화면으로 돌아온다).
-   - 쿠폰 24시간은 서버 시각(profiles.diag_done_at, mark_diag_done RPC)으로만 잰다. 실제 금액은 partner-api create_order 가 다시 계산한다.
-     RPC 가 아직 없으면(SQL 실행 전) 기기 시각으로 남은 시간만 보여 주고, 결제창은 서버가 거절하면 쿠폰 없이 진행한다.
-   - 스토어 앱: 웹 가격 · 쿠폰 · 홈페이지 링크를 보여 주지 않는다 (스토어 정책 · 웹이 더 싸다 문구 금지). 버튼은 기존 스토어 결제 흐름(free7.pay). */
+   - 나머지 문항 교정 · 코칭은 잠금 줄로만 보여 주고, 주력 [오캔 다이나믹 플러스](146,700원 · 중복 할인 최저 131,700원) 및 비교용 [오캔 14일 패스](84,000원 · 카카오 플친 쿠폰 시 79,000원) 결제로 잇는다.
+   - 스토어 앱: 웹 가격 · 쿠폰 · 홈페이지 링크를 보여 주지 않는다 (스토어 정책 보호). */
 (function () {
   'use strict';
   var C = window.CLOUD || {};
@@ -33891,48 +34018,26 @@ window.DEFAV = [
   function pro() { return !!(window.isPro && window.isPro()); }
   function store() { return !!window.IS_STORE_APP || !!window.IS_IOS_APP; }
   function P() { return C.promo || {}; }
-  function plan() { return (C.plans || {}).pass28 || { web: 99000, coupon: 78000, kakaoOff: 5000, couponHours: 24 }; }
+  function plan() { return (C.plans || {}).dyn || { web: 146700 }; }
   function won(n) { return String(Math.round(n || 0)).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
-  /* (hound 중대-1 · 2) 스토어 앱은 웹 전용 상품명(28일 패스)을 쓰지 않는다 */
-  function pname() { return store() && !P().storePass28 ? '이용권' : '28일 패스'; }
+  /* 스토어 앱은 웹 전용 상품명을 쓰지 않는다 */
+  function pname() { return store() ? '이용권' : '오캔 다이나믹 플러스'; }
   function sb() { return window.cloud && window.cloud.sb; }
 
-  /* ---------- 진단 완료 쿠폰 ---------- */
-  var st = { at: 0, first: true, server: false, eligible: false };
+  /* ---------- 진단 완료 기록 호환 스텁 (24시간 자동 할인 폐기 · 카카오 플친 수동 쿠폰제로 전환) ---------- */
   var DC = window.diagCoupon = {
-    hours: function () { return plan().couponHours || 24; },
-    at: function () { return st.at || 0; },   /* (hound 경미-4) 서버 값만: 기기 시각 예비값은 쓰지 않는다 */
-    expiresAt: function () { var a = DC.at(); return a ? a + DC.hours() * 3600e3 : 0; },
-    leftMs: function () { return Math.max(0, DC.expiresAt() - Date.now()); },
-    /* 쿠폰가를 보여 줄지: 웹(또는 스위치 켠 스토어) · 미결제 · 처음 구매 · 24시간 안 */
-    eligible: function () {
-      if (pro() || !signedIn()) return false;
-      if (store() && !P().storePass28) return false;
-      return st.server && st.eligible && DC.leftMs() > 0;   /* (hound 중대-3) 서버가 확인한 경우에만 쿠폰가를 보여 준다 (SQL 적용 전 · RPC 실패면 99,000원) */
-    },
-    leftText: function () {
-      var m = Math.floor(DC.leftMs() / 60000), h = Math.floor(m / 60); m = m % 60;
-      return h + '시간 ' + (m < 10 ? '0' : '') + m + '분';
-    },
-    refresh: function () {
-      var s = sb(); if (!s || !signedIn() || !s.rpc) return Promise.resolve(null);
-      return s.rpc('diag_coupon_status').then(function (r) {
-        var d = r && r.data; if (!d || r.error) return null;
-        st.server = true; st.first = !!d.first_purchase; st.eligible = !!d.eligible;
-        st.at = d.diag_done_at ? Date.parse(d.diag_done_at) : 0;
-        if (st.at && d.now) st.at += Date.now() - Date.parse(d.now);   /* 서버 · 기기 시계 차이 보정 (남은 시간 표시용) */
-        paintLeft(); return d;
-      }, function () { return null; });
-    },
-    /* 진단 완료 기록: 서버는 한 번만 now() 로 채운다 (다시 불러도 시각이 뒤로 밀리지 않음) */
+    hours: function () { return 24; },
+    at: function () { return 0; },
+    expiresAt: function () { return 0; },
+    leftMs: function () { return 0; },
+    eligible: function () { return false; },
+    leftText: function () { return ''; },
+    refresh: function () { return Promise.resolve(null); },
     mark: function () {
       var s = sb(); if (!s || !signedIn() || !s.rpc) return Promise.resolve(null);
-      return s.rpc('mark_diag_done').then(function () { return DC.refresh(); }, function () { return null; });
+      return s.rpc('mark_diag_done').then(function () { return null; }, function () { return null; });
     }
   };
-  function paintLeft() { [].forEach.call(document.querySelectorAll('[data-left]'), function (el) { el.textContent = DC.leftText(); }); }
-  setInterval(function () { if (document.querySelector('[data-left]')) paintLeft(); }, 30000);
-  document.addEventListener('app:signedin', function () { setTimeout(function () { DC.refresh(); }, 1200); });
 
   /* ---------- 약점 1개 고르기 (기기 측정값 · 숫자로 구체 원인) ---------- */
   var SUBLABEL = { fluency: '유창성', delivery: '발음 명료도', vocab: '어휘', grammar: '구조 · 문법', content: '내용 전개', natural: '자연스러움' };
@@ -33986,18 +34091,15 @@ window.DEFAV = [
   var BACK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
 
   function ctaHTML() {
-    var p = plan(), cp = DC.eligible();
-    if (store() && !P().storePass28) return '<button type="button" class="btn fr-buy" id="frBuy">이용권 보기</button>';
-    var h = '';
-    if (cp) {
-      h += '<p class="fr-price"><s>' + won(p.web) + '원</s><b>' + won(p.coupon) + '원</b></p>'
-        + '<p class="fr-sub">진단 완료자 전용 28일 패스' + (P().couponTimer ? ' · <span data-left>' + esc(DC.leftText()) + '</span> 남음' : '') + '</p>'
-        + '<p class="fr-sub">오픽 1회 응시료 84,000원보다 6,000원 저렴 · 카카오페이 결제 시 5,000원 추가할인</p>';
-    } else {
-      h += '<p class="fr-price">' + (P().showListStrike && p.list ? '<s>정가 ' + won(p.list) + '원</s>' : '') + '<b>' + won(p.web) + '원</b></p>'
-        + '<p class="fr-sub">28일 패스 · 카카오페이 결제 시 5,000원 추가할인</p>';
-    }
-    return h + '<button type="button" class="btn fr-buy" id="frBuy">28일 패스로 전체 문항 교정 열기</button>';
+    if (store()) return '<button type="button" class="btn fr-buy" id="frBuy">이용권 보기</button>';
+    var dynW = ((C.plans || {}).dyn || {}).web || 146700;
+    var p14W = ((C.plans || {}).pass14 || {}).web || 84000;
+    var sp = esc((C.promo && C.promo.socialProof) || '비교해 본 수험생은 망설이지 않습니다 · 압도적 대다수가 모의고사 30회와 5만 원 페이백까지 다 챙기는 [오캔 다이나믹 플러스]로 직행합니다');
+    return '<p class="fr-sub" style="font-weight:700;color:var(--tx)">' + sp + '</p>'
+      + '<p class="fr-price"><b>' + won(dynW) + '원</b></p>'
+      + '<p class="fr-sub">90일 풀트랙 · 실전 모의고사 30회 · 오달이 무제한 첨삭 · 5만 원 페이백 · 파트너 추천코드 + 카카오 플친 쿠폰 중복 시 최저 131,700원</p>'
+      + '<button type="button" class="btn fr-buy" id="frBuy">오캔 다이나믹 플러스로 전체 문항 교정 열기</button>'
+      + '<button type="button" class="fr-link" id="frBuy14" style="margin-top:10px">단기 시험 직전 점검용 오캔 14일 패스 (' + won(p14W) + '원 · 플친 쿠폰 시 79,000원) 보기</button>';
   }
 
   /* ---------- 화면 ---------- */
@@ -34027,11 +34129,12 @@ window.DEFAV = [
       + '</div>';
     $('frBack').onclick = function () { if (window.navScreen) window.navScreen('sc-title'); if (window.refreshTitleBar) window.refreshTitleBar(); };
     $('frBuy').onclick = buy;
+    var b14 = $('frBuy14'); if (b14) b14.onclick = function () { if (window.goBuy) window.goBuy('pass14'); };
     var ab = $('frAi'); if (ab) ab.onclick = function () { aiSample(sess); };
   }
   function buy() {
-    if (store() && !P().storePass28) { if (window.paywall) window.paywall('7문항 진단 결과', { momentum: true }); return; }   /* (hound 중대-1) 결제 시트를 바로 열지 않고 요금제 창(상품 · 실제 청구액 · 구매 복원)부터 */
-    if (window.goBuy) window.goBuy('pass28');
+    if (store()) { if (window.paywall) window.paywall('7문항 진단 결과', { momentum: true }); return; }
+    if (window.goBuy) window.goBuy('dyn');
   }
   /* AI 교정 샘플: 동의한 사람만 (opic_ai_ok). 서버는 free7 표시가 있으면 1문항 교정만 돌려준다 (grade.ts) */
   function aiSample(sess) {
