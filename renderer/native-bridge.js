@@ -78,7 +78,8 @@
   /* ---------- 음성 인식: 내장 Whisper + 온라인 클라우드 Whisper 자동 폴백 ---------- */
   var micStream = null, micCtx = null, seq = 0, live = {};
   function getMic() {
-    if (micStream && micStream.active) return Promise.resolve(micStream);
+    var tr = micStream && micStream.getAudioTracks ? micStream.getAudioTracks()[0] : null;
+    if (micStream && micStream.active && tr && tr.readyState === 'live') return Promise.resolve(micStream);
     var c = { audio: { channelCount: 1, echoCancellation: true, noiseSuppression: true, autoGainControl: true } };
     return (window.gumTimeout ? window.gumTimeout(c, 8000) : navigator.mediaDevices.getUserMedia(c))
       .then(function (s) { micStream = s; return s; });
@@ -132,6 +133,7 @@
       an.getFloatTimeDomainData(buf);
       var sum = 0; for (var i = 0; i < buf.length; i++) sum += buf[i] * buf[i];
       var rms = Math.sqrt(sum / buf.length), now = Date.now(), dt = Math.max(10, now - lastT); lastT = now;
+      window.__nativeMicLvl = { v: rms, t: now };
       if (rms > 0.02 && !spokeOnce) { spokeOnce = true; self.onspeechstart && self.onspeechstart({}); }
       if (vad) {
         if (vad.feed(rms, now, dt) === 'end') self.stop();
@@ -188,6 +190,8 @@
       self._node.onaudioprocess = function (e) {
         if (!live[sid] || self._stopping) return;
         var ch = e.inputBuffer.getChannelData(0);
+        var s2 = 0; for (var k = 0; k < ch.length; k += 4) s2 += ch[k] * ch[k];
+        window.__nativeMicLvl = { v: Math.sqrt(s2 / Math.max(1, Math.ceil(ch.length / 4))), t: Date.now() };
         O.stt.push(sid, new Float32Array(ch));
       };
       self._src.connect(self._node); self._node.connect(micCtx.destination);
@@ -205,10 +209,12 @@
     this._onlSrc = null; this._onlAn = null; this._mrec = null;
     try { if (this._node) { this._node.disconnect(); this._node.onaudioprocess = null; } if (this._src) this._src.disconnect(); } catch (e) {}
     this._node = null; this._src = null; this._sid = 0; this._started = false;
+    window.__nativeMicLvl = null;
+    var s0 = micStream;
     setTimeout(function () {
-      if (Object.keys(live).length) return;
-      try { if (micStream) micStream.getTracks().forEach(function (t) { t.stop(); }); } catch (e) {}
-      micStream = null;
+      if (Object.keys(live).length || micStream !== s0) return;
+      try { if (s0) s0.getTracks().forEach(function (t) { t.stop(); }); } catch (e) {}
+      if (micStream === s0) micStream = null;
     }, 50);
   };
   NativeSR.prototype.stop = function () {
