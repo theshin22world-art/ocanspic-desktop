@@ -2,7 +2,7 @@
    UI 프로세스를 막지 않도록 여기서만 모델을 돌린다. 메시지로 요청/응답. */
 'use strict';
 const path = require('path');
-const sherpa = require('sherpa-onnx-node');
+let sherpa = null;
 
 const port = process.parentPort || null;                       // Electron utilityProcess
 const send = (m) => { if (port) port.postMessage(m); else if (process.send) process.send(m); else if (module.exports.onMessage) module.exports.onMessage(m); };
@@ -10,15 +10,26 @@ const send = (m) => { if (port) port.postMessage(m); else if (process.send) proc
 let tts = null, rec = null, vadModel = null, P = null;
 const THREADS = Math.max(1, Math.min(4, (require('os').cpus().length || 2) - 1));
 
+function loadSherpa() {
+  if (!sherpa) sherpa = require('sherpa-onnx-node');
+  return sherpa;
+}
+
 function init(dir) {
+  let sh;
+  try {
+    sh = loadSherpa();
+  } catch (e) {
+    return send({ type: 'init-error', code: 'dll', error: String(e && e.message || e) });
+  }
   P = {
     vad: path.join(dir, 'silero_vad.onnx'),
     whisper: path.join(dir, 'sherpa-onnx-whisper-base.en'),
     kokoro: path.join(dir, 'kokoro-en-v0_19')
   };
   const t0 = Date.now();
-  tts = new sherpa.OfflineTts({ model: { kokoro: { model: path.join(P.kokoro, 'model.onnx'), voices: path.join(P.kokoro, 'voices.bin'), tokens: path.join(P.kokoro, 'tokens.txt'), dataDir: path.join(P.kokoro, 'espeak-ng-data') }, numThreads: THREADS, debug: 0 }, maxNumSentences: 1 });
-  rec = new sherpa.OfflineRecognizer({ modelConfig: { whisper: { encoder: path.join(P.whisper, 'base.en-encoder.int8.onnx'), decoder: path.join(P.whisper, 'base.en-decoder.int8.onnx'), language: 'en', task: 'transcribe', tailPaddings: 1500 }, tokens: path.join(P.whisper, 'base.en-tokens.txt'), numThreads: THREADS, debug: 0 } });
+  tts = new sh.OfflineTts({ model: { kokoro: { model: path.join(P.kokoro, 'model.onnx'), voices: path.join(P.kokoro, 'voices.bin'), tokens: path.join(P.kokoro, 'tokens.txt'), dataDir: path.join(P.kokoro, 'espeak-ng-data') }, numThreads: THREADS, debug: 0 }, maxNumSentences: 1 });
+  rec = new sh.OfflineRecognizer({ modelConfig: { whisper: { encoder: path.join(P.whisper, 'base.en-encoder.int8.onnx'), decoder: path.join(P.whisper, 'base.en-decoder.int8.onnx'), language: 'en', task: 'transcribe', tailPaddings: 1500 }, tokens: path.join(P.whisper, 'base.en-tokens.txt'), numThreads: THREADS, debug: 0 } });
   vadModel = P.vad;
   send({ type: 'ready', ms: Date.now() - t0, speakers: tts.numSpeakers, sampleRate: tts.sampleRate });
 }
@@ -45,7 +56,8 @@ function doTts(m) {
 /* ---------- ASR 세션 (VAD 로 자르고 조각마다 디코드) ---------- */
 const sessions = new Map();
 function sttStart(m) {
-  const vad = new sherpa.Vad({ sileroVad: { model: vadModel, threshold: 0.5, minSilenceDuration: 0.55, minSpeechDuration: 0.25, maxSpeechDuration: 25, windowSize: 512 }, sampleRate: 16000, numThreads: 1, debug: 0 }, 90);
+  const sh = loadSherpa();
+  const vad = new sh.Vad({ sileroVad: { model: vadModel, threshold: 0.5, minSilenceDuration: 0.55, minSpeechDuration: 0.25, maxSpeechDuration: 25, windowSize: 512 }, sampleRate: 16000, numThreads: 1, debug: 0 }, 90);
   sessions.set(m.sid, { vad, speaking: false, carry: new Float32Array(0) });
   send({ type: 'stt-started', sid: m.sid });
 }
@@ -85,7 +97,9 @@ function concat(a, b) { const o = new Float32Array(a.length + b.length); o.set(a
 function onMessage(m) {
   try {
     switch (m.type) {
-      case 'init': return init(m.dir);
+      case 'init':
+        /* 2026-12-03 초기화 실패(잘린 모델 등)는 'init-error' 로 알린다: 메인이 화면에 «음성 엔진 다시 받기»를 띄운다 (예전: 콘솔에만 찍혀 «준비 중» 무한) */
+        try { return init(m.dir); } catch (e) { tts = null; rec = null; return send({ type: 'init-error', error: String(e && e.message || e) }); }
       case 'tts': return doTts(m);
       case 'stt-start': return sttStart(m);
       case 'stt-push': return sttPush(m);

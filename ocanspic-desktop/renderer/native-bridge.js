@@ -1,26 +1,53 @@
-/* ===== 오캔스픽 데스크톱 브리지 — 브라우저 음성 API 를 내장 엔진(Kokoro · Whisper)으로 바꿔 끼운다 =====
+/* ===== 오캔스픽 데스크톱 브리지: 브라우저 음성 API 를 내장 엔진(Kokoro · Whisper) 및 온라인 폴백으로 연결 =====
    앱 스크립트보다 먼저 로드된다. */
 (function () {
   'use strict';
   if (!window.ocan || !window.ocan.desktop) return;
   var O = window.ocan;
   window.IS_DESKTOP = true;
+  window.DESKTOP_ONLINE_VOICE = false;
 
   /* ---------- 엔진 준비 상태 ---------- */
-  var engineReady = false, readyWaiters = [];
-  function whenEngine() { return engineReady ? Promise.resolve() : new Promise(function (r) { readyWaiters.push(r); }); }
-  O.engine.onReady(function () {
-    engineReady = true; readyWaiters.splice(0).forEach(function (f) { f(); }); paintSetup();
-    setTimeout(function () { try { var v = chosen(); O.tts.speak('Hi, welcome back.', v.sid, 1).catch(function () {}); } catch (e) {} }, 400);   // 워밍업
-  });
-  O.engine.onExit(function () { engineReady = false; setTimeout(function () { O.engine.start(); }, 1500); });   // 죽으면 다시 띄운다
-  O.engine.status().then(function (s) { if (s.ready) { engineReady = true; readyWaiters.splice(0).forEach(function (f) { f(); }); } });
+  var engineReady = false, readyWaiters = [], engineErr = null;
+  function canUseOnline() { return !engineReady && (!!window.DESKTOP_ONLINE_VOICE || !!engineErr); }
+  function whenEngine() { return (engineReady || engineErr || window.DESKTOP_ONLINE_VOICE) ? Promise.resolve() : new Promise(function (r) { readyWaiters.push(r); }); }
+  function flushWaiters() { readyWaiters.splice(0).forEach(function (f) { f(); }); }
 
-  /* ---------- 음성 인식: SpeechRecognition 호환 셸 ---------- */
+  function enterOnlineMode(silent) {
+    window.DESKTOP_ONLINE_VOICE = true;
+    flushWaiters();
+    if (setupEl) { setupEl.remove(); setupEl = null; }
+    if (!silent && window.toast) window.toast('온라인 음성 모드로 바로 학습을 시작합니다.');
+  }
+
+  O.engine.onReady(function () {
+    var wasOnline = !!window.DESKTOP_ONLINE_VOICE;
+    engineReady = true; engineErr = null; window.DESKTOP_ONLINE_VOICE = false;
+    flushWaiters(); paintSetup();
+    if (wasOnline && window.toast) window.toast('내장 음성 엔진 준비가 완료되어 고품질 오프라인 음성으로 전환되었습니다.');
+    setTimeout(function () { try { var v = chosen(); O.tts.speak('Hi, welcome back.', v.sid, 1).catch(function () {}); } catch (e) {} }, 400);
+  });
+  O.engine.onExit(function (m) {
+    engineReady = false;
+    if (m && m.initError) {
+      engineErr = m.initError;
+      flushWaiters();
+      if (!window.DESKTOP_ONLINE_VOICE) showEngineErr();
+      return;
+    }
+    setTimeout(function () { O.engine.start(); }, 1500);
+  });
+  O.engine.status().then(function (s) {
+    if (s.ready) { engineReady = true; window.DESKTOP_ONLINE_VOICE = false; flushWaiters(); }
+    else if (s.error) { engineErr = s.error; flushWaiters(); if (!window.DESKTOP_ONLINE_VOICE) showEngineErr(); }
+  });
+
+  /* ---------- 음성 인식: 내장 Whisper + 온라인 클라우드 Whisper 자동 폴백 ---------- */
   var micStream = null, micCtx = null, seq = 0, live = {};
   function getMic() {
     if (micStream && micStream.active) return Promise.resolve(micStream);
-    return navigator.mediaDevices.getUserMedia({ audio: { channelCount: 1, echoCancellation: true, noiseSuppression: true, autoGainControl: true } })
+    var c = { audio: { channelCount: 1, echoCancellation: true, noiseSuppression: true, autoGainControl: true } };
+    return (window.gumTimeout ? window.gumTimeout(c, 8000) : navigator.mediaDevices.getUserMedia(c))
       .then(function (s) { micStream = s; return s; });
   }
   O.stt.on(function (m) {
@@ -35,18 +62,91 @@
     }
     else if (m.type === 'stt-speech') { r.onspeechstart && m.speaking && r.onspeechstart({}); }
     else if (m.type === 'stt-ended') { r._teardown(); delete live[m.sid]; r.onend && r.onend({}); }
-    else if (m.type === 'stt-error') { r.onerror && r.onerror({ error: 'audio-capture', message: m.error }); r._teardown(); delete live[m.sid]; r.onend && r.onend({}); }
+    else if (m.type === 'stt-error') {
+      if (!engineReady) { window.DESKTOP_ONLINE_VOICE = true; r._teardown(); delete live[m.sid]; r.onend && r.onend({}); return; }
+      r.onerror && r.onerror({ error: 'audio-capture', message: m.error }); r._teardown(); delete live[m.sid]; r.onend && r.onend({});
+    }
   });
+
+  function startOnlineStt(self, stream) {
+    var sid = self._sid;
+    if (!live[sid]) return;
+    var chunks = [], mime = '';
+    try {
+      if (window.MediaRecorder && MediaRecorder.isTypeSupported) {
+        mime = ['audio/webm;codecs=opus', 'audio/webm', 'audio/ogg;codecs=opus', 'audio/mp4'].find(function (t) { return MediaRecorder.isTypeSupported(t); }) || '';
+      }
+      self._mrec = new MediaRecorder(stream, mime ? { mimeType: mime } : undefined);
+    } catch (e) {
+      self.onerror && self.onerror({ error: 'audio-capture', message: String(e && e.message || e) });
+      self._teardown(); delete live[sid]; self.onend && self.onend({});
+      return;
+    }
+    self._started = true;
+    self._aborted = false;
+    self.onstart && self.onstart({});
+
+    /* 짧은 퀴즈(continuous === false)는 말 끝 침묵 감지로 자동 마감 */
+    micCtx = micCtx || new (window.AudioContext || window.webkitAudioContext)();
+    if (micCtx.state === 'suspended') micCtx.resume();
+    var src = micCtx.createMediaStreamSource(stream);
+    var an = micCtx.createAnalyser(); an.fftSize = 1024;
+    src.connect(an);
+    self._onlSrc = src; self._onlAn = an;
+    var buf = new Float32Array(an.fftSize), vad = window.MicVad ? new window.MicVad(1450) : null, spokeOnce = false, lastT = Date.now();
+    self._onlIv = setInterval(function () {
+      if (!live[sid] || self._stopping) return;
+      an.getFloatTimeDomainData(buf);
+      var sum = 0; for (var i = 0; i < buf.length; i++) sum += buf[i] * buf[i];
+      var rms = Math.sqrt(sum / buf.length), now = Date.now(), dt = Math.max(10, now - lastT); lastT = now;
+      if (rms > 0.02 && !spokeOnce) { spokeOnce = true; self.onspeechstart && self.onspeechstart({}); }
+      if (vad && !self.continuous) {
+        if (vad.feed(rms, now, dt) === 'end') self.stop();
+      }
+    }, 40);
+
+    self._mrec.ondataavailable = function (ev) { if (ev.data && ev.data.size > 0) chunks.push(ev.data); };
+    self._mrec.onstop = function () {
+      var wasAborted = self._aborted;
+      self._teardown();
+      if (wasAborted || !live[sid]) { delete live[sid]; self.onend && self.onend({}); return; }
+      var blob = new Blob(chunks, { type: mime || 'audio/webm' });
+      if (!spokeOnce || blob.size < 1200 || !window.whisperTranscribe) {
+        delete live[sid]; self.onend && self.onend({}); return;
+      }
+      if (window.whisperReady && !window.whisperReady()) {
+        if (window.toast) window.toast('온라인 음성 인식을 사용하려면 설정에서 AI 음성인식 동의를 켜 주세요.');
+        delete live[sid]; self.onend && self.onend({}); return;
+      }
+      window.whisperTranscribe(blob, { mode: self.continuous ? 'exam' : 'quiz' }).then(function (w) {
+        if (w && w.text && live[sid]) {
+          var alt = { transcript: w.text, confidence: w.confidence || 0.9 };
+          var res = [alt]; res.isFinal = true; res.length = 1;
+          var list = [res]; list.length = 1;
+          self.onresult && self.onresult({ resultIndex: 0, results: list });
+        }
+      }).catch(function () {}).then(function () {
+        delete live[sid];
+        self.onend && self.onend({});
+      });
+    };
+    try { self._mrec.start(200); } catch (e) {
+      self._teardown(); delete live[sid]; self.onend && self.onend({});
+    }
+  }
+
   function NativeSR() {
     this.lang = 'en-US'; this.continuous = true; this.interimResults = true; this.maxAlternatives = 1;
-    this._sid = 0; this._node = null; this._src = null; this._started = false; this._stopping = false;
+    this._sid = 0; this._node = null; this._src = null; this._mrec = null; this._onlIv = null; this._onlSrc = null; this._onlAn = null;
+    this._started = false; this._stopping = false; this._aborted = false;
   }
   NativeSR.prototype.start = function () {
     var self = this;
     if (self._sid) throw new DOMException('already started', 'InvalidStateError');
-    self._sid = ++seq; live[self._sid] = self; self._stopping = false;
+    self._sid = ++seq; live[self._sid] = self; self._stopping = false; self._aborted = false;
     whenEngine().then(getMic).then(function (stream) {
       if (!live[self._sid]) return;
+      if (!engineReady) { startOnlineStt(self, stream); return; }
       micCtx = micCtx || new (window.AudioContext || window.webkitAudioContext)({ sampleRate: 16000 });
       if (micCtx.state === 'suspended') micCtx.resume();
       self._src = micCtx.createMediaStreamSource(stream);
@@ -57,7 +157,7 @@
         var ch = e.inputBuffer.getChannelData(0);
         O.stt.push(sid, new Float32Array(ch));
       };
-      self._src.connect(self._node); self._node.connect(micCtx.destination);   // destination 연결이 있어야 콜백이 돈다 (출력은 0)
+      self._src.connect(self._node); self._node.connect(micCtx.destination);
       O.stt.start(sid);
     }).catch(function (e) {
       var err = (e && e.name === 'NotAllowedError') ? 'not-allowed' : 'audio-capture';
@@ -67,22 +167,33 @@
     });
   };
   NativeSR.prototype._teardown = function () {
+    if (this._onlIv) { clearInterval(this._onlIv); this._onlIv = null; }
+    try { if (this._onlSrc) this._onlSrc.disconnect(); if (this._onlAn) this._onlAn.disconnect(); } catch (e) {}
+    this._onlSrc = null; this._onlAn = null; this._mrec = null;
     try { if (this._node) { this._node.disconnect(); this._node.onaudioprocess = null; } if (this._src) this._src.disconnect(); } catch (e) {}
     this._node = null; this._src = null; this._sid = 0; this._started = false;
-    /* 살아 있는 인식 세션이 하나도 없으면 마이크를 실제로 반납한다 (정답 화면에서 마이크 표시가 꺼지도록) */
-    var self = this;
     setTimeout(function () {
       if (Object.keys(live).length) return;
       try { if (micStream) micStream.getTracks().forEach(function (t) { t.stop(); }); } catch (e) {}
       micStream = null;
     }, 50);
   };
-  NativeSR.prototype.stop = function () { if (!this._sid) return; this._stopping = true; O.stt.stop(this._sid); };
-  NativeSR.prototype.abort = function () { if (!this._sid) return; var sid = this._sid; this._stopping = true; O.stt.abort(sid); };
+  NativeSR.prototype.stop = function () {
+    if (!this._sid) return;
+    this._stopping = true;
+    if (this._mrec) { try { if (this._mrec.state !== 'inactive') this._mrec.stop(); } catch (e) {} return; }
+    O.stt.stop(this._sid);
+  };
+  NativeSR.prototype.abort = function () {
+    if (!this._sid) return;
+    var sid = this._sid; this._stopping = true; this._aborted = true;
+    if (this._mrec) { try { if (this._mrec.state !== 'inactive') this._mrec.stop(); } catch (e) {} return; }
+    O.stt.abort(sid);
+  };
   window.SpeechRecognition = NativeSR;
   window.webkitSpeechRecognition = NativeSR;
 
-  /* ---------- TTS: Kokoro ---------- */
+  /* ---------- TTS: 내장 Kokoro + 온라인 음성팩/OS 영어 음성 자동 폴백 ---------- */
   var VOICES = [
     { sid: 3, name: 'Kokoro · Sarah', lang: 'en-US', d: '미국 여성 · 차분' },
     { sid: 1, name: 'Kokoro · Bella', lang: 'en-US', d: '미국 여성 · 밝음' },
@@ -96,7 +207,7 @@
     { sid: 9, name: 'Kokoro · George', lang: 'en-GB', d: '영국 남성' },
     { sid: 10, name: 'Kokoro · Lewis', lang: 'en-GB', d: '영국 남성' }
   ].map(function (v) { v.voiceURI = 'kokoro:' + v.sid; v.localService = true; v.default = v.sid === 3; return v; });
-  var outCtx = null, curSrc = null, curToken = 0;
+  var outCtx = null, curSrc = null, curToken = 0, webTts = null;
   function ctx() { outCtx = outCtx || new (window.AudioContext || window.webkitAudioContext)(); if (outCtx.state === 'suspended') outCtx.resume(); return outCtx; }
   function chosen() {
     var want = window.store ? (window.store.s().voiceURI || '') : '';
@@ -104,7 +215,6 @@
   }
   function splitSentences(t) {
     var parts = String(t).replace(/\s+/g, ' ').trim().match(/[^.!?]+[.!?]+["')\]]*|[^.!?]+$/g) || [t];
-    // 너무 짧은 조각은 앞과 합친다
     var out = []; parts.forEach(function (p) { p = p.trim(); if (!p) return; if (out.length && p.split(' ').length < 3) out[out.length - 1] += ' ' + p; else out.push(p); });
     return out;
   }
@@ -119,35 +229,57 @@
       var c = ctx(), b = c.createBuffer(1, samples.length, sr);
       b.getChannelData(0).set(samples);
       var s = c.createBufferSource(); s.buffer = b; s.connect(c.destination);
-      curSrc = s; s.onended = function () { if (curSrc === s) curSrc = null; res(true); }; s.start();
+      var done = false, fin = function () { if (done) return; done = true; clearTimeout(g); if (curSrc === s) curSrc = null; res(true); };
+      var g = setTimeout(fin, Math.ceil(samples.length / sr * 1000) + 2000);
+      curSrc = s; s.onended = fin; s.start();
     });
   }
   function installTts() {
-    window.ttsVoices = function () { return VOICES.slice(); };
-    window.ttsVoice = chosen;
-    window.ttsRank = function () { return 100; };
-    window.ttsLabel = function (v) { return { name: v.name + ' (' + (v.d || v.lang) + ')', tag: '신경망 · 오프라인', q: 100 }; };
-    window.ttsStatus = function () { return { supported: true, ready: engineReady, count: VOICES.length, voice: chosen(), usable: true }; };
-    window.ttsAdvice = function () { return ['<b>오캔스픽 데스크톱은 내장 신경망 음성(Kokoro)을 씁니다.</b> 인터넷이 없어도 재생되고, 위 목록에서 목소리를 고를 수 있습니다. 브라우저·OS 음성 설정은 필요 없습니다.']; };
-    window.ttsCancel = function () { curToken++; try { if (curSrc) curSrc.stop(); } catch (e) {} curSrc = null; window.__ttsBusy = false; };
-    window.ttsRelease = function () { window.__ttsBusy = false; };
-    /* 미리 합성 — 엔진 캐시에만 넣고 재생하지 않는다 */
+    if (!webTts && window.ttsSpeak && !window.ttsSpeak.__nativeKokoro) {
+      webTts = {
+        voices: window.ttsVoices, voice: window.ttsVoice, rank: window.ttsRank, label: window.ttsLabel,
+        status: window.ttsStatus, advice: window.ttsAdvice, cancel: window.ttsCancel,
+        release: window.ttsRelease, prefetch: window.ttsPrefetch, speak: window.ttsSpeak
+      };
+    }
+    window.ttsVoices = function () { return canUseOnline() && webTts && webTts.voices ? webTts.voices() : VOICES.slice(); };
+    window.ttsVoice = function () { return canUseOnline() && webTts && webTts.voice ? webTts.voice() : chosen(); };
+    window.ttsRank = function (v) { return canUseOnline() && webTts && webTts.rank ? webTts.rank(v) : 100; };
+    window.ttsLabel = function (v) { return canUseOnline() && webTts && webTts.label ? webTts.label(v) : { name: v.name + ' (' + (v.d || v.lang) + ')', tag: '신경망 · 오프라인', q: 100 }; };
+    window.ttsStatus = function () {
+      if (canUseOnline() && webTts && webTts.status) { var st = webTts.status(); st.usable = true; return st; }
+      return { supported: true, ready: engineReady, count: VOICES.length, voice: chosen(), usable: true };
+    };
+    window.ttsAdvice = function () {
+      if (canUseOnline()) return ['<b>현재 온라인 음성 모드로 동작 중입니다.</b> 오캔스픽 클라우드 신경망 음성팩과 시스템 영어 음성을 함께 사용합니다.'];
+      return ['<b>오캔스픽 데스크톱은 내장 신경망 음성(Kokoro)을 씁니다.</b> 인터넷이 없어도 재생되고, 위 목록에서 목소리를 고를 수 있습니다.'];
+    };
+    window.ttsCancel = function () {
+      curToken++; try { if (curSrc) curSrc.stop(); } catch (e) {} curSrc = null; window.__ttsBusy = false;
+      if (webTts && webTts.cancel) { try { webTts.cancel(); } catch (e) {} }
+    };
+    window.ttsRelease = function () { window.__ttsBusy = false; if (webTts && webTts.release) { try { webTts.release(); } catch (e) {} } };
     window.ttsPrefetch = function (text) {
       if (!text) return;
+      if (canUseOnline()) { if (webTts && webTts.prefetch) webTts.prefetch(text); return; }
       var v = chosen(), rate = window.store ? (window.store.s().rate || 0.95) : 0.95;
-      whenEngine().then(function () { splitSentences(text).forEach(function (s) { O.tts.speak(s, v.sid, rate).catch(function () {}); }); });
+      whenEngine().then(function () { if (!engineReady) return; splitSentences(text).forEach(function (s) { O.tts.speak(s, v.sid, rate).catch(function () {}); }); });
     };
-    window.ttsSpeak = function (text, opts) {
+    var speakFn = function (text, opts) {
       opts = opts || {};
+      if (canUseOnline() && webTts && webTts.speak) return webTts.speak(text, opts);
       var v = chosen(), rate = opts.rate || (window.store ? (window.store.s().rate || 0.95) : 0.95);
       window.ttsCancel();
       var token = ++curToken;
       window.__ttsBusy = true;
       var sents = splitSentences(text);
-      // 다음 문장을 미리 합성해 두고 현재 문장을 재생한다
       var reqs = sents.map(function () { return null; });
       function req(i) { if (i < sents.length && !reqs[i]) reqs[i] = O.tts.speak(sents[i], v.sid, rate); return reqs[i]; }
       return whenEngine().then(function () {
+        if (!engineReady) {
+          window.__ttsBusy = false;
+          return (webTts && webTts.speak) ? webTts.speak(text, opts) : false;
+        }
         req(0);
         var chain = Promise.resolve(true);
         sents.forEach(function (s, i) {
@@ -162,42 +294,84 @@
         });
         return chain;
       }).then(function (ok) { if (token === curToken) window.__ttsBusy = false; return !!ok; })
-        .catch(function () { window.__ttsBusy = false; return false; });
+        .catch(function () { window.__ttsBusy = false; return (webTts && webTts.speak) ? webTts.speak(text, opts) : false; });
     };
+    speakFn.__nativeKokoro = true;
+    window.ttsSpeak = speakFn;
   }
-  /* 앱 스크립트가 모두 실행된 뒤 덮어쓴다 */
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', installTts); else installTts();
   setTimeout(installTts, 0);
 
-  /* ---------- 음성 엔진 준비 화면 (최초 1회 내려받기 · 실행 때 잠깐 준비) ----------
-     2026-11-27 9월 어두운 박스를 오캔스픽 라이트 디자인으로 교체. 데스크톱 전용 마이크 점검 화면은 삭제
-     (마이크 확인은 앱 공통 동의 · 마이크 관문 79k_consent 하나로) */
+  /* ---------- 음성 엔진 준비 화면 (멈춤 원천 차단: 언제든 온라인 음성 모드로 즉시 진입 가능) ---------- */
   var setupEl = null, lastP = null, setupErr = null, setupDone = false;
   function fmtMB(b) { return (b / 1048576).toFixed(b > 100e6 ? 0 : 1) + 'MB'; }
+  function supportLineHTML() {
+    return '<div class="ocs-help">도움이 필요하신가요? <button type="button" class="ocs-link" id="ocsCopyHelp">고객지원 연락처 복사 (wichonl@vibivi.co.kr · 010-7107-0246)</button></div>';
+  }
   function paintSetup() {
     if (!setupEl) return;
-    if (setupDone && engineReady) { setupEl.remove(); setupEl = null; return; }
-    var h = '<div class="ocs-box"><div class="ocs-mk">오캔스픽<i></i></div>';
+    if ((setupDone && engineReady) || window.DESKTOP_ONLINE_VOICE) { setupEl.remove(); setupEl = null; return; }
+    var h = '<div class="ocs-box"><div class="ocs-mk">OCansPic<i></i></div>';
     if (!setupDone) {
       h += '<h2>처음 한 번, 음성 엔진을 내려받습니다</h2>'
-        + '<p>영어 음성(Kokoro)과 음성 인식(Whisper)을 이 PC에 설치합니다. 약 530MB, 한 번만 받으면 이후엔 인터넷 없이도 동작합니다.</p>';
-      if (setupErr) h += '<p class="ocs-err">내려받기에 실패했습니다: ' + esc(setupErr) + '</p><button class="ocs-btn" id="ocsRetry">다시 시도</button>';
-      else if (lastP) {
+        + '<p>영어 음성(Kokoro)과 음성 인식(Whisper)을 이 PC에 설치합니다. 약 530MB이며 한 번만 받으면 이후에는 오프라인에서도 동작합니다.</p>';
+      if (setupErr) {
+        h += '<p class="ocs-err">내려받기에 실패했습니다: ' + esc(setupErr) + '</p>'
+          + '<div class="ocs-acts"><button type="button" class="ocs-btn" id="ocsOnline">온라인 음성으로 바로 학습 시작</button>'
+          + '<button type="button" class="ocs-btn ghost" id="ocsRetry">다시 시도</button></div>'
+          + supportLineHTML();
+      } else if (lastP) {
         var pct = Math.round(lastP.overall * 100);
         h += '<div class="ocs-bar"><i style="width:' + pct + '%"></i></div>'
           + '<div class="ocs-row"><span>' + esc(lastP.name) + (lastP.phase === 'done' ? ' 완료' : '') + '</span><span>' + fmtMB(lastP.received) + ' / ' + fmtMB(lastP.total) + ' · 전체 ' + pct + '%</span></div>'
-          + '<p class="ocs-dim">받으면서 바로 풀기 때문에 마지막에 잠시 멈춘 것처럼 보일 수 있습니다. 창을 닫지 마세요.</p>';
-      } else h += '<div class="ocs-bar"><i style="width:0"></i></div><div class="ocs-row"><span>연결 중…</span><span></span></div>';
+          + '<p class="ocs-dim">받으면서 바로 압축을 풀기 때문에 마지막에 잠시 멈춘 것처럼 보일 수 있습니다.</p>'
+          + '<div class="ocs-acts"><button type="button" class="ocs-btn ghost" id="ocsOnline">내려받는 동안 온라인 음성으로 먼저 시작</button></div>';
+      } else {
+        h += '<div class="ocs-bar"><i style="width:0"></i></div><div class="ocs-row"><span>연결 중...</span><span></span></div>'
+          + '<div class="ocs-acts"><button type="button" class="ocs-btn ghost" id="ocsOnline">온라인 음성으로 먼저 시작</button></div>';
+      }
+    } else if (engineErr) {
+      h += '<h2>오프라인 음성 엔진을 시작하지 못했습니다</h2>'
+        + '<p>온라인 음성 모드로 전환하면 기다리지 않고 지금 바로 모든 문제 듣기와 말하기 학습을 시작할 수 있습니다.</p>'
+        + '<p class="ocs-err">' + esc(engineErr) + '</p>'
+        + '<div class="ocs-acts"><button type="button" class="ocs-btn" id="ocsOnline">온라인 음성으로 바로 학습 시작</button>'
+        + '<button type="button" class="ocs-btn ghost" id="ocsReinstall">음성 엔진 다시 받기</button></div>'
+        + supportLineHTML();
     } else {
-      h += '<h2>음성 엔진을 준비하고 있습니다</h2><p>처음 켤 때 몇 초 걸립니다.</p><div class="ocs-bar ind"><i></i></div>';
+      h += '<h2>음성 엔진을 준비하고 있습니다</h2><p>처음 켤 때 몇 초 걸립니다. 길어지면 아래 버튼으로 바로 입장할 수 있습니다.</p><div class="ocs-bar ind"><i></i></div>'
+        + '<div class="ocs-acts"><button type="button" class="ocs-btn ghost" id="ocsOnline">온라인 음성으로 바로 시작</button></div>';
     }
     h += '</div>';
     setupEl.innerHTML = h;
-    var rb = document.getElementById('ocsRetry'); if (rb) rb.onclick = function () { setupErr = null; lastP = null; paintSetup(); runSetup(); };
+    var onl = document.getElementById('ocsOnline'); if (onl) onl.onclick = function () { enterOnlineMode(false); };
+    var rb = document.getElementById('ocsRetry'); if (rb) rb.onclick = function () { setupErr = null; lastP = null; autoTries = 0; paintSetup(); runSetup(); };
+    var ri = document.getElementById('ocsReinstall'); if (ri) ri.onclick = function () {
+      ri.disabled = true;
+      O.models.reset().catch(function () {}).then(function () { engineErr = null; setupDone = false; setupErr = null; lastP = null; autoTries = 0; paintSetup(); runSetup(); });
+    };
+    var ch = document.getElementById('ocsCopyHelp'); if (ch) ch.onclick = function () {
+      var info = 'wichonl@vibivi.co.kr / 010-7107-0246';
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(info).then(function () { ch.textContent = '복사 완료: wichonl@vibivi.co.kr · 010-7107-0246'; });
+      }
+    };
   }
+  function showEngineErr() { if (!setupEl && document.body) mountSetup(); else paintSetup(); }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '"': '&quot;', '>': '&gt;' }[c]; }); }
+  var autoTries = 0, AUTO_WAIT = [5000, 15000];
   function runSetup() {
-    O.models.ensure().then(function (st) { setupDone = true; paintSetup(); O.engine.start(); }).catch(function (e) { setupErr = (e && e.message) || String(e); paintSetup(); });
+    O.models.ensure().then(function () { setupDone = true; paintSetup(); O.engine.start(); }).catch(function (e) {
+      var msg = (e && e.message) || String(e);
+      msg = msg.replace(/^Error invoking remote method '[^']+': (Error: )?/, '');
+      if (autoTries < AUTO_WAIT.length) {
+        var w = AUTO_WAIT[autoTries++];
+        lastP = { name: '연결이 불안정해 ' + Math.round(w / 1000) + '초 뒤 다시 시도합니다', received: (lastP && lastP.received) || 0, total: (lastP && lastP.total) || 0, overall: (lastP && lastP.overall) || 0, phase: 'retry' };
+        paintSetup();
+        setTimeout(runSetup, w);
+        return;
+      }
+      setupErr = msg; paintSetup();
+    });
   }
   var cssDone = false;
   function addCss() {
@@ -208,15 +382,19 @@
       + '.ocs-mk{display:inline-flex;align-items:flex-end;gap:3px;margin-bottom:22px;font-size:15px;font-weight:800;color:#6E62B4;letter-spacing:-.04em}'
       + '.ocs-mk i{width:6px;height:6px;border-radius:50%;background:#D9EDB6;margin-bottom:4px}'
       + '.ocs h2{margin:0 0 8px;font-size:21px;font-weight:800;line-height:1.35;letter-spacing:-.04em;color:#20213B}'
-      + '.ocs p{margin:0 0 22px;color:#5E6075;font-size:14px;line-height:1.65}'
+      + '.ocs p{margin:0 0 20px;color:#5E6075;font-size:14px;line-height:1.65}'
       + '.ocs-bar{height:4px;background:#EEEFF3;border-radius:0;overflow:hidden}.ocs-bar i{display:block;height:100%;background:#6E62B4;border-radius:0;transition:width .3s}'
       + '.ocs-bar.ind i{width:28%;animation:ocsind 1.2s ease-in-out infinite}@keyframes ocsind{0%{transform:translateX(-100%)}100%{transform:translateX(360%)}}'
       + '.ocs-row{display:flex;justify-content:space-between;gap:12px;font-size:12.5px;color:#8B8FA3;margin-top:10px;font-variant-numeric:tabular-nums}'
       + '.ocs-dim{color:#8B8FA3!important;font-size:12px!important;margin:14px 0 0!important}'
       + '.ocs-err{color:#E5484D!important;font-size:13px!important;margin:0 0 14px!important}'
-      + '.ocs-btn{height:44px;padding:0 22px;background:#20213B;color:#fff;border:0;border-radius:999px;font:inherit;font-size:15px;font-weight:700;letter-spacing:-.02em;cursor:pointer}'
+      + '.ocs-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}'
+      + '.ocs-btn{height:42px;padding:0 20px;background:#20213B;color:#fff;border:0;border-radius:999px;font:inherit;font-size:14px;font-weight:700;letter-spacing:-.02em;cursor:pointer}'
+      + '.ocs-btn.ghost{background:#F3F4F6;color:#20213B}'
+      + '.ocs-btn.ghost:hover{background:#E8EAEF}'
+      + '.ocs-help{margin-top:18px;padding-top:14px;border-top:1px solid #ECEEF3;font-size:12.5px;color:#6F717B}'
+      + '.ocs-link{border:0;background:none;padding:0;margin-left:4px;color:#20213B;font:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer}'
       + '@media (prefers-reduced-motion:reduce){.ocs-bar.ind i{animation:none;width:100%}}'
-      /* 바탕화면 바로가기 안내 배너 (Windows 첫 실행 1회) */
       + '.ocsc{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:8000;width:min(480px,calc(100vw - 32px));box-sizing:border-box;display:flex;align-items:center;gap:14px;padding:14px 12px 14px 18px;background:#FFFFFF;border:1px solid #E6E7EE;border-radius:14px;box-shadow:0 10px 30px rgba(32,33,59,.14);font-family:inherit;color:#20213B;word-break:keep-all;letter-spacing:-.02em}'
       + '.ocsc .t{flex:1;min-width:0;font-size:13px;line-height:1.5;color:#5E6075}.ocsc .t b{display:block;font-size:14.5px;font-weight:800;color:#20213B;letter-spacing:-.03em}'
       + '.ocsc .go{flex:none;height:38px;padding:0 16px;border:0;border-radius:999px;background:#20213B;color:#fff;font:inherit;font-size:13.5px;font-weight:700;cursor:pointer}'
@@ -229,18 +407,30 @@
     paintSetup();
   }
   O.models.onProgress(function (p) { lastP = p; paintSetup(); });
-  O.engine.status().then(function (s) { if (s.ready) paintSetup(); });   /* 준비 화면을 띄운 뒤 엔진이 이미 켜져 있었으면 바로 닫는다 */
+  O.engine.status().then(function (s) { if (s.ready) paintSetup(); });
   function boot() {
     O.models.status().then(function (st) {
-      if (st.ready) { setupDone = true; if (!engineReady) mountSetup(); }
-      else { mountSetup(); runSetup(); }
+      if (st.ready) {
+        setupDone = true;
+        O.engine.start();
+        if (!engineReady && !window.DESKTOP_ONLINE_VOICE) {
+          mountSetup();
+          /* 12초가 지나도 오프라인 엔진이 응답하지 않으면 막아 두지 않고 자동으로 온라인 음성 모드로 진입 */
+          setTimeout(function () {
+            if (!engineReady && !window.DESKTOP_ONLINE_VOICE && setupEl && setupDone && !engineErr) {
+              enterOnlineMode(false);
+            }
+          }, 12000);
+        }
+      } else {
+        mountSetup(); runSetup();
+      }
       shortcutBoot();
     });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 
-  /* ---------- 바탕화면 바로가기 (Windows) 2026-11-27 ----------
-     설정 › 편의 에 「바탕화면에 바로가기 만들기」, 첫 실행 때 한 번 안내 배너 */
+  /* ---------- 바탕화면 바로가기 (Windows) ---------- */
   function sayToast(m) { if (window.toast) window.toast(m); }
   function makeShortcut() {
     return O.shortcut.create().then(function (r) {
@@ -251,18 +441,21 @@
   function addSettingsRow() {
     if (document.getElementById('setShortcut')) return;
     var pane = document.querySelector('.setpane[data-pane="conv"]'); if (!pane) return;
-    var caps = pane.querySelectorAll('.setcap'), before = caps.length ? caps[caps.length - 1] : null;
-    var cap = document.createElement('div'); cap.className = 'setcap'; cap.textContent = '바탕화면';
-    var row = document.createElement('div'); row.className = 'set';
-    row.innerHTML = '<button type="button" class="setlink" id="setShortcut">바탕화면에 바로가기 만들기<i></i></button>';
-    if (before) { pane.insertBefore(cap, before); pane.insertBefore(row, before); } else { pane.appendChild(cap); pane.appendChild(row); }
-    document.getElementById('setShortcut').onclick = function () { makeShortcut(); };
+    var list = pane.querySelector('.st-flatlist');
+    if (list) {
+      var btn = document.createElement('button');
+      btn.type = 'button'; btn.className = 'st-flat st-flat-btn'; btn.id = 'setShortcut';
+      btn.innerHTML = '<span class="st-main"><span class="st-lb">바탕화면에 바로가기 만들기</span></span><span class="st-ch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span>';
+      var bug = document.getElementById('setBug');
+      if (bug && bug.parentNode === list) list.insertBefore(btn, bug); else list.appendChild(btn);
+      btn.onclick = function () { makeShortcut(); };
+      return;
+    }
   }
   var TIP = 'ocan_shortcut_tip_v1';
   function showTip() {
-    /* 음성 엔진 준비 화면 · 약관/마이크 관문 · 팝업이 모두 닫히고 홈 화면일 때만 (첫 실행 흐름을 가리지 않게) */
     var home = document.querySelector('section.screen.on');
-    var obOn = window.quest && window.quest.obDone && !window.quest.obDone();   /* 첫날 온보딩 안내 중이면 끝난 뒤에 */
+    var obOn = window.quest && window.quest.obDone && !window.quest.obDone();
     if (setupEl || obOn || document.querySelector('#cgGate.on, .mask.on') || !home || home.id !== 'sc-title') { setTimeout(showTip, 3000); return; }
     try { if (localStorage.getItem(TIP)) return; localStorage.setItem(TIP, '1'); } catch (e) { return; }
     addCss();
@@ -277,7 +470,7 @@
   function shortcutBoot() {
     if (!O.shortcut) return;
     O.shortcut.status().then(function (st) {
-      if (!st || !st.supported) return;   /* Windows 만 */
+      if (!st || !st.supported) return;
       addSettingsRow();
       if (!st.exists) setTimeout(showTip, 4000);
     }).catch(function () {});
@@ -285,6 +478,6 @@
 
   /* ---------- 업데이트 ---------- */
   O.update.onReady(function (info) {
-    if (window.toast) window.toast('새 버전 ' + info.version + '이(가) 준비됐습니다. 앱을 다시 시작하면 적용됩니다.');
+    if (window.toast) window.toast('새 버전 ' + info.version + ' 업데이트가 준비되었습니다. 앱을 다시 시작하면 자동 반영됩니다.');
   });
 })();
