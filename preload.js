@@ -24,6 +24,7 @@ contextBridge.exposeInMainWorld('ocan', {
   engine: {
     status: () => ipcRenderer.invoke('engine:status'),
     start: () => ipcRenderer.invoke('engine:start'),
+    retryOffline: () => ipcRenderer.invoke('engine:retryOffline'),
     onReady: (f) => { listeners.ready.add(f); return () => listeners.ready.delete(f); },
     onExit: (f) => { listeners.exit.add(f); return () => listeners.exit.delete(f); }
   },

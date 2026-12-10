@@ -4,16 +4,25 @@
   'use strict';
   if (!window.ocan || !window.ocan.desktop) return;
   var O = window.ocan;
-  var ONL_KEY = 'ocan_desktop_online_voice';
-  var savedOnline = false;
-  try { savedOnline = localStorage.getItem(ONL_KEY) === '1'; } catch (e) {}
+  /* 2026-12-10 v1.5.8: 영구 온라인 모드 판정은 메인 프로세스의 online-voice-v2.flag 하나로 단일화한다.
+     기존 6초 타이머가 localStorage 에 남긴 ocan_desktop_online_voice 흔적은 혼합 상태 방지를 위해 부팅 시 청소한다. */
+  try { localStorage.removeItem('ocan_desktop_online_voice'); } catch (e) {}
   window.IS_DESKTOP = true;
-  window.DESKTOP_ONLINE_VOICE = savedOnline;
+  window.DESKTOP_ONLINE_VOICE = false;
 
   /* ---------- 엔진 준비 상태 ---------- */
-  var engineReady = false, readyWaiters = [], engineErr = null, packWarmed = false;
+  var engineReady = false, readyWaiters = [], engineErr = null, packWarmed = false, onlineNotified = false;
   function canUseOnline() { return !engineReady; }
-  function whenEngine() { return (engineReady || engineErr || window.DESKTOP_ONLINE_VOICE) ? Promise.resolve() : new Promise(function (r) { readyWaiters.push(r); }); }
+  function whenEngine() {
+    if (engineReady || engineErr || window.DESKTOP_ONLINE_VOICE) return Promise.resolve();
+    return new Promise(function (r) {
+      var settled = false;
+      var done = function () { if (settled) return; settled = true; r(); };
+      readyWaiters.push(done);
+      /* 엔진이 아직 워밍업 중(최대 30초)일 때 사용자가 바로 말하기를 누르면 2.5초만 기다린 뒤 이번 호출만 온라인 폴백으로 막힘없이 처리 */
+      setTimeout(done, 2500);
+    });
+  }
   function flushWaiters() { readyWaiters.splice(0).forEach(function (f) { f(); }); }
 
   function warmOnlineVoicePacks() {
@@ -28,24 +37,24 @@
     });
   }
 
-  function enterOnlineMode(silent, persist) {
+  function enterOnlineMode(silent) {
+    var wasOnline = !!window.DESKTOP_ONLINE_VOICE;
     window.DESKTOP_ONLINE_VOICE = true;
-    if (persist !== false) { try { localStorage.setItem(ONL_KEY, '1'); } catch (e) {} }
     flushWaiters();
     if (setupEl) { setupEl.remove(); setupEl = null; }
     warmOnlineVoicePacks();
     try { document.dispatchEvent(new CustomEvent('ocan:onlinevoice')); } catch (e) {}
     try { syncVoiceRow(); } catch (e2) {}
-    if (!silent && window.toast) window.toast('온라인 음성 모드로 바로 학습을 시작합니다.');
-  }
-  if (savedOnline) {
-    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', warmOnlineVoicePacks);
-    else setTimeout(warmOnlineVoicePacks, 300);
+    if (!silent && !wasOnline && !onlineNotified) {
+      onlineNotified = true;
+      var showNotice = function () { if (window.toast) window.toast('이 PC 환경에 맞춰 클라우드 온라인 음성 모드로 자동 연결되었습니다.'); };
+      if (window.toast) showNotice(); else setTimeout(showNotice, 1200);
+    }
   }
 
   O.engine.onReady(function () {
     engineReady = true; engineErr = null;
-    if (!savedOnline) window.DESKTOP_ONLINE_VOICE = false;
+    window.DESKTOP_ONLINE_VOICE = false;
     flushWaiters(); paintSetup();
     try { syncVoiceRow(); } catch (e) {}
     setTimeout(function () { try { if (!window.DESKTOP_ONLINE_VOICE) { var v = chosen(); O.tts.speak('Hi, welcome back.', v.sid, 1).catch(function () {}); } } catch (e) {} }, 400);
@@ -54,16 +63,16 @@
     engineReady = false;
     if ((m && (m.initError || m.onlineFallback)) || window.DESKTOP_ONLINE_VOICE) {
       engineErr = (m && m.initError) || engineErr || 'offline-unavailable';
-      /* 오류 화면으로 학습자를 가로막지 않고 즉시 온라인 음성 모드로 영구 전환 */
-      enterOnlineMode(true, true);
+      /* 오류 화면으로 학습자를 가로막지 않고 온라인 음성 모드로 전환 + 토스트 1회 안내 */
+      enterOnlineMode(false);
       return;
     }
     setTimeout(function () { if (!window.DESKTOP_ONLINE_VOICE) O.engine.start(); }, 1500);
   });
   O.engine.status().then(function (s) {
-    if (s.onlineFallback || savedOnline) { enterOnlineMode(true, true); return; }
+    if (s.onlineFallback) { enterOnlineMode(true); return; }
     if (s.ready) { engineReady = true; window.DESKTOP_ONLINE_VOICE = false; flushWaiters(); }
-    else if (s.error) { engineErr = s.error; enterOnlineMode(true, true); }
+    else if (s.error) { engineErr = s.error; enterOnlineMode(false); }
   });
 
   /* ---------- 음성 인식: 내장 Whisper + 온라인 클라우드 Whisper 자동 폴백 ---------- */
@@ -139,7 +148,7 @@
         delete live[sid]; self.onend && self.onend({}); return;
       }
       if (window.whisperReady && !window.whisperReady()) {
-        if (window.toast) window.toast('온라인 음성 인식을 사용하려면 설정에서 AI 음성인식 동의를 켜 주세요.');
+        if (window.toast) window.toast('온라인 음성 인식을 사용하려면 설정 : 사용자 설정에서 고정밀 AI 음성인식 · 채점 동의를 켜 주세요.');
         delete live[sid]; self.onend && self.onend({}); return;
       }
       window.whisperTranscribe(blob, { mode: self.continuous ? 'exam' : 'quiz' }).then(function (w) {
@@ -466,13 +475,8 @@
       if (window.DESKTOP_ONLINE_VOICE) { shortcutBoot(); syncVoiceRow(); return; }
       if (st.ready) {
         setupDone = true;
-        /* 모델이 이미 받아진 PC는 흰 대기 화면 없이 백그라운드에서 엔진을 깨우고, 6초 안에 응답이 없으면 온라인 음성 모드로 무중단 전환 */
+        /* 모델이 이미 받아진 PC는 메인 INIT_MS(30초) 동안 백그라운드에서 엔진을 깨운다 (6초 조기 영구 포기 타이머 제거) */
         O.engine.start();
-        setTimeout(function () {
-          if (!engineReady && !window.DESKTOP_ONLINE_VOICE) {
-            enterOnlineMode(true, true);
-          }
-        }, 6000);
       } else {
         mountSetup(); runSetup();
       }
@@ -497,8 +501,18 @@
     if (bug && bug.parentNode === list) list.insertBefore(btn, bug); else list.appendChild(btn);
     btn.onclick = function () {
       var m = document.getElementById('mask'); if (m) m.classList.remove('on');
-      try { localStorage.removeItem(ONL_KEY); savedOnline = false; window.DESKTOP_ONLINE_VOICE = false; } catch (e) {}
-      O.models.reset().catch(function () {}).then(function () { engineErr = null; setupDone = false; setupErr = null; lastP = null; autoTries = 0; mountSetup(); runSetup(); });
+      window.DESKTOP_ONLINE_VOICE = false; onlineNotified = false;
+      syncVoiceRow();
+      var retryP = (O.engine && O.engine.retryOffline) ? O.engine.retryOffline() : Promise.resolve({ needDownload: true });
+      retryP.then(function (r) {
+        if (r && !r.needDownload) {
+          sayToast('오프라인 음성 엔진을 다시 시작하고 있습니다.');
+          return;
+        }
+        O.models.reset().catch(function () {}).then(function () { engineErr = null; setupDone = false; setupErr = null; lastP = null; autoTries = 0; mountSetup(); runSetup(); });
+      }).catch(function () {
+        O.models.reset().catch(function () {}).then(function () { engineErr = null; setupDone = false; setupErr = null; lastP = null; autoTries = 0; mountSetup(); runSetup(); });
+      });
     };
   }
   function makeShortcut() {

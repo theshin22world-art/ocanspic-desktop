@@ -8,9 +8,11 @@ const models = require('./models');
 let win = null, engine = null, engineReady = false;
 const pending = new Map();      // tts id → resolve
 const modelsDir = () => path.join(app.getPath('userData'), 'models');
-const onlineFlagPath = () => path.join(app.getPath('userData'), 'online-voice.flag');
+const onlineFlagPath = () => path.join(app.getPath('userData'), 'online-voice-v2.flag');
+const legacyFlagPath = () => path.join(app.getPath('userData'), 'online-voice.flag');
 const hasOnlineFlag = () => { try { return fs.existsSync(onlineFlagPath()); } catch (e) { return false; } };
 const setOnlineFlag = (on) => { try { if (on) fs.writeFileSync(onlineFlagPath(), '1'); else if (fs.existsSync(onlineFlagPath())) fs.unlinkSync(onlineFlagPath()); } catch (e) {} };
+const clearLegacyFlag = () => { try { if (fs.existsSync(legacyFlagPath())) fs.unlinkSync(legacyFlagPath()); } catch (e) {} };
 
 /* 단일 인스턴스 + 딥링크 (ocanspic://auth?...) */
 const PROTO = 'ocanspic';
@@ -70,7 +72,7 @@ function setupPermissions() {
 /* 2026-12-03 엔진 실패를 화면까지 전달: 초기화 오류 · 90초 안에 준비 안 됨 · 짧은 시간에 3번 연속 비정상 종료 → engineInitErr 를 채우고
    'engine:exit' 로 { initError } 를 보낸다 (preload 가 이미 넘기는 통로). 화면은 «음성 엔진 다시 받기»(resetModels → ensure)를 띄운다.
    engineInitErr 가 있는 동안은 자동 재시작하지 않는다 (무한 재시작 방지) */
-let engineInitErr = null, initTimer = null, crashTimes = [];
+let engineInitErr = null, initTimer = null, crashTimes = [], lastStderr = '';
 const INIT_MS = 30000;
 function engineFail(msg) {
   engineInitErr = msg || '음성 엔진을 시작하지 못했습니다.';
@@ -79,21 +81,29 @@ function engineFail(msg) {
   const e = engine; engine = null; engineReady = false;
   if (e) { try { e.removeAllListeners('exit'); e.kill(); } catch (x) {} }
   pending.forEach((r) => r({ error: 'engine-failed' })); pending.clear();
-  sendR('engine:exit', { code: -1, initError: engineInitErr, onlineFallback: true });
+  sendR('engine:exit', { code: -1, initError: engineInitErr, stderr: lastStderr.slice(-500), onlineFallback: true });
 }
 function startEngine() {
   if (engine || engineInitErr || hasOnlineFlag()) return;
-  const me = engine = utilityProcess.fork(path.join(__dirname, 'engine.js'), [], { serviceName: 'ocanspic-speech' });
+  let espeakDir = null;
+  try { espeakDir = models.ensureAsciiEspeak(modelsDir()); } catch (e) {}
+  lastStderr = '';
+  const me = engine = utilityProcess.fork(path.join(__dirname, 'engine.js'), [], { serviceName: 'ocanspic-speech', stdio: 'pipe' });
+  if (me.stderr) {
+    me.stderr.on('data', (chunk) => {
+      lastStderr = (lastStderr + String(chunk || '')).slice(-800);
+    });
+  }
   me.on('message', (m) => {
     if (engine !== me) return;
     if (m.type === 'ready') { clearTimeout(initTimer); initTimer = null; engineReady = true; sendR('engine:ready', { speakers: m.speakers, sampleRate: m.sampleRate, ms: m.ms }); return; }
     if (m.type === 'tts') { const r = pending.get(m.id); if (r) { pending.delete(m.id); r(m); } return; }
     if (m.type && m.type.indexOf('stt-') === 0) { sendR('engine:stt', m); return; }
     if (m.type === 'init-error' || (m.type === 'error' && m.at === 'init')) {
-      console.error('[engine] init', m.code || '', m.error);
+      console.error('[engine] init', m.code || '', m.error, lastStderr);
       const msg = m.code === 'dll'
         ? '이 PC 환경에서 오프라인 음성 모듈을 불러오지 못했습니다. 온라인 음성 모드로 바로 학습할 수 있습니다.'
-        : '음성 엔진 파일을 읽지 못했습니다: ' + String(m.error || '').slice(0, 160);
+        : '음성 엔진 초기화 실패 (' + (m.code || 'init') + '): ' + String(m.error || '').slice(0, 160);
       engineFail(msg);
       return;
     }
@@ -104,13 +114,13 @@ function startEngine() {
     engine = null; clearTimeout(initTimer); initTimer = null;
     const wasReady = engineReady; engineReady = false;
     pending.forEach((r) => r({ error: 'engine-exit' })); pending.clear();
+    if (lastStderr) console.error('[engine] exit', code, lastStderr);
     const now = Date.now(); crashTimes = crashTimes.filter((t) => now - t < 120000); crashTimes.push(now);
-    /* 2026-12-03 (GPT P2-6) 준비 직후에 죽는 것도 센다: 준비될 때 횟수를 지우지 않고, 2분 안에 3번이면 멈춘다 (오래 정상 동작하면 옛 기록은 2분 창 밖으로 빠진다) */
-    if (crashTimes.length >= 3) { engineFail(wasReady ? '음성 엔진이 사용 중 계속 꺼집니다 (모델 파일 손상 가능).' : '음성 엔진이 시작하자마자 계속 꺼집니다 (모델 파일 손상 가능).'); return; }
-    sendR('engine:exit', { code });
+    if (crashTimes.length >= 3) { engineFail(wasReady ? '음성 엔진이 사용 중 반복 종료되어 온라인 음성 모드로 전환했습니다.' : '음성 엔진이 시작 직후 반복 종료되어 온라인 음성 모드로 전환했습니다.'); return; }
+    sendR('engine:exit', { code, stderr: lastStderr.slice(-300) });
   });
-  initTimer = setTimeout(() => { if (engine === me && !engineReady) engineFail('음성 엔진 준비가 너무 오래 걸립니다.'); }, INIT_MS);
-  me.postMessage({ type: 'init', dir: modelsDir() });
+  initTimer = setTimeout(() => { if (engine === me && !engineReady) engineFail('음성 엔진 준비 시간이 초과되어 온라인 음성 모드로 전환했습니다.'); }, INIT_MS);
+  me.postMessage({ type: 'init', dir: modelsDir(), espeakDir });
 }
 function sendR(ch, data) { if (win && !win.isDestroyed()) win.webContents.send(ch, data); }
 
@@ -127,6 +137,15 @@ ipcMain.handle('models:ensure', async () => {
 });
 ipcMain.handle('engine:status', () => ({ ready: engineReady, running: !!engine, error: engineInitErr, onlineFallback: hasOnlineFlag() }));
 ipcMain.handle('engine:start', () => { if (!hasOnlineFlag() && models.status(modelsDir()).ready) startEngine(); return { running: !!engine, error: engineInitErr, onlineFallback: hasOnlineFlag() }; });
+ipcMain.handle('engine:retryOffline', () => {
+  clearTimeout(initTimer); initTimer = null;
+  if (engine) { const e = engine; engine = null; engineReady = false; try { e.removeAllListeners('exit'); e.kill(); } catch (x) {} }
+  engineInitErr = null; crashTimes = [];
+  setOnlineFlag(false);
+  const st = models.status(modelsDir());
+  if (st.ready) { startEngine(); return { ok: true, needDownload: false }; }
+  return { ok: true, needDownload: true };
+});
 let ttsSeq = 0;
 ipcMain.handle('tts:speak', (e, { text, sid, speed }) => new Promise((resolve) => {
   if (!engine || !engineReady) return resolve({ error: 'engine-not-ready' });
@@ -213,6 +232,7 @@ app.whenReady().then(() => {
   if (process.platform === 'darwin') Menu.setApplicationMenu(Menu.buildFromTemplate([{ role: 'appMenu' }, { role: 'editMenu' }, { role: 'windowMenu' }]));
   else Menu.setApplicationMenu(null);
   setupPermissions();
+  clearLegacyFlag();
   createWindow();
   if (!hasOnlineFlag() && models.status(modelsDir()).ready) startEngine();
   setupUpdater();

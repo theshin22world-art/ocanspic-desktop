@@ -1,6 +1,7 @@
 /* ===== 음성 엔진 (별도 유틸리티 프로세스) — Kokoro TTS · Whisper ASR · Silero VAD =====
    UI 프로세스를 막지 않도록 여기서만 모델을 돌린다. 메시지로 요청/응답. */
 'use strict';
+const fs = require('fs');
 const path = require('path');
 let sherpa = null;
 
@@ -15,7 +16,17 @@ function loadSherpa() {
   return sherpa;
 }
 
-function init(dir) {
+function checkReadable(fp, minBytes) {
+  const fd = fs.openSync(fp, 'r');
+  try {
+    const st = fs.fstatSync(fd);
+    if (!st.isFile() || st.size < (minBytes || 1)) throw new Error('파일 크기 미달: ' + path.basename(fp) + ' (' + st.size + 'B)');
+  } finally {
+    fs.closeSync(fd);
+  }
+}
+
+function init(dir, espeakDir) {
   let sh;
   try {
     sh = loadSherpa();
@@ -27,8 +38,24 @@ function init(dir) {
     whisper: path.join(dir, 'sherpa-onnx-whisper-base.en'),
     kokoro: path.join(dir, 'kokoro-en-v0_19')
   };
+  const dataDir = espeakDir || path.join(P.kokoro, 'espeak-ng-data');
+  if (process.platform === 'win32' && /[^\x00-\x7F]/.test(dataDir)) {
+    return send({ type: 'init-error', code: 'non-ascii-path', error: 'espeak-ng-data 경로에 비영문 문자가 포함되어 있습니다: ' + dataDir });
+  }
+  try {
+    checkReadable(P.vad, 500000);
+    checkReadable(path.join(P.kokoro, 'model.onnx'), 300000000);
+    checkReadable(path.join(P.kokoro, 'voices.bin'), 10000000);
+    checkReadable(path.join(P.kokoro, 'tokens.txt'), 500);
+    checkReadable(path.join(dataDir, 'phontab'), 10000);
+    checkReadable(path.join(P.whisper, 'base.en-encoder.int8.onnx'), 15000000);
+    checkReadable(path.join(P.whisper, 'base.en-decoder.int8.onnx'), 80000000);
+    checkReadable(path.join(P.whisper, 'base.en-tokens.txt'), 100000);
+  } catch (e) {
+    return send({ type: 'init-error', code: 'corrupt-model', error: String(e && e.message || e) });
+  }
   const t0 = Date.now();
-  tts = new sh.OfflineTts({ model: { kokoro: { model: path.join(P.kokoro, 'model.onnx'), voices: path.join(P.kokoro, 'voices.bin'), tokens: path.join(P.kokoro, 'tokens.txt'), dataDir: path.join(P.kokoro, 'espeak-ng-data') }, numThreads: THREADS, debug: 0 }, maxNumSentences: 1 });
+  tts = new sh.OfflineTts({ model: { kokoro: { model: path.join(P.kokoro, 'model.onnx'), voices: path.join(P.kokoro, 'voices.bin'), tokens: path.join(P.kokoro, 'tokens.txt'), dataDir: dataDir }, numThreads: THREADS, debug: 0 }, maxNumSentences: 1 });
   rec = new sh.OfflineRecognizer({ modelConfig: { whisper: { encoder: path.join(P.whisper, 'base.en-encoder.int8.onnx'), decoder: path.join(P.whisper, 'base.en-decoder.int8.onnx'), language: 'en', task: 'transcribe', tailPaddings: 1500 }, tokens: path.join(P.whisper, 'base.en-tokens.txt'), numThreads: THREADS, debug: 0 } });
   vadModel = P.vad;
   send({ type: 'ready', ms: Date.now() - t0, speakers: tts.numSpeakers, sampleRate: tts.sampleRate });
@@ -98,8 +125,7 @@ function onMessage(m) {
   try {
     switch (m.type) {
       case 'init':
-        /* 2026-12-03 초기화 실패(잘린 모델 등)는 'init-error' 로 알린다: 메인이 화면에 «음성 엔진 다시 받기»를 띄운다 (예전: 콘솔에만 찍혀 «준비 중» 무한) */
-        try { return init(m.dir); } catch (e) { tts = null; rec = null; return send({ type: 'init-error', error: String(e && e.message || e) }); }
+        try { return init(m.dir, m.espeakDir); } catch (e) { tts = null; rec = null; return send({ type: 'init-error', error: String(e && e.message || e) }); }
       case 'tts': return doTts(m);
       case 'stt-start': return sttStart(m);
       case 'stt-push': return sttPush(m);

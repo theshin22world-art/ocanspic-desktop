@@ -35,17 +35,66 @@ function paths(dir) {
   };
 }
 
+const MIN_BYTES = {
+  'silero_vad.onnx': 500000,
+  'sherpa-onnx-whisper-base.en/base.en-encoder.int8.onnx': 15000000,
+  'sherpa-onnx-whisper-base.en/base.en-decoder.int8.onnx': 80000000,
+  'sherpa-onnx-whisper-base.en/base.en-tokens.txt': 100000,
+  'kokoro-en-v0_19/model.onnx': 300000000,
+  'kokoro-en-v0_19/voices.bin': 10000000,
+  'kokoro-en-v0_19/tokens.txt': 500,
+  'kokoro-en-v0_19/espeak-ng-data/phontab': 10000
+};
+
 const okFile = (dir, pack) => path.join(dir, '.ok-' + pack.id + '.json');
 const tmpDir = (dir, pack) => path.join(dir, '.tmp-' + pack.id);
-function nonEmpty(f) { try { return fs.statSync(f).size > 0; } catch (e) { return false; } }
+function validFile(baseDir, rel) {
+  try {
+    const fp = path.join(baseDir, rel);
+    const min = MIN_BYTES[rel] || 1;
+    const st = fs.statSync(fp);
+    if (!st.isFile() || st.size < min) return false;
+    const fd = fs.openSync(fp, 'r');
+    fs.closeSync(fd);
+    return true;
+  } catch (e) { return false; }
+}
 
-/* 완료 판정: 필수 파일이 모두 있고(0바이트 아님) + 푸는 중이던 임시 폴더가 없어야 한다.
-   완료 표시 파일이 없는 예전 설치본(이 버전 이전)은 위 조건을 만족하면 그대로 인정하고 표시를 써 둔다 */
+/* 완료 판정: 필수 파일이 모두 최소 크기 이상으로 읽히고 + 푸는 중이던 임시 폴더가 없어야 한다 */
 function isReady(dir, pack) {
-  if (!pack.check.every(f => nonEmpty(path.join(dir, f)))) return false;
+  if (!pack.check.every(f => validFile(dir, f))) return false;
   if (fs.existsSync(tmpDir(dir, pack)) || fs.existsSync(path.join(dir, pack.id + '.part'))) return false;
   if (!fs.existsSync(okFile(dir, pack))) { try { fs.writeFileSync(okFile(dir, pack), JSON.stringify({ id: pack.id, legacy: true, at: Date.now() })); } catch (e) {} }
   return true;
+}
+
+/* Windows 한글 사용자 폴더 대응: sherpa-onnx 내장 espeak-ng(C) 는 ANSI fopen 만 써서 비ASCII 경로에서 즉시 종료된다.
+   530MB 모델 전체를 다시 받지 않고 약 15MB 인 espeak-ng-data 만 순수 ASCII 공용 경로로 미러링해 넘긴다. */
+function isAscii(s) { return /^[\x00-\x7F]+$/.test(String(s || '')); }
+function ensureAsciiEspeak(dir) {
+  const src = path.join(dir, 'kokoro-en-v0_19', 'espeak-ng-data');
+  if (process.platform !== 'win32' || isAscii(src)) return src;
+  const srcPhon = path.join(src, 'phontab');
+  let needSize = 10000;
+  try { needSize = Math.max(10000, fs.statSync(srcPhon).size); } catch (e) { return src; }
+  const cands = [
+    path.join(process.env.PUBLIC || 'C:\\Users\\Public', 'OCansPic', 'espeak-ng-data'),
+    path.join(process.env.ProgramData || 'C:\\ProgramData', 'OCansPic', 'espeak-ng-data'),
+    'C:\\OCansPicData\\espeak-ng-data'
+  ].filter(isAscii);
+  for (const dst of cands) {
+    try {
+      const dstPhon = path.join(dst, 'phontab');
+      let ok = false;
+      try { ok = fs.statSync(dstPhon).size === needSize; } catch (e) { ok = false; }
+      if (!ok) {
+        fs.mkdirSync(path.dirname(dst), { recursive: true });
+        fs.cpSync(src, dst, { recursive: true, force: true });
+      }
+      if (fs.statSync(dstPhon).size >= 10000) return dst;
+    } catch (e) {}
+  }
+  return src;
 }
 function status(dir) {
   const missing = PACKS.filter(p => !isReady(dir, p));
@@ -140,7 +189,7 @@ async function ensure(dir, onProgress, signal) {
             if (!ended || (expect && received !== expect)) return fail(new Error('압축 풀기가 끝나기 전에 연결이 끊겼습니다. 다시 시도해 주세요.'));
             try {
               const src = path.join(tdir, pack.top), dst = path.join(dir, pack.top);
-              if (!pack.check.every(f => nonEmpty(path.join(tdir, f)))) throw new Error(pack.name + ' 파일이 완전하지 않습니다. 다시 시도해 주세요.');
+              if (!pack.check.every(f => validFile(tdir, f))) throw new Error(pack.name + ' 파일이 완전하지 않습니다. 다시 시도해 주세요.');
               fs.rmSync(dst, { recursive: true, force: true });
               fs.renameSync(src, dst);
               fs.rmSync(tdir, { recursive: true, force: true });
@@ -157,12 +206,13 @@ async function ensure(dir, onProgress, signal) {
       try { fs.rmSync(tdir, { recursive: true, force: true }); } catch (x) {}
       throw e;
     }
-    if (!pack.check.every(f => nonEmpty(path.join(dir, f)))) throw new Error(pack.name + ' 파일이 완전하지 않습니다. 다시 시도해 주세요.');
+    if (!pack.check.every(f => validFile(dir, f))) throw new Error(pack.name + ' 파일이 완전하지 않습니다. 다시 시도해 주세요.');
     fs.writeFileSync(okFile(dir, pack), JSON.stringify({ id: pack.id, bytes: received, at: Date.now() }));   // 완료 표시는 마지막에
     doneBytes += pack.size;
     report('done');
   }
+  try { ensureAsciiEspeak(dir); } catch (e) {}
   return status(dir);
 }
 
-module.exports = { PACKS, paths, status, ensure, cleanPartial };
+module.exports = { PACKS, paths, status, ensure, cleanPartial, ensureAsciiEspeak };
