@@ -76,8 +76,9 @@
   });
 
   /* ---------- 음성 인식: 내장 Whisper + 온라인 클라우드 Whisper 자동 폴백 ---------- */
-  var micStream = null, micCtx = null, seq = 0, live = {};
+  var micStream = null, micCtx = null, seq = 0, live = {}, idleMicT = null;
   function getMic() {
+    if (idleMicT) { clearTimeout(idleMicT); idleMicT = null; }
     var tr = micStream && micStream.getAudioTracks ? micStream.getAudioTracks()[0] : null;
     if (micStream && micStream.active && tr && tr.readyState === 'live') return Promise.resolve(micStream);
     var c = { audio: { channelCount: 1, echoCancellation: true, noiseSuppression: true, autoGainControl: true } };
@@ -211,11 +212,13 @@
     this._node = null; this._src = null; this._sid = 0; this._started = false;
     window.__nativeMicLvl = null;
     var s0 = micStream;
-    setTimeout(function () {
+    if (idleMicT) clearTimeout(idleMicT);
+    idleMicT = setTimeout(function () {
+      idleMicT = null;
       if (Object.keys(live).length || micStream !== s0) return;
       try { if (s0) s0.getTracks().forEach(function (t) { t.stop(); }); } catch (e) {}
       if (micStream === s0) micStream = null;
-    }, 50);
+    }, 900);
   };
   NativeSR.prototype.stop = function () {
     if (!this._sid) return;
