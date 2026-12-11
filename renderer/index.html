@@ -8236,8 +8236,13 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
 /* ===== 08_version.js ===== */
 /* ===== 버전 · 변경 내역 ===== */
 window.APP_NAME = '오캔스픽';
-window.APP_VERSION = '1.6.5';
+window.APP_VERSION = '1.6.6';
 window.CHANGELOG = [
+  { v: '1.6.6', d: '2026-12-11', items: [
+    '내 오픽 배경 서베이 거주 형태(아파트 · 주택 · 기숙사 · 막사) 및 동거인(혼자 · 가족 · 룸메이트) 선택값을 오달이 Day 1 공간 묘사 4단 템플릿 · Day 0 자기소개 · 오캔오픽 2주스퍼트 02번 문항(장소 · 인물 묘사) 모범답안 및 스피킹퀴즈에 실시간 자동 연동(기존 저장 템플릿 스타일 · 진도 무손실 자동 치환)',
+    '오달이 1:1 과외 상담 유료 수강생 무제한 질문 보장 및 서베이 거주 정보 실시간 참조 · 부적절한 자리비움 안내 제거',
+    '실시간 업데이트 점검 강화: 앱 실행 중 포커스 복귀 점검 및 필수 업데이트(force) 즉시 전환 안내 적용'
+  ] },
   { v: '1.6.5', d: '2026-12-11', items: [
     '오달이 일일 코칭 오늘의 메인 성취 미션 알약 버튼 하이라이트 링을 세선(1.35px) 360도 연속 회전 보라색 그라데이션 링으로 업그레이드(PC · 모바일 공통)',
     '부팅 및 모든 주요 학습 · 교재 · 컨설팅 · 코칭 · 퀴즈 화면 전환과 비동기 네트워크 대기 구간에 무지연(Frame 0) 4컬러 2D 평면 도트 로딩 화면 전면 적용 및 빈 화면 노출 방지'
@@ -19641,7 +19646,115 @@ window.koOf = function (en) {
     return null;
   }
 
+  /* 2026-12-11 내 오픽 배경 서베이 거주 형태(part3 · part3b)에 맞춰 02번 문항(장소 · 인물 묘사) 모범답안을 자동 치환 */
+  function adaptGuideCat(q, c) {
+    if (!q || !c || q.id !== 'q2') return c;
+    var sv = null; try { sv = window.store && window.store.get().survey; } catch (e) {}
+    if (!sv) return c;
+    var p3 = sv.part3 || 'home_apartment';
+    var p3b = (p3 === 'home_dorm' || p3 === 'home_barracks') ? 'group' : (sv.part3b || 'alone');
+    if (c.id === 'q2c2') {
+      if (p3b !== 'family') return c;
+      var note2 = c.ans.note + ' (가족 묘사 문제가 나오면 ①의 my best friend, Jiwoo 자리에 my mom 또는 my sister 만 바꿔 넣으면 외모 · 성격 · 고마움 문장을 그대로 쓸 수 있습니다.)';
+      return Object.assign({}, c, { ans: Object.assign({}, c.ans, { note: note2 }) });
+    }
+    if (c.id !== 'q2c1') return c;
+    if (p3 === 'home_apartment' && p3b === 'alone') return c;
+    var MAP = {
+      'home_apartment:family': {
+        fqEn: "You mentioned in the background survey that you live in an apartment with your family. I'd like to know what your home looks like. Could you describe your apartment in detail? Also, tell me which room is your absolute favorite and why you like spending time there.",
+        fqKo: "사전 설문조사에서 가족과 함께 아파트에 살고 계신다고 하셨는데요, 집이 어떻게 생겼는지 정말 궁금하네요. 살고 계신 아파트를 구체적으로 묘사해 주시겠어요? 아울러, 집에서 가장 좋아하는 방은 어디이며 왜 그곳에서 시간을 보내는 걸 좋아하시는지도 함께 이야기해 주세요.",
+        s0Html: '<mark class="filler">Well</mark>, I live in an apartment with my family in a quiet part of Seoul. <b>It\'s within walking distance</b> of a subway station, so it\'s really convenient, <mark class="filler">you know</mark>. <b>We\'ve been living here for about five years</b> now.',
+        s0En: "Well, I live in an apartment with my family in a quiet part of Seoul. It's within walking distance of a subway station, so it's really convenient, you know. We've been living here for about five years now.",
+        s0Ko: "음, 저는 서울의 조용한 동네에 있는 아파트에서 가족과 함께 살아요. 지하철역까지 걸어갈 수 있는 거리라서, 그러니까 정말 편리해요. 가족들과 여기서 산 지 이제 5년쯤 됐어요.",
+        s1Html: 'Our apartment has three bedrooms, a living room, and a clean kitchen. <b>It feels larger than it actually is</b> thanks to the big windows. When you walk in, it looks really bright and clean.',
+        s1En: "Our apartment has three bedrooms, a living room, and a clean kitchen. It feels larger than it actually is thanks to the big windows. When you walk in, it looks really bright and clean.",
+        s1Ko: "저희 아파트에는 침실 세 개, 거실 하나, 깔끔한 주방이 있어요. 큰 창문 덕분에 실제보다 더 넓게 느껴져요. 들어서면 정말 밝고 깔끔해 보여요.",
+        s3Html: '<b>What I like most about</b> this room is that even though I live with my family, it\'s my own cozy space. <mark class="filler">I mean</mark>, whenever I\'m in there, I feel completely relaxed. <mark class="filler">To be honest</mark>, that\'s why I spend most of my free time in my bedroom.',
+        s3En: "What I like most about this room is that even though I live with my family, it's my own cozy space. I mean, whenever I'm in there, I feel completely relaxed. To be honest, that's why I spend most of my free time in my bedroom.",
+        s3Ko: "이 방에서 가장 좋은 점은 가족과 함께 살면서도 온전히 쉴 수 있는 저만의 아늑한 공간이라는 거예요. 제 말은, 거기 있을 때마다 완전히 편안해진다는 거죠. 솔직히 말하면, 그래서 여가 시간 대부분을 침실에서 보내요."
+      },
+      'home_apartment:roommate': {
+        fqEn: "You mentioned in the background survey that you live in an apartment with a friend or roommate. Could you describe your apartment in detail? Also, tell me which room is your absolute favorite and why you like spending time there.",
+        fqKo: "사전 설문조사에서 친구 · 룸메이트와 함께 아파트에 살고 계신다고 하셨는데요, 살고 계신 아파트를 구체적으로 묘사해 주시겠어요? 아울러 가장 좋아하는 방과 그 이유도 함께 이야기해 주세요.",
+        s0Html: '<mark class="filler">Well</mark>, I live in an apartment with my roommate in a quiet part of Seoul. <b>It\'s within walking distance</b> of a subway station, so it\'s really convenient, <mark class="filler">you know</mark>. <b>We\'ve been living here for about two years</b> now.',
+        s0En: "Well, I live in an apartment with my roommate in a quiet part of Seoul. It's within walking distance of a subway station, so it's really convenient, you know. We've been living here for about two years now.",
+        s0Ko: "음, 저는 서울의 조용한 동네에 있는 아파트에서 룸메이트와 함께 살아요. 지하철역까지 걸어갈 수 있는 거리라서, 그러니까 정말 편리해요. 여기서 같이 지낸 지 이제 2년쯤 됐어요.",
+        s1Html: 'Our apartment has two bedrooms, a living room, and a small kitchen. It\'s not that big, but <b>it feels larger than it actually is</b> thanks to the big windows. When you walk in, it looks really bright and clean.',
+        s1En: "Our apartment has two bedrooms, a living room, and a small kitchen. It's not that big, but it feels larger than it actually is thanks to the big windows. When you walk in, it looks really bright and clean.",
+        s1Ko: "저희 아파트에는 침실 두 개, 거실 하나, 작은 주방이 있어요. 그렇게 크지는 않지만 큰 창문 덕분에 실제보다 더 넓게 느껴져요. 들어서면 정말 밝고 깔끔해 보여요."
+      },
+      'home_house:family': {
+        fqEn: "You mentioned in the background survey that you live in a house with your family. Could you describe your house in detail? Also, tell me which room is your absolute favorite and why you like spending time there.",
+        fqKo: "사전 설문조사에서 가족과 함께 개인 주택에 살고 계신다고 하셨는데요, 살고 계신 집을 구체적으로 묘사해 주시겠어요? 아울러 집에서 가장 좋아하는 방과 그 이유도 함께 이야기해 주세요.",
+        s0Html: '<mark class="filler">Well</mark>, I live in a house with my family in a quiet part of Seoul. <b>It\'s within walking distance</b> of a subway station, so it\'s really convenient, <mark class="filler">you know</mark>. <b>We\'ve been living here for about five years</b> now.',
+        s0En: "Well, I live in a house with my family in a quiet part of Seoul. It's within walking distance of a subway station, so it's really convenient, you know. We've been living here for about five years now.",
+        s0Ko: "음, 저는 서울의 조용한 동네에 있는 주택에서 가족과 함께 살아요. 지하철역까지 걸어갈 수 있는 거리라서, 그러니까 정말 편리해요. 가족들과 여기서 산 지 이제 5년쯤 됐어요.",
+        s1Html: 'Our house has three bedrooms, a living room, and a clean kitchen. <b>It feels larger than it actually is</b> thanks to the big windows. When you walk in, it looks really bright and clean.',
+        s1En: "Our house has three bedrooms, a living room, and a clean kitchen. It feels larger than it actually is thanks to the big windows. When you walk in, it looks really bright and clean.",
+        s1Ko: "저희 집에는 침실 세 개, 거실 하나, 깔끔한 주방이 있어요. 큰 창문 덕분에 실제보다 더 넓게 느껴져요. 들어서면 정말 밝고 깔끔해 보여요.",
+        s3Html: '<b>What I like most about</b> this room is that even though I live with my family, it\'s my own cozy space. <mark class="filler">I mean</mark>, whenever I\'m in there, I feel completely relaxed. <mark class="filler">To be honest</mark>, that\'s why I spend most of my free time in my bedroom.',
+        s3En: "What I like most about this room is that even though I live with my family, it's my own cozy space. I mean, whenever I'm in there, I feel completely relaxed. To be honest, that's why I spend most of my free time in my bedroom.",
+        s3Ko: "이 방에서 가장 좋은 점은 가족과 함께 살면서도 온전히 쉴 수 있는 저만의 아늑한 공간이라는 거예요. 제 말은, 거기 있을 때마다 완전히 편안해진다는 거죠. 솔직히 말하면, 그래서 여가 시간 대부분을 침실에서 보내요."
+      },
+      'home_house:roommate': {
+        fqEn: "You mentioned in the background survey that you live in a house with a roommate. Could you describe your house in detail? Also, tell me which room is your absolute favorite and why you like spending time there.",
+        fqKo: "사전 설문조사에서 룸메이트와 함께 주택에 살고 계신다고 하셨는데요, 살고 계신 집을 구체적으로 묘사해 주시겠어요? 아울러 가장 좋아하는 방과 그 이유도 함께 이야기해 주세요.",
+        s0Html: '<mark class="filler">Well</mark>, I live in a house with my roommate in a quiet part of Seoul. <b>It\'s within walking distance</b> of a subway station, so it\'s really convenient, <mark class="filler">you know</mark>. <b>We\'ve been living here for about two years</b> now.',
+        s0En: "Well, I live in a house with my roommate in a quiet part of Seoul. It's within walking distance of a subway station, so it's really convenient, you know. We've been living here for about two years now.",
+        s0Ko: "음, 저는 서울의 조용한 동네에 있는 주택에서 룸메이트와 함께 살아요. 지하철역까지 걸어갈 수 있는 거리라서, 그러니까 정말 편리해요. 여기서 같이 산 지 이제 2년쯤 됐어요.",
+        s1Html: 'Our house has two bedrooms, a living room, and a small kitchen. It\'s not that big, but <b>it feels larger than it actually is</b> thanks to the big windows. When you walk in, it looks really bright and clean.',
+        s1En: "Our house has two bedrooms, a living room, and a small kitchen. It's not that big, but it feels larger than it actually is thanks to the big windows. When you walk in, it looks really bright and clean.",
+        s1Ko: "저희 집에는 침실 두 개, 거실 하나, 작은 주방이 있어요. 그렇게 크지는 않지만 큰 창문 덕분에 실제보다 더 넓게 느껴져요. 들어서면 정말 밝고 깔끔해 보여요."
+      },
+      'home_house:alone': {
+        fqEn: "You mentioned in the background survey that you live in a house. Could you describe your house in detail? Also, tell me which room is your absolute favorite and why you like spending time there.",
+        fqKo: "사전 설문조사에서 개인 주택에 살고 계신다고 하셨는데요, 살고 계신 집을 구체적으로 묘사해 주시겠어요? 아울러 가장 좋아하는 방과 그 이유도 함께 이야기해 주세요.",
+        s0Html: '<mark class="filler">Well</mark>, I live alone in a cozy house in a quiet part of Seoul. <b>It\'s within walking distance</b> of a subway station, so it\'s really convenient, <mark class="filler">you know</mark>. <b>I\'ve been living here for about three years</b> now.',
+        s0En: "Well, I live alone in a cozy house in a quiet part of Seoul. It's within walking distance of a subway station, so it's really convenient, you know. I've been living here for about three years now.",
+        s0Ko: "음, 저는 서울의 조용한 동네에 있는 아늑한 주택에 혼자 살아요. 지하철역까지 걸어갈 수 있는 거리라서, 그러니까 정말 편리해요. 여기서 산 지 이제 3년쯤 됐어요.",
+        s1Html: 'My house isn\'t that big, just a bedroom, a living room, and a small kitchen. Still, <b>it feels larger than it actually is</b> thanks to the big windows. When you walk in, it looks really bright and clean.',
+        s1En: "My house isn't that big, just a bedroom, a living room, and a small kitchen. Still, it feels larger than it actually is thanks to the big windows. When you walk in, it looks really bright and clean.",
+        s1Ko: "저희 집은 그렇게 크지 않고 침실 하나, 거실 하나, 작은 주방으로 되어 있어요. 그래도 큰 창문 덕분에 실제보다 더 넓게 느껴져요. 들어서면 정말 밝고 깔끔해 보여요."
+      },
+      'home_dorm:group': {
+        fqEn: "You mentioned in the background survey that you live in a school dormitory. Could you describe your dorm in detail? Also, tell me what your favorite spot in your room is and why you like spending time there.",
+        fqKo: "사전 설문조사에서 학교 기숙사에 살고 계신다고 하셨는데요, 기숙사와 방 모습을 구체적으로 묘사해 주시겠어요? 아울러 가장 좋아하는 공간과 그 이유도 함께 이야기해 주세요.",
+        s0Html: '<mark class="filler">Well</mark>, I live in a college dorm right on campus. <b>It\'s within walking distance</b> of my lecture buildings, so it\'s really convenient, <mark class="filler">you know</mark>. <b>I\'ve been living here since this semester started</b>.',
+        s0En: "Well, I live in a college dorm right on campus. It's within walking distance of my lecture buildings, so it's really convenient, you know. I've been living here since this semester started.",
+        s0Ko: "음, 저는 캠퍼스 바로 안에 있는 대학교 기숙사에서 지내요. 강의동까지 걸어갈 수 있는 거리라서, 그러니까 정말 편리해요. 이번 학기가 시작될 때부터 여기서 지내고 있어요.",
+        s1Html: 'My dorm room isn\'t that big, just a bed, a study desk, and a compact bathroom. Still, <b>it feels larger than it actually is</b> thanks to the big windows. When you walk in, it looks really bright and clean.',
+        s1En: "My dorm room isn't that big, just a bed, a study desk, and a compact bathroom. Still, it feels larger than it actually is thanks to the big windows. When you walk in, it looks really bright and clean.",
+        s1Ko: "기숙사 방은 그렇게 크지 않고 침대와 공부 책상, 아담한 욕실로 되어 있어요. 그래도 큰 창문 덕분에 실제보다 더 넓게 느껴져요. 들어서면 정말 밝고 깔끔해 보여요."
+      },
+      'home_barracks:group': {
+        fqEn: "You mentioned in the background survey that you live in military barracks. Could you describe your living quarters in detail? Also, tell me which spot you like best when you rest.",
+        fqKo: "사전 설문조사에서 군대 숙소에 지내고 계신다고 하셨는데요, 생활하시는 숙소 모습을 구체적으로 묘사해 주시겠어요? 아울러 쉴 때 가장 좋아하는 자리와 이유도 함께 이야기해 주세요.",
+        s0Html: '<mark class="filler">Well</mark>, I live in military barracks on base with my teammates. <b>It\'s within walking distance</b> of all the base facilities, so daily life is convenient, <mark class="filler">you know</mark>.',
+        s0En: "Well, I live in military barracks on base with my teammates. It's within walking distance of all the base facilities, so daily life is convenient, you know.",
+        s0Ko: "음, 저는 부대 안 숙소에서 동료들과 함께 지내고 있어요. 부대 편의 시설까지 다 걸어갈 수 있는 거리라서 일상생활이 편리해요.",
+        s1Html: 'Our living quarters aren\'t fancy, just beds, lockers, and a shared lounge. Still, <b>it feels larger than it actually is</b> thanks to the big windows. When you walk in, it looks really bright and clean.',
+        s1En: "Our living quarters aren't fancy, just beds, lockers, and a shared lounge. Still, it feels larger than it actually is thanks to the big windows. When you walk in, it looks really bright and clean.",
+        s1Ko: "숙소가 화려하진 않고 침대와 관물대, 공용 휴게 공간이 있어요. 그래도 큰 창문 덕분에 실제보다 더 넓게 느껴져요. 들어서면 정말 밝고 깔끔해 보여요."
+      }
+    };
+    var hit = MAP[p3 + ':' + p3b];
+    if (!hit) return c;
+    var ns = c.ans.steps.map(function (st, idx) {
+      if (idx === 0) return { title: st.title, enHtml: hit.s0Html, en: hit.s0En, ko: hit.s0Ko };
+      if (idx === 1) return { title: st.title, enHtml: hit.s1Html, en: hit.s1En, ko: hit.s1Ko };
+      if (idx === 3 && hit.s3En) return { title: st.title, enHtml: hit.s3Html, en: hit.s3En, ko: hit.s3Ko };
+      return st;
+    });
+    return Object.assign({}, c, {
+      fq: { label: c.fq.label, en: hit.fqEn, ko: hit.fqKo },
+      ans: Object.assign({}, c.ans, { steps: ns })
+    });
+  }
+  window.adaptGuideCat = adaptGuideCat;
+
   function renderCategoryArticle(q, c, active) {
+    c = adaptGuideCat(q, c);
     var stepsHtml = c.steps.map(function (st) {
       return '<div class="ih-step-row">'
         + '<div><div class="ih-step-name">' + esc(st.name) + '</div><p class="ih-step-desc">' + esc(st.desc) + '</p></div>'
@@ -19781,6 +19894,7 @@ window.koOf = function (en) {
     if (!q) return;
     var c = q.cats.filter(function (x) { return x.id === parts[1]; })[0];
     if (!c) return;
+    c = adaptGuideCat(q, c);
     var items = [], seen = {};
     c.steps.forEach(function (st) {
       st.exs.forEach(function (ex) {
@@ -19824,6 +19938,7 @@ window.koOf = function (en) {
     if (!q) return;
     var c = q.cats.filter(function (x) { return x.id === parts[1]; })[0];
     if (!c) return;
+    c = adaptGuideCat(q, c);
     var sents = c.ans.steps.map(function (s) { return s.en; });
     if (!window.ttsSpeakSeq || !sents.length) return;
     playingBtn = btn;
@@ -20142,6 +20257,7 @@ window.koOf = function (en) {
     var ids = String(spec || '').split(':'), q = window.G_BOOK && window.G_BOOK.questions[ids[0]];
     if (!q) return null;
     var c = q.cats.filter(function (x) { return x.id === ids[1]; })[0];
+    if (c && window.adaptGuideCat) c = window.adaptGuideCat(q, c);
     return c ? { q:q, c:c } : null;
   }
   function stopVoice() {
@@ -31468,14 +31584,11 @@ window.OCV_ART = {
   (function () { var hl = document.getElementById('hmLogo'); if (hl) hl.src = A.logo; })();   /* 2026-10-30: 홈 탭 영어 로고 */
   var KEY = 'opic_odal_v1';
   var PANEL_W = 431, PANEL_H = 560, FACE = 79, TAB_W = 26;
-  /* 2026-11-13 시간당 한도: 외출 핑계 7종 (직전 문구는 다시 안 나옴) */
-  var BUSY = ['앗 잠깐만ㅠ 나 지금 배고파서 한강에 참붕어 물질하러 다녀와야 행… 딱 한 시간만 물고기 잡구 올 테니까 궁금한 거 모아놔줘 헤헿',
-    '으앙 잠깐 타임ㅠ 방금 세수해서 보송보송하게 털 말리구 수염 빗을 시간이얌… 수달은 털 안 말리면 감기 걸령 한 시간 뒤에 뽀송해져서 돌아올겡!',
-    '앗 나 지금 배 위에 올려둘 애착 조약돌 반질반질하게 닦아줘야 해서 잠깐 자리 비울겡ㅠ 수달한테 조약돌은 보물 1호거든ㅎㅎ 한 시간 뒤에 다시 불러줘!',
-    '꼬르륵 소리 들렸징…ㅠ 나 당 떨어져서 아껴둔 바지락 간식 까먹구 충전하고 올겡! 한 시간 뒤에 에너지 만땅으로 다 답해줄 테니까 질문 적어놔줘ㅎㅎ',
-    '나 머리가 살짝 뜨거워져서 자하연 연못가에서 배영 한 바퀴 돌구 머리 식히고 올겡ㅎㅎ 너두 방금 본 영어 문장 입으로 소리 내서 굴리고 있엉 한 시간 뒤에 보쟈!',
-    '앗 지금 옆방 학생 모의고사 녹음본 첨삭 체크해 주기로 한 시간이얌ㅠ 얼른 봐주고 한 시간 뒤에 칼같이 돌아올 테니까 그동안 퀘스트 하나 깨고 있엉 약속★',
-    '잠깐만ㅠ 나 지금 학생들 기출 변형 질문 분석해서 치트키 다듬는 연구 시간이얌ㅎㅎ 딱 한 시간만 집중하고 올 테니까 궁금한 거 까먹지 말구 모아놔줘!'];
+  /* 2026-12-11: 장난스러운 수달 외출 핑계(털 말리러 · 참붕어 등) 전면 제거 · 정중한 한도 안내로 대체 (유료 다이나믹/3개월 플랜은 무제한이라 도달하지 않음) */
+  var BUSY = [
+    '짧은 시간에 질문이 아주 많이 몰려서 잠시 숨을 고르고 있어요. 조금 뒤에 다시 보내 주시면 하나씩 빠짐없이 답해 드릴게요.',
+    '지금 시간당 무료 질문 한도에 잠시 닿았어요. 한 시간 뒤에 다시 열리며, 궁금한 점을 남겨 두시면 이어서 바로 봐드릴게요.'
+  ];
   function busyLine() { var i = Math.floor(Math.random() * BUSY.length); if (BUSY.length > 1 && i === D.busyLast) i = (i + 1 + Math.floor(Math.random() * (BUSY.length - 1))) % BUSY.length; D.busyLast = i; return BUSY[i]; }
   var BAD = /(?:^|[^가-힣])(시발|씨발|씨빨|ㅅㅂ|병신|ㅂㅅ|좆|개새끼|개새|지랄|꺼져|엿먹어|미친놈|미친년)(?![가-힣])/;
   var LOG_DAYS = 30;   /* 대화 기록 보관 일수(Day 기준) */
@@ -31762,7 +31875,20 @@ window.OCV_ART = {
       return { dday: dd, goal: window.goalLevel ? window.goalLevel() : 'IH', mock: ts.length, score: last ? last.scaled : null, level: last ? last.level : null, drill: drill, exp: exp };
     } catch (e) { return null; }
   }
-  function surveyList() { try { var sv = window.store.get().survey; if (!sv || !window.surveyTopics) return []; return window.surveyTopics(sv).map(function (t) { return window.topicKo ? window.topicKo(t) : t; }); } catch (e) { return []; } }
+  function surveyList() {
+    try {
+      var sv = window.store.get().survey; if (!sv) return [];
+      var head = [];
+      var P3 = { home_apartment: '아파트', home_house: '개인 주택', home_dorm: '학교 기숙사', home_barracks: '군대 막사' };
+      var P3B = { alone: '혼자 거주', family: '가족과 함께 거주', roommate: '친구 · 룸메이트와 함께 거주' };
+      var P1 = { job_business: '사업자 · 자영업', job_office: '직장인', job_remote: '재택근무', job_teacher: '교사 · 교육자', job_military: '군 복무', job_none: '일 경험 없음' };
+      if (sv.part3) head.push('거주: ' + (P3[sv.part3] || sv.part3) + (sv.part3b && P3B[sv.part3b] ? ' (' + P3B[sv.part3b] + ')' : ''));
+      if (sv.part1) head.push('직업: ' + (P1[sv.part1] || sv.part1));
+      if (sv.part2) head.push(sv.part2 === 'student_uni' ? '학생(대학 · 대학원)' : '비학생');
+      var tps = window.surveyTopics ? window.surveyTopics(sv).map(function (t) { return window.topicKo ? window.topicKo(t) : t; }) : [];
+      return head.concat(tps);
+    } catch (e) { return []; }
+  }
   /* 기능 오류 신고 때 서버가 같이 저장하는 기기 정보 */
   function envInfo() {
     var pf = window.IS_DESKTOP ? 'desktop' : (function () { try { return localStorage.getItem('opic_platform') || (window.IS_MOBILE ? 'mobile-web' : 'web'); } catch (e) { return 'web'; } })();
@@ -31792,7 +31918,8 @@ window.OCV_ART = {
 
   /* ================= 플랜별 질문 한도 판별 ================= */
   function isPass14() { var c = window.cloud; return !!(c && c.enabled && c.lic && c.lic.active && c.lic.plan === 'pass14'); }
-  function isDynUnlim() { var c = window.cloud; if (!(c && c.enabled)) return true; var l = c.lic; return !!(l && l.active && (l.plan === 'dyn' || l.plan === '3m' || l.tier === 'dyn')); }
+  function isDynUnlim() { var c = window.cloud; if (!(c && c.enabled)) return true; var l = c.lic; return !!(l && l.active && l.plan !== 'pass14'); }
+  var ISSUE_EXEMPT_RE = /서베이|설문|혼자|가족|교재|스크립트|대본|다르|틀리|안\s*맞|오류|버그|안\s*돼|이상|문의|결제|환불|업데이트/;
   function kstYmd(ms) { var d = new Date((ms || Date.now()) + 9 * 3600e3); return d.toISOString().slice(0, 10); }
   var PASS14_DAILY_LINE = '앗 오늘 14일 패스 질문 5개를 다 썼어! 밤 12시(자정) 지나면 다시 5개 열리니까 그동안 오늘 배운 표현 입으로 소리 내서 연습하구 있엉! 횟수 제한 없이 무제한 질문 · 대본 첨삭 받고 싶으면 설정에서 다이나믹 플러스로 업그레이드해두 돼ㅎㅎ';
   function syncTip() {
@@ -32138,7 +32265,7 @@ window.OCV_ART = {
     if (D.refund.reason) { D.refund.reason = false; call({ kind: 'refund_reason', text: text, state: userState() }); }
     if (/환불/.test(text) && !D.refund.seen) { D.refund = { seen: true, turn: 0, reason: true }; }
     else if (D.refund.seen && !opt.free) D.refund.turn = (D.refund.turn || 0) + 1;
-    var count = !D.refund.seen && !opt.free;
+    var count = !D.refund.seen && !opt.free && !ISSUE_EXEMPT_RE.test(text);
     if (count && !isDynUnlim()) {
       prune();
       if (isPass14()) {
@@ -32314,12 +32441,12 @@ window.OCV_ART = {
 })();
 
 /* ===== 79f_update.js ===== */
-/* ===== 업데이트 안내: 첫 실행 때 서버(app_meta.latest)의 최신 버전과 비교해 “업데이트” 창 (2026-10) =====
-   새 버전을 낼 때: Supabase → Table Editor → app_meta → key=latest 의 value.version 을 새 번호로 (예: 1.4.0) */
+/* ===== 업데이트 안내: 실행 · 포커스 복귀 시 서버(app_meta.latest)의 최신 버전과 비교해 업데이트 창 표시 (2026-12-11 보강) =====
+   새 버전을 낼 때: Supabase app_meta 테이블 key=latest 의 value.version 을 새 번호로 갱신 (필수 업데이트는 force: true) */
 (function () {
   'use strict';
   var $ = function (id) { return document.getElementById(id); };
-  var shown = false;
+  var shownVer = '', readyUpdate = null, lastCheckAt = 0;
   function cmp(a, b) {   /* a > b 이면 1 */
     var x = String(a || '').split('.').map(Number), y = String(b || '').split('.').map(Number);
     for (var i = 0; i < Math.max(x.length, y.length); i++) { var d = (x[i] || 0) - (y[i] || 0); if (d) return d > 0 ? 1 : -1; }
@@ -32338,50 +32465,83 @@ window.OCV_ART = {
     if (window.caches && caches.keys) p = p.then(function () { return caches.keys().then(function (ks) { return Promise.all(ks.map(function (k) { return caches.delete(k); })); }); }).catch(function () {});
     p.then(function () { location.reload(); });
   }
+  function isForced(meta) {
+    if (!meta) return false;
+    if (meta.force === true) return true;
+    if (meta.force_below && cmp(meta.force_below, window.APP_VERSION) > 0) return true;
+    return false;
+  }
   function doUpdate(meta) {
+    if (readyUpdate && window.ocan && window.ocan.update && window.ocan.update.install) {
+      window.ocan.update.install();
+      return;
+    }
     var pf = platform();
-    if (pf === 'windows') { openExternal(meta.windows_url || 'ms-windows-store://pdp/?ProductId=9NL57SHQ2BJD'); return; }
-    if (pf === 'mac') { openExternal(meta.mac_url || 'https://github.com/theshin22world-art/ocanspic-desktop/releases/latest'); return; }
-    if (pf === 'ios') { if (meta.ios_url) openExternal(meta.ios_url); else window.tell('App Store 에서 “오캔스픽”을 검색해 업데이트해 주세요.'); return; }
+    if (pf === 'windows') { openExternal(meta.windows_url || 'https://github.com/theshin22world-art/ocanspic-desktop/releases/latest/download/OCansPic-win-x64.exe'); return; }
+    if (pf === 'mac') { openExternal(meta.mac_url || 'https://github.com/theshin22world-art/ocanspic-desktop/releases/latest/download/OCansPic-mac-universal.dmg'); return; }
+    if (pf === 'ios') { if (meta.ios_url) openExternal(meta.ios_url); else if (window.tell) window.tell('App Store 에서 "오캔스픽"을 검색해 업데이트해 주세요.'); return; }
     if (pf === 'android' && meta.android_url && !('serviceWorker' in navigator)) { openExternal(meta.android_url); return; }
     reloadFresh();   /* 웹 · 안드로이드(TWA): 캐시를 비우고 새로 불러오면 최신 버전 */
   }
   function show(meta) {
-    if (shown) return; shown = true;
+    var old = $('updMask');
+    if (shownVer === meta.version && old) return;
+    if (old) old.remove();
+    shownVer = String(meta.version || '');
+    var force = isForced(meta);
     var m = document.createElement('div'); m.className = 'mask on'; m.id = 'updMask';
     var pf = platform();
-    var how = pf === 'windows' ? 'Microsoft Store 가 열리면 “업데이트”를 눌러 주세요.' : pf === 'mac' ? '최신 설치 파일을 내려받아 다시 설치해 주세요.' : pf === 'ios' ? 'App Store 에서 업데이트해 주세요.' : '버튼을 누르면 새 버전으로 다시 불러옵니다.';
-    m.innerHTML = '<div class="modal" style="max-width:420px;position:relative"><div class="popmk">'
-      + '<div class="obk">UPDATE</div><h2 style="margin:0 0 8px;font-size:19px;font-weight:800;letter-spacing:-.02em">새 버전 ' + esc(meta.version) + ' 이 나왔어요</h2>'
+    var winDirect = pf === 'windows' && /^https?:\/\//i.test(meta.windows_url || 'https://');
+    var how = readyUpdate ? '업데이트 파일이 이미 준비되어 있습니다. 버튼을 누르면 즉시 재시작되어 최신 화면이 적용됩니다.'
+      : pf === 'windows' ? (winDirect ? '아래 업데이트 버튼을 누르면 최신 설치 파일이 바로 내려받아집니다.' : 'Microsoft Store 가 열리면 "업데이트"를 눌러 주세요.')
+      : pf === 'mac' ? '아래 업데이트 버튼을 누르면 최신 설치 파일이 바로 내려받아집니다.'
+      : pf === 'ios' ? 'App Store 에서 업데이트해 주세요.'
+      : '버튼을 누르면 새 버전으로 다시 불러옵니다.';
+    m.innerHTML = '<div class="modal" style="max-width:370px;position:relative"><div class="popmk">'
+      + '<h2 style="margin:0 0 8px;font-size:19px;font-weight:800;letter-spacing:-.02em">새 버전 ' + esc(meta.version) + ' 업데이트 안내</h2>'
       + '<p style="margin:0 0 6px;line-height:1.7">지금 쓰는 버전은 ' + esc(window.APP_VERSION) + ' 입니다. ' + esc(how) + '</p>'
       + (meta.note ? '<p class="sub" style="margin:0 0 6px;line-height:1.7">' + esc(meta.note) + '</p>' : '')
-      + '<div class="dctl" style="margin-top:16px;justify-content:flex-end;gap:8px"><button class="btn ghost" id="updLater">나중에</button><button class="btn" id="updGo">업데이트</button></div></div></div>';
+      + '<div class="dctl" style="margin-top:16px;justify-content:flex-end;gap:8px">'
+      + (force ? '' : '<button class="btn ghost" id="updLater">나중에</button>')
+      + '<button class="btn" id="updGo">' + (readyUpdate ? '지금 재시작' : '업데이트') + '</button></div></div></div>';
     document.body.appendChild(m);
-    $('updLater').onclick = function () { m.remove(); };
+    var later = $('updLater');
+    if (later) later.onclick = function () { m.remove(); };
     $('updGo').onclick = function () { doUpdate(meta); };
   }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]; }); }
-  function check() {
+  function check(forceNow) {
     var c = window.cloud; if (!(c && c.enabled && c.sb)) return;
     if (navigator.webdriver && !/[?&]updtest/.test(location.search)) return;
+    var now = Date.now();
+    if (!forceNow && now - lastCheckAt < 5 * 60 * 1000) return;
+    lastCheckAt = now;
     c.sb.from('app_meta').select('value').eq('key', 'latest').maybeSingle().then(function (r) {
       var v = r && r.data && r.data.value; if (!v || !v.version) return;
-      if (cmp(v.version, window.APP_VERSION) > 0) setTimeout(function () { show(v); }, 1500);
+      if (cmp(v.version, window.APP_VERSION) > 0) setTimeout(function () { show(v); }, 800);
     }, function () {});
   }
-  window.checkAppUpdate = check;
+  window.checkAppUpdate = function () { check(true); };
   if (window.ocan && window.ocan.update && window.ocan.update.onReady) {
     window.ocan.update.onReady(function (info) {
+      readyUpdate = info || { version: '최신' };
       var v = (info && info.version) ? 'v' + info.version : '최신 버전';
+      if ($('updMask')) {
+        var btn = $('updGo'); if (btn) btn.textContent = '지금 재시작';
+        return;
+      }
       if (window.ask) {
-        window.ask('새 버전(' + v + ') 업데이트 파일이 준비되었어요.\n지금 재시작하면 최신 화면이 즉시 적용됩니다.', '지금 재시작', '나중에').then(function (ok) {
+        window.ask('새 버전(' + v + ') 업데이트 파일이 준비되었어요.\n지금 재시작하면 기존 학습 기록은 그대로 유지된 채 최신 화면이 즉시 적용됩니다.', '지금 재시작', '나중에').then(function (ok) {
           if (ok && window.ocan && window.ocan.update) window.ocan.update.install();
         });
       }
     });
   }
-  document.addEventListener('app:ready', function () { setTimeout(check, 2500); });
-  setTimeout(function () { if (!shown) check(); }, 9000);
+  document.addEventListener('app:ready', function () { setTimeout(function () { check(true); }, 2500); });
+  setTimeout(function () { if (!shownVer) check(true); }, 9000);
+  window.addEventListener('focus', function () { check(false); });
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) check(false); });
+  setInterval(function () { check(false); }, 10 * 60 * 1000);
 })();
 
 /* ===== 79g2_defav.js ===== */
@@ -32879,8 +33039,103 @@ window.DEFAV = [
       var sv = null; try { sv = window.store.get().survey; } catch (e) {}
       t = t.split('{서베이세팅}').join(sv ? '첫날 골라 둔 **배경 설문**은 그대로 저장돼 있으니까 국룰 조합이랑 한 번만 비교해 보구' : '먼저 시험 문제가 제일 쉽게 뽑히도록 **국룰 서베이**부터 딱 잠가두구');
     }
+    if (t.indexOf('{거주안내}') >= 0) t = t.split('{거주안내}').join(livingGuideText());
     return t.replace(/\{(닉아|닉이가|닉은|닉이랑|닉이)\}/g, function (_, m) { return window.odalNick(m); });
   };
+
+  /* ---------- 2026-12-11 서베이 거주 형태(part3 · part3b) 실시간 연동 ---------- */
+  function surveyLiving() {
+    var sv = null; try { sv = window.store && window.store.get().survey; } catch (e) {}
+    var p3 = (sv && sv.part3) || 'home_apartment';
+    var p3b = (p3 === 'home_dorm' || p3 === 'home_barracks') ? 'group' : ((sv && sv.part3b) || 'alone');
+    return { key: p3 + ':' + p3b, p3: p3, p3b: p3b, sv: sv };
+  }
+  window.odalSurveyLiving = surveyLiving;
+  function livingGuideText() {
+    var L = surveyLiving();
+    if (!L.sv || L.key === 'home_apartment:alone') return '우리가 설문에 아파트 혼자 산다고 해뒀잖아? 그럼 거의 무조건 **사는 집 구조나 제일 좋아하는 방 묘사**가 나와ㅎㅎ';
+    if (L.key === 'home_apartment:family') return '설문에 **가족과 함께 아파트 거주**로 골라뒀지? 그럼 2번에 **사는 아파트·내 방 묘사**나 함께 사는 가족 얘기가 나오는데 내 설문에 맞춰 **가족 거주 버전**으로 딱 맞춰뒀어ㅎㅎ';
+    if (L.key === 'home_apartment:roommate') return '설문에 **룸메이트와 아파트 거주**로 골라뒀지? 그럼 **사는 아파트 구조나 제일 좋아하는 방 묘사**가 나오는데 내 설문에 딱 맞춰뒀어ㅎㅎ';
+    if (L.p3 === 'home_house') return '설문에 **' + (L.p3b === 'family' ? '가족과 함께 개인 주택 거주' : L.p3b === 'roommate' ? '룸메이트와 개인 주택 거주' : '개인 주택 혼자 거주') + '**로 골라뒀지? 그럼 **사는 집 구조나 제일 좋아하는 방 묘사**가 나오는데 내 설문에 딱 맞춰뒀어ㅎㅎ';
+    if (L.p3 === 'home_dorm') return '설문에 **학교 기숙사 거주**로 골라뒀지? 그럼 **기숙사 방 구조나 좋아하는 공간 묘사**가 나오는데 내 설문에 딱 맞춰뒀어ㅎㅎ';
+    if (L.p3 === 'home_barracks') return '설문에 **군대 숙소 거주**로 골라뒀지? 그럼 **지내는 숙소나 좋아하는 공간 묘사**가 나오는데 내 설문에 딱 맞춰뒀어ㅎㅎ';
+    return '우리가 고른 거주 설문에 맞춰 **사는 집 구조나 제일 좋아하는 방 묘사**가 나와ㅎㅎ';
+  }
+  function surveyIntroPick() {
+    var L = surveyLiving(), sv = L.sv;
+    if (!sv) return { role: 0, home: 0, hobby: 0 };
+    var role = sv.part2 === 'student_uni' ? 2 : (sv.part1 && sv.part1 !== 'job_none' ? 1 : 0);
+    var home = L.p3b === 'family' ? 1 : 0;
+    return { role: role, home: home, hobby: 0 };
+  }
+  window.odalIntroDefaultPick = surveyIntroPick;
+  var SPACE_BY_LIVING = {
+    IH: {
+      'home_apartment:family': {
+        step1: ["Well, let me tell you about my place. I live in an apartment with my family near the subway station. It's only a five-minute walk, so the location is really convenient, you know.", "음, 제가 사는 곳에 대해 말씀드릴게요. 저는 지하철역 근처 아파트에서 가족과 함께 살아요. 걸어서 딱 5분 거리라 위치가 정말 편리하죠."],
+        step2: ["Our apartment has three bedrooms, a living room, and a clean kitchen. When you first walk in, the whole place looks super clean and bright.", "저희 아파트에는 침실 세 개, 거실 하나, 깔끔한 주방이 있어요. 처음 걸어 들어왔을 때 집 전체가 엄청 깔끔하고 밝아 보여요."]
+      },
+      'home_apartment:roommate': {
+        step1: ["Well, let me tell you about my place. I live in an apartment with my roommate near the subway station. It's only a five-minute walk, so the location is really convenient, you know.", "음, 제가 사는 곳에 대해 말씀드릴게요. 저는 지하철역 근처 아파트에서 룸메이트와 함께 살아요. 걸어서 딱 5분 거리라 위치가 정말 편리하죠."],
+        step2: ["Our apartment has two bedrooms, a living room, and a small kitchen. When you first walk in, the whole place looks super clean and bright.", "저희 아파트에는 침실 두 개, 거실 하나, 작은 주방이 있어요. 처음 걸어 들어왔을 때 집 전체가 엄청 깔끔하고 밝아 보여요."]
+      },
+      'home_house:family': {
+        step1: ["Well, let me tell you about my place. I live in a house with my family near the subway station. It's only a five-minute walk, so the location is really convenient, you know.", "음, 제가 사는 곳에 대해 말씀드릴게요. 저는 지하철역 근처 주택에서 가족과 함께 살아요. 걸어서 딱 5분 거리라 위치가 정말 편리하죠."],
+        step2: ["Our house has three bedrooms, a living room, and a clean kitchen. When you first walk in, the whole place looks super clean and bright.", "저희 집에는 침실 세 개, 거실 하나, 깔끔한 주방이 있어요. 처음 걸어 들어왔을 때 집 전체가 엄청 깔끔하고 밝아 보여요."]
+      },
+      'home_house:roommate': {
+        step1: ["Well, let me tell you about my place. I live in a house with my roommate near the subway station. It's only a five-minute walk, so the location is really convenient, you know.", "음, 제가 사는 곳에 대해 말씀드릴게요. 저는 지하철역 근처 주택에서 룸메이트와 함께 살아요. 걸어서 딱 5분 거리라 위치가 정말 편리하죠."],
+        step2: ["Our house has two bedrooms, a living room, and a small kitchen. When you first walk in, the whole place looks super clean and bright.", "저희 집에는 침실 두 개, 거실 하나, 작은 주방이 있어요. 처음 걸어 들어왔을 때 집 전체가 엄청 깔끔하고 밝아 보여요."]
+      },
+      'home_house:alone': {
+        step1: ["Well, let me tell you about my place. I live alone in a cozy house near the subway station. It's only a five-minute walk, so the location is really convenient, you know.", "음, 제가 사는 곳에 대해 말씀드릴게요. 저는 지하철역 근처 아늑한 주택에 혼자 살아요. 걸어서 딱 5분 거리라 위치가 정말 편리하죠."],
+        step2: ["My house isn't that big. It just has one bedroom, a living room, and a small kitchen. Still, when you first walk in, the whole place looks super clean and bright.", "저희 집은 그렇게 크지 않아요. 침실 하나, 거실 하나, 작은 주방이 전부거든요. 그래도 처음 걸어 들어왔을 때 집 전체가 엄청 깔끔하고 밝아 보여요."]
+      },
+      'home_dorm:group': {
+        step1: ["Well, let me tell you about my place. I live in a college dorm right on campus. Everything is only a five-minute walk away, so the location is really convenient, you know.", "음, 제가 지내는 곳에 대해 말씀드릴게요. 저는 캠퍼스 안에 있는 학교 기숙사에서 살아요. 어디든 걸어서 딱 5분 거리라 위치가 정말 편리하죠."],
+        step2: ["My dorm room isn't that big. It just has a bed, a study desk, and a small bathroom. Still, when you first walk in, the whole place looks super clean and bright.", "기숙사 방이 그렇게 크진 않아요. 침대와 공부 책상, 작은 욕실이 전부거든요. 그래도 처음 걸어 들어왔을 때 공간 전체가 엄청 깔끔하고 밝아 보여요."]
+      },
+      'home_barracks:group': {
+        step1: ["Well, let me tell you about my place. Right now, I live in military barracks on base with my teammates. Everything we need is close by, so daily life is pretty convenient, you know.", "음, 제가 지내는 곳에 대해 말씀드릴게요. 지금 저는 부대 안 숙소에서 동료들과 함께 지내고 있어요. 필요한 시설이 다 가까이에 있어서 생활이 꽤 편리하죠."],
+        step2: ["Our living space isn't fancy, just beds, lockers, and a shared lounge. Still, when you first walk in, the whole place looks super clean and neat.", "숙소가 화려하진 않고 침대와 관물대, 공용 휴게 공간으로 되어 있어요. 그래도 처음 들어왔을 때 전체가 엄청 깨끗하고 정돈되어 보여요."]
+      }
+    },
+    AL: {
+      'home_apartment:family': {
+        step1: ["Well, let me tell you about my place. I live in an apartment with my family in a quiet neighborhood, about a five-minute walk from the subway station. We've been living here for around three years now, and honestly, the location is super convenient.", "음, 제가 사는 곳에 대해 말씀드릴게요. 저는 지하철역에서 걸어서 5분 정도 거리의 조용한 동네 아파트에서 가족과 함께 살아요. 여기서 산 지 3년 정도 됐는데, 솔직히 위치가 정말 편리해요."],
+        step2: ["Our apartment has three bedrooms, a cozy living room, and a kitchen, you know. When you first walk in, the whole layout looks really neat and welcoming.", "저희 아파트에는 침실 세 개와 아늑한 거실, 주방이 있어요. 처음 들어섰을 때 전체적인 구조가 정말 깔끔하고 포근해 보여요."]
+      },
+      'home_apartment:roommate': {
+        step1: ["Well, let me tell you about my place. I live in an apartment with my roommate in a quiet neighborhood, about a five-minute walk from the subway station. We've been living here for around two years now, and honestly, the location is super convenient.", "음, 제가 사는 곳에 대해 말씀드릴게요. 저는 지하철역에서 걸어서 5분 정도 거리의 조용한 동네 아파트에서 룸메이트와 함께 살아요. 여기서 산 지 2년 정도 됐는데, 솔직히 위치가 정말 편리해요."],
+        step2: ["Our apartment has two bedrooms, a living room, and a neat kitchen, you know. When you first walk in, the whole layout looks really clean and welcoming.", "저희 아파트에는 침실 두 개와 거실, 깔끔한 주방이 있어요. 처음 들어섰을 때 전체적인 구조가 정말 깨끗하고 포근해 보여요."]
+      },
+      'home_house:family': {
+        step1: ["Well, let me tell you about my place. I live in a house with my family in a quiet neighborhood, about a five-minute walk from the subway station. We've been living here for around five years now, and honestly, the location is super convenient.", "음, 제가 사는 곳에 대해 말씀드릴게요. 저는 지하철역에서 걸어서 5분 정도 거리의 조용한 동네 주택에서 가족과 함께 살아요. 여기서 산 지 5년 정도 됐는데, 솔직히 위치가 정말 편리해요."],
+        step2: ["Our house has three bedrooms, a cozy living room, and a kitchen, you know. When you first walk in, the whole layout looks really neat and welcoming.", "저희 집에는 침실 세 개와 아늑한 거실, 주방이 있어요. 처음 들어섰을 때 전체적인 구조가 정말 깔끔하고 포근해 보여요."]
+      },
+      'home_house:roommate': {
+        step1: ["Well, let me tell you about my place. I live in a house with my roommate in a quiet neighborhood, about a five-minute walk from the subway station. We've been living here for around two years now, and honestly, the location is super convenient.", "음, 제가 사는 곳에 대해 말씀드릴게요. 저는 지하철역에서 걸어서 5분 정도 거리의 조용한 동네 주택에서 룸메이트와 함께 살아요. 여기서 산 지 2년 정도 됐는데, 솔직히 위치가 정말 편리해요."],
+        step2: ["Our house has two bedrooms, a living room, and a neat kitchen, you know. When you first walk in, the whole layout looks really clean and welcoming.", "저희 집에는 침실 두 개와 거실, 깔끔한 주방이 있어요. 처음 들어섰을 때 전체적인 구조가 정말 깨끗하고 포근해 보여요."]
+      },
+      'home_house:alone': {
+        step1: ["Well, let me tell you about my place. I live alone in a cozy house in a quiet neighborhood, about a five-minute walk from the subway station. I've been living here for around three years now, and honestly, the location is super convenient.", "음, 제가 사는 곳에 대해 말씀드릴게요. 저는 지하철역에서 걸어서 5분 정도 거리의 조용한 동네 주택에 혼자 살아요. 여기서 산 지 3년 정도 됐는데, 솔직히 위치가 정말 편리해요."],
+        step2: ["My house isn't huge, just a bedroom, a living room, and a small kitchen, you know. Still, when you first walk in, the whole layout looks really neat and welcoming.", "저희 집이 엄청 크진 않고 침실 하나, 거실 하나, 작은 주방이 전부예요. 그래도 처음 들어섰을 때 전체적인 구조가 정말 깔끔하고 포근해 보여요."]
+      },
+      'home_dorm:group': {
+        step1: ["Well, let me tell you about my place. I live in a college dormitory right on campus, only a five-minute walk from my lecture buildings. I've been staying here since this semester started, and honestly, the location is super convenient.", "음, 제가 지내는 곳에 대해 말씀드릴게요. 저는 강의동에서 걸어서 딱 5분 거리인 캠퍼스 안 대학교 기숙사에서 지내요. 이번 학기부터 여기서 생활하고 있는데, 솔직히 위치가 정말 편리해요."],
+        step2: ["My dorm room isn't huge, just a neat sleeping area, a desk, and a compact bathroom, you know. Still, when you first walk in, the whole layout looks really clean and welcoming.", "기숙사 방이 엄청 크진 않고 깔끔한 침대 공간과 책상, 아담한 욕실로 되어 있어요. 그래도 처음 들어섰을 때 전체적인 구조가 정말 깨끗하고 포근해 보여요."]
+      },
+      'home_barracks:group': {
+        step1: ["Well, let me tell you about my place. Right now, I live in military barracks on base with my squad members. All the facilities are within a five-minute walk, so honestly, daily life is pretty convenient.", "음, 제가 지내는 곳에 대해 말씀드릴게요. 지금 저는 부대 안 생활관에서 동료들과 함께 지내고 있어요. 모든 편의 시설이 걸어서 5분 거리 안에 있어서 솔직히 생활하기에 꽤 편리해요."],
+        step2: ["Our quarters aren't fancy, just neatly arranged beds, lockers, and a shared lounge, you know. Still, when you first walk in, the whole layout looks spotless and well-organized.", "생활관이 화려하진 않고 깔끔하게 정돈된 침대와 관물대, 공용 휴게실로 되어 있어요. 그래도 처음 들어섰을 때 전체적인 모습이 정말 깨끗하고 정리가 잘 되어 있어요."]
+      }
+    }
+  };
+  function spaceSteps(lv, V) {
+    var L = surveyLiving(), tbl = SPACE_BY_LIVING[lv === 'IH' ? 'IH' : 'AL'] || {};
+    var hit = tbl[L.key];
+    return { key: L.key, step1: hit ? hit.step1 : V.step1, step2: hit ? hit.step2 : (V.step2 || ['', '']) };
+  }
 
   /* ---------- 시나리오 (설계안 표 그대로) ---------- */
   var DAYS = [
@@ -32903,7 +33158,7 @@ window.DEFAV = [
       exp15: 'filler',   /* [초안] Day 0 은 설계안에 연계 카테고리가 없어 시간 벌기로 */
       sub: { label: '', go: '' }, main: { label: '기세 몰아서 Day 1 코칭 바로 열기', go: 'next' } },
     { v2: true, q: 'Q2', title: '첫째 단추 (집·방 공간 묘사)',
-      open: '{닉아} 본격 1일차 출석 기특행!!|||오늘 부술 **2번 문항**은 1콤보 첫 단추얌! 우리가 설문에 아파트 혼자 산다고 해뒀잖아? 그럼 거의 무조건 **사는 집 구조나 제일 좋아하는 방 묘사**가 나와ㅎㅎ|||여기서 중요한 주의사항 하나! 2번에서 평소에 뭐 하는지(3번 루틴)까지 미리 다 불어버리면 다음 문제에서 할 말이 사라지니까 딱 **현재 공간 모습**만 그려야 행!',
+      open: '{닉아} 본격 1일차 출석 기특행!!|||오늘 부술 **2번 문항**은 1콤보 첫 단추얌! {거주안내}|||여기서 중요한 주의사항 하나! 2번에서 평소에 뭐 하는지(3번 루틴)까지 미리 다 불어버리면 다음 문제에서 할 말이 사라지니까 딱 **현재 공간 모습**만 그려야 행!',
       choices: ['아하 3번 재료는 아껴둬야겠네!', '다들 똑같은 치트키 쓰면 안 걸려?'],
       react: ['역쉬 하나 말하면 열을 아넹!!ㅎㅎ 그리구 다른 애들이랑 대본 겹칠까 봐 걱정할 필요도 없엉 내 비밀 노트에서 학생마다 **서로 다른 5가지 공간 치트키** 중 하나를 랜덤으로 배정해 주거든★',
         '완전 예리한데?! 걱정 1도 안 해두 돼ㅎㅎ 내 비밀 노트엔 여러 버전이 숨겨져 있어서 학생마다 **서로 다른 치트키**를 랜덤으로 하나씩만 나눠주거든! 거기다 마음에 드는 스타일로 직접 바꿀 수도 있엉★'],
@@ -33190,6 +33445,7 @@ window.DEFAV = [
     hobby: { label: '취미', opts: [['카페·영화 즐기기', 'hang out at cozy cafes or watch movies', '아늑한 카페에 가거나 영화를 보는데'], ['음악 들으며 산책', 'listen to music and take walks in the park', '음악을 들으며 공원 산책을 하는데']] }
   };
   window.odalIntroText = function (p) {
+    if (!p || (p.role == null && p.home == null && p.hobby == null)) p = surveyIntroPick();
     var C = window.ODAL_INTRO_CHIPS, r = C.role.opts[p.role || 0], h = C.home.opts[p.home || 0], b = C.hobby.opts[p.hobby || 0];
     return { en: "Hi Eva! Well, let me tell you a little bit about myself. Right now, I'm " + r[1] + ", and I live " + h[1] + ". Honestly, my daily life is pretty simple and peaceful, you know. Whenever I have some free time on weekends, I usually " + b[1] + " because it really helps me unwind. Right now, I'm practicing English hard, and yeah, that's pretty much me!",
       ko: "안녕 에바! 제 소개를 조금 해 볼게요. 지금 저는 " + r[2] + " " + h[2] + ". 솔직히 제 일상은 꽤 단순하고 평화로워요. 주말에 여유 시간이 생길 때마다 보통 " + b[2] + " 머리를 식히는 데 정말 좋거든요. 요즘은 영어 연습을 열심히 하고 있고, 뭐 이게 저예요!" };
@@ -33259,6 +33515,7 @@ window.DEFAV = [
   };
   var introAL = window.odalIntroText;
   window.odalIntroText = function (p, lv) {
+    if (!p || (p.role == null && p.home == null && p.hobby == null)) p = surveyIntroPick();
     lv = lv || (window.odalPlan ? window.odalPlan.lv() : 'IH');
     if (lv !== 'IH') return introAL(p);
     var C = window.ODAL_INTRO_CHIPS_IH, r = C.role.opts[p.role || 0], h = C.home.opts[p.home || 0], b = C.hobby.opts[p.hobby || 0];
@@ -33643,7 +33900,17 @@ window.DEFAV = [
       }
       return false;
     },
-    bag: function (k) { var b = bag(); return k ? (b[k] || null) : b; },
+    bag: function (k) {
+      var b = bag();
+      if ((!k || k === 'space') && b.space && b.space.coreEn) {
+        var lk0 = surveyLiving().key;
+        if (b.space.livingKey !== lk0) {
+          b.space = P.v2Bag('space', b.space.idx != null ? b.space.idx : P.assigned().space, b.space.lv || P.lv());
+          try { localStorage.setItem(BK, JSON.stringify(b)); } catch (e) {}
+        }
+      }
+      return k ? (b[k] || null) : b;
+    },
     /* 유저별 치트키 배정 (첫 진입 때 0~4 난수로 영구 고정, 카드에서 바꾸면 갱신) */
     assigned: function () {
       var b = bag();
@@ -33657,15 +33924,22 @@ window.DEFAV = [
     /* 4단 완전체 객체 */
     v2Bag: function (k, idx, lv) {
       lv = lv || P.lv();
-      var V = window.odalV2(lv)[k], c = V.core[idx], s2 = V.step2 || ['', ''], s3 = V.step3 || ['', ''];   /* step3: Day 8 rp_alt 공통 3단 (코어 뒤) */
+      var V = window.odalV2(lv)[k], c = V.core[idx], s1 = V.step1, s2 = V.step2 || ['', ''], s3 = V.step3 || ['', ''], lk = null;   /* step3: Day 8 rp_alt 공통 3단 (코어 뒤) */
+      if (k === 'space') { var sp = spaceSteps(lv, V); s1 = sp.step1; s2 = sp.step2; lk = sp.key; }
       /* IH 공간 3단 = 내 방 리드문 + 코어 (Day 4 카페 재활용은 코어만: coreRaw) */
       var cEn = V.lead ? V.lead[0] + ' ' + c[1] : c[1], cKo = V.lead ? V.lead[1] + ' ' + c[2] : c[2];
       var rawEn = V.lead ? c[1] : c[1].replace(/^[^.!?]*[.!?]\s*/, ''), rawKo = V.lead ? c[2] : c[2].replace(/^[^.!?]*[.!?]\s*/, '');
-      var en = [V.step1[0], s2[0], cEn, s3[0], V.close[0]].filter(Boolean).join(' '), ko = [V.step1[1], s2[1], cKo, s3[1], V.close[1]].filter(Boolean).join(' ');
-      return { title: V.title, lv: lv, idx: idx, style: c[0], step1En: V.step1[0], step1Ko: V.step1[1], step2En: s2[0], step2Ko: s2[1], step3En: s3[0], step3Ko: s3[1], coreEn: cEn, coreKo: cKo, coreRawEn: rawEn, coreRawKo: rawKo, closeEn: V.close[0], closeKo: V.close[1], fullEn: en, fullKo: ko, en: en, ko: ko };
+      var en = [s1[0], s2[0], cEn, s3[0], V.close[0]].filter(Boolean).join(' '), ko = [s1[1], s2[1], cKo, s3[1], V.close[1]].filter(Boolean).join(' ');
+      var out = { title: V.title, lv: lv, idx: idx, style: c[0], step1En: s1[0], step1Ko: s1[1], step2En: s2[0], step2Ko: s2[1], step3En: s3[0], step3Ko: s3[1], coreEn: cEn, coreKo: cKo, coreRawEn: rawEn, coreRawKo: rawKo, closeEn: V.close[0], closeKo: V.close[1], fullEn: en, fullKo: ko, en: en, ko: ko };
+      if (lk) out.livingKey = lk;
+      return out;
     },
-    /* 저장본 또는 배정본 (지금 레벨 기준: 저장본이 다른 레벨이면 같은 스타일로 다시 만든다) */
-    v2Cur: function (k) { var b = bag()[k], lv = P.lv(); if (b && b.coreEn && (b.lv || 'AL') === lv) return b; return P.v2Bag(k, b && b.coreEn ? b.idx : P.assigned()[k], lv); },
+    /* 저장본 또는 배정본 (지금 레벨 · 서베이 거주 기준: 저장본이 다른 레벨이나 다른 거주 설문이면 같은 스타일로 다시 만든다) */
+    v2Cur: function (k) {
+      var b = P.bag(k), lv = P.lv();
+      if (b && b.coreEn && (b.lv || 'AL') === lv && (k !== 'space' || b.livingKey === surveyLiving().key)) return b;
+      return P.v2Bag(k, b && b.coreEn ? b.idx : P.assigned()[k], lv);
+    },
     /* IH / AL 레벨 (opic_bag_v1.lv · 없으면 목표 등급 AL 이면 AL, 아니면 IH) */
     lv: function () { var b = bag(); if (b.lv === 'IH' || b.lv === 'AL') return b.lv; try { return window.goalLevel && window.goalLevel() === 'AL' ? 'AL' : 'IH'; } catch (e) { return 'IH'; } },
     setLv: function (lv) {
@@ -34868,8 +35142,8 @@ window.DEFAV = [
     if (instant || saved) { block('<div class="occard">' + bagCard(k) + '<div class="row"><span class="ocstamp pass bare" style="margin:0">템플릿에 저장됨</span></div></div>'); if (cb) cb(); return; }
     var card;
     if (k === 'intro') {
-      var C = P.lv() === 'IH' ? window.ODAL_INTRO_CHIPS_IH : window.ODAL_INTRO_CHIPS, pick = { role: 0, home: 0, hobby: 0 };
-      var chips = Object.keys(C).map(function (g) { return '<div class="occhips"><b>' + esc(C[g].label) + '</b>' + C[g].opts.map(function (o, i) { return '<button type="button" class="occhip' + (i ? '' : ' on') + '" data-g="' + g + '" data-v="' + i + '">' + esc(o[0]) + '</button>'; }).join('') + '</div>'; }).join('');
+      var C = P.lv() === 'IH' ? window.ODAL_INTRO_CHIPS_IH : window.ODAL_INTRO_CHIPS, pick = window.odalIntroDefaultPick ? window.odalIntroDefaultPick() : { role: 0, home: 0, hobby: 0 };
+      var chips = Object.keys(C).map(function (g) { var sel = pick[g] || 0; return '<div class="occhips"><b>' + esc(C[g].label) + '</b>' + C[g].opts.map(function (o, i) { return '<button type="button" class="occhip' + (i === sel ? ' on' : '') + '" data-g="' + g + '" data-v="' + i + '">' + esc(o[0]) + '</button>'; }).join('') + '</div>'; }).join('');
       card = block('<div class="occard">' + cardHead('내 만능 템플릿') + '<h3>Q1 나만의 자기소개</h3>' + chips + '<span class="lab">미리 보기</span><p class="en" data-pv></p><p class="ko" data-pk></p><div class="row"><button type="button" class="ocp pri" data-save>템플릿에 저장하기</button></div></div>');
       var pv = function () { var t = window.odalIntroText(pick); card.querySelector('[data-pv]').textContent = t.en; card.querySelector('[data-pk]').textContent = t.ko; };
       pv();
@@ -35255,9 +35529,10 @@ window.DEFAV = [
   function introData() {
     var T = 'Q1 나만의 자기소개';
     try { var q = window.quest && window.quest.data ? window.quest.data() : null; if (q && q.intro && q.intro.en) return { title: T, en: q.intro.en, ko: q.intro.ko || '' }; } catch (e) {}
-    var b = P.bag('intro'); if (b && b.en) return { title: b.title || T, en: b.en, ko: b.ko || '' };
+    var b = P.bag('intro');
+    if (b && b.en && b.from !== 'onboarding') return { title: b.title || T, en: b.en, ko: b.ko || '' };
     try { var cs = window.customStore, c = cs && cs.cats().filter(function (x) { return x.name === '1번 자기소개'; })[0], it = c && cs.items(c.id)[0]; if (it && it.en) return { title: T, en: it.en, ko: it.ko || '' }; } catch (e) {}
-    var t = window.quest && window.quest.introText ? window.quest.introText() : window.odalIntroText({}), v = { title: T, en: t.en, ko: t.ko, from: 'onboarding' };
+    var t = (window.quest && window.quest.introText && !(window.store && window.store.get().survey)) ? window.quest.introText() : window.odalIntroText({}), v = { title: T, en: t.en, ko: t.ko, from: 'onboarding' };
     P.saveBag('intro', v); return v;
   }
   function introCardHTML() { var v = introData(); return '<div class="occard"><h4>내 만능 템플릿</h4><h3>' + esc(v.title) + '</h3><p class="en">' + esc(v.en) + '</p>' + (v.ko ? '<p class="ko">' + esc(v.ko) + '</p>' : '') + '</div>'; }
@@ -35534,10 +35809,16 @@ window.DEFAV = [
   function syncSaved() {
     window.ODAL_V2_KEYS.forEach(function (k) {
       var b = P.bag(k); if (!b || !b.coreEn || b.idx == null) return;
-      var f = P.v2Bag(k, b.idx, b.lv || 'AL'); if (f.en === b.en) return;
-      P.saveBag(k, f); if (P.planted(k)) plantKey(k, todayPairs(-1, { bag: { key: k } }), true);
+      var f = P.v2Bag(k, b.idx, b.lv || 'AL');
+      if (f.en !== b.en) P.saveBag(k, f);
+      var pl = P.planted(k);
+      if (pl && pl.length) {
+        var pr = todayPairs(-1, { bag: { key: k } }), now = pr.map(function (p) { return p[0]; });
+        if (now.length !== pl.length || now.some(function (s, i) { return pl[i] !== s; })) plantKey(k, pr, true);
+      }
     });
   }
+  document.addEventListener('opic:sync', function () { try { syncSaved(); } catch (e) {} });
   function mainDone(n, m) { var st = P.st(n); return m.go === 'trial' ? !!st.trialDone : !!st.main; }
   /* 2026-11-26 지령서 TASK #011 과제 3 · 4 · 5: 라운지와 미션을 서로 다른 블록으로.
      라운지 = 제목 · 설명 · 버튼(1줄 3등분: 배운 문장 연습하기 | 교재 다시읽기 | OCTC로 가기 · 추가 표현은 그 위 한 줄 · Day 11~ 는 2열) + 완수하면 오른쪽 위 CERTIFIED 도장 */
@@ -35639,7 +35920,16 @@ window.DEFAV = [
       var pr = rnd(S.pairs);
       return [mkItem(pr[0], 'compare', rnd(pr[1]), S.from), mkItem(pr[0], 'issue', rnd(pr[2]), S.from + 1)].filter(Boolean);
     }
-    return S.map(function (s) { var opts = []; s.pool.forEach(function (p) { p[2].forEach(function (i) { opts.push([p[0], p[1], i]); }); }); var o = rnd(opts); return mkItem(o[0], o[1], o[2], s.no); }).filter(Boolean);
+    var svHome = null; try { var sv0 = window.store && window.store.get().survey; if (sv0 && sv0.part3 && window.TOPICS[sv0.part3]) svHome = sv0.part3; } catch (e) {}
+    return S.map(function (s) {
+      var opts = [];
+      s.pool.forEach(function (p) {
+        var tp = (p[0] === 'home_apartment' && svHome) ? svHome : p[0];
+        var len = ((window.TOPICS[tp] && window.TOPICS[tp].q[p[1]]) || []).length;
+        p[2].forEach(function (i) { opts.push([tp, p[1], len ? Math.min(i, len - 1) : i]); });
+      });
+      var o = rnd(opts); return mkItem(o[0], o[1], o[2], s.no);
+    }).filter(Boolean);
   }
   function rpIt(r, key, type, no, guide) { return { qid: 'rp|' + r.id + '|' + key, topic: r.id, type: type, en: r[key].en, ko: r[key].ko, d: r[key].d || 4, topicKo: r.ko, topicEn: r.ko, roleplay: true, no: no, section: '오달이 코칭 · 롤플레이 · ' + r.ko, guide: guide }; }
   function startCoachExam(n, kind) {

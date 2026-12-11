@@ -212,7 +212,7 @@ function setupUpdater() {
     ipcMain.handle('app:installUpdate', () => autoUpdater.quitAndInstall());
     /* Microsoft Store(appx) 설치본은 스토어가 업데이트를 맡는다: GitHub 릴리스 확인 안 함 */
     if (app.isPackaged && !process.windowsStore) {
-      const CHECK_GAP = 30 * 60 * 1000;
+      const CHECK_GAP = 10 * 60 * 1000;
       let lastCheck = 0;
       const checkUpdates = () => {
         const now = Date.now();
