@@ -8384,8 +8384,11 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
 /* ===== 08_version.js ===== */
 /* ===== 버전 · 변경 내역 ===== */
 window.APP_NAME = '오캔스픽';
-window.APP_VERSION = '1.7.7';
+window.APP_VERSION = '1.7.8';
 window.CHANGELOG = [
+  { v: '1.7.8', d: '2026-12-12', items: [
+    '자율 훈련 라운지 바텀 슬라이드 상단 그래픽을 키보드 타이핑 오달이 원본 정지 컷으로 교체해 이질감을 없애고 즉시 로딩되도록 경량화(모바일 · PC 4-OS 공통)'
+  ] },
   { v: '1.7.7', d: '2026-12-12', items: [
     '오달이 상담실 상단 풀블리드 투명 상태바 · 헤더 일체화 및 오달이 머리 상단 여유 간격 확대(모바일 · PC 공통)',
     '상담실 최초 진입 시 화면이 아래로 밀리지 않고 항상 최상단 정위치(사진 2 상태)로 열리도록 초기 스크롤 고정',
@@ -36459,7 +36462,7 @@ window.DEFAV = [
     + '#sc-coach .ocls-hero{position:relative;width:100%;height:268px;margin:0;padding:0;overflow:hidden;background:#FFFFFF}#sc-coach .oclpop-card[data-rows="4"] .ocls-hero{height:256px}'
     + '#sc-coach .ocls-vid{position:absolute;left:calc(50% - 261px);top:-154px;width:558px;height:453px;display:block;object-fit:fill;pointer-events:none}#sc-coach .oclpop-card[data-rows="4"] .ocls-vid{top:-160px}'
     + '#sc-coach .oclpop-x{position:absolute;top:12px;right:12px;z-index:5;width:38px;height:38px;padding:0;margin:0;border:0;border-radius:0;background:transparent;display:grid;place-items:center;cursor:pointer;color:#FFFFFF}#sc-coach .oclpop-x svg{width:18px;height:18px;display:block;filter:drop-shadow(0 1px 2px rgba(20,22,32,.62)) drop-shadow(0 2px 6px rgba(20,22,32,.34))}'
-    + '#sc-coach .ocls-bub-wrap{position:absolute;left:auto;right:calc(50% - 10px);top:82px;z-index:4;display:flex;align-items:center;filter:drop-shadow(0 8px 22px rgba(20,22,32,.18));opacity:0;-webkit-transform:translate3d(0,calc(-50% + 8px),0) scale(.95);transform:translate3d(0,calc(-50% + 8px),0) scale(.95);transition:opacity .3s cubic-bezier(.22,1,.36,1) .22s,transform .34s cubic-bezier(.22,1.16,.36,1) .22s,-webkit-transform .34s cubic-bezier(.22,1.16,.36,1) .22s}#sc-coach .oclpop-card[data-rows="4"] .ocls-bub-wrap{top:76px}#sc-coach .oclpop.on .ocls-bub-wrap{opacity:1;-webkit-transform:translate3d(0,-50%,0) scale(1);transform:translate3d(0,-50%,0) scale(1)}'
+    + '#sc-coach .ocls-bub-wrap{position:absolute;left:auto;right:calc(50% - 10px);top:91.5px;z-index:4;display:flex;align-items:center;filter:drop-shadow(0 8px 22px rgba(20,22,32,.18));opacity:0;-webkit-transform:translate3d(0,calc(-50% + 8px),0) scale(.95);transform:translate3d(0,calc(-50% + 8px),0) scale(.95);transition:opacity .3s cubic-bezier(.22,1,.36,1) .22s,transform .34s cubic-bezier(.22,1.16,.36,1) .22s,-webkit-transform .34s cubic-bezier(.22,1.16,.36,1) .22s}#sc-coach .oclpop-card[data-rows="4"] .ocls-bub-wrap{top:85.5px}#sc-coach .oclpop.on .ocls-bub-wrap{opacity:1;-webkit-transform:translate3d(0,-50%,0) scale(1);transform:translate3d(0,-50%,0) scale(1)}'
     + '#sc-coach .ocls-bub-float{display:flex;align-items:center;-webkit-animation:oclsFloat 2.8s ease-in-out .6s infinite;animation:oclsFloat 2.8s ease-in-out .6s infinite}'
     + '@-webkit-keyframes oclsFloat{0%,100%{-webkit-transform:translate3d(0,0,0);transform:translate3d(0,0,0)}50%{-webkit-transform:translate3d(0,-1.5px,0);transform:translate3d(0,-1.5px,0)}}'
     + '@keyframes oclsFloat{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(0,-1.5px,0)}}'
@@ -36929,10 +36932,7 @@ window.DEFAV = [
     pop.innerHTML = '<div class="oclpop-dim" data-oclx="1"></div>'
       + '<div class="oclpop-card" data-rows="' + rows.length + '" role="dialog" aria-modal="true" aria-labelledby="oclsHeroTitle">'
       + '<div class="ocls-hero">'
-      + '<video class="ocls-vid" poster="media/odari-lounge-sheet-poster.webp?v=176" autoplay muted playsinline webkit-playsinline preload="auto">'
-      + '<source src="media/odari-lounge-sheet-60fps.webm?v=176" type="video/webm">'
-      + '<source src="media/odari-lounge-sheet-60fps.mp4?v=176" type="video/mp4">'
-      + '</video>'
+      + '<img class="ocls-vid" src="media/odari-lounge-sheet-poster.webp?v=178" alt="" decoding="async">'
       + '<span class="ocls-day">Day ' + n + '</span>'
       + '<button type="button" class="oclpop-x" data-oclx="1" aria-label="닫기">' + IC.x + '</button>'
       + '<div class="ocls-bub-wrap"><div class="ocls-bub-float"><div class="ocls-bub">우리가 방금 공부한 거를 바탕으로 바로 실전 연습을 하는 거야!</div><svg class="ocls-tail" viewBox="0 0 10 16" fill="none" aria-hidden="true"><path d="M0 2C3.4 3.2 7.2 5.8 9.2 8C7.2 10.2 3.4 12.8 0 14V2Z" fill="#FFFFFF"/></svg></div></div>'
@@ -36946,29 +36946,6 @@ window.DEFAV = [
       + '<div class="ocls-main ocmission">' + mainPillsHTML(n, false) + '</div>'
       + '</div>';
     sc.appendChild(pop);
-    var vid = pop.querySelector('video');
-    if (vid) {
-      /* 타자 한 번 -> 양팔 책상 위 + 정면 눈웃음 -> 2.0s~8.0s 구간(t=2.0s 정확 키프레임, 몸 고정 · 수염만)을 끊김 없이 반복 */
-      var LOOP_FROM = 2.0, LOOP_END = 7.95, lastSeekAt = 0;
-      var jumpToLoop = function () {
-        if (vid.seeking) return;
-        var now = Date.now();
-        if (now - lastSeekAt < 400) return;
-        lastSeekAt = now;
-        try {
-          vid.currentTime = LOOP_FROM;
-          if (vid.paused) { var p2 = vid.play(); if (p2 && p2.catch) p2.catch(function () {}); }
-        } catch (e) {}
-      };
-      vid.addEventListener('ended', jumpToLoop);
-      vid.addEventListener('timeupdate', function () { if (vid.currentTime >= LOOP_END) jumpToLoop(); });
-      (function guard() {
-        if (!pop.isConnected) return;
-        if (!vid.seeking && vid.currentTime >= LOOP_END) jumpToLoop();
-        requestAnimationFrame(guard);
-      })();
-    }
-    if (vid && vid.play) { try { var pr = vid.play(); if (pr && pr.catch) pr.catch(function () {}); } catch (e) {} }
     requestAnimationFrame(function () { requestAnimationFrame(function () { if (pop.isConnected) pop.classList.add('on'); }); });
     pop.addEventListener('click', function (e) {
       if (e.target.closest('[data-oclx]')) { closeLoungeSheet(false); return; }
