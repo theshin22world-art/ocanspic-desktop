@@ -8376,8 +8376,21 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
 /* ===== 08_version.js ===== */
 /* ===== 버전 · 변경 내역 ===== */
 window.APP_NAME = '오캔스픽';
-window.APP_VERSION = '1.7.1';
+window.APP_VERSION = '1.7.4';
 window.CHANGELOG = [
+  { v: '1.7.4', d: '2026-12-12', items: [
+    '오달이 14일 일일 코칭 상단 60fps 라이브 스튜디오 헤더 전면 적용(모바일 · PC 4-OS 공통): 키보드 양발 타이핑 모션 가시 영역 확장, 다단계 S-커브 순백색 무경계 디졸브, 일차별 오달이 말풍선 주둥이 동일 행 정렬 및 본문 스크롤 시 슬림 고정 상단바 전환',
+    '자율 훈련 라운지(코칭 본문 · 바텀 슬라이드 공통) 타이포그래피 통일 및 학습자 닉네임 맞춤 격려 문구 적용, 섹션 역할 타이틀 시인성 개선',
+    '기존 코칭 진행 학습자 대상 상담실 업데이트 선택 팝업(기존 진도 유지 또는 채점 기록 무손실 보존 후 Day 0 새로 시작) 및 오달이 자유 질문 시스템 프롬프트 현행 UI 명칭 · 기호 정화'
+  ] },
+  { v: '1.7.3', d: '2026-12-12', items: [
+    '오달이 14일 일일 코칭 단계별 패스 등급 상향 적용: 기초 입 트이기 구간(Day 1 ~ Day 3)은 IM3(68점) 이상, 실전 도약 구간(Day 4 ~ Day 13)은 IH(76점) 이상 달성 시 골드 스탬프 및 다음 일차 해금(Day 14 전야제 완주 패스 및 감점 약점 보충 특별 패스 유지)',
+    '자율 훈련 라운지(코칭 페이지 본문 및 60fps 라이브 바텀 슬라이드 공통)에 일차별 다음 단계 패스 점수 기준과 보충 패스 안내 2줄 설명 추가'
+  ] },
+  { v: '1.7.2', d: '2026-12-12', items: [
+    '오달이 일일 코칭 자율 훈련 라운지 풀블리드 60fps 라이브 바텀 슬라이드 적용: 즉석 녹음 완주 직후 오달이 서재 애니메이션과 순백색 디졸브 타이틀 및 1열 구분선 액션 리스트(타이틀 · 한 줄 설명)로 직관적 자율 다지기 동선 제공(4-OS 공통)',
+    '오달이 코칭 대화창 탭 즉시 넘기기 및 손가락 홀드 읽기 일시정지 제스처 지원: 빠른 탭으로 말풍선 타이핑 완성 · 대기 단축이 가능하며 화면을 누르고 읽는 동안 자동 스크롤과 다음 말풍선 전환을 일시 멈춤'
+  ] },
   { v: '1.7.1', d: '2026-12-12', items: [
     '오달이 14일 일일 코칭 호흡 및 몰입도 고도화: 말풍선 타이핑 속도를 눈으로 편안히 따라 읽는 템포로 완화하고, 점점점 입력 중 말풍선 제자리 전환(2초 호흡) 및 직사각형 설명 카드 3초 독서 호흡을 전 일차에 적용(PC · 모바일 공통)',
     '오달이 코칭 Day 5부터 Day 14까지 각 챕터 템플릿 · 체크카드 확인 직후 두 번째 학습자 선택지 대화를 추가해 일방적 설명 대신 학습자 템포에 맞춘 양방향 대화 호흡 제공',
@@ -32116,7 +32129,9 @@ window.OCV_ART = {
 
   function load() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } }
   var D = load();
-  function fill() { D.logs = D.logs || {}; D.hist = D.hist || {}; D.stamps = D.stamps || []; D.queue = D.queue || []; D.refund = D.refund || { seen: false, turn: 0, reason: false }; }
+  /* 2026-12-12 HIST_V: 옛 프롬프트로 나눈 대화 맥락(D.hist, 서버로 다시 보내는 부분)은 한 번 비운다. 화면에 보이는 대화 기록(D.logs)은 그대로 둔다 */
+  var HIST_V = 2;
+  function fill() { D.logs = D.logs || {}; D.hist = D.hist || {}; D.stamps = D.stamps || []; D.queue = D.queue || []; D.refund = D.refund || { seen: false, turn: 0, reason: false }; if (D.hv !== HIST_V) { D.hist = {}; D.hv = HIST_V; } }
   fill();
   document.addEventListener('opic:mode', function () { D = load(); fill(); });   /* 2026-11-07 오픽 ↔ 토스: 오달이 대화도 시험별로 (03_mode) */
   document.addEventListener('opic:sync', function () { D = load(); fill(); });
@@ -32517,22 +32532,11 @@ window.OCV_ART = {
   var LINES = {
     'consult:diag': '얼마나 공부했는지 볼까?',
     'consult:lib': '너가 개인적으로 궁금한 주제의 답안을 조회해볼 수 있어!',
-    'guide:flow': '일단 여기선 흐름만 이해하면 됑',
-    'guide:grade': '일단 IH 따쟈! 다음엔 AL도 알려줄껭',
-    'guide:survey': '쌤은 실은 터그놀이 좋아했는데 점수를 빨리 따야 했어서 나도 이 항목들로 공부했던 게 기억나넹',
-    'guide:combo': '(기다리는 중)',
-    'guide:phrase': '여기 있는 것들은 달달 외워!',
     'sc-listen': '답을 완벽하게 외워도 듣기 맥락을 이해 못하면 틀린다규',
     'sc-exp': '우리 괴로워서 쥬글 때까지 말해보쟈구!!',
     'sc-custom': '여기선 꼭 오픽 아니어두 너가 외우고 싶은 문장을 돌릴 수 있어!'
   };
-  /* 2026-12-03 교재 등급 탭 한마디는 저장된 목표 등급(opic_goal_level, 없으면 IH)에 맞춘다 */
-  function gradeLine() {
-    var g = (window.goalLevel && window.goalLevel()) || 'IH';
-    if (g === 'AL') return '목표가 AL이지? IH 공식부터 다지고 AL로 올라가쟈!';
-    if (g === 'IM3') return '일단 IM3 따쟈! 여유 되면 IH도 노려 보장';
-    return LINES['guide:grade'];
-  }
+  /* 2026-12-12 옛 교재 탭(flow · grade · survey · combo · phrase) 한마디는 지금 교재(q0 · qmap · q2~q15)에 없는 탭이라 지움 */
   var hintKey = null;
   function ctxKey() {
     var s = document.querySelector('section.screen.on'); if (!s) return '';
@@ -32547,7 +32551,7 @@ window.OCV_ART = {
     if (!fab || fab.style.display === 'none' || open) { hideHint(); return; }      /* 대화창 열려 있으면 잠시 멈춤 */
     if (noteText) { hideHint(); return; }   /* 채점 끝 알림이 떠 있는 동안 다른 한마디는 쉬기 */
     hintSec++;
-    if (hintSec === 3 && LINES[k]) showHint(k === 'guide:grade' ? gradeLine() : LINES[k]);
+    if (hintSec === 3 && LINES[k]) showHint(LINES[k]);
     else if (k.indexOf('guide:') === 0 && ((hintSec === 5 && !LINES[k]) || hintSec % 60 === 0)) showHint();
   }
   /* 다른 화면에서 바로 한마디 (예: 주제별 답안에서 주제를 고르면) */
@@ -32702,11 +32706,9 @@ window.OCV_ART = {
       '오늘의 퀘스트': function () { if (window.goOctcQuest) window.goOctcQuest(); else { window.renderLearnHub(); nav('sc-learn'); } },
       '퀘스트': function () { if (window.goOctcQuest) window.goOctcQuest(); else { window.renderLearnHub(); nav('sc-learn'); } },
       '01 전략 컨설팅': function () { window.renderConsult('diag'); nav('sc-consult'); },
-      '나만의 답안': function () { window.renderConsult('lib'); nav('sc-consult'); },   /* 2026-12-06 페이지 삭제: 예전 대화 버튼은 주제별 답안으로 */
       '필수표현 마스터': function () { window.renderExpHub(); nav('sc-exp'); },
       '필수표현 마스터 · 장소 묘사': function () { window.setExpFilter('desc_place'); window.startQuiz('exp', null, 'sc-exp'); },
       '듣기 훈련': function () { if (window.openListenHub) window.openListenHub(); else { window.renderListen(); nav('sc-listen'); } },
-      '무한 반복 훈련': function () { window.renderExpHub(); nav('sc-exp'); },   /* 2026-11-14 무한 트레이닝 숨김: 예전 대화 버튼도 필수표현으로 */
       '내 대본 말하기': function () { window.renderCustom(); nav('sc-custom'); },   /* 2026-11-15 이름 변경. 옛 이름은 예전 대화 버튼용으로 남김 */
       '자율학습': function () { window.renderCustom(); nav('sc-custom'); },
       '틀린 문제': function () { window.renderWrongList('sc-learn'); nav('sc-wrong'); },
@@ -32718,30 +32720,8 @@ window.OCV_ART = {
       '목표 피드': function () { window.openGoalFeed && window.openGoalFeed(); },
       '설정': function () { window.openSettings('root'); },
       '문의': function () { if (window.openSupportModal) window.openSupportModal(); else window.openSettings('conv'); },
-      '이용권': function () { window.openSettings('acct'); },
-      /* 오캔토스 (토스 대화에서 쓰는 이름 · 토스 탭이 아니면 먼저 토스 탭으로) */
-      '오캔토스': function () { window.switchHomeMode('toss'); nav('sc-title'); },
-      '오캔오픽': function () { window.switchHomeMode('opic'); nav('sc-title'); },
-      '토스 학습 모드': T(function () { window.renderLearnHub(); nav('sc-learn'); }),
-      '토스 전략 컨설팅': T(function () { window.renderConsult('quest'); nav('sc-consult'); }),
-      '토스 진단 리포트': T(function () { window.renderConsult('diag'); nav('sc-consult'); }),
-      '토스 파트별 모범답안': T(function () { window.renderConsult('tlib'); nav('sc-consult'); }),
-      '토스 내 답변 기록': T(function () { window.renderConsult('tmy'); nav('sc-consult'); }),
-      '토스 필수표현 마스터': T(function () { window.renderExpHub(); nav('sc-exp'); }),
-      '토스 무한 트레이닝': T(function () { window.renderTossTrain(); }),
-      '토스 단어장': T(function () { window.renderTossVoc(); }),
-      '토스 학습교재': T(function () { window.renderGuide(); nav('sc-guide'); }),
-      '토스 학습교재 · Part 1': T(function () { window.renderTossGuide('q12'); nav('sc-guide'); }),
-      '토스 학습교재 · Part 2': T(function () { window.renderTossGuide('q34'); nav('sc-guide'); }),
-      '토스 학습교재 · Part 3': T(function () { window.renderTossGuide('q57'); nav('sc-guide'); }),
-      '토스 학습교재 · Part 4': T(function () { window.renderTossGuide('q810'); nav('sc-guide'); }),
-      '토스 학습교재 · Part 5': T(function () { window.renderTossGuide('q11'); nav('sc-guide'); }),
-      '토스 학습교재 · 답변 틀': T(function () { window.renderTossGuide('frame'); nav('sc-guide'); }),
-      '토스 학습교재 · 2주 완성 계획': T(function () { window.renderTossGuide('plan'); nav('sc-guide'); }),
-      '토스 모의고사': T(function () { nav('sc-title'); window.askTossExam(); }),
-      '토스 모의고사 모아보기': T(function () { nav('sc-title'); var b = $('btn-history'); if (b) b.click(); })
+      '이용권': function () { window.openSettings('acct'); }
     };
-    function T(fn) { return function () { if (!isToss()) { window.switchHomeMode('toss'); if (!isToss() || document.querySelector('#sc-ob.on')) return; } fn(); }; }
     var k = Object.keys(go).filter(function (x) { return name === x || name.indexOf(x) === 0 || x.indexOf(name) === 0; }).sort(function (a, b) { return b.length - a.length; })[0];
     try { if (k) go[k](); else { window.renderLearnHub(); nav('sc-learn'); } } catch (e) { console.warn('odal go', name, e); }
   }
@@ -34406,7 +34386,7 @@ window.DEFAV = [
     /* 테스트 모드: 관리자 계정 또는 PC 로컬 서버(localhost)에서만. 날짜를 기다리지 않고 Day 를 넘길 수 있다 */
     test: function () { try { return !!(window.isAdmin && window.isAdmin()); } catch (e) { return false; } },   /* 2026-11-16 관리자만. (예전 localhost 조건은 아이폰 앱(capacitor://localhost)에서 모두에게 테스트 버튼이 보이게 했다) */
     skip: function (n) { var d = load(); d.cur = Math.min(14, n + 1); d.max = Math.max(d.max, d.cur); save(d); },
-    reset: function () { save({ cur: 0, max: 0, days: {} }); try { localStorage.removeItem(BK); localStorage.removeItem('opic_ih_cat_seen'); } catch (e) {} },
+    reset: function () { save({ cur: 0, max: 0, cver: 174, days: {} }); try { localStorage.removeItem(BK); localStorage.removeItem('opic_ih_cat_seen'); localStorage.removeItem('opic_odal_eve_chk'); } catch (e) {} },
     roll: function () { var d = load(); if (d.max > d.cur && (d.cleared !== today() || P.test())) { d.cur = Math.min(14, d.max); save(d); } return d; },
     day: function () { return P.roll().cur; },
     st: function (n) { var d = load(); return d.days[n] || {}; },
@@ -35427,22 +35407,36 @@ window.DEFAV = [
     chk: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 12.5l4 4 9-9.5"/></svg>',
     lock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>',
     gift: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="9" width="16" height="11" rx="1.5"/><path d="M3 9h18M12 9v11M12 9c-1.5-3-5-3.5-5-1.2C7 9 12 9 12 9zm0 0c1.5-3 5-3.5 5-1.2C17 9 12 9 12 9z"/></svg>',
+    chev: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>',
     x: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>'
   };
 
   /* ---------- 모양 (상담실 온보드 틀을 그대로 옮기고, 카톡 말풍선 · 위젯만 더함) ---------- */
   var css = document.createElement('style');
   css.textContent = ''
-    + '#sc-coach{color:#1E2033;word-break:keep-all;user-select:none}#sc-coach.on{display:block;animation:none}'
-    + '#sc-coach .obph{max-width:430px;min-height:calc(100dvh - 108px);margin:0 auto;display:flex;flex-direction:column;padding:16px 22px 28px}'
-    + '#sc-coach .obtop{display:flex;align-items:center;gap:16px;height:58px;flex:none;background:#fff;margin:-16px -22px 0;padding:0 20px;border-bottom:1px solid #e8e9f1;box-shadow:0 2px 8px rgba(20,22,32,.04);position:sticky;top:0;z-index:5}html.storeapp #sc-coach .obtop{top:env(safe-area-inset-top,0px)}'   /* 2026-11-16 아이패드 · 아이폰 앱: 상태 표시줄 아래에 붙게 */
-    + '#sc-coach .obx{width:40px;height:40px;border-radius:0;background:transparent;border:0;display:grid;place-items:center;cursor:pointer;color:#1E2033;flex:none;padding:0}#sc-coach .obx svg{width:20px;height:20px}'
-    + '#sc-coach .obbar{flex:1;height:8px;border-radius:999px;background:#DEDCEA;overflow:hidden;position:relative}'
-    + '#sc-coach .obbar i{position:absolute;inset:0;display:block;background:linear-gradient(90deg,#5A2FE4,#6E62F7);border-radius:999px;clip-path:inset(0 100% 0 0 round 999px);transition:clip-path .45s ease}'
-    + '#sc-coach .ocday{font-size:13px;font-weight:700;color:#20213B;flex:none;display:inline-flex;align-items:center;gap:4px;height:30px;padding:0 10px;border:1px solid #E4E3F0;border-radius:999px;background:#fff;font-family:inherit;cursor:pointer}#sc-coach .ocday svg{width:12px;height:12px}'   /* 2026-11-13 Part 4: 일차 책갈피 알약 */
+    + '#sc-coach{background:#FFFFFF;color:#1E2033;word-break:keep-all;-webkit-user-select:none;-webkit-touch-callout:none;user-select:none}#sc-coach.on{display:block;animation:none}'
+    + '#sc-coach .obph{max-width:430px;min-height:calc(100dvh - 108px);margin:0 auto;display:flex;flex-direction:column;padding:16px 22px 28px;background:#FFFFFF}'
+    + 'html body #sc-coach .obph .obtop{display:flex;align-items:center;gap:14px;height:54px;flex:none;background:transparent;margin:-16px -22px 0;padding:0 18px;border-bottom:1px solid transparent;box-shadow:none;position:sticky;top:0;z-index:9;transition:background-color .22s ease,border-color .22s ease,box-shadow .22s ease}'
+    + 'html body #sc-coach.oc-solid .obph .obtop{background:rgba(255,255,255,.96);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom-color:#ECECF4;box-shadow:0 2px 8px rgba(20,22,32,.04)}'
+    + '#sc-coach .obx{width:36px;height:36px;border-radius:0;background:transparent;border:0;display:grid;place-items:center;cursor:pointer;color:#FFFFFF;flex:none;padding:0;transition:color .2s ease}#sc-coach .obx svg{width:20px;height:20px;filter:drop-shadow(0 1px 3px rgba(20,22,32,.56))}#sc-coach.oc-solid .obx{color:#1E2033}#sc-coach.oc-solid .obx svg{filter:none}'
+    + '#sc-coach .obbar{flex:1;height:7px;border-radius:999px;background:rgba(255,255,255,.44);overflow:hidden;position:relative;transition:background-color .2s ease}#sc-coach.oc-solid .obbar{background:#DEDCEA}'
+    + '#sc-coach .obbar i{position:absolute;inset:0;display:block;background:linear-gradient(90deg,#5A2FE4,#7C6FF9);border-radius:999px;clip-path:inset(0 100% 0 0 round 999px);transition:clip-path .45s ease}'
+    + '#sc-coach .ocday{font-size:12.5px;font-weight:800;color:#20213B;flex:none;display:inline-flex;align-items:center;gap:4px;height:29px;padding:0 11px;border:1px solid transparent;border-radius:999px;background:rgba(255,255,255,.95);box-shadow:0 2px 10px rgba(20,22,32,.14);font-family:inherit;cursor:pointer;transition:background-color .2s ease,border-color .2s ease,box-shadow .2s ease}#sc-coach.oc-solid .ocday{background:#FFFFFF;border-color:#E4E3F0;box-shadow:none}#sc-coach .ocday svg{width:12px;height:12px}'
+    + 'html body #sc-coach .obph .ochero{position:relative;height:268px;margin:-54px -22px 0;padding:0;overflow:hidden;background:#FFFFFF;flex:none}'
+    + '#sc-coach .ochero-vid{position:absolute;left:calc(50% - 261px);top:-154px;width:558px;height:453px;display:block;object-fit:fill;pointer-events:none}'
+    + '#sc-coach .ochero-topshade{position:absolute;left:0;right:0;top:0;height:56px;z-index:2;pointer-events:none;background:linear-gradient(180deg,rgba(20,22,32,.20) 0%,rgba(20,22,32,0) 100%)}'
+    + '#sc-coach .ochero-bub-wrap{position:absolute;left:calc(50% - 179px);top:91.5px;z-index:4;display:flex;align-items:center;-webkit-transform:translate3d(0,-50%,0);transform:translate3d(0,-50%,0);filter:drop-shadow(0 8px 20px rgba(20,22,32,.17))}'
+    + '#sc-coach .ochero-bub-float{display:flex;align-items:center;-webkit-animation:oclsFloat 3s ease-in-out .4s infinite;animation:oclsFloat 3s ease-in-out .4s infinite}'
+    + '#sc-coach .ochero-bub{width:180px;max-width:180px;background:#FFFFFF;border:0;border-radius:16px;padding:9px 13px;font-size:12.5px;font-weight:700;line-height:1.45;letter-spacing:-.25px;color:#1E2033;word-break:keep-all;box-sizing:border-box}'
+    + '#sc-coach .ochero-tail{width:10px;height:16px;margin:6px 0 0 -1px;flex:none;display:block}'
+    + '#sc-coach .ochero-fade{position:absolute;left:0;right:0;top:42%;bottom:-1px;z-index:2;pointer-events:none;background:linear-gradient(180deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.03) 15%,rgba(255,255,255,.10) 29%,rgba(255,255,255,.24) 43%,rgba(255,255,255,.44) 57%,rgba(255,255,255,.66) 70%,rgba(255,255,255,.84) 82%,rgba(255,255,255,.95) 92%,#FFFFFF 100%)}'
+    + '#sc-coach .ochero-title{position:absolute;left:22px;right:22px;bottom:10px;z-index:3;margin:0;font-size:19px;font-weight:800;line-height:1.32;letter-spacing:-.45px;color:#1E2033;text-shadow:0 1px 12px rgba(255,255,255,.96),0 0 4px rgba(255,255,255,.92);word-break:keep-all}'
+    + '@media (max-width:768px){html body #sc-coach .obph .obtop{height:calc(54px + env(safe-area-inset-top,0px));padding-top:env(safe-area-inset-top,0px);top:0}html body #sc-coach .obph .ochero{margin-top:calc(-54px - env(safe-area-inset-top,0px));height:calc(268px + env(safe-area-inset-top,0px))}html body #sc-coach .obph .ochero-vid{top:calc(-154px + env(safe-area-inset-top,0px))}html body #sc-coach .obph .ochero-bub-wrap{top:calc(91.5px + env(safe-area-inset-top,0px))}html body #sc-coach .obph .ocseg{top:calc(54px + env(safe-area-inset-top,0px))}}'
+    + '@media (min-width:769px) and (max-width:899px){html body #sc-coach .obph .obtop{margin:-16px -24px 0;padding:0 22px}html body #sc-coach .obph .ochero{margin:-54px -24px 0;height:268px}html body #sc-coach .obph .ochero-vid{width:584px;height:474px;left:calc(50% - 274px);top:-162px}html body #sc-coach .obph .ochero-bub-wrap{left:calc(50% - 194px);top:93.5px}html body #sc-coach .obph .ochero-title{left:24px;right:24px}html body #sc-coach .obph .ocseg{margin:0 -24px;padding:0 24px;top:54px}}'
+    + '@media (min-width:900px){html body #sc-coach .obph .obtop{max-width:none;width:auto;margin:0 -32px;padding:0 28px;height:54px}html body #sc-coach .obph .ochero{margin:-54px -32px 6px;height:284px}html body #sc-coach .obph .ochero-vid{width:780px;height:634px;left:0;top:-242px}html body #sc-coach .obph .ochero-bub-wrap{left:176px;top:103px}html body #sc-coach .obph .ochero-bub{width:198px;max-width:198px}html body #sc-coach .obph .ochero-title{left:32px;right:32px;bottom:14px}}'
     + '#sc-coach .occhk{display:flex;align-items:flex-start;gap:10px;width:100%;text-align:left;background:#fff;border:1px solid #E4E3F0;border-radius:6px;padding:10px 12px;margin-top:8px;font:inherit;font-size:13.5px;line-height:1.55;color:#20213B;cursor:pointer}#sc-coach .occhk i{flex:none;width:18px;height:18px;border:1.5px solid #CFCDE2;border-radius:4px;display:grid;place-items:center;margin-top:1px}#sc-coach .occhk.on i{background:#20213B;border-color:#20213B}#sc-coach .occhk.on i svg{display:block}#sc-coach .occhk i svg{display:none;width:12px;height:12px}'
     + '#sc-coach .ocviewbar{display:flex;justify-content:center;margin:0 0 12px}#sc-coach .ocdaylist button{display:flex;justify-content:space-between;align-items:center;width:100%;border:0;border-top:1px solid #E4E3F0;background:none;padding:12px 2px;font:inherit;font-size:13.5px;color:#20213B;cursor:pointer;text-align:left}#sc-coach .ocdaylist button b{font-weight:800;margin-right:8px}#sc-coach .ocdaylist button.now{background:#F7F7FD}#sc-coach .ocdaylist button svg{width:18px;height:18px;flex:none;color:#20213B}'
-    + '#sc-coach .ocseg{display:flex;border-bottom:1px solid #E4E3F0;margin:0 -22px;padding:0 22px;background:#fff}'
+    + '#sc-coach .ocseg{display:flex;border-bottom:1px solid #ECECF4;margin:0 -22px;padding:0 22px;background:#FFFFFF;position:sticky;top:54px;z-index:8}'
     + '#sc-coach .ocseg button{flex:1;height:42px;border:0;background:none;font:inherit;font-size:13.5px;font-weight:600;color:#8B8EAD;cursor:pointer;position:relative}'
     + '#sc-coach .ocseg button.on{color:#20213B;font-weight:800;box-shadow:inset 0 -2px 0 #20213B}'
     + '#sc-coach .ocseg .dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:#E5484D;margin-left:5px;vertical-align:2px}'
@@ -35463,6 +35457,7 @@ window.DEFAV = [
     + '@media (prefers-reduced-motion:reduce){#sc-coach .ocdrop{-webkit-animation:none;animation:none}}'
     + '#sc-coach .obbub.octyping{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:41px;box-sizing:border-box;padding:8px 16px}#sc-coach .obbub.octyping i{display:block;width:6px;height:6px;border-radius:50%;background:#6E62B4;-webkit-animation:ocdot 1.05s cubic-bezier(.4,0,.2,1) infinite;animation:ocdot 1.05s cubic-bezier(.4,0,.2,1) infinite}'
     + '#sc-coach .obbub.octyping i:nth-child(2){-webkit-animation-delay:.16s;animation-delay:.16s}#sc-coach .obbub.octyping i:nth-child(3){-webkit-animation-delay:.32s;animation-delay:.32s}'
+    + '#sc-coach.is-held .obbub.octyping i{-webkit-animation-play-state:paused;animation-play-state:paused}'
     + '@-webkit-keyframes ocdot{0%,65%,100%{opacity:.28;-webkit-transform:translateY(0);transform:translateY(0)}32%{opacity:.96;-webkit-transform:translateY(-3.5px);transform:translateY(-3.5px)}}'
     + '@keyframes ocdot{0%,65%,100%{opacity:.28;transform:translateY(0)}32%{opacity:.96;transform:translateY(-3.5px)}}'
     + '#sc-coach .obme{display:flex;justify-content:flex-end;margin-top:14px}'
@@ -35472,7 +35467,7 @@ window.DEFAV = [
     + '#sc-coach .ocp.pri{background:#20213B;border-color:#20213B;color:#fff}#sc-coach .ocp.acc{background:#6E62B4;border-color:#6E62B4;color:#fff}'
     + '#sc-coach .ocp svg{width:15px;height:15px}#sc-coach .ocp.done{border-color:#E4E3F0;color:#8B8EAD}#sc-coach .ocp:disabled{opacity:.5;cursor:default}'
     + '#sc-coach .occard{margin-top:14px;background:#fff;border:1px solid #E4E3F0;border-radius:6px;padding:16px 16px 14px}'
-    + '#sc-coach .occard h4{margin:0 0 4px;font-size:12px;font-weight:700;color:#8B8EAD}#sc-coach .occard h3{margin:0 0 10px;font-size:15.5px;font-weight:800;color:#20213B}'
+    + '#sc-coach .occard h4{margin:0 0 4px;font-size:13px;font-weight:700;color:#8B8EAD}#sc-coach .occard h3{margin:0 0 10px;font-size:15.5px;font-weight:800;color:#20213B}'
     + '#sc-coach .occard .en{font-size:14.5px;line-height:1.6;font-weight:600;color:#20213B;margin:0}#sc-coach .occard .ko{font-size:12.5px;line-height:1.6;color:#8B8EAD;margin:6px 0 0}'
     + '#sc-coach .occard .hl{background:#EEF5DF;padding:0 2px}#sc-coach .occard .lab{display:block;font-size:11.5px;font-weight:700;color:#6E62B4;margin:12px 0 4px}'
     + '#sc-coach .occard .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}'
@@ -35508,6 +35503,7 @@ window.DEFAV = [
   /* ---------- 화면 ---------- */
   var sc = document.createElement('section'); sc.id = 'sc-coach'; sc.className = 'screen';
   sc.innerHTML = '<div class="obph"><div class="obtop"><button type="button" class="obx" id="ocBack" aria-label="뒤로">' + IC.back + '</button><div class="obbar"><i id="ocBar"></i></div><button type="button" class="ocday" id="ocDay" aria-label="지난 일차 다시 보기"></button></div>'
+    + '<div class="ochero" id="ocHero"><video class="ochero-vid" id="ocHeroVid" poster="media/odari-lounge-poster.webp?v=174" autoplay loop muted playsinline webkit-playsinline preload="auto"><source src="media/odari-lounge-60fps.webm?v=174" type="video/webm"><source src="media/odari-lounge-60fps.mp4?v=174" type="video/mp4"></video><div class="ochero-topshade" aria-hidden="true"></div><div class="ochero-bub-wrap"><div class="ochero-bub-float"><div class="ochero-bub" id="ocHeroBub"></div><svg class="ochero-tail" viewBox="0 0 10 16" fill="none" aria-hidden="true"><path d="M0 2C3.4 3.2 7.2 5.8 9.2 8C7.2 10.2 3.4 12.8 0 14V2Z" fill="#FFFFFF"/></svg></div></div><div class="ochero-fade" aria-hidden="true"></div><h2 class="ochero-title" id="ocHeroTitle"></h2></div>'
     + '<div class="ocseg"><button type="button" class="on" data-ocseg="coach" id="ocSegC"></button><button type="button" data-ocseg="free">자유 질문하기</button></div>'
     + '<div class="ocrow0"><button type="button" class="ocgift" id="ocGift"></button><button type="button" class="ocgift ocrst" id="ocReset" hidden>테스트: Day 0부터 다시</button></div><div class="oclog" id="ocLog"></div></div>';
   var ob = $('sc-ob'); (ob ? ob.parentNode : document.body).insertBefore(sc, ob ? ob.nextSibling : null);
@@ -35543,7 +35539,24 @@ window.DEFAV = [
     if (smooth && h.scrollTo) { try { h.scrollTo({ top: y, behavior: 'smooth' }); return; } catch (e2) {} }
     h.scrollTop = y;
   }
-  function resetCoachScroll() { hostTo(getScrollHost(log || sc), 0, false); window.scrollTo(0, 0); }
+  function syncHeroSolid() {
+    if (!sc || !sc.classList.contains('on')) return;
+    var y = hostTop(getScrollHost(log || sc));
+    sc.classList.toggle('oc-solid', y > 164);
+  }
+  window.addEventListener('scroll', syncHeroSolid, { passive: true });
+  document.addEventListener('scroll', syncHeroSolid, { capture: true, passive: true });
+  function coachSafeTop(hTop) {
+    var topBar = sc ? sc.querySelector('.obtop') : null;
+    var b = topBar ? Math.max(54, Math.round(topBar.getBoundingClientRect().bottom - hTop)) : 54;
+    var seg = sc ? sc.querySelector('.ocseg') : null;
+    if (seg && seg.offsetHeight > 0) {
+      var sr = seg.getBoundingClientRect();
+      if (sr.top - hTop <= b + 6) b = Math.max(b, Math.round(sr.bottom - hTop));
+    }
+    return b;
+  }
+  function resetCoachScroll() { hostTo(getScrollHost(log || sc), 0, false); window.scrollTo(0, 0); if (sc) sc.classList.remove('oc-solid'); }
   function scrollEnd(focusEl) {
     var h = getScrollHost(focusEl || log || sc);
     if (log && log.style.minHeight) {
@@ -35554,8 +35567,7 @@ window.DEFAV = [
     var target = Math.max(0, h.scrollHeight - vh);
     if (focusEl && focusEl.getBoundingClientRect) {
       var hTop = isDocScrollHost(h) ? 0 : h.getBoundingClientRect().top;
-      var topBar = sc ? sc.querySelector('.obtop') : null;
-      var safeTop = (topBar ? Math.max(58, Math.round(topBar.getBoundingClientRect().bottom - hTop)) : 58) + 14;
+      var safeTop = coachSafeTop(hTop) + 14;
       var elHostTop = (focusEl.getBoundingClientRect().top - hTop) + curTop;
       var maxForTop = Math.max(0, Math.floor(elHostTop - safeTop));
       if (target > maxForTop) target = maxForTop;
@@ -35575,8 +35587,78 @@ window.DEFAV = [
       if (window.__odalPacingLog.length > 100) window.__odalPacingLog.shift();
     } catch (e) {}
   }
-  var Q = [], busy = false, paceTimer = null, syncBuild = false, lastLive = { kind: null, at: 0 };
-  function clearPaceTimer() { if (paceTimer) { clearTimeout(paceTimer); paceTimer = null; } }
+  var Q = [], busy = false, paceJob = null, activeTyper = null, coachPaused = false, holdTimer = null, ptrDown = null, lastSkipAt = 0, syncBuild = false, lastLive = { kind: null, at: 0 };
+  var HOLD_THRESHOLD_MS = 210, MOVE_SLOP_PX = 10;
+  var IGNORE_TAP_SEL = 'button, a, input, textarea, select, label, summary, [role="button"], .ocp, .occhip, .occhk, .ocmic, .ocsp, .ocsheet, .oclpop, .ocupd, .ochero, #ocGuideGateBar, .obtop, .ocseg, .ocrow0';
+  function clearPaceTimer() {
+    if (paceJob && paceJob.timer) clearTimeout(paceJob.timer);
+    paceJob = null;
+    if (activeTyper && activeTyper.cancel) activeTyper.cancel();
+    activeTyper = null;
+    if (holdTimer) { clearTimeout(holdTimer); holdTimer = null; }
+    ptrDown = null; coachPaused = false;
+    if (sc) sc.classList.remove('is-held');
+  }
+  function schedulePace(delayMs, fn, skipFn) {
+    if (paceJob && paceJob.timer) clearTimeout(paceJob.timer);
+    var ms = Math.max(0, Math.round(delayMs || 0));
+    var job = { fn: fn, skipFn: skipFn || fn, remainMs: ms, startedAt: nowMs(), timer: null };
+    paceJob = job;
+    if (!coachPaused) {
+      job.timer = setTimeout(function () { if (paceJob === job) { paceJob = null; job.fn(); } }, ms);
+    }
+  }
+  function pauseCoach(downAt) {
+    if (coachPaused) return;
+    coachPaused = true;
+    if (sc) sc.classList.add('is-held');
+    tracePace('hold_pause', 'hold', '');
+    if (activeTyper && activeTyper.pause) activeTyper.pause();
+    if (paceJob && paceJob.timer) {
+      clearTimeout(paceJob.timer); paceJob.timer = null;
+      var effAt = (downAt && downAt >= paceJob.startedAt) ? downAt : nowMs();
+      paceJob.remainMs = Math.max(40, Math.round(paceJob.remainMs - (effAt - paceJob.startedAt)));
+    }
+  }
+  function resumeCoach() {
+    if (!coachPaused) return;
+    coachPaused = false;
+    if (sc) sc.classList.remove('is-held');
+    tracePace('hold_resume', 'hold', '');
+    if (activeTyper && activeTyper.resume) activeTyper.resume();
+    if (paceJob && !paceJob.timer) {
+      var job = paceJob; job.startedAt = nowMs();
+      job.timer = setTimeout(function () { if (paceJob === job) { paceJob = null; job.fn(); } }, job.remainMs);
+    }
+  }
+  function skipStep() {
+    var tNow = nowMs(); if (tNow - lastSkipAt < 120) return;
+    if (activeTyper && activeTyper.finishNow) { lastSkipAt = tNow; tracePace('tap_skip_typing', 'skip', ''); activeTyper.finishNow(); return; }
+    if (paceJob) { lastSkipAt = tNow; var job = paceJob; if (job.timer) clearTimeout(job.timer); paceJob = null; tracePace('tap_skip_wait', 'skip', ''); (job.skipFn || job.fn)(); }
+  }
+  sc.addEventListener('pointerdown', function (e) {
+    if ((e.button != null && e.button !== 0) || !sc.classList.contains('on') || document.querySelector('.mask.on, #cgGate.on')) return;
+    if (e.target && e.target.closest && e.target.closest(IGNORE_TAP_SEL)) return;
+    if (holdTimer) clearTimeout(holdTimer);
+    var d = ptrDown = { id: e.pointerId, x: e.clientX, y: e.clientY, at: nowMs(), moved: false, held: false };
+    holdTimer = setTimeout(function () { holdTimer = null; if (ptrDown === d) { d.held = true; pauseCoach(d.at); } }, HOLD_THRESHOLD_MS);
+  });
+  sc.addEventListener('pointermove', function (e) {
+    if (!ptrDown || (e.pointerId != null && e.pointerId !== ptrDown.id) || ptrDown.moved) return;
+    if (Math.abs(e.clientX - ptrDown.x) > MOVE_SLOP_PX || Math.abs(e.clientY - ptrDown.y) > MOVE_SLOP_PX) ptrDown.moved = true;
+  });
+  function endPointer(e) {
+    if (holdTimer) { clearTimeout(holdTimer); holdTimer = null; }
+    var d = ptrDown; if (!d) { if (coachPaused) resumeCoach(); return; }
+    if (e && e.pointerId != null && e.pointerId !== d.id && e.type !== 'blur' && e.type !== 'visibilitychange') return;
+    ptrDown = null;
+    if (d.held || coachPaused) { resumeCoach(); return; }
+    if (e && e.type === 'pointerup' && !d.moved && (nowMs() - d.at) < HOLD_THRESHOLD_MS) skipStep();
+  }
+  sc.addEventListener('pointerup', endPointer);
+  sc.addEventListener('pointercancel', endPointer);
+  window.addEventListener('blur', endPointer);
+  document.addEventListener('visibilitychange', function (e) { if (document.hidden) endPointer(e); });
   function add(html, noScroll) { var w = document.createElement('div'); w.innerHTML = html; var el = w.firstChild; log.appendChild(el); if (!syncBuild && !noScroll) scrollEnd(); return el; }
   function mine(t, instant) {
     lastWho = 'm';
@@ -35631,9 +35713,23 @@ window.DEFAV = [
     var stepChars = totalChars > 95 ? 2 : 1;
     var totalSteps = Math.max(1, Math.ceil(totalChars / stepChars));
     var stepMs = Math.max(18, Math.min(33, Math.floor(1720 / totalSteps)));
-    var oi = 0, ci = 0, curTextNode = null, ticks = 0;
+    var oi = 0, ci = 0, curTextNode = null, ticks = 0, typeT = null, finished = false;
+    var typer = {
+      pause: function () { if (typeT) { clearTimeout(typeT); typeT = null; } },
+      resume: function () { if (!finished && myTok === tok && !typeT && !coachPaused) typeT = setTimeout(tick, Math.min(18, stepMs)); },
+      cancel: function () { finished = true; if (typeT) { clearTimeout(typeT); typeT = null; } },
+      finishNow: function () {
+        if (finished || myTok !== tok) return;
+        finished = true; if (typeT) { clearTimeout(typeT); typeT = null; }
+        if (activeTyper === typer) activeTyper = null;
+        bub.innerHTML = htmlStr; scrollEnd(anchorEl); onTyped();
+      }
+    };
+    activeTyper = typer;
     function tick() {
-      if (myTok !== tok) return;
+      typeT = null;
+      if (finished || myTok !== tok) { if (activeTyper === typer) activeTyper = null; return; }
+      if (coachPaused) return;
       var rem = stepChars;
       while (oi < ops.length && rem > 0) {
         var op = ops[oi];
@@ -35646,10 +35742,10 @@ window.DEFAV = [
         if (ci >= op.text.length) { oi++; curTextNode = null; ci = 0; }
       }
       if ((++ticks % 4) === 0) scrollEnd(anchorEl);
-      if (oi >= ops.length) { scrollEnd(anchorEl); onTyped(); return; }
-      setTimeout(tick, stepMs);
+      if (oi >= ops.length) { finished = true; if (activeTyper === typer) activeTyper = null; scrollEnd(anchorEl); onTyped(); return; }
+      if (!coachPaused) typeT = setTimeout(tick, stepMs);
     }
-    tick();
+    if (!coachPaused) tick();
   }
   function requiredGapMs(prevKind, nextKind) {
     if (!prevKind) return 0;
@@ -35696,9 +35792,26 @@ window.DEFAV = [
       var baseAt = lastLive.at || nowMs();
       var totalNeed = lastLive.kind === 'exp' ? 3000 : 2000;
       var preSilent = lastLive.kind === 'exp' ? 1800 : 250;
+      var dotsSpan = Math.max(0, totalNeed - preSilent);
       var waitToDots = Math.max(0, Math.round((baseAt + preSilent) - nowMs()));
-      var showDots = function () {
-        paceTimer = null;
+      var startBubbleDirect = function () {
+        if (it.t !== tok) { busy = false; return; }
+        var firstD = lastWho !== 'o', anchorD = pendAnchor(), smileD = firstD && (greetNext || SMILE_RE.test(it.text));
+        if (firstD) greetNext = false;
+        var wD = document.createElement('div'); wD.innerHTML = '<div class="obask' + (firstD ? '' : ' cont') + '">' + (firstD ? avatar(smileD) : '') + '<div class="obbub"></div></div>';
+        var elD = wD.firstChild; if (anchorD) log.insertBefore(elD, anchorD); else log.appendChild(elD);
+        lastWho = 'o';
+        var bubD = elD.querySelector('.obbub');
+        scrollEnd(elD);
+        tracePace('bubble_appear', 'say', it.text);
+        typeHtmlInto(bubD, fmt(it.text), it.t, function () {
+          if (it.t !== tok) { busy = false; return; }
+          lastLive = { kind: 'say', at: nowMs() };
+          tracePace('bubble_typed_done', 'say', bubD.textContent || it.text);
+          done();
+        }, elD);
+      };
+      var showDots = function (morphMs) {
         if (it.t !== tok) { busy = false; return; }
         var first = lastWho !== 'o', anchor = pendAnchor(), smile = first && (greetNext || SMILE_RE.test(it.text));
         if (first) greetNext = false;
@@ -35710,9 +35823,7 @@ window.DEFAV = [
         var bub = el.querySelector('.obbub');
         scrollEnd(el);
         tracePace('dots_appear', 'dots', it.text);
-        var waitToMorph = Math.max(0, Math.round((baseAt + totalNeed) - nowMs()));
-        paceTimer = setTimeout(function () {
-          paceTimer = null;
+        var morphToType = function () {
           if (it.t !== tok) { busy = false; return; }
           bub.classList.remove('octyping');
           bub.removeAttribute('aria-label');
@@ -35724,16 +35835,16 @@ window.DEFAV = [
             tracePace('bubble_typed_done', 'say', bub.textContent || it.text);
             done();
           }, el);
-        }, waitToMorph);
+        };
+        schedulePace(morphMs, morphToType, morphToType);
       };
-      if (waitToDots > 0) paceTimer = setTimeout(showDots, waitToDots);
-      else showDots();
+      if (waitToDots > 0) schedulePace(waitToDots, function () { showDots(dotsSpan); }, startBubbleDirect);
+      else showDots(Math.max(0, Math.round((baseAt + totalNeed) - nowMs())));
       return;
     }
     var need = requiredGapMs(lastLive.kind, it.kind);
     var wait = need > 0 ? Math.max(0, Math.round(need - (nowMs() - lastLive.at))) : 0;
     var reveal = function () {
-      paceTimer = null;
       if (it.t !== tok) { busy = false; return; }
       if (it.kind === 'say') {
         var first = lastWho !== 'o', anchor = pendAnchor(), smile = first && (greetNext || SMILE_RE.test(it.text));
@@ -35761,7 +35872,7 @@ window.DEFAV = [
         done();
       }
     };
-    if (wait > 0) paceTimer = setTimeout(reveal, wait);
+    if (wait > 0) schedulePace(wait, reveal, reveal);
     else reveal();
   }
   function isExplainBoxEl(el) {
@@ -35795,7 +35906,7 @@ window.DEFAV = [
     try {
       if (window.odEyesKeep) window.odEyesKeep(id === 'sc-coach');   /* 2026-11-26 상담실에 있는 동안 눈 동그란 오달이 눈동자 모션 유지 */
       if (id === 'sc-coach') { if (document.documentElement.getAttribute('data-theme') !== 'light') { document.documentElement.setAttribute('data-theme', 'light'); document.documentElement.__coachLight = 1; } }
-      else if (document.documentElement.__coachLight) { document.documentElement.__coachLight = 0; if (window.applyTheme) window.applyTheme(); }
+      else { endPointer({ type: 'blur' }); if (document.documentElement.__coachLight) { document.documentElement.__coachLight = 0; if (window.applyTheme) window.applyTheme(); } }
     } catch (x) {}
   });
   function eye(open) { try { document.dispatchEvent(new CustomEvent('opic:odaleye', { detail: { open: !!open } })); } catch (e) {} }
@@ -35812,7 +35923,10 @@ window.DEFAV = [
   }
   function openNextOK() { var d = P.load(); if (!payGate(Math.max(d.cur, d.max))) return false; P.openNext(); return true; }
   function lvRank(l) { var B = window.LEVEL_BANDS || []; for (var i = 0; i < B.length; i++) if (B[i].l === l) return i; return 99; }
-  function goodLv(l) { return lvRank(l) <= lvRank('IM3'); }
+  function passMinLv(n) { return (n >= 4 && n <= 13) ? 'IH' : 'IM3'; }
+  function passMinScore(n) { return (n >= 4 && n <= 13) ? 76 : 68; }
+  function goodLv(l, n) { return lvRank(l) <= lvRank(passMinLv(n == null ? cur : n)); }
+  window.odalPassRule = { minLv: passMinLv, minScore: passMinScore, goodLv: goodLv };
 
   /* 서브 목표 완료 판정 */
   function syncSub(n) {
@@ -36204,7 +36318,7 @@ window.DEFAV = [
     + '#sc-coach .octabs{display:flex;gap:6px;margin:0 0 12px}#sc-coach .octabs button{height:30px;padding:0 12px;border-radius:999px;border:1px solid #E4E3F0;background:#fff;font:inherit;font-size:12.5px;font-weight:600;color:#5B5E80;cursor:pointer}#sc-coach .octabs button.on{background:#20213B;border-color:#20213B;color:#fff}'
     + '#sc-coach .ocgate{display:flex;flex-direction:column;gap:8px}#sc-coach .ocgate .ocp{justify-content:flex-start}#sc-coach .ocgate .ocp svg{flex:none}'
     + '#sc-coach .ocgate .ocp{white-space:normal;height:auto;min-height:32px;padding-top:7px;padding-bottom:7px;text-align:left;line-height:1.35}'   /* 2026-11-26 320px 폰에서 관문 버튼 글자가 카드 밖으로 넘치던 것: 줄바꿈 허용 */
-    + '#sc-coach .ocend.v2{gap:14px}#sc-coach .ocend.v2 h4{margin:0 0 4px;font-size:13px;font-weight:800;color:#20213B}#sc-coach .ocend.v2 p.g{margin:0 0 8px;font-size:12.5px;line-height:1.55;color:#5B5E80}'
+    + '#sc-coach .ocend.v2{gap:14px}#sc-coach .ocend.v2 h4{margin:0 0 4px;font-size:14px;font-weight:800;color:#20213B}#sc-coach .ocend.v2 p.g{margin:0 0 10px;font-size:12.5px;line-height:1.56;color:#2E3152;word-break:keep-all}#sc-coach .ocend.v2 p.g b{font-weight:800;color:#1E2033}#sc-coach .ocend.v2 p.g.ocpass-g{margin:0 0 10px;font-size:12.5px;line-height:1.56;color:#2E3152}'
     /* 2026-11-26 TASK #011: 라운지 버튼 1줄 3등분(1:1:1) · 추가 표현 1줄 · Day 11~ 2열 · CERTIFIED 도장 · 라운지 팝업 */
     + '#sc-coach .oclounge-wrap{position:relative}#sc-coach .ocl3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:100%}#sc-coach .ocl2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr;gap:8px;width:100%}'
     + '#sc-coach .ocl3 .ocp,#sc-coach .ocl2 .ocp{justify-content:center;text-align:center;padding:0 6px;height:34px;font-size:clamp(11px,2.9vw,12.5px);white-space:nowrap;min-width:0}#sc-coach .ocl3 .ocp span,#sc-coach .ocl2 .ocp span{overflow:hidden;text-overflow:ellipsis}'
@@ -36212,10 +36326,37 @@ window.DEFAV = [
     + '#sc-coach .ocstampc{position:absolute;right:4px;top:-6px;width:72px;height:72px;-webkit-transform:rotate(15deg);transform:rotate(15deg);pointer-events:none;z-index:2}#sc-coach .ocstampc.wait{opacity:0;-webkit-animation:none;animation:none}#sc-coach .ocstampc.slam{-webkit-animation:ocslam .24s cubic-bezier(.2,.9,.3,1.2) both;animation:ocslam .24s cubic-bezier(.2,.9,.3,1.2) both}'
     + '@-webkit-keyframes ocslam{from{-webkit-transform:scale(1.6) rotate(15deg);transform:scale(1.6) rotate(15deg);opacity:0}to{-webkit-transform:scale(1) rotate(15deg);transform:scale(1) rotate(15deg);opacity:1}}'
     + '@keyframes ocslam{from{-webkit-transform:scale(1.6) rotate(15deg);transform:scale(1.6) rotate(15deg);opacity:0}to{-webkit-transform:scale(1) rotate(15deg);transform:scale(1) rotate(15deg);opacity:1}}#sc-coach .ocgrad{position:relative}'
-    + '#sc-coach .oclpop{position:fixed;inset:0;z-index:80;background:rgba(20,22,32,.38);display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;transition:opacity .2s}#sc-coach .oclpop.on{opacity:1}'
-    + '#sc-coach .oclpop-in{position:relative;width:100%;max-width:420px;background:#fff;border:none;border-radius:12px;box-shadow:0 18px 48px rgba(20,22,32,.22),0 3px 10px rgba(20,22,32,.08);padding:24px 18px 18px;display:flex;flex-direction:column;gap:10px}'
-    + '#sc-coach .oclpop-in h4{margin:0 28px 0 0;font-size:15px;font-weight:800;color:#20213B;line-height:1.4}#sc-coach .oclpop-in p.g{margin:0 0 4px;font-size:13px;line-height:1.6;color:#363636}'
-    + '#sc-coach .oclpop-x{position:absolute;right:10px;top:10px;width:32px;height:32px;border:0;background:none;border-radius:50%;display:grid;place-items:center;cursor:pointer;color:#20213B}#sc-coach .oclpop-x svg{width:16px;height:16px}'
+    + '#sc-coach .oclpop{position:fixed;inset:0;z-index:120;display:flex;align-items:flex-end;justify-content:center;pointer-events:none}#sc-coach .oclpop.on{pointer-events:auto}'
+    + '@media(min-width:900px){html.shell.shell-coach #sc-coach .oclpop{padding-left:252px}}'
+    + '#sc-coach .oclpop-dim{position:fixed;inset:0;background:rgba(20,22,32,.42);opacity:0;transition:opacity .3s cubic-bezier(.22,1,.36,1)}#sc-coach .oclpop.on .oclpop-dim{opacity:1}'
+    + '#sc-coach .oclpop-card{position:relative;z-index:1;width:100%;max-width:430px;max-height:88dvh;overflow-x:hidden;overflow-y:auto;background:#FFFFFF;border:0;border-radius:24px 24px 0 0;padding:0 0 calc(14px + max(var(--safe-bottom,0px),env(safe-area-inset-bottom,0px)));box-shadow:0 -14px 44px rgba(20,22,32,.20);-webkit-transform:translate3d(0,100%,0);transform:translate3d(0,100%,0);transition:transform .38s cubic-bezier(.22,1,.36,1),-webkit-transform .38s cubic-bezier(.22,1,.36,1);will-change:transform}#sc-coach .oclpop.on .oclpop-card{-webkit-transform:translate3d(0,0,0);transform:translate3d(0,0,0)}'
+    + '#sc-coach .ocls-hero{position:relative;width:100%;height:268px;margin:0;padding:0;overflow:hidden;background:#FFFFFF}#sc-coach .oclpop-card[data-rows="4"] .ocls-hero{height:256px}'
+    + '#sc-coach .ocls-vid{position:absolute;left:calc(50% - 261px);top:-154px;width:558px;height:453px;display:block;object-fit:fill;pointer-events:none}#sc-coach .oclpop-card[data-rows="4"] .ocls-vid{top:-160px}'
+    + '#sc-coach .oclpop-x{position:absolute;top:12px;right:12px;z-index:5;width:38px;height:38px;padding:0;margin:0;border:0;border-radius:0;background:transparent;display:grid;place-items:center;cursor:pointer;color:#FFFFFF}#sc-coach .oclpop-x svg{width:18px;height:18px;display:block;filter:drop-shadow(0 1px 2px rgba(20,22,32,.62)) drop-shadow(0 2px 6px rgba(20,22,32,.34))}'
+    + '#sc-coach .ocls-bub-wrap{position:absolute;left:calc(50% - 179px);top:91.5px;z-index:4;display:flex;align-items:center;filter:drop-shadow(0 8px 22px rgba(20,22,32,.18));opacity:0;-webkit-transform:translate3d(0,calc(-50% + 8px),0) scale(.95);transform:translate3d(0,calc(-50% + 8px),0) scale(.95);transition:opacity .3s cubic-bezier(.22,1,.36,1) .22s,transform .34s cubic-bezier(.22,1.16,.36,1) .22s,-webkit-transform .34s cubic-bezier(.22,1.16,.36,1) .22s}#sc-coach .oclpop-card[data-rows="4"] .ocls-bub-wrap{top:85.5px}#sc-coach .oclpop.on .ocls-bub-wrap{opacity:1;-webkit-transform:translate3d(0,-50%,0) scale(1);transform:translate3d(0,-50%,0) scale(1)}'
+    + '#sc-coach .ocls-bub-float{display:flex;align-items:center;-webkit-animation:oclsFloat 2.8s ease-in-out .6s infinite;animation:oclsFloat 2.8s ease-in-out .6s infinite}'
+    + '@-webkit-keyframes oclsFloat{0%,100%{-webkit-transform:translate3d(0,0,0);transform:translate3d(0,0,0)}50%{-webkit-transform:translate3d(0,-1.5px,0);transform:translate3d(0,-1.5px,0)}}'
+    + '@keyframes oclsFloat{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(0,-1.5px,0)}}'
+    + '#sc-coach .ocls-bub{width:180px;max-width:180px;background:#FFFFFF;border:0;border-radius:16px;padding:9px 13px;font-size:12.5px;font-weight:700;line-height:1.45;letter-spacing:-.25px;color:#1E2033;word-break:keep-all;box-sizing:border-box}'
+    + '#sc-coach .ocls-tail{width:10px;height:16px;margin:6px 0 0 -1px;flex:none;display:block}'
+    + '#sc-coach .ocls-fade{position:absolute;left:0;right:0;top:42%;bottom:-1px;z-index:2;pointer-events:none;background:linear-gradient(180deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.03) 15%,rgba(255,255,255,.10) 29%,rgba(255,255,255,.24) 43%,rgba(255,255,255,.44) 57%,rgba(255,255,255,.66) 70%,rgba(255,255,255,.84) 82%,rgba(255,255,255,.95) 92%,#FFFFFF 100%)}'
+    + '#sc-coach .ocls-title{position:absolute;left:22px;right:22px;bottom:10px;z-index:3;margin:0;font-size:17.5px;font-weight:800;line-height:1.34;letter-spacing:-.45px;color:#1E2033;text-shadow:0 1px 12px rgba(255,255,255,.95),0 0 4px rgba(255,255,255,.90);word-break:keep-all}#sc-coach .oclpop-card[data-rows="4"] .ocls-title{bottom:9px}'
+    + '#sc-coach .ocls-desc{position:relative;z-index:3;padding:4px 22px 10px;background:#FFFFFF}'
+    + '#sc-coach .ocls-p{margin:0;font-size:12.5px;line-height:1.56;letter-spacing:-.2px;color:#2E3152;word-break:keep-all}#sc-coach .ocls-p b{font-weight:800;color:#1E2033}'
+    + '#sc-coach .ocls-list{position:relative;z-index:3;display:flex;flex-direction:column;padding:0 22px 2px;background:#FFFFFF}'
+    + '#sc-coach .ocls-item{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 2px;background:transparent;border:0;border-top:1px solid #ECECF4;border-radius:0;text-align:left;cursor:pointer;font-family:inherit;color:#1E2033;transition:background-color .15s ease}#sc-coach .ocls-item:hover,#sc-coach .ocls-item:active{background:#F9F9FC}'
+    + '#sc-coach .ocupd{position:fixed;inset:0;z-index:140;background:rgba(20,22,32,.46);display:flex;align-items:center;justify-content:center;padding:10px}'
+    + '@media(min-width:900px){html.shell.shell-coach #sc-coach .ocupd{padding-left:268px}}'
+    + '#sc-coach .ocupd-card{width:370px;max-width:100%;background:#FFFFFF;border:0;border-radius:20px;padding:26px 22px 20px;box-shadow:0 18px 48px rgba(20,22,32,.22);box-sizing:border-box;text-align:center}'
+    + '#sc-coach .ocupd-t{margin:0 0 20px;font-size:18px;font-weight:800;line-height:1.42;letter-spacing:-.4px;color:#1E2033;word-break:keep-all}'
+    + '#sc-coach .ocupd-btns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}'
+    + '#sc-coach .ocupd-btn{height:44px;padding:0 10px;border-radius:999px;border:1px solid #CFCDE2;background:#FFFFFF;color:#20213B;font-family:inherit;font-size:13.5px;font-weight:700;letter-spacing:-.25px;cursor:pointer;white-space:nowrap}'
+    + '#sc-coach .ocupd-btn.pri{background:#20213B;border-color:#20213B;color:#FFFFFF}'
+    + '#sc-coach .ocupd-note{margin:12px 0 0;font-size:12px;font-weight:500;line-height:1.45;color:#8B8EAD;text-align:center}'
+    + '#sc-coach .ocls-txt{display:flex;flex-direction:column;min-width:0;flex:1}'
+    + '#sc-coach .ocls-t{display:block;font-size:15px;font-weight:800;line-height:1.35;letter-spacing:-.3px;color:#1E2033;word-break:keep-all}'
+    + '#sc-coach .ocls-d{display:block;margin-top:3px;font-size:12.5px;font-weight:500;line-height:1.45;letter-spacing:-.2px;color:#7B7F9E;word-break:keep-all}'
+    + '#sc-coach .ocls-arr{width:18px;height:18px;color:#B0B3C9;flex:none;display:grid;place-items:center}#sc-coach .ocls-arr svg{width:18px;height:18px;display:block}'
     + '@media (prefers-reduced-motion:reduce){#sc-coach .ocstampc.slam{-webkit-animation:none;animation:none}}'
     + '#sc-coach .ocend.v2 .grp{display:flex;flex-direction:column;gap:8px}#sc-coach .ocend.v2 .chips{display:flex;flex-wrap:wrap;gap:6px}#sc-coach .ocend.v2 .chips .ocp{height:30px;font-size:12.5px;padding:0 12px}'
     + '#ocGuideGateBar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(78px + max(var(--safe-bottom,0px),env(safe-area-inset-bottom,0px)));z-index:70;width:calc(100% - 32px);max-width:560px;display:flex;flex-direction:column;align-items:stretch;gap:8px}'   /* 2026-11-26 흰 박스 = 버튼 하나 (안쪽 알약 버튼 삭제) */
@@ -36596,17 +36737,105 @@ window.DEFAV = [
     var Lg = DAYS[n].lounge, h = '';
     if (Lg.items) {
       var list = window.ODAL_SECRET_GIFT_LIVE ? Lg.items : Lg.items.filter(function (x) { return x[1] !== 'radio' && x[1] !== 'sim'; });
-      return '<div class="ocl2">' + list.map(function (x) { return '<button type="button" class="ocp" data-go="l:' + x[1] + '"><span>' + esc(x[0]) + '</span></button>'; }).join('') + '<button type="button" class="ocp" data-go="octc"><span>OCTC로 가기</span></button></div>';
+      return '<div class="ocl2">' + list.map(function (x) { return '<button type="button" class="ocp" data-go="l:' + x[1] + '"><span>' + esc(cleanLoungeLab(x[0])) + '</span></button>'; }).join('') + '<button type="button" class="ocp" data-go="octc"><span>OCTC로 가기</span></button></div>';
     }
-    if (Lg.exp) h += '<button type="button" class="ocp oclx" data-go="xexp"><span>' + esc(Lg.exp.label) + '</span></button>';
-    return h + '<div class="ocl3"><button type="button" class="ocp" data-go="split"><span>' + esc(Lg.split) + '</span></button>'
-      + (Lg.guide ? '<button type="button" class="ocp" data-go="review"><span>' + esc(Lg.guide.label) + '</span></button>' : '')
+    if (Lg.exp) h += '<button type="button" class="ocp oclx" data-go="xexp"><span>' + esc(cleanLoungeLab(Lg.exp.label)) + '</span></button>';
+    return h + '<div class="ocl3"><button type="button" class="ocp" data-go="split"><span>' + esc(cleanLoungeLab(Lg.split)) + '</span></button>'
+      + (Lg.guide ? '<button type="button" class="ocp" data-go="review"><span>' + esc(cleanLoungeLab(Lg.guide.label)) + '</span></button>' : '')
       + '<button type="button" class="ocp" data-go="octc"><span>OCTC로 가기</span></button></div>';
   }
-  var LOUNGE_T = '자율 훈련 라운지 · 실전 전 내 페이스대로 다지기', LOUNGE_P = '교재 뼈대와 템플릿이 준비됐어요! 바로 실전 평가로 가도 좋고, 아래 도구들로 더 다진 뒤 도전해도 돼요';
+  var LOUNGE_T = '자율 훈련 라운지 · 실전 전 내 페이스대로 다지기';
+  function loungeUserNick() {
+    var s = window.store && window.store.s && window.store.s();
+    var un = (s && (s.userName || s.nick)) || (window.auth && window.auth.name && window.auth.name()) || '';
+    if (!un) { try { var g = JSON.parse(localStorage.getItem('opic_goal_v1') || '{}'); if (g && g.nick) un = g.nick; } catch (e) {} }
+    if (!un && window.odalNick) un = window.odalNick();
+    if (!un || un === '학생') un = (s && (s.userName || s.nick)) || un || '학습자';
+    return String(un || '학습자').trim() || '학습자';
+  }
+  function loungeBodyHTML(n) {
+    var p1 = '';
+    if (n === 0) p1 = '교재 뼈대와 템플릿이 준비됐어요! 첫날은 방금 마친 3회 즉석 녹음만으로 이미 통과 스탬프가 찍혀 다음 Day가 열려요. 바로 실전 평가로 가도 좋고 아래 도구들로 더 다진 뒤 도전해도 돼요.';
+    else if (n === 14) p1 = '교재 뼈대와 템플릿이 준비됐어요! 하단 <b>오늘의 메인 성취 미션</b> 7문항 워밍업 모의고사를 <b>끝까지 완주</b>하면 골드 스탬프와 함께 최종 졸업이 열려요. 바로 실전 평가로 가도 좋고 아래 도구들로 더 다진 뒤 도전해도 돼요.';
+    else if (n === 6) p1 = '교재 뼈대와 템플릿이 준비됐어요! 하단 <b>오늘의 메인 성취 미션</b> 돌발 실전 AI 평가를 <b>2회 완주하고 IH(76점) 이상</b>을 받으면 골드 스탬프와 함께 다음 Day가 열려요. 바로 실전 평가로 가도 좋고 아래 도구들로 더 다진 뒤 도전해도 돼요.';
+    else if (n >= 4 && n <= 13) p1 = '교재 뼈대와 템플릿이 준비됐어요! 하단 <b>오늘의 메인 성취 미션</b> 실전 AI 평가에서 <b>IH(76점) 이상</b>을 받으면 골드 스탬프와 함께 다음 Day가 열려요. 바로 실전 평가로 가도 좋고 아래 도구들로 더 다진 뒤 도전해도 돼요.';
+    else p1 = '교재 뼈대와 템플릿이 준비됐어요! 하단 <b>오늘의 메인 성취 미션</b> 실전 AI 평가에서 <b>IM3(68점) 이상</b>을 받으면 골드 스탬프와 함께 다음 Day가 열려요. 바로 실전 평가로 가도 좋고 아래 도구들로 더 다진 뒤 도전해도 돼요.';
+    var p2 = '실전 AI 평가의 도전 기회는 총 3회인 만큼 충분한 연습이 필요해요. 점수가 아쉽게 모자라도 상심하지 마세요! 오달이는 <b>' + esc(loungeUserNick()) + '님</b>을 많이 아낀대요.';
+    return p1 + '<br><br>' + p2;
+  }
+  function cleanLoungeLab(s) { return String(s || '').replace(/\s*[›>→▶]+\s*/g, ' · ').trim(); }
+  function loungeRows(n) {
+    var D = DAYS[n] || DAYS[0], Lg = D.lounge || {}, rows = [];
+    if (Lg.items) {
+      var list = window.ODAL_SECRET_GIFT_LIVE ? Lg.items : Lg.items.filter(function (x) { return x[1] !== 'radio' && x[1] !== 'sim'; });
+      list.forEach(function (x) {
+        var code = x[1], lab = cleanLoungeLab(x[0]), desc = '오늘 필요한 자율 훈련 도구로 실전 감각을 다져요';
+        if (code === 'split') desc = '오늘 익힌 핵심 문장을 한 줄씩 소리 내어 입에 붙여요';
+        else if (code === 'wrong') desc = '입에서 막혔던 문장만 다시 꺼내 실전 전에 약점을 지워요';
+        else if (code === 'intro') { lab = '내 Q1 자기소개 다시 보기'; desc = '시험장 첫인상을 결정하는 나만의 1번 자기소개를 점검해요'; }
+        else if (code === 'radio') { lab = '내 만능 템플릿 마스터북'; desc = '내가 모은 전 범위 만능 대본을 한눈에 보고 귀로 들어요'; }
+        else if (code === 'sim') desc = '기습 돌발 질문에 3초 안에 입을 떼는 순발력을 훈련해요';
+        rows.push({ go: 'l:' + code, t: lab, d: desc });
+      });
+      rows.push({ go: 'octc', t: 'OCTC로 돌아가기', d: 'OCTC로 가서 나에게 필요한 학습을 직접 선택해요' });
+      return rows;
+    }
+    rows.push({ go: 'split', t: cleanLoungeLab(Lg.split || '배운 문장 연습하기'), d: '오늘 익힌 핵심 문장을 한 줄씩 소리 내어 입에 붙여요' });
+    if (Lg.exp) rows.push({ go: 'xexp', t: cleanLoungeLab(Lg.exp.label), d: '오늘 주제와 직결되는 실전 필수표현만 골라 빠르게 연습해요' });
+    if (Lg.guide) rows.push({ go: 'review', t: '교재 다시 읽기', d: '들은 설명을 바탕으로 오픽을 다시 이해해요' });
+    rows.push({ go: 'octc', t: 'OCTC로 돌아가기', d: 'OCTC로 가서 나에게 필요한 학습을 직접 선택해요' });
+    return rows;
+  }
+  function closeLoungeSheet(immediate) {
+    var els = sc ? sc.querySelectorAll('.oclpop') : [];
+    Array.prototype.forEach.call(els, function (el) {
+      el.classList.remove('on');
+      if (immediate) { el.remove(); return; }
+      setTimeout(function () { if (el.parentNode) el.remove(); }, 340);
+    });
+  }
+  function openLoungeSheet(n) {
+    if (!sc || !DAYS[n]) return null;
+    closeLoungeSheet(true);
+    var rows = loungeRows(n);
+    var pop = document.createElement('div');
+    pop.className = 'oclpop';
+    pop.innerHTML = '<div class="oclpop-dim" data-oclx="1"></div>'
+      + '<div class="oclpop-card" data-rows="' + rows.length + '" role="dialog" aria-modal="true" aria-labelledby="oclsHeroTitle">'
+      + '<div class="ocls-hero">'
+      + '<video class="ocls-vid" poster="media/odari-lounge-poster.webp?v=174" autoplay loop muted playsinline webkit-playsinline preload="auto">'
+      + '<source src="media/odari-lounge-60fps.webm?v=174" type="video/webm">'
+      + '<source src="media/odari-lounge-60fps.mp4?v=174" type="video/mp4">'
+      + '</video>'
+      + '<button type="button" class="oclpop-x" data-oclx="1" aria-label="닫기">' + IC.x + '</button>'
+      + '<div class="ocls-bub-wrap"><div class="ocls-bub-float"><div class="ocls-bub">우리가 방금 공부한 거를 바탕으로 바로 실전 연습을 하는 거야!</div><svg class="ocls-tail" viewBox="0 0 10 16" fill="none" aria-hidden="true"><path d="M0 2C3.4 3.2 7.2 5.8 9.2 8C7.2 10.2 3.4 12.8 0 14V2Z" fill="#FFFFFF"/></svg></div></div>'
+      + '<div class="ocls-fade"></div>'
+      + '<h3 class="ocls-title" id="oclsHeroTitle">' + esc(LOUNGE_T) + '</h3>'
+      + '</div>'
+      + '<div class="ocls-desc"><p class="ocls-p">' + loungeBodyHTML(n) + '</p></div>'
+      + '<div class="ocls-list">' + rows.map(function (r) {
+        return '<button type="button" class="ocls-item" data-go="' + esc(r.go) + '"><span class="ocls-txt"><span class="ocls-t">' + esc(r.t) + '</span><span class="ocls-d">' + esc(r.d) + '</span></span><span class="ocls-arr">' + IC.chev + '</span></button>';
+      }).join('') + '</div>'
+      + '</div>';
+    sc.appendChild(pop);
+    var vid = pop.querySelector('video');
+    if (vid && vid.play) { try { var pr = vid.play(); if (pr && pr.catch) pr.catch(function () {}); } catch (e) {} }
+    requestAnimationFrame(function () { requestAnimationFrame(function () { if (pop.isConnected) pop.classList.add('on'); }); });
+    pop.addEventListener('click', function (e) {
+      if (e.target.closest('[data-oclx]')) { closeLoungeSheet(false); return; }
+      var b = e.target.closest('[data-go]');
+      if (!b || b.disabled) return;
+      var goKey = b.dataset.go;
+      closeLoungeSheet(true);
+      runCoachGo(goKey);
+    });
+    return pop;
+  }
+  window.openOdalLoungeSheet = function (n) { return openLoungeSheet(n != null ? n : cur); };
+  window.closeOdalLoungeSheet = closeLoungeSheet;
   function stampHTML(just) { return '<img class="ocstampc' + (just ? ' slam' : '') + '" src="' + STAMP_SRC + '" alt="CERTIFIED 인정 도장">'; }
   function loungeWrapHTML(n, just) {
-    return '<div class="ocend v2 oclounge-wrap"><div class="grp"><h4>' + LOUNGE_T + '</h4><p class="g">' + LOUNGE_P + '</p>' + loungeBtns(n) + '</div>' + (P.st(n).main ? stampHTML(just) : '') + '</div>';
+    return '<div class="ocend v2 oclounge-wrap"><div class="grp"><h4>' + LOUNGE_T + '</h4><p class="g ocpass-g">' + loungeBodyHTML(n) + '</p>' + loungeBtns(n) + '</div>' + (P.st(n).main ? stampHTML(just) : '') + '</div>';
   }
   function missionWrapHTML(n) {
     var D = DAYS[n], st = P.st(n), d = P.load();
@@ -36637,8 +36866,7 @@ window.DEFAV = [
     var h = getScrollHost(targetEl || log || sc);
     var curTop = hostTop(h), vh = hostViewH(h);
     var hTop = isDocScrollHost(h) ? 0 : h.getBoundingClientRect().top;
-    var topBar = sc ? sc.querySelector('.obtop') : null;
-    var safeTop = (topBar ? Math.max(58, Math.round(topBar.getBoundingClientRect().bottom - hTop)) : 58) + 28;
+    var safeTop = coachSafeTop(hTop) + 28;
     var elHostTop = (targetEl.getBoundingClientRect().top - hTop) + curTop;
     var maxScroll = Math.max(0, h.scrollHeight - vh);
     var targetY = Math.max(0, Math.min(maxScroll, Math.floor(elHostTop - safeTop)));
@@ -36653,6 +36881,12 @@ window.DEFAV = [
         var s = shownEl.querySelector('.ocstampc');
         if (s) { s.classList.remove('wait'); s.classList.add('slam'); }
         stampToast(n);
+      }
+      if (!instant && viewN == null && !window.__suppressLoungeSheet && (!fastAuto() || window.__showLoungeSheetInTest)) {
+        var sheetTok = tok;
+        setTimeout(function () {
+          if (sheetTok === tok && sc.classList.contains('on')) openLoungeSheet(n);
+        }, 240);
       }
     });
     if (just) {
@@ -36850,12 +37084,113 @@ window.DEFAV = [
 
   /* ---------- 진행 ---------- */
   var cur = null;
+  var HERO_TITLE = [
+    'Day 0 · Q1 자기소개 확정',
+    'Day 1 · 집 · 방 공간 묘사',
+    'Day 2 · 평소 주말 루틴',
+    'Day 3 · 과거 돌발 에피소드',
+    'Day 4 · 실내 · 야외 스위치',
+    'Day 5 · 입문 계기 ＆ 취향 변화',
+    'Day 6 · 돌발 30종 완전 납치',
+    'Day 7 · 롤플레이 Q11 만능 질문',
+    'Day 8 · 롤플레이 Q12 해결 대안',
+    'Day 9 · 롤플레이 Q13 경험 합체',
+    'Day 10 · Q14 · Q15 비교 · 이슈 완주',
+    'Day 11 · 첫 15문항 풀세트 출정',
+    'Day 12 · 취약 콤보 핀셋 타격',
+    'Day 13 · 40분 페이스 최종 리허설',
+    'Day 14 · 시험 전야제 ＆ 최종 졸업'
+  ];
+  var HERO_SAY = [
+    '첫 단추부터 가볍게 끼우자! 자기소개 뼈대만 입에 딱 붙이면 돼!',
+    '집 · 방 묘사 템플릿 하나면 실내 장소 질문 절반이 끝나는 거야!',
+    '평일과 주말 대조 공식 하나로 평소 습관 질문을 싹 잡아보자!',
+    '과거 시제 동사 3연타만 챙기면 돌발 해프닝도 점수가 확 뛰어!',
+    '실내랑 야외 스위치 한 줄로 카페부터 공원까지 다 돌려막자!',
+    '처음 입문한 계기 공식으로 2콤보 연결 흐름을 매끄럽게 잇자!',
+    '모르는 돌발 주제가 나와도 우리가 아는 템플릿으로 납치하면 끝!',
+    '11번 롤플레이는 물음표 억양 살려 질문 3개 이상 던지는 게 핵심!',
+    '12번 문제 해결은 당황하지 말고 대안 두 가지만 또렷이 제시하자!',
+    '13번 실제 경험도 Day 3 트러블 템플릿 그대로 꺼내 쓰면 무적이야!',
+    '마지막 14 · 15번 비교 · 이슈까지 장착해서 전 범위를 완주하자!',
+    '드디어 첫 15문항 풀세트 출정! 배운 템플릿 믿고 시원하게 뱉어봐!',
+    '첫 풀세트에서 드러난 약점 구간만 핀셋으로 콕 집어 메워줄게!',
+    '40분 실전 호흡과 에바 역질문 방어까지 최종 리허설로 굳히자!',
+    '여기까지 완주한 것만으로도 최고야! 가볍게 입만 풀고 졸업하자!'
+  ];
+  var COACH_CONTENT_VER = 174;
+  function hasDayProgress(st) {
+    if (!st) return false;
+    return !!(st.pick != null || st.pick2 != null || st.introConfirmPick != null || st.lesAsk != null || st.guideRead || st.bagOk || st.rec || st.brief || st.main || st.rescue || st.ls);
+  }
+  function hasAnyCoachProgress(d) {
+    if (!d) return false;
+    if ((d.cur || 0) > 0 || (d.max || 0) > 0) return true;
+    var ds = d.days || {};
+    for (var k in ds) { if (Object.prototype.hasOwnProperty.call(ds, k) && hasDayProgress(ds[k])) return true; }
+    return false;
+  }
+  function closeCoachUpdateModal() {
+    if (!sc) return;
+    sc.querySelectorAll('.ocupd').forEach(function (e) { e.remove(); });
+  }
+  function openCoachUpdateModal() {
+    if (!sc) return;
+    closeCoachUpdateModal();
+    var m = document.createElement('div');
+    m.className = 'ocupd';
+    m.setAttribute('role', 'dialog');
+    m.setAttribute('aria-modal', 'true');
+    m.setAttribute('aria-labelledby', 'ocUpdTitle');
+    m.innerHTML = '<div class="ocupd-card">'
+      + '<h3 class="ocupd-t" id="ocUpdTitle">상담실 내용이 업데이트 되었습니다!<br>새롭게 시작해볼까요?</h3>'
+      + '<div class="ocupd-btns">'
+      + '<button type="button" class="ocupd-btn" data-cup="keep">기존꺼 그냥 할래요</button>'
+      + '<button type="button" class="ocupd-btn pri" data-cup="reset">새롭게 해볼래요!</button>'
+      + '</div>'
+      + '<p class="ocupd-note">*이전의 채점 기록은 그대로 유지됩니다.</p>'
+      + '</div>';
+    sc.appendChild(m);
+    m.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-cup]');
+      if (!b) return;
+      if (b.dataset.cup === 'keep') {
+        var d = P.load(); d.cver = COACH_CONTENT_VER; P.save(d);
+        closeCoachUpdateModal();
+        return;
+      }
+      if (b.dataset.cup === 'reset') {
+        P.reset();
+        var d2 = P.load(); d2.cver = COACH_CONTENT_VER; P.save(d2);
+        viewN = null;
+        closeCoachUpdateModal();
+        resetCoachScroll();
+        render();
+      }
+    });
+  }
+  function checkCoachUpdateConflict(n) {
+    var d = P.load();
+    if (!hasAnyCoachProgress(d)) {
+      if (d.cver !== COACH_CONTENT_VER) { d.cver = COACH_CONTENT_VER; P.save(d); }
+      return;
+    }
+    if ((!d.cver || d.cver < COACH_CONTENT_VER) && hasDayProgress(d.days && d.days[n])) {
+      if (fastAuto() && !window.__testCoachUpdateModal) return;
+      openCoachUpdateModal();
+    }
+  }
   function paintHead(n) {
     $('ocDay').innerHTML = (n >= 1 ? 'Day ' + n : '첫날') + '<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5"/></svg>';
     $('ocBar').style.clipPath = 'inset(0 ' + (100 - Math.round((n + (P.st(n).main ? 1 : 0)) / 15 * 100)) + '% 0 0 round 999px)';
+    var ht = $('ocHeroTitle'), hb = $('ocHeroBub'), hv = $('ocHeroVid');
+    if (ht) ht.textContent = HERO_TITLE[n] || ('Day ' + n + ' · ' + (DAYS[n] ? DAYS[n].title : ''));
+    if (hb) hb.textContent = HERO_SAY[n] || HERO_SAY[0];
+    if (hv && hv.paused && hv.play) { try { var hp = hv.play(); if (hp && hp.catch) hp.catch(function () {}); } catch (e) {} }
     var st = P.st(n);
     $('ocSegC').innerHTML = '오늘의 코칭 · Day ' + n + (!st.main ? '<i class="dot"></i>' : '');
     paintGift();
+    syncHeroSolid();
     try { document.dispatchEvent(new CustomEvent('opic:coach', { detail: { cur: n, today: P.day() } })); } catch (e) {}
   }
   function paintGift() {
@@ -36874,11 +37209,12 @@ window.DEFAV = [
     g.disabled = !open;
   }
   function render() {
-    tok++; clearPaceTimer(); stopRec(); var scEl = $('sc-coach'); if (scEl) scEl.querySelectorAll('.oclpop').forEach(function (e) { e.remove(); }); if (log) log.style.minHeight = ''; log.innerHTML = ''; lastWho = null; Q = []; busy = false; greetNext = true; lastLive = { kind: null, at: 0 }; window.__odalPacingLog = [];
+    tok++; clearPaceTimer(); stopRec(); var scEl = $('sc-coach'); if (scEl) scEl.querySelectorAll('.oclpop,.ocupd').forEach(function (e) { e.remove(); }); if (log) log.style.minHeight = ''; log.innerHTML = ''; lastWho = null; Q = []; busy = false; greetNext = true; lastLive = { kind: null, at: 0 }; window.__odalPacingLog = [];
     syncBuild = true; setTimeout(function () { syncBuild = false; }, 0);
     var today = P.day(), n = viewN != null ? viewN : today, D = DAYS[n], st = P.st(n); cur = n;
     if (!canUse(n)) { log.innerHTML = ''; viewN = null; if (scEl && scEl.classList.contains('on')) { nav(backTo || 'sc-learn'); payGate(n); } return; }   /* 이용권 없이 Day 1+ 본문을 그리지 않는다 */
     paintHead(n);
+    checkCoachUpdateConflict(n);
     var giftNew = P.giftOpen() && n < 11 && !P.load().giftSeen && viewN == null;
     var steps = [];
     /* 2026-11-13 Part 4: 지난 일차 열람 · 결석 맞이 · 시험 당일 / 시험 이후 */
@@ -36983,19 +37319,13 @@ window.DEFAV = [
     if (g.indexOf('focus:') === 0) { flag(n); window.startFocusExam(g.slice(6)); return; }
     if (g.indexOf('mock:') === 0) { flag(n); window.startQuickExam(g.slice(5)); return; }
   }
-  log.addEventListener('click', function (e) {
-    var lvb = e.target.closest('[data-lv]');
-    if (lvb) { if (lvb.dataset.lv !== P.lv()) { P.setLv(lvb.dataset.lv); replantAll(); var y = window.scrollY; render(); setTimeout(function () { window.scrollTo(0, y); }, 50); } return; }
-    var b = e.target.closest('[data-go],[data-gs],[data-gm]'); if (!b || b.disabled) return;
-    if (b.dataset.gs != null) { sheet(cur); return; }
-    if (b.dataset.gm != null) { sim(cur); return; }
-    var g = b.dataset.go;
-    var Dc = DAYS[cur];
+  function runCoachGo(g) {
+    var Dc = DAYS[cur]; if (!Dc) return;
     if (g === 'gate') { if (Dc.guide.chk4) { try { localStorage.removeItem('opic_ih_chk4'); } catch (x) {} } openGate(cur, 'gate', Dc.guide.tab === 'weak' ? weakInfo().tab : Dc.guide.tab, Dc.guide.chk4); return; }   /* Day 14: 4대 체크리스트를 새로 직접 체크 */   /* Day 12: 취약 콤보 교재 탭 */
     if (g === 'review') { openGate(cur, 'free', Dc.lounge.guide.tab); return; }
     if (g === 'split') { splitQuiz(cur, Dc); return; }
     if (g === 'xexp') { window.setExpFilter(Dc.lounge.exp.cat); window.startQuiz('exp', null, 'sc-coach'); return; }
-    if (g === 'octc') { stopRec(); if (window.renderLearnHub) window.renderLearnHub(); nav('sc-learn'); return; }   /* 2026-11-26 라운지 「OCTC로 가기」 */
+    if (g === 'octc') { stopRec(); if (window.renderLearnHub) window.renderLearnHub(); nav('sc-learn'); return; }   /* 2026-11-26 라운지 「OCTC로 돌아가기」 */
     if (g === 'l:radio') { sheet(cur); return; }
     if (g === 'l:intro') { introSheet(); return; }
     if (g === 'g:full' || g === 'g:short') { window.startQuickExam(g.slice(2)); return; }   /* 완주생 라운지: 코칭 기록 없이 자유 응시 */
@@ -37009,6 +37339,17 @@ window.DEFAV = [
     if (g === 'sub') goSub(cur); else if (g === 'main') goMain(cur); else if (g === 'early') { if (openNextOK()) render(); }
     else if (g === 'tskip') { P.skip(cur); window.scrollTo(0, 0); render(); }
     else if (g === 'treset') { P.reset(); window.scrollTo(0, 0); render(); }
+  }
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && sc && sc.querySelector('.oclpop')) closeLoungeSheet(false);
+  });
+  log.addEventListener('click', function (e) {
+    var lvb = e.target.closest('[data-lv]');
+    if (lvb) { if (lvb.dataset.lv !== P.lv()) { P.setLv(lvb.dataset.lv); replantAll(); var y = window.scrollY; render(); setTimeout(function () { window.scrollTo(0, y); }, 50); } return; }
+    var b = e.target.closest('[data-go],[data-gs],[data-gm]'); if (!b || b.disabled) return;
+    if (b.dataset.gs != null) { sheet(cur); return; }
+    if (b.dataset.gm != null) { sim(cur); return; }
+    runCoachGo(b.dataset.go);
   });
   $('ocReset').onclick = function () { window.ask ? window.ask('오달이 코칭을 Day 0부터 다시 시작할까요? 코칭 진도와 만능 템플릿이 지워져요.', '확인', '취소', { foot: true, emNo: true }).then(function (y) { if (y) { P.reset(); window.scrollTo(0, 0); render(); } }) : (P.reset(), render()); };
   $('ocGift').onclick = function () { if (!P.load().gift) return; giftPicker(); };   /* 2026-11-13 Part 4: 로그에 카드 쌓지 않기 */
@@ -37027,7 +37368,7 @@ window.DEFAV = [
     var f = window.__coachingDay; window.__coachingDay = null;
     if (f && f.kind === 'trial' && sess && sess.summary) { P.set(f.n, { trialDone: Date.now() }); pend = { n: f.n, trial: true, lv: sess.summary.level.l }; return r; }
     if (f && Date.now() - f.at < 4 * 3600e3 && DAYS[f.n] && sess && sess.summary) {
-      var D = DAYS[f.n], st = P.st(f.n), lv = sess.summary.level.l, ok = goodLv(lv);
+      var D = DAYS[f.n], st = P.st(f.n), lv = sess.summary.level.l, ok = goodLv(lv, f.n);
       if (D.eveGold) { P.set(f.n, { runs: (st.runs || 0) + 1, lv: lv, rescue: false }); P.clear(f.n, 'gold'); pend = { n: f.n, gold: true, lv: lv }; return r; }   /* Day 14 전야제: 점수와 상관없이 골드 완주 */
       var runs = (st.runs || 0) + 1, need = D.main.runs || 1;
       P.set(f.n, { runs: runs, lv: lv });
@@ -37037,11 +37378,11 @@ window.DEFAV = [
     }
     return r;
   };
-  /* 2026-11-13 AI 채점이 끝난 코칭 평가: 기기 점수로 패자부활이었어도 AI 등급이 IM3 이상이면 골드로 올린다 (골드는 절대 내리지 않음) */
+  /* 2026-12-12 AI 채점이 끝난 코칭 평가: 기기 점수로 패자부활이었어도 해당 일차 패스 기준(Day 1~3 IM3 68점+ / Day 4~13 IH 76점+) 이상이면 골드로 올린다 (골드는 절대 내리지 않음) */
   window.odalAiUpgrade = function (sess) {
     if (!sess || sess.coachingDay == null || sess.coachingKind === 'trial' || !sess.ai || !sess.ai.level) return;
     var n = sess.coachingDay, st = P.st(n);
-    if (!DAYS[n] || st.main === 'gold' || !st.rescue || !goodLv(sess.ai.level)) return;
+    if (!DAYS[n] || st.main === 'gold' || !st.rescue || !goodLv(sess.ai.level, n)) return;
     P.clear(n, 'gold'); P.set(n, { rescue: false, lv: sess.ai.level });
     pend = { n: n, gold: true, lv: sess.ai.level };
     var sr = $('sc-result'); if (sr && sr.classList.contains('on')) banner();
@@ -37052,7 +37393,7 @@ window.DEFAV = [
     var top = $('resTop'); if (!top) return;
     var p = pend, el = document.createElement('div'); el.id = 'ocResBanner';
     el.style.cssText = 'max-width:960px;margin:12px auto 0;padding:14px 16px;border:1px solid #E4E3F0;border-radius:6px;background:#fff;display:flex;align-items:center;gap:12px;flex-wrap:wrap;color:#20213B';
-    var msg = p.trial ? '오달이: 1번 실전 체험 끝!! 이제 Day 1 코칭 열러 가쟈' : p.more ? '오달이: 한 판 더! ' + p.more + '번만 더 완주하면 오늘 진도 끝이얌' : (p.gold ? window.odalFill(L.gold) : '오달이: 으앙 아까워ㅠ ' + p.lv + '이었어 진도는 안 막을게 패자부활 찬스 받으러 와');
+    var msg = p.trial ? '오달이: 1번 실전 체험 끝!! 이제 Day 1 코칭 열러 가쟈' : p.more ? '오달이: 한 판 더! ' + p.more + '번만 더 완주하면 오늘 진도 끝이얌' : (p.gold ? window.odalFill(L.gold) : '오달이: 으앙 아까워ㅠ 오늘 패스 기준은 ' + passMinLv(p.n) + '(' + passMinScore(p.n) + '점) 이상인데 ' + p.lv + '이었어! 패자부활 보충 훈련 받으러 와');
     el.innerHTML = '<b style="font-size:14px;flex:1;min-width:200px">' + esc(msg) + '</b><button type="button" class="btn pill pill sm">' + (p.gold || p.more || p.trial ? '오달이한테 돌아가기' : '오달이 패자부활 찬스 받기') + '</button>';
     el.querySelector('button').onclick = function () { pend = null; el.remove(); open(); };
     top.parentNode.insertBefore(el, top);
@@ -37063,7 +37404,7 @@ window.DEFAV = [
     if (id === 'sc-result') setTimeout(banner, 0);
     else { var b = $('ocResBanner'); if (b && id !== 'sc-result') b.remove(); }
     if (id === 'sc-coach' && !opening) render();
-    if (id !== 'sc-coach') { stopRec(); stopRadio(); }   /* 화면을 떠나면 라디오도 멈춘다 */
+    if (id !== 'sc-coach') { stopRec(); stopRadio(); var hv0 = $('ocHeroVid'); if (hv0 && hv0.pause) { try { hv0.pause(); } catch (e) {} } }   /* 화면을 떠나면 라디오 · 헤더 비디오도 멈춘다 */
     if (id !== 'sc-guide' && gate) gate = null;
     setTimeout(paintGate, 0);
   });

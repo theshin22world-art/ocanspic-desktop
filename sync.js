@@ -13,4 +13,6 @@ if (html.indexOf(tag) < 0) {
 html = html.replace(/<title>[^<]*<\/title>/i, '<title>오캔스픽</title>');   /* 2026-11-27 창 제목은 항상 오캔스픽 */
 fs.mkdirSync(path.join(__dirname, 'renderer'), { recursive: true });
 fs.writeFileSync(out, html);
+const mediaSrc = path.join(__dirname, '..', 'src', 'media');
+if (fs.existsSync(mediaSrc)) fs.cpSync(mediaSrc, path.join(__dirname, 'renderer', 'media'), { recursive: true, force: true });
 console.log('renderer/index.html', (html.length / 1024 | 0) + 'KB');
