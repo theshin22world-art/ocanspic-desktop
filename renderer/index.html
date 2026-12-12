@@ -8382,8 +8382,13 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
 /* ===== 08_version.js ===== */
 /* ===== 버전 · 변경 내역 ===== */
 window.APP_NAME = '오캔스픽';
-window.APP_VERSION = '1.7.5';
+window.APP_VERSION = '1.7.6';
 window.CHANGELOG = [
+  { v: '1.7.6', d: '2026-12-12', items: [
+    '자율 훈련 라운지 바텀 슬라이드 오달이 정면 눈웃음 비율 및 이음매 정밀 보정(모바일 · PC 4-OS 공통): 중안부 비율을 단축하고 좌우 볼 · 노란 카라 · 어깨 관절 이음매를 매끄럽게 연결',
+    '바텀 슬라이드 상단 그래픽 가시 영역 확대: 타이틀 가독성은 유지하면서 상단 화이트 그라데이션 확산 범위를 줄여 책상 위 양팔과 서재 배경이 선명하게 보이도록 개선',
+    '바텀 슬라이드 60fps 영상 반복 재생 안정화: 2.0초 지점 정확 키프레임 인코딩 및 비동기 탐색 중복 방지 가드 적용'
+  ] },
   { v: '1.7.5', d: '2026-12-12', items: [
     '자율 훈련 라운지 바텀 슬라이드 개편(모바일 · PC 공통): 오달이가 타자를 한 번 치고 양팔을 책상에 내려놓은 뒤 정면 눈웃음으로 몸은 고정한 채 수염만 움직이는 60fps 모션, 좌측 상단 Day 표시, 타이틀 뒤 화이트 그라데이션 확대, 설명 줄바꿈, 하단 오늘의 메인 성취 미션 버튼 추가',
     '오달이 코칭 상단 헤더 오달이 위치를 아래로 조정해 진행 게이지바와 Day 알약에 가려지지 않게 하고, 지난 일차 열람 시 코칭 복귀 버튼을 순수 텍스트 버튼으로 정리',
@@ -36414,13 +36419,13 @@ window.DEFAV = [
     + '#sc-coach .ocls-hero{position:relative;width:100%;height:268px;margin:0;padding:0;overflow:hidden;background:#FFFFFF}#sc-coach .oclpop-card[data-rows="4"] .ocls-hero{height:256px}'
     + '#sc-coach .ocls-vid{position:absolute;left:calc(50% - 261px);top:-154px;width:558px;height:453px;display:block;object-fit:fill;pointer-events:none}#sc-coach .oclpop-card[data-rows="4"] .ocls-vid{top:-160px}'
     + '#sc-coach .oclpop-x{position:absolute;top:12px;right:12px;z-index:5;width:38px;height:38px;padding:0;margin:0;border:0;border-radius:0;background:transparent;display:grid;place-items:center;cursor:pointer;color:#FFFFFF}#sc-coach .oclpop-x svg{width:18px;height:18px;display:block;filter:drop-shadow(0 1px 2px rgba(20,22,32,.62)) drop-shadow(0 2px 6px rgba(20,22,32,.34))}'
-    + '#sc-coach .ocls-bub-wrap{position:absolute;left:calc(50% - 179px);top:91.5px;z-index:4;display:flex;align-items:center;filter:drop-shadow(0 8px 22px rgba(20,22,32,.18));opacity:0;-webkit-transform:translate3d(0,calc(-50% + 8px),0) scale(.95);transform:translate3d(0,calc(-50% + 8px),0) scale(.95);transition:opacity .3s cubic-bezier(.22,1,.36,1) .22s,transform .34s cubic-bezier(.22,1.16,.36,1) .22s,-webkit-transform .34s cubic-bezier(.22,1.16,.36,1) .22s}#sc-coach .oclpop-card[data-rows="4"] .ocls-bub-wrap{top:85.5px}#sc-coach .oclpop.on .ocls-bub-wrap{opacity:1;-webkit-transform:translate3d(0,-50%,0) scale(1);transform:translate3d(0,-50%,0) scale(1)}'
+    + '#sc-coach .ocls-bub-wrap{position:absolute;left:calc(50% - 179px);top:82px;z-index:4;display:flex;align-items:center;filter:drop-shadow(0 8px 22px rgba(20,22,32,.18));opacity:0;-webkit-transform:translate3d(0,calc(-50% + 8px),0) scale(.95);transform:translate3d(0,calc(-50% + 8px),0) scale(.95);transition:opacity .3s cubic-bezier(.22,1,.36,1) .22s,transform .34s cubic-bezier(.22,1.16,.36,1) .22s,-webkit-transform .34s cubic-bezier(.22,1.16,.36,1) .22s}#sc-coach .oclpop-card[data-rows="4"] .ocls-bub-wrap{top:76px}#sc-coach .oclpop.on .ocls-bub-wrap{opacity:1;-webkit-transform:translate3d(0,-50%,0) scale(1);transform:translate3d(0,-50%,0) scale(1)}'
     + '#sc-coach .ocls-bub-float{display:flex;align-items:center;-webkit-animation:oclsFloat 2.8s ease-in-out .6s infinite;animation:oclsFloat 2.8s ease-in-out .6s infinite}'
     + '@-webkit-keyframes oclsFloat{0%,100%{-webkit-transform:translate3d(0,0,0);transform:translate3d(0,0,0)}50%{-webkit-transform:translate3d(0,-1.5px,0);transform:translate3d(0,-1.5px,0)}}'
     + '@keyframes oclsFloat{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(0,-1.5px,0)}}'
     + '#sc-coach .ocls-bub{width:180px;max-width:180px;background:#FFFFFF;border:0;border-radius:16px;padding:9px 13px;font-size:12.5px;font-weight:700;line-height:1.45;letter-spacing:-.25px;color:#1E2033;word-break:keep-all;box-sizing:border-box}'
     + '#sc-coach .ocls-tail{width:10px;height:16px;margin:6px 0 0 -1px;flex:none;display:block}'
-    + '#sc-coach .ocls-fade{position:absolute;left:0;right:0;top:20%;bottom:-1px;z-index:2;pointer-events:none;background:linear-gradient(180deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.06) 10%,rgba(255,255,255,.22) 24%,rgba(255,255,255,.46) 38%,rgba(255,255,255,.72) 52%,rgba(255,255,255,.90) 64%,rgba(255,255,255,.97) 76%,#FFFFFF 88%,#FFFFFF 100%)}'
+    + '#sc-coach .ocls-fade{position:absolute;left:0;right:0;top:52%;bottom:-1px;z-index:2;pointer-events:none;background:linear-gradient(180deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.04) 18%,rgba(255,255,255,.15) 35%,rgba(255,255,255,.38) 52%,rgba(255,255,255,.68) 68%,rgba(255,255,255,.90) 82%,rgba(255,255,255,.98) 92%,#FFFFFF 100%)}'
     + '#sc-coach .ocls-day{position:absolute;top:12px;left:22px;z-index:5;height:38px;line-height:38px;font-size:13px;font-weight:800;letter-spacing:-.2px;color:#FFFFFF;text-shadow:0 1px 4px rgba(20,22,32,.48);background:transparent;border:0;padding:0;margin:0;pointer-events:none}#sc-coach .ocls-main{position:relative;z-index:3;padding:12px 22px 4px;border-top:1px solid #ECECF4;display:flex;flex-direction:column;gap:8px;background:#FFFFFF}#sc-coach .ocls-main .ocp{width:100%}#sc-coach .ocls-title{position:absolute;left:22px;right:22px;bottom:10px;z-index:3;margin:0;font-size:17.5px;font-weight:800;line-height:1.34;letter-spacing:-.45px;color:#1E2033;text-shadow:0 1px 12px rgba(255,255,255,.95),0 0 4px rgba(255,255,255,.90);word-break:keep-all}#sc-coach .oclpop-card[data-rows="4"] .ocls-title{bottom:9px}'
     + '#sc-coach .ocls-desc{position:relative;z-index:3;padding:4px 22px 10px;background:#FFFFFF}'
     + '#sc-coach .ocls-p{margin:0;font-size:12.5px;line-height:1.56;letter-spacing:-.2px;color:#2E3152;word-break:keep-all}#sc-coach .ocls-p b{font-weight:800;color:#1E2033}'
@@ -36884,9 +36889,9 @@ window.DEFAV = [
     pop.innerHTML = '<div class="oclpop-dim" data-oclx="1"></div>'
       + '<div class="oclpop-card" data-rows="' + rows.length + '" role="dialog" aria-modal="true" aria-labelledby="oclsHeroTitle">'
       + '<div class="ocls-hero">'
-      + '<video class="ocls-vid" poster="media/odari-lounge-sheet-poster.webp?v=175" autoplay muted playsinline webkit-playsinline preload="auto">'
-      + '<source src="media/odari-lounge-sheet-60fps.webm?v=175" type="video/webm">'
-      + '<source src="media/odari-lounge-sheet-60fps.mp4?v=175" type="video/mp4">'
+      + '<video class="ocls-vid" poster="media/odari-lounge-sheet-poster.webp?v=176" autoplay muted playsinline webkit-playsinline preload="auto">'
+      + '<source src="media/odari-lounge-sheet-60fps.webm?v=176" type="video/webm">'
+      + '<source src="media/odari-lounge-sheet-60fps.mp4?v=176" type="video/mp4">'
       + '</video>'
       + '<span class="ocls-day">Day ' + n + '</span>'
       + '<button type="button" class="oclpop-x" data-oclx="1" aria-label="닫기">' + IC.x + '</button>'
@@ -36903,12 +36908,25 @@ window.DEFAV = [
     sc.appendChild(pop);
     var vid = pop.querySelector('video');
     if (vid) {
-      /* 타자 한 번 -> 양팔 책상 위 + 정면 눈웃음 -> 2.0s~8.0s 구간(몸 고정, 수염만)을 이음매 없이 반복 */
-      var LOOP_FROM = 2.0, LOOP_END = 7.96;
-      var seamLoop = function () { try { vid.currentTime = LOOP_FROM; var p2 = vid.play(); if (p2 && p2.catch) p2.catch(function () {}); } catch (e) {} };
-      vid.addEventListener('ended', seamLoop);
-      vid.addEventListener('timeupdate', function () { if (vid.currentTime >= LOOP_END) vid.currentTime = LOOP_FROM; });
-      (function guard() { if (!pop.isConnected) return; if (vid.currentTime >= LOOP_END) vid.currentTime = LOOP_FROM; requestAnimationFrame(guard); })();
+      /* 타자 한 번 -> 양팔 책상 위 + 정면 눈웃음 -> 2.0s~8.0s 구간(t=2.0s 정확 키프레임, 몸 고정 · 수염만)을 끊김 없이 반복 */
+      var LOOP_FROM = 2.0, LOOP_END = 7.95, lastSeekAt = 0;
+      var jumpToLoop = function () {
+        if (vid.seeking) return;
+        var now = Date.now();
+        if (now - lastSeekAt < 400) return;
+        lastSeekAt = now;
+        try {
+          vid.currentTime = LOOP_FROM;
+          if (vid.paused) { var p2 = vid.play(); if (p2 && p2.catch) p2.catch(function () {}); }
+        } catch (e) {}
+      };
+      vid.addEventListener('ended', jumpToLoop);
+      vid.addEventListener('timeupdate', function () { if (vid.currentTime >= LOOP_END) jumpToLoop(); });
+      (function guard() {
+        if (!pop.isConnected) return;
+        if (!vid.seeking && vid.currentTime >= LOOP_END) jumpToLoop();
+        requestAnimationFrame(guard);
+      })();
     }
     if (vid && vid.play) { try { var pr = vid.play(); if (pr && pr.catch) pr.catch(function () {}); } catch (e) {} }
     requestAnimationFrame(function () { requestAnimationFrame(function () { if (pop.isConnected) pop.classList.add('on'); }); });
