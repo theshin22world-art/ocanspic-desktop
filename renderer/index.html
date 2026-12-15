@@ -8488,8 +8488,14 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
 /* ===== 08_version.js ===== */
 /* ===== 버전 · 변경 내역 ===== */
 window.APP_NAME = '오캔스픽';
-window.APP_VERSION = '1.8.0';
+window.APP_VERSION = '1.8.1';
 window.CHANGELOG = [
+  { v: '1.8.1', d: '2026-12-15', items: [
+    '아이폰 · 아이패드 모바일 웹 및 홈 화면 웹앱 음성 인식 전면 지원: 기기 내 충돌을 일으키던 브라우저 기본 인식을 분리하고 고정밀 서버 음성 인식(Whisper) 단일 파이프라인과 녹음 포맷 자동 폴백을 적용했습니다',
+    '실전 모의고사 · 일일 평가 제한 시간 종료 또는 중단하고 채점 선택 시 마지막으로 말하고 있던 답변까지 유실 없이 수확해 채점에 반영하고, 문항 음성 재생을 즉시 정지합니다',
+    '오달이 일일 코칭 안정화: 이미 저장된 만능 템플릿이 있을 때 다음 단계가 잠기던 현상을 해소하고, Day 4 · Day 6 5회 말하기 알약의 대기 시간 단축 및 권한 · 동의 · 일시 연결 흔들림 복구와 AI 채점 승격 시 통과 횟수 정밀 집계를 적용했습니다',
+    '결과 화면을 떠난 뒤 백그라운드 AI 채점이 끝나도 현재 학습 화면을 강제로 되돌리지 않으며, 스피드 퀴즈 · 필수표현 퀴즈 · 교재 드릴 · 데스크톱 음성 브리지의 마이크 반납과 모바일 뒤로 가기 시트 닫기를 보강했습니다'
+  ] },
   { v: '1.8.0', d: '2026-12-15', items: [
     '데스크톱 음성 엔진이 실행할 때마다 다시 내려받아지던 문제 해결: 영어 음성팩 검증 기준을 바로잡아 한 번 받으면 다음 실행부터 바로 켜지고, 한글 윈도우 계정 PC는 영문 공용 폴더로 자동 이관돼 이미 받은 파일을 그대로 씁니다',
     '음성 인식(Whisper)만 먼저 준비돼도 오프라인 받아쓰기를 바로 시작하고, 영어 음성 합성이 없을 때는 온라인 음성으로 문제를 읽어 학습이 막히지 않습니다',
@@ -10562,8 +10568,9 @@ window.surpriseTopics = function () {
      파형 · 녹음 · 말 끝 감지(VAD)에 같이 쓰고, 받아쓰기는 녹음 파일을 서버 Whisper(transcribe)로 보낸다.
      규칙: 안드로이드에서는 getUserMedia 가 켜져 있는 동안 SpeechRecognition 을 절대 같이 켜지 않는다. */
   window.IS_ANDROID = /Android/i.test(UA) && !window.IS_DESKTOP;
-  /* 데스크톱 온라인 음성 모드(오프라인 sherpa-onnx 비활성 PC)도 안드로이드와 동일하게 단일 마이크(andMic) + VAD + 서버 Whisper 파이프라인을 쓴다 */
-  function isWhisperOnly() { return !!(window.IS_ANDROID || window.DESKTOP_ONLINE_VOICE); }
+  window.IS_IOS_WEB = !!(window.IS_IOS && !window.IS_IOS_APP && typeof window.MediaRecorder !== 'undefined');
+  /* 데스크톱 온라인 음성 모드 · 아이폰/아이패드 웹 브라우저도 안드로이드와 동일하게 단일 마이크(andMic) + VAD + 서버 Whisper 파이프라인을 쓴다 */
+  function isWhisperOnly() { return !!(window.IS_ANDROID || window.DESKTOP_ONLINE_VOICE || window.IS_IOS_WEB); }
   window.isWhisperOnly = isWhisperOnly;
   function allowLiveInterim() {
     if (typeof navigator !== 'undefined' && navigator.webdriver && !window.__allowLiveInterim) return false;
@@ -10787,9 +10794,17 @@ window.surpriseTopics = function () {
       self._recMime = mime || '';
       /* 2026-12-02 안드로이드: 녹음을 서버 Whisper 로 올리므로 32kbps(말소리에 충분)로 줄여 전송을 빠르게 한다 */
       var ro = mime ? { mimeType: mime } : {}; if (isWhisperOnly()) ro.audioBitsPerSecond = 32000;
-      self.rec = new MediaRecorder(self.stream, (mime || isWhisperOnly()) ? ro : undefined);
-      self.rec.ondataavailable = function (e) { if (e.data && e.data.size) self.chunks.push(e.data); };
-      self.rec.start(450);
+      try {
+        self.rec = new MediaRecorder(self.stream, (mime || isWhisperOnly()) ? ro : undefined);
+      } catch (e1) {
+        try { self.rec = new MediaRecorder(self.stream); } catch (e2) { self.rec = null; }
+      }
+      if (self.rec) {
+        if (!self._recMime && self.rec.mimeType) self._recMime = self.rec.mimeType;
+        self.mime = self._recMime;
+        self.rec.ondataavailable = function (e) { if (e.data && e.data.size) self.chunks.push(e.data); };
+        self.rec.start(450);
+      }
     } catch (e) { self.rec = null; }
 
     // --- 음향 엔벨로프 샘플링 (20ms) ---
@@ -10823,7 +10838,7 @@ window.surpriseTopics = function () {
       if (sz < 600 || sz === self._wLastSz) return;
       if (sz > 100000) { self._wDead = true; return; }   /* 약 25초(32kbps) 넘게 쌓이면 중간 전사는 그만 (누적 전송량 폭증 방지) */
       if (!window.__allowLiveInterim && self.frames > 15 && self.peak > 0 && self.peak < 0.008) return;
-      var blob = new Blob(self.chunks, { type: self._recMime || (self.chunks[0] && self.chunks[0].type) || 'audio/webm' });
+      var blob = new Blob(self.chunks, { type: self.mime || self._recMime || (self.chunks[0] && self.chunks[0].type) || (self.rec && self.rec.mimeType) || (window.IS_IOS ? 'audio/mp4' : 'audio/webm') });
       self._wBusy = true;
       self._wLastSz = sz;
       window.whisperTranscribe(blob, {
@@ -10965,7 +10980,7 @@ window.surpriseTopics = function () {
     if (self.timer) { clearInterval(self.timer); self.timer = null; }
     return new Promise(function (resolve) {
       var done = function () {
-        var blob = self.chunks.length ? new Blob(self.chunks, { type: self._recMime || self.chunks[0].type || 'audio/webm' }) : null;
+        var blob = self.chunks.length ? new Blob(self.chunks, { type: self.mime || self._recMime || self.chunks[0].type || (self.rec && self.rec.mimeType) || (window.IS_IOS ? 'audio/mp4' : 'audio/webm') }) : null;
         resolve({
           blob: blob,
           duration: dur,
@@ -11523,7 +11538,7 @@ window.surpriseTopics = function () {
       self.preroll = [];
       if (a.parts.length) { self._lg('preroll', a.parts.join(' ').length + '자'); }
       self.active = a;
-      var ms = Math.max(15000, (maxSec || 10) * 1000);
+      var ms = Math.max((opts && opts.short) ? 4500 : 15000, (maxSec || 25) * 1000);
       a.startedAt = now;
       var hardFn = function () {
         /* 최근 2초 안에 인식 결과나 소리가 있었으면 아직 말하는 중: 3초 더 준다 (총 90초까지) */
@@ -11745,7 +11760,12 @@ window.surpriseTopics = function () {
             ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4'].some(function (m) { if (MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(m)) { mime = m; return true; } return false; });
             try { st.getAudioTracks().forEach(function (t) { t.enabled = true; }); } catch (e) {}
             var ro = mime ? { mimeType: mime } : {}; if (isWhisperOnly()) ro.audioBitsPerSecond = 32000;   /* 2026-12-02 안드로이드 · 데스크톱 온라인: 서버로 올리는 녹음은 32kbps */
-            mr = new MediaRecorder(st, (mime || isWhisperOnly()) ? ro : undefined);
+            try {
+              mr = new MediaRecorder(st, (mime || isWhisperOnly()) ? ro : undefined);
+            } catch (e1) {
+              try { mr = new MediaRecorder(st); } catch (e2) { mr = null; }
+            }
+            if (!mr) return false;
             mr.ondataavailable = function (e) { if (e.data && e.data.size) chunks.push(e.data); };
             mr.start(250);
             return true;
@@ -11757,7 +11777,7 @@ window.surpriseTopics = function () {
           if (!mr || mr.state === 'inactive') { mr = null; return res(lastBlob); }
           var m = mr; mr = null;
           m.onstop = function () {
-            lastBlob = new Blob(chunks, { type: (chunks[0] && chunks[0].type) || m.mimeType || (window.IS_IOS_APP ? 'audio/mp4' : 'audio/webm') }); chunks = [];   /* 2026-11-19 iOS 녹음본이 webm 으로 잘못 라벨링되지 않게 */
+            lastBlob = new Blob(chunks, { type: (chunks[0] && chunks[0].type) || m.mimeType || (window.IS_IOS ? 'audio/mp4' : 'audio/webm') }); chunks = [];   /* 2026-11-19 iOS 녹음본이 webm 으로 잘못 라벨링되지 않게 */
             if (lastUrl) URL.revokeObjectURL(lastUrl);
             lastUrl = lastBlob.size > 800 ? URL.createObjectURL(lastBlob) : null;
             res(lastBlob);
@@ -11769,7 +11789,7 @@ window.surpriseTopics = function () {
       blob: function () { return lastUrl ? lastBlob : null; },   /* 2026-11-08 토스 모의고사: 문항별 녹음 저장용 */
       peek: function () {
         if (!mr || mr.state !== 'recording' || !chunks.length) return null;
-        return new Blob(chunks, { type: (chunks[0] && chunks[0].type) || mr.mimeType || (window.IS_IOS_APP ? 'audio/mp4' : 'audio/webm') });
+        return new Blob(chunks, { type: (chunks[0] && chunks[0].type) || mr.mimeType || (window.IS_IOS ? 'audio/mp4' : 'audio/webm') });
       },
       chunkBytes: function () {
         var s = 0;
@@ -12077,8 +12097,8 @@ window.surpriseTopics = function () {
         if (a.over) return;
         if (w) { a.fin({ transcript: w.text, confidence: w.confidence || null, whisper: true }); return; }
         if (!navigator.onLine) { andSay('오프라인이에요. 인터넷에 연결한 뒤 다시 말해 주세요.'); a.fin({ transcript: '', confidence: null, offline: true, sttError: 'offline' }); return; }
-        /* 데스크톱 온라인 모드는 별도 OS 음성인식기가 없으므로 짧게 1회 재전송한 뒤 안내하고 끝낸다(무한 루프 차단) */
-        if (window.IS_DESKTOP && window.DESKTOP_ONLINE_VOICE) {
+        /* 데스크톱 온라인 모드 · 아이폰/아이패드 웹은 별도 기기 음성인식기를 열지 않고 짧게 1회 재전송한 뒤 안내하고 끝낸다 */
+        if ((window.IS_DESKTOP && window.DESKTOP_ONLINE_VOICE) || window.IS_IOS_WEB) {
           window.whisperTranscribe(blob, { mode: a.mode, hint: a.hint, once: true, cap: 7000, bg: true }).then(function (w2) {
             if (a.over) return;
             if (w2 && w2.text) { a.fin({ transcript: w2.text, confidence: w2.confidence || null, whisper: true }); return; }
@@ -12101,11 +12121,11 @@ window.surpriseTopics = function () {
     if (AV) AV.fin({ transcript: '', confidence: null, cancelled: true });
     var isLong = (opts.settleMs || 0) >= 4000;   /* 자유 발화(스페셜 퀴즈 · 토스: 말 끝을 길게 기다리는 호출)는 시험용 프롬프트, 나머지는 문장 따라 말하기 */
     /* 2026-12-04 말 끝 감지는 말한 뒤 최소 2.6초 조용해야 끝낸다 (숨 쉬는 틈에 끊기지 않게) */
-    var a = AV = { settle: Math.max(2600, opts.settleMs || 0), maxMs: Math.max(15000, (maxSec || 10) * 1000), mode: isLong ? 'exam' : 'quiz',
+    var a = AV = { settle: Math.max(2600, opts.settleMs || 0), maxMs: Math.max((opts && opts.short) ? 4500 : 15000, (maxSec || 25) * 1000), mode: isLong ? 'exam' : 'quiz',
       hint: isLong ? null : (opts.hint || window.__sttHint || null), over: false };
     return new Promise(function (resolve) {
       a.fin = function (res) { if (a.over) return; a.over = true; if (AV === a) AV = null; andQuiet(a); try { if (window.stt.state === 'live') window.stt._set('idle'); } catch (e) {} resolve(res); };
-      if (window.IS_DESKTOP && window.DESKTOP_ONLINE_VOICE) {
+      if ((window.IS_DESKTOP && window.DESKTOP_ONLINE_VOICE) || window.IS_IOS_WEB) {
         if (!navigator.onLine) {
           andSay('오프라인이에요. 인터넷에 연결한 뒤 다시 말해 주세요.');
           a.fin({ transcript: '', confidence: null, offline: true, sttError: 'offline' });
@@ -12211,7 +12231,7 @@ window.surpriseTopics = function () {
       this.on = true; this.since = Date.now(); this._lg('start');
       try { if (window.iosMic && window.iosMic.prime) window.iosMic.prime(); } catch (e) {}   /* 2026-11-17 iOS: 탭 제스처 안에서 오디오 컨텍스트를 깨운다 */
       if (isWhisperOnly()) {
-        if (window.IS_DESKTOP && window.DESKTOP_ONLINE_VOICE && !window.whisperReady() && window.cloud && window.cloud.enabled && window.aiConsentPopup) {
+        if (((window.IS_DESKTOP && window.DESKTOP_ONLINE_VOICE) || window.IS_IOS_WEB) && !window.whisperReady() && window.cloud && window.cloud.enabled && window.aiConsentPopup) {
           var skipAsk = false;
           try { skipAsk = localStorage.getItem('opic_ai_ok') === '0' || localStorage.getItem('opic_ai_asked') === '2' || !!window.__aiSessionSkip; } catch (e) {}
           if (!skipAsk) {
@@ -12264,12 +12284,13 @@ window.surpriseTopics = function () {
 
   /* 마이크 권한 상태 조회 (가능한 브라우저에서만) */
   window.micPermState = function () {
+    var fb = function () { return window.__micPerm || 'unknown'; };
     try {
-      if (!navigator.permissions || !navigator.permissions.query) return Promise.resolve('unknown');
+      if (!navigator.permissions || !navigator.permissions.query) return Promise.resolve(fb());
       return navigator.permissions.query({ name: 'microphone' })
-        .then(function (p) { return p.state; })
-        .catch(function () { return 'unknown'; });
-    } catch (e) { return Promise.resolve('unknown'); }
+        .then(function (p) { return (p && p.state) || fb(); })
+        .catch(fb);
+    } catch (e) { return Promise.resolve(fb()); }
   };
 })();
 
@@ -15563,7 +15584,11 @@ window.koOf = function (en) {
   }
   document.addEventListener('opic:nav', function (e) {
     var id = e && e.detail && e.detail.id;
-    if (id && id !== 'sc-quiz') hideOdalTplTipToast();
+    if (id === 'sc-quiz' && Q) Q.stay = false;
+    if (id && id !== 'sc-quiz') {
+      hideOdalTplTipToast();
+      if (Q && !(Q.stay && id === 'sc-wrong') && window.quizAbort) window.quizAbort();
+    }
   });
 
   function shuffle(a) {
@@ -15595,7 +15620,7 @@ window.koOf = function (en) {
       back: (src === 'exp' || src === 'wrong') ? 'sc-exp' : (src.indexOf('custom:') === 0 ? 'sc-custom' : 'sc-guide'),
       ok: 0, ng: 0, wrongThisRound: [], answered: {}, revealed: false,
       judge: judge || (window.STT_SUPPORTED ? 'auto' : 'self'),
-      listening: false, done: false
+      listening: false, done: false, stay: !!opts.stay
     };
     Q.micReady = false;
     qzListReset();
@@ -16793,9 +16818,9 @@ window.koOf = function (en) {
     $('spPz').classList.add('on');
   }
   function resume() {
+    var pz = $('spPz'); if (pz) pz.classList.remove('on');
     if (!S || !S.paused) return;
     S.t0 += Date.now() - S.pausedAt; S.paused = false;
-    $('spPz').classList.remove('on');
     listen();
   }
 
@@ -16836,7 +16861,8 @@ window.koOf = function (en) {
     if (window.sttHint) window.sttHint(items.map(function (x) { return x.en; }), true);   // 이번 묶음 문장 전부를 힌트로
     render();
     window.navScreen('sc-speed');
-    var startRun = function () { if (!S) return; countdown(function () { if (!S) return; S.t0 = Date.now(); tick(); S.timer = setInterval(tick, 200); listen(); }); };
+    var myS = S;
+    var startRun = function () { if (!S || S !== myS) return; countdown(function () { if (!S || S !== myS) return; S.t0 = Date.now(); tick(); if (S.timer) clearInterval(S.timer); S.timer = setInterval(tick, 200); listen(); }); };
     var wOnly = !!(window.isWhisperOnly ? window.isWhisperOnly() : (window.IS_ANDROID || window.DESKTOP_ONLINE_VOICE));
     var asked = false; try { asked = localStorage.getItem('opic_ai_asked') === '2'; } catch (e) {}
     if (wOnly && !S.manual && !S.typing && window.cloud && window.cloud.enabled && window.aiConsentPopup && !asked) {
@@ -16958,10 +16984,12 @@ window.koOf = function (en) {
   }
   /* 회차 끝 팝업: [결과 확인하기] = 팝업만 닫고 푼 화면 그대로 · [바로 시작하기] = 다음 회차 */
   function roundEnd(msg, go, all) {
+    if (!S) return;
+    var myS = S;
     S.waiting = { go: go, all: !!all };
     try { document.dispatchEvent(new CustomEvent('opic:speedround', { detail: { src: S.src, all: !!all } })); } catch (e) {}
     askSp(msg, '바로 시작하기', '결과 확인하기', 'sp2').then(function (ok) {
-      if (!S || !S.waiting) return;
+      if (!S || S !== myS || !S.waiting) return;
       if (ok) { S.waiting = null; go(); } else render();
     });
   }
@@ -17037,9 +17065,11 @@ window.koOf = function (en) {
     var wrong = r.items.filter(function (y) { return y.st === 'no'; }).map(function (y) { return y.it; });
     if (window.voice) window.voice.stop(false);
     if (!wrong.length) { finishAll(); return; }
+    var myS = S;
     setTimeout(function () {
-      if (!S) return;
+      if (!S || S !== myS) return;
       roundEnd(r.n + '회차를 다 풀었습니다\n틀린 문제 ' + wrong.length + '개가 순서를 섞어 다음 회차로 나옵니다. 전부 맞힐 때까지 반복됩니다.', function () {
+        if (!S || S !== myS) return;
         for (var i = wrong.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = wrong[i]; wrong[i] = wrong[j]; wrong[j] = t; }
         newRound(wrong, r.n + 1);
         listen();
@@ -17051,9 +17081,11 @@ window.koOf = function (en) {
     var total = fmt(Date.now() - S.t0), rounds = S.rounds.length;
     render();
     S.endT = total;
+    var myS = S;
     setTimeout(function () {
-      if (!S) return;
+      if (!S || S !== myS) return;
       roundEnd('전부 정답! 총 ' + total + '\n' + rounds + '회차 만에 ' + S.items.length + '문장을 다 맞혔습니다' + (S.totalWrong ? ' (다시 푼 문제 ' + S.totalWrong + '개)' : ' (한 번에 전부 정답)') + '. “바로 시작하기”는 처음부터 한 번 더입니다.', function () {
+        if (!S || S !== myS) return;
         var src = S.src, from = S.from, its = S.items; S = null; window.startSpeed(src, from, its);
       }, true);
     }, 300);
@@ -17062,6 +17094,8 @@ window.koOf = function (en) {
     stopCountdownAnim();
     var c0 = $('spCount');
     if (c0) { c0.classList.remove('on'); c0.innerHTML = ''; }
+    var pz = $('spPz');
+    if (pz) pz.classList.remove('on');
   }
   function quit() {
     clearCountdownDom();
@@ -17910,9 +17944,13 @@ window.koOf = function (en) {
   $('setDone').onclick = $('setCloseX').onclick = $('setX').onclick = function () { $('mask').classList.remove('on'); refreshTitle(); };
   $('setClose').onclick = function () { showPane('root'); };   /* 2026-10-29: 하위 화면 왼쪽 위 꺽쇠 = 설정 첫 화면으로 */
   /* 권한 토글 (2026-10-29): 마이크·음성 인식은 켜면 권한 요청, 끄기는 기기 설정에서 */
+  function setMicPerm(st) {
+    window.__micPerm = st;
+    var sw = $('setMicOn'); if (sw) { sw.__live = st === 'granted'; sw.checked = st === 'granted'; }
+  }
   function paintMicState() {
     var sw = $('setMicOn'); if (!sw) return;
-    window.micPermState().then(function (st) { sw.checked = st === 'granted' || sw.__live === true; });
+    window.micPermState().then(function (st) { sw.checked = st === 'granted' || window.__micPerm === 'granted' || sw.__live === true; });
   }
   window.paintMicState = paintMicState;
   /* 2026-10-29: 한 번 거절한 권한은 앱이 다시 물을 수 없다(아이폰·아이패드 규칙) → 설정 화면을 바로 열어 준다 */
@@ -17937,6 +17975,18 @@ window.koOf = function (en) {
       if (msg) window.toast ? window.toast(msg) : window.tell(msg);
     };
     if (!window.stt.supported()) { finish(false, '이 기기에서는 음성 인식을 쓸 수 없습니다.'); return; }
+    if (window.isWhisperOnly && window.isWhisperOnly() && navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+      navigator.mediaDevices.getUserMedia({ audio: true }).then(function (s) {
+        try { s.getTracks().forEach(function (t) { t.stop(); }); } catch (e) {}
+        setMicPerm('granted');
+        finish(true, '마이크와 음성 인식이 켜졌습니다.');
+      }, function () {
+        setMicPerm('denied');
+        finish(false, '');
+        micDenied();
+      });
+      return;
+    }
     window.stt.onState = function (st) {
       if (st === 'live') finish(true, '마이크와 음성 인식이 켜졌습니다.');
       else if (st === 'denied' || st === 'blocked') { finish(false, ''); micDenied(); }
@@ -18441,8 +18491,8 @@ window.koOf = function (en) {
     if (window.aiConsentFirst && window.aiConsentFirst(function () { window.__singleQuestionOnce = single; startExam(); })) return;   /* 2026-11-14 첫 시험 전 AI 동의 1회 · (codex P2) 지정 문항 유지 */
     /* 2026-12-03 갤럭시: 모의고사 녹음은 서버 받아쓰기로만 글자가 된다 (녹음 중 기기 인식을 같이 켤 수 없음). 동의 전이면 시작 전에 동의 창,
        「기기 기본 인식으로만 연습」을 고르면 빈 답(0점) 시험을 시작하지 않고 기본 연습을 안내한다 */
-    if ((window.IS_ANDROID || window.DESKTOP_ONLINE_VOICE) && window.cloud && window.cloud.enabled && window.aiConsentPopup && !(window.aiConsent && window.aiConsent.get())) {
-      var envName = window.IS_DESKTOP ? '온라인 음성 모드에서' : '갤럭시에서';
+    if ((window.isWhisperOnly && window.isWhisperOnly()) && window.cloud && window.cloud.enabled && window.aiConsentPopup && !(window.aiConsent && window.aiConsent.get())) {
+      var envName = window.IS_IOS ? '아이폰 · 아이패드 브라우저에서' : (window.IS_DESKTOP ? '지금 PC 온라인 음성 모드에서' : '모바일 환경에서');
       var keepMode = window.__modeOnce, keepFocus = window.__focusOnce, keepOb = window.__obExamOnce;
       var goExam = function () { window.__modeOnce = keepMode; window.__focusOnce = keepFocus; window.__obExamOnce = keepOb; window.__singleQuestionOnce = single; startExam(); };
       var tellNo = function () {
@@ -18476,6 +18526,7 @@ window.koOf = function (en) {
     var packReady = null;
     if (window.ttsPack) { var tps = { 'q/_intro': 1 }; items.forEach(function (it) { if (it.topic && it.topic !== 'self_intro') tps['q/' + it.topic] = 1;   /* 2026-12-15 자기소개는 q/_intro 에 이미 있다: 없는 q/self_intro.pack 을 요청해 400 이 나던 것 제거 */
          if (/^rp_/.test(it.type || '')) tps['q/_roleplay'] = 1; }); packReady = window.ttsPack.ensure(Object.keys(tps), { toast: false }).catch(function () {}); }
+    busy = false;
     EX = {
       id: 'S' + Date.now(), items: items, i: 0, mode: focus ? 'focus' : (single && items.length === 1 ? 'single' : mode), focus: focus, single: !!single, difficulty: st.difficulty,   /* 2026-11-13 단문항은 mode 'single' */
       startedAt: new Date().toISOString(),
@@ -18613,7 +18664,7 @@ window.koOf = function (en) {
     $('exState').textContent = '지금 답변하세요.';
     $('exRec').style.display = 'block';
     $('exStt').innerHTML = EX.micFailed ? exMic('off')   /* 감리 H-경미-2: 마이크 준비 실패면 «마이크 꺼짐» */
-      : (window.IS_ANDROID || window.DESKTOP_ONLINE_VOICE)
+      : (window.isWhisperOnly && window.isWhisperOnly())
       ? exMic('on')   /* 2026-12-03 왼쪽 «녹음 중» 라벨과 겹쳐 같은 말이 두 번 보였다 (GPT 시각 감리 경미) · 2026-12-02 안드로이드: 답변이 끝나면 녹음을 서버 Whisper 로 받아 적는다 (녹음 중 실시간 글자 없음) */
       : window.STT_SUPPORTED
       ? exMic('idle')
@@ -18685,7 +18736,7 @@ window.koOf = function (en) {
       if (!EX || EX !== exR || !EX.running) return;
       $('exAva').classList.remove('talk');
       $('exState').textContent = '지금 답변하세요.';
-      if (wasRec) { $('exRecLabel').textContent = '녹음 중'; $('exStt').innerHTML = exMic(EX && EX.micFailed ? 'off' : (window.IS_ANDROID || window.DESKTOP_ONLINE_VOICE) ? 'on' : 'idle'); rec.resumeCapture(); }
+      if (wasRec) { $('exRecLabel').textContent = '녹음 중'; $('exStt').innerHTML = exMic(EX && EX.micFailed ? 'off' : (window.isWhisperOnly && window.isWhisperOnly()) ? 'on' : 'idle'); rec.resumeCapture(); }
     });
   };
   $('exNext').onclick = function () { nextQuestion(); };
@@ -18722,68 +18773,70 @@ window.koOf = function (en) {
     try { if (blob && window.ocanLocalAsr && window.ocanLocalAsr.ready && window.ocanLocalAsr.ready()) return window.ocanLocalAsr.transcribeBlob(blob); } catch (e) {}
     return Promise.resolve(null);
   }
+  function harvestAnswer(exRef, it, r, onlyIfSpoke) {
+    if (!exRef || !it || !r || r.transcript === undefined) return;
+    var ac = window.analyzeAcoustic(r.env, r.dt, r.peak, r.clipRatio);
+    /* 2026-12-15 중간 전사(partialTranscript)로 이미 받아 적힌 글은 마지막 확정이 비어도 버리지 않는다 */
+    var seedTx = String(r.transcript || r.partialTranscript || '').trim();
+    var blind = !!(window.isWhisperOnly && window.isWhisperOnly()) && !(r.peak > 0);
+    var silent = examSilentGate(r, ac, blind, seedTx);
+    if (onlyIfSpoke && silent && !seedTx) return;
+    var tx0 = String(r.transcript || '').trim() ? r.transcript : (r.partialTranscript || r.transcript);
+    it.transcript = tx0;
+    it.durationSec = r.duration;
+    it.result = window.analyzeAnswer(it, ac, tx0, r.confidence, r.sttError);
+    it.hasAudio = !!r.blob;
+    if (r.blob && S.s().keepAudio) audioDB.put(exRef.id, it.no, r.blob);
+    if (silent) {
+      if (!seedTx) it.transcript = '';
+    } else if (window.cloud && window.cloud.enabled && window.whisperTranscribe) {
+      var wit = it;
+      wit._whisperJob = window.whisperTranscribe(r.blob, { mode: 'exam', bg: true, topic: it.topicEn || it.section }).then(function (w) {
+        if (w && w.text) {
+          wit.transcript = w.text; wit._wBlob = null;
+          keepWTiming(wit, w);
+          wit.result = window.analyzeAnswer(wit, ac, w.text, w.confidence || 0.9, null);
+        } else if (!String(wit.transcript || '').trim()) {
+          wit._wBlob = r.blob; wit._wAc = ac;
+          wit.result = window.analyzeAnswer(wit, ac, '', r.confidence, window.whisperFailMsg ? window.whisperFailMsg() : null);
+          return localAsrRescue(r.blob).then(function (lw) {
+            if (lw && lw.text) { wit.transcript = lw.text; wit._wBlob = null; wit.result = window.analyzeAnswer(wit, ac, lw.text, lw.confidence || 0.85, null); }
+          });
+        }
+      }).then(function () { wit._whisperDone = true; }, function () { wit._whisperDone = true; });
+    } else if (!String(it.transcript || '').trim() && r.blob && window.ocanLocalAsr && window.ocanLocalAsr.ready && window.ocanLocalAsr.ready()) {
+      var lit = it;
+      lit._whisperJob = localAsrRescue(r.blob).then(function (lw) {
+        if (lw && lw.text) { lit.transcript = lw.text; lit.result = window.analyzeAnswer(lit, ac, lw.text, lw.confidence || 0.85, null); }
+      }).then(function () { lit._whisperDone = true; }, function () { lit._whisperDone = true; });
+    }
+  }
   var busy = false;
   function nextQuestion(skip) {
-    if (busy) return; busy = true;
+    if (!EX || EX.finishing || busy) return;
+    busy = true;
     if (EX.qTimer) { clearInterval(EX.qTimer); EX.qTimer = null; }
     $('exNext').disabled = true;
     $('exState').textContent = '답변을 마무리하고 있어요.';
-    var it = EX.items[EX.i];
+    var exN = EX, it = EX.items[EX.i];
     var p = EX.recording ? rec.stop() : Promise.resolve(null);
     EX.recording = false;
-    p.then(function (r) {
-      if (!EX || EX.items[EX.i] !== it) { busy = false; return; }   /* 2026-12-15 녹음을 마무리하는 사이 시험이 끝났거나 바뀌었으면 건드리지 않는다 */
+    exN._harvestP = p.then(function (r) {
+      if (!EX || EX !== exN || EX.items[EX.i] !== it) { busy = false; return; }
       if (r && !skip && r.transcript !== undefined) {
-        var ac = window.analyzeAcoustic(r.env, r.dt, r.peak, r.clipRatio);
-        /* 2026-12-15 중간 전사(partialTranscript)로 이미 받아 적힌 글은 마지막 확정이 비어도 버리지 않는다 */
-        var seedTx = String(r.transcript || r.partialTranscript || '').trim();
-        var tx0 = String(r.transcript || '').trim() ? r.transcript : (r.partialTranscript || r.transcript);
-        it.transcript = tx0;
-        it.durationSec = r.duration;
-        it.result = window.analyzeAnswer(it, ac, tx0, r.confidence, r.sttError);
-        it.hasAudio = !!r.blob;
-        if (r.blob && S.s().keepAudio) audioDB.put(EX.id, it.no, r.blob);
-        /* 2026-11-13 서버 Whisper 정밀 인식: 무음이면 부르지 않고, 말했으면 뒤에서 돌리고 바로 다음 문항으로 (시험 끝에서 모아 기다린다)
-           무음 판정이어도 브라우저 인식이 글자를 받았으면 그대로 둔다 (소리 측정이 안 되는 기기에서 답이 지워지는 것 방지) */
-        var blind = (window.IS_ANDROID || window.DESKTOP_ONLINE_VOICE) && !(r.peak > 0);   /* 2026-12-02 안드로이드에서 음량을 못 잰 경우(오디오 컨텍스트가 잠듦)는 무음으로 단정하지 않고 서버 인식에 맡긴다: 받아쓰기가 Whisper 뿐이라 여기서 빼면 미응답이 된다 */
-        var silent = examSilentGate(r, ac, blind, seedTx);
-        if (silent) {
-          if (!seedTx) it.transcript = '';
-        } else if (window.cloud && window.cloud.enabled && window.whisperTranscribe) {
-          var wit = it;
-          wit._whisperJob = window.whisperTranscribe(r.blob, { mode: 'exam', bg: true, topic: it.topicEn || it.section }).then(function (w) {
-            if (w && w.text) {
-              wit.transcript = w.text; wit._wBlob = null;
-              keepWTiming(wit, w);
-              wit.result = window.analyzeAnswer(wit, ac, w.text, w.confidence || 0.9, null);
-            } else if (!String(wit.transcript || '').trim()) {
-              /* 2026-12-03 서버가 바쁘거나 끊겨도 빈칸(0점)으로 끝내지 않는다: 녹음을 들고 있다가 시험 끝에서 한 번 더 보내고, 그래도 안 되면 이유를 남긴다 */
-              wit._wBlob = r.blob; wit._wAc = ac;
-              wit.result = window.analyzeAnswer(wit, ac, '', r.confidence, window.whisperFailMsg ? window.whisperFailMsg() : null);
-              /* 2026-12-15 클라우드가 막혀도(429 · 끊김) 데스크톱 내장 Whisper 가 있으면 같은 녹음을 로컬로 한 번 더 받아 적는다 */
-              return localAsrRescue(r.blob).then(function (lw) {
-                if (lw && lw.text) { wit.transcript = lw.text; wit._wBlob = null; wit.result = window.analyzeAnswer(wit, ac, lw.text, lw.confidence || 0.85, null); }
-              });
-            }
-          }).then(function () { wit._whisperDone = true; }, function () { wit._whisperDone = true; });
-        } else if (!String(it.transcript || '').trim() && r.blob && window.ocanLocalAsr && window.ocanLocalAsr.ready && window.ocanLocalAsr.ready()) {
-          /* 클라우드를 못 쓰는 상태(로컬 모드 · 동의 없음)에서도 내장 엔진이 놓친 답은 통째로 한 번 다시 받아 적는다 */
-          var lit = it;
-          lit._whisperJob = localAsrRescue(r.blob).then(function (lw) {
-            if (lw && lw.text) { lit.transcript = lw.text; lit.result = window.analyzeAnswer(lit, ac, lw.text, lw.confidence || 0.85, null); }
-          }).then(function () { lit._whisperDone = true; }, function () { lit._whisperDone = true; });
-        }
+        harvestAnswer(exN, it, r, false);
       } else if (skip) {
         it.skipped = true;
       }
-      $('exNext').disabled = false;
       busy = false;
+      if (EX.finishing) return;
+      $('exNext').disabled = false;
       var justDone = it.no;
       EX.i++;
       if (EX.i >= EX.items.length) { finishExam(); return; }
       if (justDone === 5 && !EX.diffAsked && EX.items.length > 7) { askDifficulty(); return; }
       showQuestion();
-    }).catch(function () { busy = false; $('exNext').disabled = false; if (!EX) return; EX.i++; if (EX.i >= EX.items.length) finishExam(); else showQuestion(); });
+    }).catch(function () { busy = false; if (!EX || EX !== exN || EX.finishing) return; $('exNext').disabled = false; EX.i++; if (EX.i >= EX.items.length) finishExam(); else showQuestion(); });
   }
 
   /* 시험 중간 난이도 재조정 (실제 오픽과 동일하게 1회) */
@@ -18836,45 +18889,67 @@ window.koOf = function (en) {
 
   function finishExam(early) {
     if (!EX || EX.finishing) return;
+    var ex0 = EX;
+    ex0.finishing = true;
+    ex0.running = false;
     if (window.ocanLoader) window.ocanLoader.hide('exam-prep');
-    EX.running = false;
     window.__qzLvl = 0;
-    if (EX.totalTimer) clearInterval(EX.totalTimer);
-    if (EX.qTimer) clearInterval(EX.qTimer);
-    if (EX.recording) { EX.stopP = rec.stop(); EX.recording = false; }   /* 2026-12-05 반납은 stop 이 끝난 뒤에 (finishExamNow) */
+    if (ex0.totalTimer) { clearInterval(ex0.totalTimer); ex0.totalTimer = null; }
+    if (ex0.qTimer) { clearInterval(ex0.qTimer); ex0.qTimer = null; }
+    if ($('exNext')) $('exNext').disabled = true;
+    if (window.ttsCancel) window.ttsCancel();
     try { speechSynthesis.cancel(); } catch (e) {}
-    /* 2026-11-13 뒤에서 돌던 Whisper 변환이 남아 있으면 모두 끝날 때까지 기다린 뒤 채점 → 저장(오달이 판정) → 결과(AI 채점) */
-    var jobs = EX.items.map(function (it) { return it._whisperJob; }).filter(Boolean);
-    if (jobs.length) {
-      EX.finishing = true;
-      if (EX.items.some(function (it) { return it._whisperJob && !it._whisperDone; })) {
-        $('exNext').disabled = true;
-        $('exState').textContent = '음성 정밀 변환 마무리 중…';
-        if (window.ocanLoader) window.ocanLoader.show('exam-whisper', { maxMs: 12000 });
+    var finalize = function () {
+      if (EX !== ex0) { if (window.ocanLoader) window.ocanLoader.hide('exam-whisper'); return; }
+      var jobs = ex0.items.map(function (it) { return it._whisperJob; }).filter(Boolean);
+      if (jobs.length) {
+        if (ex0.items.some(function (it) { return it._whisperJob && !it._whisperDone; })) {
+          if ($('exNext')) $('exNext').disabled = true;
+          $('exState').textContent = '음성 정밀 변환 마무리 중…';
+          if (window.ocanLoader) window.ocanLoader.show('exam-whisper', { maxMs: 12000 });
+        }
+        Promise.allSettled(jobs).then(function () {
+          if (EX !== ex0) { if (window.ocanLoader) window.ocanLoader.hide('exam-whisper'); return; }
+          var again = ex0.items.filter(function (it) { return it._wBlob && !it._wRetried && !String(it.transcript || '').trim(); });
+          if (!again.length || !window.whisperTranscribe) { finishExamNow(early); return; }
+          $('exState').textContent = '음성 정밀 변환을 한 번 더 시도하는 중…';
+          if (window.ocanLoader) window.ocanLoader.show('exam-whisper', { maxMs: 12000 });
+          Promise.allSettled(again.map(function (it) {
+            it._wRetried = true;
+            return window.whisperTranscribe(it._wBlob, { mode: 'exam', bg: true, once: true, topic: it.topicEn || it.section }).then(function (w) {
+              if (w && w.text) { it.transcript = w.text; keepWTiming(it, w); it.result = window.analyzeAnswer(it, it._wAc, w.text, w.confidence || 0.9, null); return null; }
+              return localAsrRescue(it._wBlob).then(function (lw) {
+                if (lw && lw.text) { it.transcript = lw.text; it.result = window.analyzeAnswer(it, it._wAc, lw.text, lw.confidence || 0.85, null); }
+              });
+            }).then(function () { it._wBlob = null; }, function () { it._wBlob = null; });
+          })).then(function () { if (EX === ex0) finishExamNow(early); else if (window.ocanLoader) window.ocanLoader.hide('exam-whisper'); });
+        });
+        return;
       }
-      var ex0 = EX;
-      Promise.allSettled(jobs).then(function () {
-        if (EX !== ex0) { if (window.ocanLoader) window.ocanLoader.hide('exam-whisper'); return; }
-        /* 2026-12-03 받아쓰기가 비어 끝난 답만 딱 한 번 다시 보낸다 (무한 재시도 없음) */
-        var again = EX.items.filter(function (it) { return it._wBlob && !it._wRetried && !String(it.transcript || '').trim(); });
-        if (!again.length || !window.whisperTranscribe) { finishExamNow(early); return; }
-        $('exState').textContent = '음성 정밀 변환을 한 번 더 시도하는 중…';
-        if (window.ocanLoader) window.ocanLoader.show('exam-whisper', { maxMs: 12000 });
-        Promise.allSettled(again.map(function (it) {
-          it._wRetried = true;
-          return window.whisperTranscribe(it._wBlob, { mode: 'exam', bg: true, once: true, topic: it.topicEn || it.section }).then(function (w) {
-            if (w && w.text) { it.transcript = w.text; keepWTiming(it, w); it.result = window.analyzeAnswer(it, it._wAc, w.text, w.confidence || 0.9, null); return null; }
-            return localAsrRescue(it._wBlob).then(function (lw) {
-              if (lw && lw.text) { it.transcript = lw.text; it.result = window.analyzeAnswer(it, it._wAc, lw.text, lw.confidence || 0.85, null); }
-            });
-          }).then(function () { it._wBlob = null; }, function () { it._wBlob = null; });
-        })).then(function () { if (EX === ex0) finishExamNow(early); else if (window.ocanLoader) window.ocanLoader.hide('exam-whisper'); });
-      });
+      finishExamNow(early);
+    };
+    if (ex0.recording) {
+      var curIt = ex0.items && ex0.items[ex0.i];
+      ex0.recording = false;
+      $('exState').textContent = '답변을 마무리하고 있어요.';
+      var sp = rec.stop();
+      ex0.stopP = sp;
+      sp.then(function (r) {
+        if (EX === ex0 && !ex0.quit && curIt && !curIt.result && r) {
+          harvestAnswer(ex0, curIt, r, true);
+        }
+        finalize();
+      }, function () { finalize(); });
       return;
     }
-    finishExamNow(early);
+    if (ex0._harvestP && busy) {
+      ex0._harvestP.then(finalize, finalize);
+      return;
+    }
+    finalize();
   }
   function finishExamNow(early) {
+    busy = false;
     if (window.ocanLoader) window.ocanLoader.hide('exam-whisper');
     var exRel = EX; Promise.resolve(EX && EX.stopP).then(null, function () {}).then(function () { if ((!EX || EX === exRel) && !checking) { try { rec.release(); } catch (e) {} } });   /* (hound 2차 경미-4) 중단 때 stop 이 끝난 뒤 반납 · 그 사이 새 시험이 시작됐으면 반납하지 않음 */
     /* 2026-12-02 안드로이드: 시험이 끝나면 공용 마이크를 돌려준다 (다음 시험은 startExam 의 rec.init 이 다시 연다)
@@ -18909,7 +18984,7 @@ window.koOf = function (en) {
     if (EX.free7 && window.free7 && !(window.isPro && window.isPro())) {
       /* (codex 퍼널 P2-4 · 2차 P2-5) 7문항을 다 답하지 않고 끝나면(직접 중단 · 제한 시간 끝) 보관 · 무료 1회 차감 없이 처음으로 */
       /* (codex 퍼널 3차 P1-3) 녹음은 됐는데 받아쓰기만 실패한 문항(hasAudio)은 «답함» 으로 본다: 답변을 버리지 않는다 */
-      if (sess.items.some(function (it) { return !it.transcript && !it.skipped && !it.hasAudio; })) {
+      if (EX.quit || sess.items.some(function (it) { return !it.transcript && !it.skipped && !it.hasAudio; })) {
         var wasQuit = EX.quit, timeUp = Date.now() - EX.t0 >= EX.totalLimit * 1000, nReq2 = (sess.items && sess.items.length) || 5; window.free7.release();
         EX = null; refreshTitle(); nav('sc-title');
         if (!wasQuit) window.tell((timeUp ? '제한 시간이 끝났어요.' : '답하지 않은 문항이 있어요.')+String.fromCharCode(10)+nReq2+'문항을 끝까지 답해야 진단 답변이 보관돼요. 무료 응시 기회는 그대로 남아요.');
@@ -20813,7 +20888,7 @@ window.koOf = function (en) {
     ++token;
     window.__qzLvl = 0;
     if (window.voice && window.voice.on) { try { window.voice.stop(true); } catch (e) {} }
-    else if (window.micMeter) { try { window.micMeter.stop(); } catch (e) {} }
+    else if (window.micMeter) { try { window.micMeter.release(); } catch (e) {} }
     if (active) active.listening = false;
   }
   function panel() { return active && $('drill-' + active.c.id); }
@@ -20877,7 +20952,7 @@ window.koOf = function (en) {
     var A = active;
     A.result = null; A.i += 1;
     if (A.i >= A.c.ans.steps.length) { A.round += 1; A.i = 0; }
-    if (A.round > 3) { render(); setTimeout(exam, 500); return; }
+    if (A.round > 3) { var doneA = A, myTok = token; render(); setTimeout(function () { if (active === doneA && token === myTok) exam(); }, 500); return; }
     render();
   }
   function begin() {
@@ -21075,13 +21150,14 @@ window.OCTC_ODAL_IMG = 'data:image/webp;base64,UklGRm57AABXRUJQVlA4WAoAAAAQAAAAL
     var d = new Date();
     el.textContent = d.toLocaleDateString('ko-KR', { month: 'long', day: 'numeric', weekday: 'short' }) + ' ' + d.toLocaleTimeString('ko-KR');
   }
-  setInterval(function () { if ($('sc-learn').classList.contains('on')) questClock(); }, 1000);
+  setInterval(function () { var scL = $('sc-learn'); if (scL && scL.classList.contains('on')) questClock(); }, 1000);
   ['lc-exp', 'lc-focus', 'lc-train', 'lc-listen', 'lc-wrong', 'lc-custom'].forEach(function (id) {
-    $(id).addEventListener('click', function () { try { localStorage.setItem(LAST_KEY, id); } catch (e) {} }, true);
+    var el = $(id);
+    if (el) el.addEventListener('click', function () { try { localStorage.setItem(LAST_KEY, id); } catch (e) {} }, true);
   });
-  $('lcOdal').onclick = function () { if (window.odalCoach && (window.homeMode ? window.homeMode() : 'opic') !== 'toss') { window.odalCoach.open('sc-learn'); return; } window.tell('오달이와 상담은 준비 중이에요.'); };   /* 2026-11-13 오픽: 오달이 일일 코칭 (96h_odal_coach) · 토스는 그대로 */
+  if ($('lcOdal')) $('lcOdal').onclick = function () { if (window.odalCoach && (window.homeMode ? window.homeMode() : 'opic') !== 'toss') { window.odalCoach.open('sc-learn'); return; } window.tell('오달이와 상담은 준비 중이에요.'); };   /* 2026-11-13 오픽: 오달이 일일 코칭 (96h_odal_coach) · 토스는 그대로 */
   /* 오늘의 퀘스트: 평소엔 팝업, 첫날 체험 중에는 퀘스트 페이지(줄마다 말풍선 안내가 붙는 곳) */
-  $('lcQuest').onclick = function () {
+  if ($('lcQuest')) $('lcQuest').onclick = function () {
     if ((window.homeMode ? window.homeMode() : 'opic') === 'toss') {
       if (window.quest && !window.quest.obDone()) { window.renderConsult('quest'); nav('sc-consult'); return; }
       if (window.openMission) window.openMission();
@@ -21090,20 +21166,20 @@ window.OCTC_ODAL_IMG = 'data:image/webp;base64,UklGRm57AABXRUJQVlA4WAoAAAAQAAAAL
     if (window.quest && !window.quest.obDone()) { var nq = window.quest.rows && window.quest.rows().rows.find(function (r) { return !r.done && !r.lock; }); if (nq) { window.quest.go(nq.go.replace(/^q:/, '')); return; } }
     if (window.goOctcQuest) window.goOctcQuest();
   };
-  $('lc-wrong').onclick = function () {
+  if ($('lc-wrong')) $('lc-wrong').onclick = function () {
     var fn = function () { window.renderWrongList('sc-learn'); nav('sc-wrong'); };
     if (window.ocanLoader && window.ocanLoader.flash) window.ocanLoader.flash('nav-wrong', fn); else fn();
   };   /* 2026-11-15 틀린 문제(오답 노트) 카드. 컨설팅은 3번째 글로벌 탭으로 */
-  $('lc-exp').onclick = function () {
+  if ($('lc-exp')) $('lc-exp').onclick = function () {
     var fn = function () { window.renderExpHub(); nav('sc-exp'); if (window.expGymIntro) setTimeout(window.expGymIntro, 250); };
     if (window.ocanLoader && window.ocanLoader.flash) window.ocanLoader.flash('nav-exp', fn); else fn();
   };
-  $('lc-guide').onclick = function () {
+  if ($('lc-guide')) $('lc-guide').onclick = function () {
     var fn = function () { window.renderGuide(); nav('sc-guide'); };
     if (window.ocanLoader && window.ocanLoader.flash) window.ocanLoader.flash('nav-guide', fn); else fn();
   };
-  $('learnBack').onclick = function () { nav('sc-title'); };
-  $('cBack').onclick = function () { window.renderLearnHub(); nav('sc-learn'); };
+  if ($('learnBack')) $('learnBack').onclick = function () { nav('sc-title'); };
+  if ($('cBack')) $('cBack').onclick = function () { window.renderLearnHub(); nav('sc-learn'); };
 
   /* ================= 컨설팅 ================= */
   var CTABS = [
@@ -31871,7 +31947,7 @@ window.OCV_ART = {
   /* 2026-12-04 갤럭시: 예전 동의('1', 버전 없음)만 있거나 답한 적 없는 로그인 계정은 새 통합 동의를 한 번 묻는다.
      녹음을 시작하는 순간이 아니라 화면이 쉬는 때(다른 팝업 · 시험 · 녹음 없음)에만 띄운다. 묻지 않으면 조용히 기기 기본 인식으로 빠진다 */
   function aiLegacyAsk() {
-    var wOnly = !!(window.IS_ANDROID || window.DESKTOP_ONLINE_VOICE);
+    var wOnly = !!(window.isWhisperOnly && window.isWhisperOnly());
     if (!wOnly || aiOK() || !aiEnabled() || aiAsked() || window.__aiLegacyAsked) return;
     if (!(window.cloud.user && window.cloud.user())) return;   /* (hound 경미-6) 로그인한 계정만 (로그아웃이면 서버 받아쓰기도 못 씀) */
     var ok = null; try { ok = localStorage.getItem('opic_ai_ok'); } catch (e) {}
@@ -31887,18 +31963,20 @@ window.OCV_ART = {
   document.addEventListener('opic:nav', function () { setTimeout(aiLegacyAsk, 1200); });
   document.addEventListener('ocan:onlinevoice', function () { setTimeout(aiLegacyAsk, 900); });
   /* (codex 마이크 3차 P2-5) 다른 팝업 때문에 건너뛴 경우: 팝업을 닫고 같은 화면에 머물러도 다시 묻도록 4초마다 조건만 확인한다 (물어봤거나 해당 없으면 멈춤) */
-  if (window.IS_ANDROID || window.IS_DESKTOP) { var aiLegIv = setInterval(function () { if (window.__aiLegacyAsked || aiOK() || aiAsked()) { clearInterval(aiLegIv); return; } aiLegacyAsk(); }, 4000); }
+  if ((window.isWhisperOnly && window.isWhisperOnly()) || window.IS_DESKTOP) { var aiLegIv = setInterval(function () { if (window.__aiLegacyAsked || aiOK() || aiAsked()) { clearInterval(aiLegIv); return; } aiLegacyAsk(); }, 4000); }
   window.aiGradeWire = function (sess, rerender, fromHistory) {
     var justDeclined = window.__aiDeclinedAt && Date.now() - window.__aiDeclinedAt < 2 * 3600e3;   /* 방금 시험 전에 건너뛰었으면 결과에서 또 묻지 않는다 */
     /* 2026-12-03 사용자 확정: 동의 창은 «AI 채점» 버튼을 누를 때만 연다 (결과 화면에서 저절로 뜨지 않음) */
     var run = $('aiRun'); if (!run) return;
+    var onRes = function () { var el = document.getElementById('sc-result'); return !!(el && el.classList.contains('on')); };
     var go = function () {
       if (!aiOK()) { window.aiConsentPopup(function () { go(); }, function () { var b = $('aiBody'); if (b) b.textContent = AI_NOCONSENT; }); return; }   /* 2026-12-03 동의 없이 누르면 보내지 않고 동의부터 */
       run.disabled = true; run.textContent = 'AI가 읽는 중…'; var st = $('aiState'); if (st) st.textContent = '채점 중';
       var gp = window.aiGrade(sess);
       if (window.ocanLoader && !fromHistory) gp = window.ocanLoader.wrap('ai-grade-manual', gp, { delayMs: 160, maxMs: 15000 });
-      gp.then(function () { rerender(); }).catch(function (e) {
+      gp.then(function () { if (onRes()) rerender(); }).catch(function (e) {
         var msg = String(e && e.message || e), none = msg.indexOf('기록된 정답이 없어') === 0;
+        if (!onRes()) return;
         var b = $('aiBody'); if (b) b.innerHTML = (none ? '' : 'AI 채점을 마치지 못했습니다. 기존 지표로 먼저 표시합니다.<br>') + '<span class="sub">' + esc(msg).replace(/\n/g, '<br>') + '</span>';
         if (none) window.tell(msg);
         run.disabled = false; run.textContent = '다시 시도';
@@ -36762,7 +36840,8 @@ window.DEFAV = [
       var t = e.target.closest('[data-tab]'); if (t) { tab = t.dataset.tab; paint(); return; }
       if (e.target.closest('[data-save]')) { var V = window.odalV2().eva_ask; P.saveBag('eva_ask', { title: V.title, en: V.en, ko: V.ko, lv: P.lv() }); saved = true; plantKey('eva_ask', evaPairs()); paint(); P.set(n, { bagOk: Date.now() }); lastLive = { kind: 'save', at: nowMs() }; if (cb) cb(); }
     });
-    if (instant && cb) cb();
+    if (instant) { if (cb) cb(); }
+    else if (saved) { P.set(n, { bagOk: P.st(n).bagOk || Date.now() }); plantKey('eva_ask', evaPairs()); if (cb) cb(); }
   }
   function bagStep(n, D, cb, instant) {
     var m = D.bag.mode;
@@ -36807,8 +36886,9 @@ window.DEFAV = [
       if (recNextT) { clearTimeout(recNextT); recNextT = null; }
       dropRecBridge();
     }
+    stopLd();
     recTok++; window.__qzLvl = 0; eye(false);
-    try { if (window.voice && window.voice.on) window.voice.stop(false); else if (window.micMeter) window.micMeter.stop(); } catch (e) {}
+    try { if (window.voice && window.voice.on) window.voice.stop(false); else if (window.micMeter) window.micMeter.release(); } catch (e) {}
   }
   function sttOK() { return !!(window.stt && window.stt.supported && window.stt.supported()); }
   /* 2026-12-12 즉석 녹음 박스: 다 마친 뒤 원문 듣기 · 내 음성 듣기. 내 음성은 문장마다 가장 마지막 녹음 하나만 기억한다 (앱을 켜 둔 동안만 · 저장 안 함) */
@@ -37224,7 +37304,8 @@ window.DEFAV = [
       }
       if (e.target.closest('[data-save]')) { P.saveBag(k, o); saved = o; card.innerHTML = v2Card(k, o, true, D.bag.swap); P.set(n, { bagOk: Date.now() }); plant(n, D); lastLive = { kind: 'save', at: nowMs() }; if (cb) cb(); }   /* 저장하면 자율학습 “오달이 만능 템플릿”에도 담긴다 */
     });
-    if (instant && cb) cb();
+    if (instant) { if (cb) cb(); }
+    else if (saved) { P.set(n, { bagOk: P.st(n).bagOk || Date.now() }); plant(n, D); if (cb) cb(); }
   }
   /* 2026-11-13 Day 6: 탭 1 만능 인물 템플릿(저장) · 탭 2 장소형 · 탭 3 생활·절차형 돌발 납치 미리보기 + 돌발 30종 5분류 매칭표 */
   function hijackParts() {
@@ -37253,7 +37334,8 @@ window.DEFAV = [
       if (e.target.closest('[data-swap]')) { var i = (o.idx + 1) % 5; P.setAssigned(k, i); o = P.v2Bag(k, i); if (saved) { P.saveBag(k, o); saved = o; plant(n, D, true); } paint(); return; }
       if (e.target.closest('[data-save]')) { P.saveBag(k, o); saved = o; paint(); P.set(n, { bagOk: Date.now() }); plant(n, D); lastLive = { kind: 'save', at: nowMs() }; if (cb) cb(); }
     });
-    if (instant && cb) cb();
+    if (instant) { if (cb) cb(); }
+    else if (saved) { P.set(n, { bagOk: P.st(n).bagOk || Date.now() }); plant(n, D); if (cb) cb(); }
   }
   /* 2026-11-13 Day 8 (rp_alt 탭 1 저장 · 탭 2 매장·상품 과실 스위치) · Day 10 (adv_cmp · adv_issue 2탭, 저장 한 번에 둘 다) */
   function tabs2Card(n, D, cb, instant) {
@@ -37276,7 +37358,12 @@ window.DEFAV = [
         toast('내 대본 말하기 › 오달이 만능 템플릿에 담아뒀어요!'); paint(); P.set(n, { bagOk: Date.now() }); lastLive = { kind: 'save', at: nowMs() }; if (cb) cb();
       }
     });
-    if (instant && cb) cb();
+    if (instant) { if (cb) cb(); }
+    else if (keys.every(function (k) { return cur[k].saved; })) {
+      P.set(n, { bagOk: P.st(n).bagOk || Date.now() });
+      keys.forEach(function (k) { plantKey(k, v2Pairs(k), true); });
+      if (cb) cb();
+    }
   }
   /* 2026-11-13 Day 9: Day 3 에 저장한 trouble 스타일 그대로 (없을 때만 배정 번호) · 레벨만 바꿔도 같은 스타일 */
   function q13Parts() { var lv = P.lv(), V = window.odalV2(lv).q13, tr = P.v2Cur('trouble'); return { idx: tr.idx, title: V.title, parts: [[V.step1[0], V.step1[1]], [tr.coreEn, tr.coreKo], [V.close[0], V.close[1]]] }; }
@@ -37760,7 +37847,7 @@ window.DEFAV = [
         return '<div class="ocld-row"><div class="ocld-txt" data-ldsay="' + i + '"><div class="ocld-top"><span class="ocld-pat">' + esc(it.pat) + '</span><span class="ocld-mean">' + esc(it.mean) + '</span></div><p class="ocld-en">' + ldEnHTML(it) + '</p><p class="ocld-ko">' + esc(it.ko) + '</p></div>'
           + '<button type="button" class="ocld-pill' + (counts[i] <= 0 ? ' is-done' : '') + '" data-ldp="' + i + '"' + (counts[i] <= 0 ? ' disabled' : '') + '>' + ldLabel(counts[i]) + '</button></div>';
       }).join('') + '</div>', inst);
-      var pills = card.querySelectorAll('.ocld-pill'), cur0 = -1;
+      var pills = card.querySelectorAll('.ocld-pill'), cur0 = -1, techErrs = items.map(function () { return 0; });
       function paintPill(i) { var b = pills[i]; b.classList.remove('is-rec'); b.classList.toggle('is-done', counts[i] <= 0); b.disabled = counts[i] <= 0; b.textContent = ldLabel(counts[i]); }
       function allDone() { return counts.every(function (c) { return c <= 0; }); }
       function pass(i) {
@@ -37776,18 +37863,30 @@ window.DEFAV = [
         var it = items[i];
         if (!sttOK()) { pass(i); return; }   /* 음성 인식 미지원 기기: 소리 내어 읽은 것으로 인정 */
         stopTakePlay(); try { window.ttsCancel && window.ttsCancel(); } catch (e) {}
-        cur0 = i; var my = ++ldTok, b = pills[i], tapped = false, spoke = false, loudMs = 0, lastLoud = 0, lastT = Date.now(), sm = 0, hist = [0, 0, 0, 0, 0, 0, 0, 0], finishedNow = false;
+        cur0 = i; var my = ++ldTok, b = pills[i], tapped = false, spoke = false, loudMs = 0, voiceMs = 0, lastLoud = 0, recStartAt = Date.now(), lastT = recStartAt, sm = 0, hist = [0, 0, 0, 0, 0, 0, 0, 0], finishedNow = false;
         b.classList.add('is-rec'); b.innerHTML = LD_DOTS;
         var dots = b.querySelectorAll('.ocld-dots i'), lvNow = 0, meter = false;
         b.__ldTap = function () { tapped = true; try { window.voice.finishNow(); } catch (e) {} };
-        var pStart = window.voice.start(5.5, { hint: (it.hints && it.hints.length) ? [it.en, ldKey(it)].concat(it.hints) : [it.en, ldKey(it)] });
-        setTimeout(function () { try { if (my === ldTok && window.micMeter && ((window.micMeter.usable && window.micMeter.usable()) || window.__andSrOnly)) { meter = true; window.micMeter.start(function (lv) { if (my === ldTok) lvNow = Math.min(1, lv * 5); }); } } catch (e) {} }, 220);
+        var pStart = window.voice.start(5.5, { short: true, hint: (it.hints && it.hints.length) ? [it.en, ldKey(it)].concat(it.hints) : [it.en, ldKey(it)] });
+        setTimeout(function () {
+          if (my !== ldTok || !card.isConnected) return;
+          try {
+            if (window.micMeter && ((window.micMeter.usable && window.micMeter.usable()) || window.__andSrOnly)) {
+              window.micMeter.start(function (lv) {
+                if (my !== ldTok) return;
+                if (lv > 0.002) meter = true;
+                lvNow = Math.min(1, lv * 5);
+              });
+            }
+          } catch (e) {}
+        }, 220);
         (function frame() {
           if (my !== ldTok || !card.isConnected) return;
           var now = Date.now(), dt = now - lastT; lastT = now;
           var extTestLv = typeof window.__ldTestLvl === 'number' ? window.__ldTestLvl : 0;
           var effLv = Math.max(lvNow, extTestLv);
           sm = sm * 0.58 + effLv * 0.42; hist.push(sm); hist.shift();
+          if (effLv > 0.04) voiceMs += dt;
           if (effLv > 0.22) { loudMs += dt; lastLoud = now; if (loudMs >= 180) spoke = true; }
           if (spoke && !finishedNow && now - lastLoud > 650) { finishedNow = true; try { window.voice.finishNow(); } catch (e) {} }   /* 말이 끝나고 650ms 조용하면 빠릿하게 끊는다 */
           var breath = 5 + 1.4 * (Math.sin(now / 420) + 1) / 2;
@@ -37802,8 +37901,32 @@ window.DEFAV = [
         pStart.then(function (r) {
           if (my !== ldTok || t !== tok) return;
           var said = (r && r.transcript) || '', m = window.matchTarget ? window.matchTarget(it.en, said) : null, acc = m ? m.acc : 0;
+          var durMs = Date.now() - recStartAt;
           try { window.voice.stop(false); } catch (e) {}
-          var ok = /[a-zA-Z]{2,}/.test(said) || acc >= 0.15 || spoke || (tapped && (said.length > 0 || !meter));   /* 유한 판정: 말한 흔적이 있으면 통과, 침묵 타임아웃만 차감 없음 */
+          if (r && r.sttError && !/[a-zA-Z]{2,}/.test(said)) {
+            endRec(i);
+            if (r.sttError === 'denied') {
+              if (window.askMicPermission) window.askMicPermission(function () { if (t === tok && card.isConnected && counts[i] > 0) startRec(i); });
+              else toast('마이크 권한을 허용한 뒤 다시 눌러 주세요');
+              return;
+            }
+            if (r.sttError === 'consent') {
+              if (window.aiConsentPopup) window.aiConsentPopup(function () { if (t === tok && card.isConnected && counts[i] > 0) startRec(i); }, function () {});
+              else toast('고정밀 AI 음성인식 동의를 켠 뒤 다시 눌러 주세요');
+              return;
+            }
+            techErrs[i] = (techErrs[i] || 0) + 1;
+            if (spoke || (meter && voiceMs >= 900) || (tapped && durMs >= 1200) || techErrs[i] >= 2) {
+              techErrs[i] = 0;
+              toast('음성 서버 연결이 불안정해 발화 소리로 인정했어요');
+              pass(i);
+              return;
+            }
+            toast(r.sttError === 'offline' ? '오프라인 상태예요: 인터넷 연결을 확인하거나 다시 눌러 말해 주세요' : '음성 인식이 잠시 흔들렸어요: 한 번 더 눌러 소리 내어 말해 주세요');
+            return;
+          }
+          techErrs[i] = 0;
+          var ok = /[a-zA-Z]{2,}/.test(said) || acc >= 0.15 || spoke || (tapped && (said.length > 0 || (!meter && durMs >= 900)));   /* 유한 판정: 말한 흔적이 있으면 통과, 침묵 타임아웃만 차감 없음 */
           endRec(i);
           if (ok) pass(i);
         }).catch(function () { if (my !== ldTok) return; endRec(i); });
@@ -38288,7 +38411,9 @@ window.DEFAV = [
     if (f && f.kind === 'trial' && sess && sess.summary) { P.set(f.n, { trialDone: Date.now() }); pend = { n: f.n, trial: true, lv: sess.summary.level.l }; return r; }
     if (f && Date.now() - f.at < 4 * 3600e3 && DAYS[f.n] && sess && sess.summary) {
       var D = DAYS[f.n], st = P.st(f.n), lv = sess.summary.level.l, ok = goodLv(lv, f.n);
-      if (D.eveGold) { P.set(f.n, { runs: (st.runs || 0) + 1, lv: lv, rescue: false, cooldownUntil: 0 }); P.clear(f.n, 'gold'); pend = { n: f.n, gold: true, lv: lv }; return r; }   /* Day 14 마지막 수업: 점수와 상관없이 골드 완주 */
+      sess._odalLocalOk = !!ok;
+      sess._odalFailCounted = false;
+      if (D.eveGold) { sess._odalLocalOk = true; P.set(f.n, { runs: (st.runs || 0) + 1, lv: lv, rescue: false, cooldownUntil: 0 }); P.clear(f.n, 'gold'); pend = { n: f.n, gold: true, lv: lv }; return r; }   /* Day 14 마지막 수업: 점수와 상관없이 골드 완주 */
       var runs = (st.runs || 0) + 1, need = D.main.runs || 1;
       if (ok) {
         var passRuns = (st.passRuns || 0) + 1;
@@ -38307,6 +38432,7 @@ window.DEFAV = [
         pend = { n: f.n, sttRetry: true };
       } else {
         var fails = (st.fails || 0) + 1;
+        sess._odalFailCounted = true;
         if (fails >= DAILY_MAX_TRIES) {
           P.set(f.n, { runs: runs, fails: fails, lv: lv, rescue: true, cause: causeOf(sess), cooldownUntil: 0 });
           pend = { n: f.n, gold: false, rescue: true, lv: lv };
@@ -38320,14 +38446,20 @@ window.DEFAV = [
   };
   /* 2026-12-13 AI 채점이 끝난 코칭 평가: 기기 점수로 미달이었어도 해당 일차 패스 기준(Day 1~3 · Day 10 IM3 68점+ / 나머지 Day 4~13 IH 76점+) 이상이면 쿨타임을 풀고 골드로 올린다 */
   window.odalAiUpgrade = function (sess) {
-    if (!sess || sess.coachingDay == null || sess.coachingKind === 'trial' || !sess.ai || !sess.ai.level) return;
+    if (!sess || sess.coachingDay == null || sess.coachingKind === 'trial' || !sess.ai || !sess.ai.level) return false;
     var n = sess.coachingDay, st = P.st(n);
-    if (!DAYS[n] || st.main === 'gold' || !goodLv(sess.ai.level, n)) return;
+    if (!DAYS[n] || st.main === 'gold' || !goodLv(sess.ai.level, n)) return false;
+    var localOk = sess._odalLocalOk != null ? !!sess._odalLocalOk : !!(sess.summary && sess.summary.level && goodLv(sess.summary.level.l, n));
+    if (localOk || sess._odalUpgraded) return false;
+    sess._odalUpgraded = true;
     var need = DAYS[n].main.runs || 1, passRuns = (st.passRuns || 0) + 1;
-    P.set(n, { passRuns: passRuns, rescue: false, cooldownUntil: 0, lv: sess.ai.level });
+    var nextFails = sess._odalFailCounted ? Math.max(0, (st.fails || 0) - 1) : (st.fails || 0);
+    sess._odalFailCounted = false;
+    P.set(n, { passRuns: passRuns, fails: nextFails, rescue: false, cooldownUntil: 0, lv: sess.ai.level });
     if (passRuns < need && !st.main) { pend = { n: n, more: need - passRuns }; }
     else { P.clear(n, 'gold'); pend = { n: n, gold: true, lv: sess.ai.level }; }
     var sr = $('sc-result'); if (sr && sr.classList.contains('on')) banner();
+    return true;
   };
   function banner() {
     var old = $('ocResBanner'); if (old) old.remove();
@@ -38573,8 +38705,8 @@ window.DEFAV = [
       window.ttsSpeak(R.q).then(function () {
         if (my !== t) return;
         var t0 = Date.now(), heard = false, can = !!(window.micMeter && navigator.mediaDevices);
-        if (can && window.voice) { if (window.IS_ANDROID || window.DESKTOP_ONLINE_VOICE) { window.voice.on = true; window.voice.since = Date.now(); } else window.voice.start(6).catch(function () {}); }   /* 2026-12-02 여기서는 소리 크기만 본다: Whisper 전용 모드는 받아쓰기(서버 전송) 없이 아래 미터만 켜고, 끌 때는 똑같이 voice.stop 으로 마이크를 반납한다 */
-        setTimeout(function () { try { if (window.micMeter.usable && window.micMeter.usable()) window.micMeter.start(function (lv) { if (my === t && lv * 5 > 0.35) heard = true; window.__qzLvl = Math.min(1, lv * 5); }); } catch (e) {} }, 200);
+        if (can && window.voice) { if (window.isWhisperOnly && window.isWhisperOnly()) { window.voice.on = true; window.voice.since = Date.now(); } else window.voice.start(6).catch(function () {}); }   /* 2026-12-02 여기서는 소리 크기만 본다: Whisper 전용 모드는 받아쓰기(서버 전송) 없이 아래 미터만 켜고, 끌 때는 똑같이 voice.stop 으로 마이크를 반납한다 */
+        setTimeout(function () { if (my !== t) return; try { if (window.micMeter.usable && window.micMeter.usable()) window.micMeter.start(function (lv) { if (my === t && lv * 5 > 0.35) heard = true; window.__qzLvl = Math.min(1, lv * 5); }); } catch (e) {} }, 200);
         body.insertAdjacentHTML('beforeend', '<div class="octip"><b>3초 생존 스위치 문장</b><p>' + esc(hint) + '</p>' + (R.to ? '<small>' + esc(R.to) + '</small>' : '') + '</div>' + ring(3) + '<div class="row" style="display:flex;justify-content:center;gap:8px"><button type="button" class="ocp" data-self>3초 안에 소리 내어 말했어</button></div>');
         var sb = body.querySelector('[data-self]'); if (sb) sb.onclick = function () { heard = true; };
         var iv = setInterval(function () {
@@ -38681,9 +38813,11 @@ window.DEFAV = [
   var MOB = !!(window.IS_MOBILE || window.IS_STORE_APP);
   if (MOB) document.documentElement.classList.add('mob');
   if (window.IS_DESKTOP) return;
-  /* 화면 → 그 화면의 “뒤로” 버튼 */
+  /* 화면 별 뒤로 버튼 매핑 */
   var BACK = { 'sc-consult': 'cBack', 'sc-guide': 'gBack', 'sc-tresult': 'trBack', 'sc-thistory': 'thBack', 'sc-listen': 'lsBack', 'sc-custom': 'cuBack', 'sc-exp': 'expBack', 'sc-focus': 'fcBack',
-    'sc-learn': 'learnBack', 'sc-history': 'hBack', 'sc-wrong': 'wlBack', 'sc-quiz': 'qzQuit', 'sc-freeres': 'frBack' };
+    'sc-learn': 'learnBack', 'sc-history': 'hBack', 'sc-wrong': 'wlBack', 'sc-quiz': 'qzQuit', 'sc-freeres': 'frBack',
+    'sc-coach': 'ocBack', 'sc-result': 'resBack', 'sc-survey': 'svBack', 'sc-level': 'lvBack' };
+  var BACK_ALT = { 'sc-survey': 'sv-back', 'sc-level': 'lv-back' };
   /* 2026-10-21: 크롬(안드로이드 앱 포함)은 사용자가 화면을 누르지 않은 상태에서 만든 기록을 뒤로 가기 때 건너뛴다.
      예전엔 시작할 때 기록을 하나 넣어서 그게 건너뛰어지며 앱이 바로 꺼졌음 → 사용자가 누른 직후에만 기록을 쌓는다:
      아무 곳이나 처음 누르면 1개, 누른 것으로 화면이 바뀌면 화면마다 1개. 뒤로 가기 1번 = 기록 1개 사용 */
@@ -38697,15 +38831,23 @@ window.DEFAV = [
     var ua = navigator.userActivation; if (ua && !ua.isActive) return;   /* 앱이 스스로 바꾼 화면(시작 등)은 쌓지 않음 */
     push();
   });
-  window.addEventListener('popstate', function () {
-    extra = Math.max(0, extra - 1); inPop = true; setTimeout(function () { inPop = false; }, 0);
-    /* 1) 열린 팝업/시트가 있으면 그것만 닫는다 (잠긴 팝업은 그대로) */
-    if (window.wrongDropOpen && window.wrongDropOpen()) { window.wrongDropClose(); return; }   /* 2026-12-05 틀린 문제 카테고리 목록 */
-    var sup = $('supMask'); if (sup && sup.classList.contains('on')) { var sc = $('supClose'); if (sc) sc.click(); else sup.classList.remove('on'); return; }
-    var odp = document.querySelector('.odp.on'); if (odp) { var ofb = $('odFab'); if (ofb) ofb.click(); else odp.classList.remove('on'); return; }
-    var pz = $('spPz'); if (pz && pz.classList.contains('on')) { var rs = $('spResume'); if (rs) rs.click(); else pz.classList.remove('on'); return; }
-    var sh = $('gSheetMask'); if (sh && sh.classList.contains('on')) { sh.click && sh.dispatchEvent(new MouseEvent('click', { bubbles: true })); return; }
-    var cgSh = document.querySelector('#cgGate .cg-sh'); if (cgSh) { cgSh.remove(); return; }
+  function topClose() {
+    if (window.wrongDropOpen && window.wrongDropOpen()) { window.wrongDropClose(); return true; }   /* 2026-12-05 틀린 문제 카테고리 목록 */
+    var sup = $('supMask'); if (sup && sup.classList.contains('on')) { var sc = $('supClose'); if (sc) sc.click(); else sup.classList.remove('on'); return true; }
+    var odp = document.querySelector('.odp.on'); if (odp) { var ofb = $('odFab'); if (ofb) ofb.click(); else odp.classList.remove('on'); return true; }
+    var pam = document.querySelector('#sc-coach .ocpr, .ocpr');
+    if (pam) { var pamX = $('ocPamClose') || pam.querySelector('[data-x]'); if (pamX) pamX.click(); else pam.remove(); return true; }
+    var cdm = $('ocCdMask');
+    if (cdm) { var cdX = $('ocCdClose') || $('ocCdOk'); if (cdX) cdX.click(); else cdm.remove(); return true; }
+    var upd = document.querySelector('#sc-coach .ocupd, .ocupd');
+    if (upd) { var updOk = $('ocuOk') || upd.querySelector('[data-cup="keep"]'); if (updOk) updOk.click(); else upd.remove(); return true; }
+    var lpop = document.querySelector('#sc-coach .oclpop, .oclpop');
+    if (lpop) { var lpX = $('oclX') || lpop.querySelector('[data-oclx]'); if (lpX) lpX.click(); else lpop.remove(); return true; }
+    var ocs = document.querySelector('#sc-coach .ocsheet, .ocsheet');
+    if (ocs) { var ocsX = $('ocsX') || ocs.querySelector('[data-x]'); if (ocsX) ocsX.click(); else ocs.remove(); return true; }
+    var pz = $('spPz'); if (pz && pz.classList.contains('on')) { var rs = $('spResume'); if (rs) rs.click(); else pz.classList.remove('on'); return true; }
+    var sh = $('gSheetMask'); if (sh && sh.classList.contains('on')) { sh.click && sh.dispatchEvent(new MouseEvent('click', { bubbles: true })); return true; }
+    var cgSh = document.querySelector('#cgGate .cg-sh'); if (cgSh) { cgSh.remove(); return true; }
     var masks = [].slice.call(document.querySelectorAll('.mask.on'));
     if (masks.length) {
       var m = masks[masks.length - 1];
@@ -38715,15 +38857,16 @@ window.DEFAV = [
         else if (m.id === 'mask' && $('setClose') && $('setClose').style.display !== 'none') $('setClose').click();
         else m.classList.remove('on');
       }
-      return;
+      return true;
     }
     var cg = $('cgGate');
     if (cg && cg.classList.contains('on')) {
       var cgb = $('cgBack'); if (cgb && cgb.offsetWidth > 0) cgb.click();
-      return;
+      return true;
     }
-    if (window.__obStep) { return; }   /* 온보딩 코치 중엔 무시 */
-    var cur = document.querySelector('section.screen.on'); var id = cur && cur.id;
+    return false;
+  }
+  function route(id) {
     /* 2) 타이틀에서는 앱을 나간다 (한 번 더 뒤로) */
     if (id === 'sc-title' || id === 'sc-login' || id === 'sc-first') { try { history.back(); } catch (e) {} return; }
     /* 상담실 온보딩: 한 화면 뒤로, 첫 화면이면 앱을 나간다 */
@@ -38731,8 +38874,16 @@ window.DEFAV = [
     /* 3) 시험 중에는 뒤로 가기를 막고, 스피드 퀴즈는 일시정지 창을 띄운다 */
     if (id === 'sc-speed') { var spp = $('spPause'); if (spp) spp.click(); return; }
     if (id === 'sc-exam' || id === 'sc-check' || id === 'sc-texam') { return; }
-    var b = BACK[id] && $(BACK[id]);
+    var b = (BACK[id] && $(BACK[id])) || (BACK_ALT[id] && $(BACK_ALT[id]));
     if (b) b.click(); else if (window.navScreen) { if (window.renderLearnHub) window.renderLearnHub(); window.navScreen('sc-learn'); }
+  }
+  window.addEventListener('popstate', function () {
+    extra = Math.max(0, extra - 1); inPop = true; setTimeout(function () { inPop = false; }, 0);
+    /* 1) 열린 팝업/시트가 있으면 그것만 닫는다 (잠긴 팝업은 그대로) */
+    if (topClose()) return;
+    if (window.__obStep) { return; }   /* 온보딩 코치 중엔 무시 */
+    var cur = document.querySelector('section.screen.on'); var id = cur && cur.id;
+    route(id);
   });
 })();
 

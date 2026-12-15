@@ -207,14 +207,14 @@
   function NativeSR() {
     this.lang = 'en-US'; this.continuous = true; this.interimResults = true; this.maxAlternatives = 1;
     this._sid = 0; this._node = null; this._src = null; this._mrec = null; this._onlIv = null; this._onlSrc = null; this._onlAn = null;
-    this._started = false; this._stopping = false; this._aborted = false; this._rs = null;
+    this._started = false; this._stopping = false; this._aborted = false; this._rs = null; this._engineSent = false;
   }
   NativeSR.prototype.start = function () {
     var self = this;
     if (self._sid) throw new DOMException('already started', 'InvalidStateError');
-    self._sid = ++seq; live[self._sid] = self; self._stopping = false; self._aborted = false;
+    self._sid = ++seq; var sid0 = self._sid; live[sid0] = self; self._stopping = false; self._aborted = false; self._engineSent = false;
     whenEngine().then(getMic).then(function (stream) {
-      if (!live[self._sid]) return;
+      if (!live[sid0] || self._sid !== sid0) { self._teardown(); return; }
       if (!engineReady) { startOnlineStt(self, stream); return; }
       micCtx = micCtx || new (window.AudioContext || window.webkitAudioContext)({ sampleRate: 16000 });
       if (micCtx.state === 'suspended') micCtx.resume();
@@ -231,6 +231,7 @@
       };
       self._rs = makeResampler(micCtx.sampleRate);   /* 컨텍스트가 48000Hz · 44100Hz 로 열려 있어도 엔진에는 16000Hz 만 */
       self._src.connect(self._node); self._node.connect(micCtx.destination);
+      self._engineSent = true;
       O.stt.start(sid);
     }).catch(function (e) {
       var err = (e && e.name === 'NotAllowedError') ? 'not-allowed' : 'audio-capture';
@@ -244,7 +245,7 @@
     try { if (this._onlSrc) this._onlSrc.disconnect(); if (this._onlAn) this._onlAn.disconnect(); } catch (e) {}
     this._onlSrc = null; this._onlAn = null; this._mrec = null;
     try { if (this._node) { this._node.disconnect(); this._node.onaudioprocess = null; } if (this._src) this._src.disconnect(); } catch (e) {}
-    this._node = null; this._src = null; this._sid = 0; this._started = false; this._rs = null;
+    this._node = null; this._src = null; this._sid = 0; this._started = false; this._rs = null; this._engineSent = false;
     window.__nativeMicLvl = null;
     var s0 = micStream;
     if (idleMicT) clearTimeout(idleMicT);
@@ -257,18 +258,40 @@
   };
   NativeSR.prototype.stop = function () {
     if (!this._sid) return;
-    this._stopping = true;
-    if (this._mrec) { try { if (this._mrec.state !== 'inactive') this._mrec.stop(); } catch (e) {} return; }
     var sid = this._sid, self = this;
+    this._stopping = true;
+    if (this._mrec) {
+      if (this._mrec.state !== 'inactive') {
+        try { this._mrec.stop(); return; } catch (e) {}
+      }
+      this._teardown(); delete live[sid]; if (this.onend) this.onend({});
+      return;
+    }
+    if (!this._engineSent) {
+      this._teardown(); delete live[sid]; if (this.onend) this.onend({});
+      return;
+    }
     O.stt.stop(sid);
     /* 엔진 응답(stt-ended)이 끝내 오지 않아도 onend 는 반드시 한 번 불리게 한다 (앱이 마무리 대기에서 멈추지 않게) */
     setTimeout(function () { if (live[sid] === self) { self._teardown(); delete live[sid]; self.onend && self.onend({}); } }, 5000);
   };
   NativeSR.prototype.abort = function () {
     if (!this._sid) return;
-    var sid = this._sid; this._stopping = true; this._aborted = true;
-    if (this._mrec) { try { if (this._mrec.state !== 'inactive') this._mrec.stop(); } catch (e) {} return; }
+    var sid = this._sid, self = this;
+    this._stopping = true; this._aborted = true;
+    if (this._mrec) {
+      if (this._mrec.state !== 'inactive') {
+        try { this._mrec.stop(); return; } catch (e) {}
+      }
+      this._teardown(); delete live[sid]; if (this.onend) this.onend({});
+      return;
+    }
+    if (!this._engineSent) {
+      this._teardown(); delete live[sid]; if (this.onend) this.onend({});
+      return;
+    }
     O.stt.abort(sid);
+    setTimeout(function () { if (live[sid] === self) { self._teardown(); delete live[sid]; self.onend && self.onend({}); } }, 2000);
   };
   window.SpeechRecognition = NativeSR;
   window.webkitSpeechRecognition = NativeSR;
