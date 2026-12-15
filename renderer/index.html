@@ -8488,8 +8488,12 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
 /* ===== 08_version.js ===== */
 /* ===== 버전 · 변경 내역 ===== */
 window.APP_NAME = '오캔스픽';
-window.APP_VERSION = '1.8.1';
+window.APP_VERSION = '1.8.2';
 window.CHANGELOG = [
+  { v: '1.8.2', d: '2026-12-15', items: [
+    '운영체제별(웹 · Windows · Mac · Android · iOS) 업데이트 채널 분리: 각 스토어 및 배포 채널의 실제 출시 버전에 맞춰 업데이트 안내가 독립적으로 표시되며, 모바일 앱에서 PC 전용 안내 문구나 반복 새로고침이 뜨지 않습니다',
+    '업데이트 안내 창 정돈: 나중에 버튼을 테두리 없는 텍스트 버튼으로 정리하고, 한 번 나중에를 누른 버전은 같은 기기에서 반복해 다시 띄우지 않습니다'
+  ] },
   { v: '1.8.1', d: '2026-12-15', items: [
     '아이폰 · 아이패드 모바일 웹 및 홈 화면 웹앱 음성 인식 전면 지원: 기기 내 충돌을 일으키던 브라우저 기본 인식을 분리하고 고정밀 서버 음성 인식(Whisper) 단일 파이프라인과 녹음 포맷 자동 폴백을 적용했습니다',
     '실전 모의고사 · 일일 평가 제한 시간 종료 또는 중단하고 채점 선택 시 마지막으로 말하고 있던 답변까지 유실 없이 수확해 채점에 반영하고, 문항 음성 재생을 즉시 정지합니다',
@@ -33351,104 +33355,258 @@ window.OCV_ART = {
 })();
 
 /* ===== 79f_update.js ===== */
-/* ===== 업데이트 안내: 실행 · 포커스 복귀 시 서버(app_meta.latest)의 최신 버전과 비교해 업데이트 창 표시 (2026-12-11 보강) =====
-   새 버전을 낼 때: Supabase app_meta 테이블 key=latest 의 value.version 을 새 번호로 갱신 (필수 업데이트는 force: true) */
+/* ===== 운영체제별 분리 업데이트 안내 (2026-12-15 v1.8.2 전면 개편) =====
+   Supabase public.app_meta 테이블 key = 'latest_by_platform' 의 플랫폼별 항목(web · windows · mac · android · ios)만 조회한다.
+   구버전 앱 호환용 key = 'latest' 와 분리되어 PC 배포가 모바일 스토어 앱에 교차 노출되지 않는다. */
 (function () {
   'use strict';
   var $ = function (id) { return document.getElementById(id); };
   var shownVer = '', readyUpdate = null, lastCheckAt = 0;
+
+  var URL_PLAY = 'https://play.google.com/store/apps/details?id=kr.co.vibivi.ocanspic';
+  var URL_IOS = 'https://apps.apple.com/kr/app/id6816976757';
+  var URL_WIN = 'https://github.com/theshin22world-art/ocanspic-desktop/releases/latest/download/OCansPic-win-x64.exe';
+  var URL_MAC = 'https://github.com/theshin22world-art/ocanspic-desktop/releases/latest/download/OCansPic-mac-universal.dmg';
+
   function cmp(a, b) {   /* a > b 이면 1 */
     var x = String(a || '').split('.').map(Number), y = String(b || '').split('.').map(Number);
     for (var i = 0; i < Math.max(x.length, y.length); i++) { var d = (x[i] || 0) - (y[i] || 0); if (d) return d > 0 ? 1 : -1; }
     return 0;
   }
+
   function platform() {
-    if (window.IS_IOS_APP) return 'ios';
-    if (window.IS_DESKTOP || (window.ocan && window.ocan.openExternal)) return /Mac/i.test(navigator.platform) && !/Win/i.test(navigator.userAgent) ? 'mac' : 'windows';
-    try { if (localStorage.getItem('opic_platform') === 'android') return 'android'; } catch (e) {}
+    var ua = String(navigator.userAgent || '');
+    var savedPf = '';
+    try { savedPf = localStorage.getItem('opic_platform') || ''; } catch (e) {}
+    if (window.IS_IOS_APP
+      || (window.Capacitor && window.Capacitor.getPlatform && window.Capacitor.getPlatform() === 'ios')
+      || location.protocol === 'capacitor:'
+      || (/iPhone|iPad|iPod/i.test(ua) && !/Safari/i.test(ua) && !navigator.standalone)
+      || savedPf === 'ios') return 'ios';
+    if (window.IS_DESKTOP || (window.ocan && window.ocan.openExternal)) {
+      return /Mac/i.test(navigator.platform || ua) && !/Win/i.test(ua) ? 'mac' : 'windows';
+    }
+    if (window.IS_ANDROID_APP
+      || (window.Capacitor && window.Capacitor.getPlatform && window.Capacitor.getPlatform() === 'android')
+      || (window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform())
+      || (/Android/i.test(ua) && (/; wv\)/i.test(ua) || location.hostname === 'localhost' || location.protocol === 'file:'))
+      || savedPf === 'android') return 'android';
     return 'web';
   }
-  function openExternal(url) { if (window.ocan && window.ocan.openExternal) window.ocan.openExternal(url); else window.open(url, '_blank', 'noopener'); }
-  function reloadFresh() {
-    var p = Promise.resolve();
-    if (navigator.serviceWorker && navigator.serviceWorker.getRegistrations) p = navigator.serviceWorker.getRegistrations().then(function (rs) { return Promise.all(rs.map(function (r) { return r.update().catch(function () {}); })); }).catch(function () {});
-    if (window.caches && caches.keys) p = p.then(function () { return caches.keys().then(function (ks) { return Promise.all(ks.map(function (k) { return caches.delete(k); })); }); }).catch(function () {});
-    p.then(function () { location.reload(); });
+  window.getUpdatePlatform = platform;
+
+  function openExternal(url) {
+    if (!url) return;
+    if (window.ocan && window.ocan.openExternal) window.ocan.openExternal(url);
+    else window.open(url, '_blank', 'noopener');
   }
+
+  function reloadFresh(ver) {
+    try { if (ver) sessionStorage.setItem('opic_web_reloaded', String(ver)); } catch (e) {}
+    var p = Promise.resolve();
+    if (navigator.serviceWorker && navigator.serviceWorker.getRegistrations) {
+      p = navigator.serviceWorker.getRegistrations().then(function (rs) {
+        return Promise.all(rs.map(function (r) { return r.unregister().catch(function () {}); }));
+      }).catch(function () {});
+    }
+    if (window.caches && caches.keys) {
+      p = p.then(function () {
+        return caches.keys().then(function (ks) {
+          return Promise.all(ks.map(function (k) { return caches.delete(k); }));
+        });
+      }).catch(function () {});
+    }
+    var done = false;
+    function go() {
+      if (done) return;
+      done = true;
+      var q = '?_v=' + encodeURIComponent(String(ver || Date.now()));
+      location.replace(location.pathname + q + (location.hash || ''));
+    }
+    setTimeout(go, 1500);
+    p.then(go, go);
+  }
+
   function isForced(meta) {
     if (!meta) return false;
     if (meta.force === true) return true;
     if (meta.force_below && cmp(meta.force_below, window.APP_VERSION) > 0) return true;
     return false;
   }
+
+  function isBlockedByStorage(pf, ver, force) {
+    var vStr = String(ver || '');
+    if (!vStr) return true;
+    if (pf === 'web') {
+      try { if (sessionStorage.getItem('opic_web_reloaded') === vStr) return true; } catch (e) {}
+    }
+    if (!force) {
+      var keyVal = pf + ':' + vStr;
+      try { if (localStorage.getItem('opic_upd_dismissed') === keyVal) return true; } catch (e) {}
+      try { if (sessionStorage.getItem('opic_upd_shown') === keyVal) return true; } catch (e) {}
+    }
+    return false;
+  }
+
   function doUpdate(meta) {
-    if (readyUpdate && window.ocan && window.ocan.update && window.ocan.update.install) {
+    var pf = platform();
+    var force = isForced(meta);
+    if ((pf === 'windows' || pf === 'mac') && readyUpdate && window.ocan && window.ocan.update && window.ocan.update.install) {
       window.ocan.update.install();
       return;
     }
-    var pf = platform();
-    if (pf === 'windows') { openExternal(meta.windows_url || 'https://github.com/theshin22world-art/ocanspic-desktop/releases/latest/download/OCansPic-win-x64.exe'); return; }
-    if (pf === 'mac') { openExternal(meta.mac_url || 'https://github.com/theshin22world-art/ocanspic-desktop/releases/latest/download/OCansPic-mac-universal.dmg'); return; }
-    if (pf === 'ios') { if (meta.ios_url) openExternal(meta.ios_url); else if (window.tell) window.tell('App Store 에서 "오캔스픽"을 검색해 업데이트해 주세요.'); return; }
-    if (pf === 'android' && meta.android_url && !('serviceWorker' in navigator)) { openExternal(meta.android_url); return; }
-    reloadFresh();   /* 웹 · 안드로이드(TWA): 캐시를 비우고 새로 불러오면 최신 버전 */
+    if (pf === 'android') {
+      openExternal((meta && (meta.url || meta.android_url)) || URL_PLAY);
+      if (!force && $('updMask')) $('updMask').remove();
+      return;
+    }
+    if (pf === 'ios') {
+      openExternal((meta && (meta.url || meta.ios_url)) || URL_IOS);
+      if (!force && $('updMask')) $('updMask').remove();
+      return;
+    }
+    if (pf === 'windows') {
+      openExternal((meta && (meta.url || meta.windows_url)) || URL_WIN);
+      if (!force && $('updMask')) $('updMask').remove();
+      return;
+    }
+    if (pf === 'mac') {
+      openExternal((meta && (meta.url || meta.mac_url)) || URL_MAC);
+      if (!force && $('updMask')) $('updMask').remove();
+      return;
+    }
+    reloadFresh(meta && meta.version);
   }
+
+  function platformCopy(pf, meta) {
+    if ((pf === 'windows' || pf === 'mac') && readyUpdate) {
+      return '업데이트 파일이 이미 준비되어 있습니다. 지금 재시작을 누르면 학습 기록을 유지한 채 최신 화면이 바로 적용됩니다.';
+    }
+    if (pf === 'android') return 'Google Play 스토어에서 새 버전으로 업데이트해 주세요.';
+    if (pf === 'ios') return 'App Store에서 새 버전으로 업데이트해 주세요.';
+    if (pf === 'windows') {
+      var winUrl = (meta && (meta.url || meta.windows_url)) || URL_WIN;
+      return /^https?:\/\//i.test(winUrl)
+        ? '업데이트를 누르면 최신 설치 파일이 바로 내려받아집니다. 설치 후에도 기존 학습 기록은 그대로 이어집니다.'
+        : 'Microsoft Store에서 새 버전으로 업데이트해 주세요.';
+    }
+    if (pf === 'mac') {
+      return '업데이트를 누르면 최신 설치 파일이 바로 내려받아집니다. 설치 후에도 기존 학습 기록은 그대로 이어집니다.';
+    }
+    return '업데이트를 누르면 학습 기록을 유지한 채 최신 화면으로 새로고침됩니다.';
+  }
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]; });
+  }
+
   function show(meta) {
-    var old = $('updMask');
-    if (shownVer === meta.version && old) return;
-    if (old) old.remove();
-    shownVer = String(meta.version || '');
-    var force = isForced(meta);
-    var m = document.createElement('div'); m.className = 'mask on'; m.id = 'updMask';
+    if (!meta || !meta.version) return;
     var pf = platform();
-    var winDirect = pf === 'windows' && /^https?:\/\//i.test(meta.windows_url || 'https://');
-    var how = readyUpdate ? '업데이트 파일이 이미 준비되어 있습니다. 버튼을 누르면 즉시 재시작되어 최신 화면이 적용됩니다.'
-      : pf === 'windows' ? (winDirect ? '아래 업데이트 버튼을 누르면 최신 설치 파일이 바로 내려받아집니다.' : 'Microsoft Store 가 열리면 "업데이트"를 눌러 주세요.')
-      : pf === 'mac' ? '아래 업데이트 버튼을 누르면 최신 설치 파일이 바로 내려받아집니다.'
-      : pf === 'ios' ? 'App Store 에서 업데이트해 주세요.'
-      : '버튼을 누르면 새 버전으로 다시 불러옵니다.';
+    var ver = String(meta.version || '');
+    var force = isForced(meta);
+    if (isBlockedByStorage(pf, ver, force)) return;
+
+    var old = $('updMask');
+    if (shownVer === ver && old) return;
+    if (old) old.remove();
+    shownVer = ver;
+
+    var keyVal = pf + ':' + ver;
+    if (!force) {
+      try { sessionStorage.setItem('opic_upd_shown', keyVal); } catch (e) {}
+    }
+
+    var m = document.createElement('div');
+    m.className = 'mask on';
+    m.id = 'updMask';
+    if (force) m.dataset.lock = '1';
+
+    var how = platformCopy(pf, meta);
+    var note = String(meta.note || '').trim();
+    var goLabel = ((pf === 'windows' || pf === 'mac') && readyUpdate) ? '지금 재시작' : '업데이트';
+
     m.innerHTML = '<div class="modal" style="max-width:370px;position:relative"><div class="popmk">'
-      + '<h2 style="margin:0 0 8px;font-size:19px;font-weight:800;letter-spacing:-.02em">새 버전 ' + esc(meta.version) + ' 업데이트 안내</h2>'
-      + '<p style="margin:0 0 6px;line-height:1.7">지금 쓰는 버전은 ' + esc(window.APP_VERSION) + ' 입니다. ' + esc(how) + '</p>'
-      + (meta.note ? '<p class="sub" style="margin:0 0 6px;line-height:1.7">' + esc(meta.note) + '</p>' : '')
+      + '<h2 style="margin:0 0 8px;font-size:19px;font-weight:800;letter-spacing:-.02em">새 버전 ' + esc(ver) + ' 업데이트 안내</h2>'
+      + '<p id="updHow" style="margin:0 0 6px;line-height:1.7">지금 쓰는 버전은 ' + esc(window.APP_VERSION) + ' 입니다. ' + esc(how) + '</p>'
+      + (note ? '<p class="sub" style="margin:0 0 6px;line-height:1.7">' + esc(note) + '</p>' : '')
       + '<div class="dctl" style="margin-top:16px;justify-content:flex-end;gap:8px">'
-      + (force ? '' : '<button class="btn ghost" id="updLater">나중에</button>')
-      + '<button class="btn" id="updGo">' + (readyUpdate ? '지금 재시작' : '업데이트') + '</button></div></div></div>';
+      + (force ? '' : '<button type="button" id="updLater" style="background:transparent;border:0;box-shadow:none;border-radius:0;padding:0 12px;height:40px;color:#676C7C;font-size:14px;font-weight:700;cursor:pointer">나중에</button>')
+      + '<button type="button" class="btn" id="updGo">' + goLabel + '</button></div></div></div>';
     document.body.appendChild(m);
+
     var later = $('updLater');
-    if (later) later.onclick = function () { m.remove(); };
+    if (later) later.onclick = function () {
+      try { localStorage.setItem('opic_upd_dismissed', keyVal); } catch (e) {}
+      try { sessionStorage.setItem('opic_upd_shown', keyVal); } catch (e) {}
+      m.remove();
+    };
     $('updGo').onclick = function () { doUpdate(meta); };
   }
-  function esc(s) { return String(s == null ? '' : s).replace(/[&<>]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]; }); }
+
+  function fetchPlatformMeta() {
+    var c = window.cloud;
+    if (c && c.enabled && c.sb) {
+      return c.sb.from('app_meta').select('value').eq('key', 'latest_by_platform').maybeSingle().then(function (r) {
+        return r && r.data && r.data.value;
+      });
+    }
+    var C = window.CLOUD || {};
+    if (!C.url || !C.anonKey || typeof window.fetch !== 'function') return Promise.resolve(null);
+    return window.fetch(C.url + '/rest/v1/app_meta?select=value&key=eq.latest_by_platform', {
+      headers: { apikey: C.anonKey, authorization: 'Bearer ' + C.anonKey, accept: 'application/json' }
+    }).then(function (res) { return res.ok ? res.json() : null; }).then(function (rows) {
+      if (Array.isArray(rows)) return rows[0] && rows[0].value;
+      return rows && rows.value;
+    });
+  }
+
   function check(forceNow) {
-    var c = window.cloud; if (!(c && c.enabled && c.sb)) return;
-    if (navigator.webdriver && !/[?&]updtest/.test(location.search)) return;
+    var isUpdTest = /[?&]updtest/.test(location.search);
+    if (navigator.webdriver && !isUpdTest) return;
+    var c = window.cloud, C = window.CLOUD || {};
+    if (!((c && c.enabled && c.sb) || (C.url && C.anonKey))) return;
     var now = Date.now();
     if (!forceNow && now - lastCheckAt < 5 * 60 * 1000) return;
     lastCheckAt = now;
-    c.sb.from('app_meta').select('value').eq('key', 'latest').maybeSingle().then(function (r) {
-      var v = r && r.data && r.data.value; if (!v || !v.version) return;
-      if (cmp(v.version, window.APP_VERSION) > 0) setTimeout(function () { show(v); }, 800);
+    fetchPlatformMeta().then(function (all) {
+      if (!all || typeof all !== 'object') return;
+      var pf = platform();
+      var meta = all[pf];
+      if (!meta || !meta.version) return;
+      if (cmp(meta.version, window.APP_VERSION) <= 0) return;
+      if (isBlockedByStorage(pf, meta.version, isForced(meta))) return;
+      setTimeout(function () { show(meta); }, forceNow ? 250 : 800);
     }, function () {});
   }
+
   window.checkAppUpdate = function () { check(true); };
+
   if (window.ocan && window.ocan.update && window.ocan.update.onReady) {
     window.ocan.update.onReady(function (info) {
       readyUpdate = info || { version: '최신' };
-      var v = (info && info.version) ? 'v' + info.version : '최신 버전';
+      var rawVer = (info && info.version) ? String(info.version).replace(/^v/i, '') : '';
+      var vLabel = rawVer ? 'v' + rawVer : '최신 버전';
       if ($('updMask')) {
         var btn = $('updGo'); if (btn) btn.textContent = '지금 재시작';
+        var howEl = $('updHow');
+        if (howEl) howEl.textContent = '지금 쓰는 버전은 ' + String(window.APP_VERSION || '') + ' 입니다. ' + platformCopy(platform(), { version: rawVer });
         return;
       }
+      var pf = platform();
+      if (rawVer && isBlockedByStorage(pf, rawVer, false)) return;
       if (window.ask) {
-        window.ask('새 버전(' + v + ') 업데이트 파일이 준비되었어요.\n지금 재시작하면 기존 학습 기록은 그대로 유지된 채 최신 화면이 즉시 적용됩니다.', '지금 재시작', '나중에').then(function (ok) {
-          if (ok && window.ocan && window.ocan.update) window.ocan.update.install();
+        if (rawVer) { try { sessionStorage.setItem('opic_upd_shown', pf + ':' + rawVer); } catch (e) {} }
+        window.ask('새 버전(' + vLabel + ') 업데이트 파일이 준비되었어요.\n지금 재시작하면 기존 학습 기록은 그대로 유지된 채 최신 화면이 즉시 적용됩니다.', '지금 재시작', '나중에').then(function (ok) {
+          if (ok && window.ocan && window.ocan.update && window.ocan.update.install) window.ocan.update.install();
+          else if (!ok && rawVer) { try { localStorage.setItem('opic_upd_dismissed', pf + ':' + rawVer); } catch (e) {} }
         });
       }
     });
   }
+
   document.addEventListener('app:ready', function () { setTimeout(function () { check(true); }, 2500); });
-  setTimeout(function () { if (!shownVer) check(true); }, 9000);
+  setTimeout(function () { if (!shownVer) check(true); }, /[?&]updtest/.test(location.search) ? 600 : 9000);
   window.addEventListener('focus', function () { check(false); });
   document.addEventListener('visibilitychange', function () { if (!document.hidden) check(false); });
   setInterval(function () { check(false); }, 10 * 60 * 1000);
