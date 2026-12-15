@@ -41,13 +41,25 @@ const MIN_BYTES = {
   'sherpa-onnx-whisper-base.en/base.en-decoder.int8.onnx': 80000000,
   'sherpa-onnx-whisper-base.en/base.en-tokens.txt': 100000,
   'kokoro-en-v0_19/model.onnx': 300000000,
-  'kokoro-en-v0_19/voices.bin': 10000000,
+  'kokoro-en-v0_19/voices.bin': 4500000,   // 2026-12-15 v1.8.0 실제 업스트림 크기 5,755,904B (예전 10MB 오기입으로 매 부팅 재다운로드)
   'kokoro-en-v0_19/tokens.txt': 500,
   'kokoro-en-v0_19/espeak-ng-data/phontab': 10000
 };
 
 const okFile = (dir, pack) => path.join(dir, '.ok-' + pack.id + '.json');
 const tmpDir = (dir, pack) => path.join(dir, '.tmp-' + pack.id);
+/* Windows 백신 · 인덱서가 방금 닫힌 파일을 잠깐 잡고 있으면 EBUSY/EPERM 이 난다: 짧게 몇 번 다시 시도 */
+function renameRetry(a, b) {
+  let last = null;
+  for (let i = 0; i < 8; i++) {
+    try { fs.renameSync(a, b); return; } catch (e) {
+      last = e;
+      if (!e || !/^(EBUSY|EPERM|EACCES|ENOTEMPTY)$/.test(e.code || '')) throw e;
+      try { Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 150 * (i + 1)); } catch (x) {}
+    }
+  }
+  throw last;
+}
 function validFile(baseDir, rel) {
   try {
     const fp = path.join(baseDir, rel);
@@ -73,7 +85,7 @@ function isReady(dir, pack) {
 function isAscii(s) { return /^[\x00-\x7F]+$/.test(String(s || '')); }
 function ensureAsciiEspeak(dir) {
   const src = path.join(dir, 'kokoro-en-v0_19', 'espeak-ng-data');
-  if (process.platform !== 'win32' || isAscii(src)) return src;
+  if (process.platform !== 'win32' || isAscii(src)) return src;   // 모델 폴더가 이미 ASCII 공용 경로(resolveModelsDir)면 미러링 자체가 필요 없다
   const srcPhon = path.join(src, 'phontab');
   let needSize = 10000;
   try { needSize = Math.max(10000, fs.statSync(srcPhon).size); } catch (e) { return src; }
@@ -84,6 +96,7 @@ function ensureAsciiEspeak(dir) {
   ].filter(isAscii);
   for (const dst of cands) {
     try {
+      if (sameOrInside(dst, src) || sameOrInside(src, dst)) continue;   // 원본 자신을 덮어쓰거나 지우지 않는다
       const dstPhon = path.join(dst, 'phontab');
       let ok = false;
       try { ok = fs.statSync(dstPhon).size === needSize; } catch (e) { ok = false; }
@@ -98,7 +111,86 @@ function ensureAsciiEspeak(dir) {
 }
 function status(dir) {
   const missing = PACKS.filter(p => !isReady(dir, p));
-  return { ready: missing.length === 0, missing: missing.map(p => ({ id: p.id, name: p.name, size: p.size })), totalBytes: missing.reduce((a, p) => a + p.size, 0) };
+  const miss = (id) => missing.some(p => p.id === id);
+  return {
+    ready: missing.length === 0,
+    asrReady: !miss('vad') && !miss('asr'),   // 오프라인 Whisper 받아쓰기는 말소리 감지 + 음성 인식만 있으면 된다
+    ttsReady: !miss('tts'),
+    missing: missing.map(p => ({ id: p.id, name: p.name, size: p.size })),
+    totalBytes: missing.reduce((a, p) => a + p.size, 0)
+  };
+}
+
+/* 2026-12-15 v1.8.0 한글 윈도우 계정 경로 대응: userData 에 비ASCII 문자가 있으면 모델 폴더를 ASCII 공용 경로로 옮긴다.
+   sherpa-onnx C++ 리더는 CP949 환경에서 비ASCII 경로의 .onnx · voices.bin 을 못 여는 경우가 있다.
+   기존 userData/models 에 이미 받은 정상 팩은 다시 받지 않도록 이동(같은 드라이브 rename, 실패 시 복사 후 삭제)한다.
+   · 복사 중에는 '.mig-이름.part' 임시 이름만 쓰고 끝난 뒤 한 번에 rename: 중간에 끊겨도 반쪽 파일이 최종 이름으로 남지 않는다 (cleanPartial 이 .part 정리)
+   · 목적지에 이미 정상 팩이 있으면 건드리지 않는다 · 원본이 정상일 때만 옮긴다 */
+const MIG_ITEMS = [
+  { top: 'silero_vad.onnx', id: 'vad' },
+  { top: 'sherpa-onnx-whisper-base.en', id: 'asr' },
+  { top: 'kokoro-en-v0_19', id: 'tts' }
+];
+function sameOrInside(a, b) {   // a 가 b 와 같거나 b 안쪽인가
+  const ra = path.resolve(a).toLowerCase(), rb = path.resolve(b).toLowerCase();
+  return ra === rb || ra.startsWith(rb + path.sep);
+}
+function moveSafe(srcPath, dstPath, tmpName) {
+  const tmpPath = path.join(path.dirname(dstPath), tmpName);
+  try { fs.rmSync(tmpPath, { recursive: true, force: true }); } catch (e) {}
+  try { fs.rmSync(dstPath, { recursive: true, force: true }); } catch (e) {}
+  try { fs.renameSync(srcPath, dstPath); return true; } catch (e) {}
+  try {
+    fs.cpSync(srcPath, tmpPath, { recursive: true, force: true });
+    fs.renameSync(tmpPath, dstPath);
+    try { fs.rmSync(srcPath, { recursive: true, force: true }); } catch (e) {}
+    return true;
+  } catch (e) {
+    try { fs.rmSync(tmpPath, { recursive: true, force: true }); } catch (x) {}
+    return false;
+  }
+}
+function migrateLegacy(legacyDir, newDir) {
+  const moved = [];
+  if (sameOrInside(newDir, legacyDir) || sameOrInside(legacyDir, newDir)) return moved;
+  let has = false; try { has = fs.statSync(legacyDir).isDirectory(); } catch (e) {}
+  if (!has) return moved;
+  for (const it of MIG_ITEMS) {
+    const pack = PACKS.find(p => p.id === it.id);
+    const srcPath = path.join(legacyDir, it.top), dstPath = path.join(newDir, it.top);
+    if (!fs.existsSync(srcPath)) continue;
+    if (pack.check.every(f => validFile(newDir, f))) continue;          // 목적지가 이미 정상
+    if (!pack.check.every(f => validFile(legacyDir, f))) continue;     // 원본이 반쪽이면 옮기지 않는다 (새로 받는다)
+    if (moveSafe(srcPath, dstPath, '.mig-' + it.id + '.part')) {
+      moved.push(it.id);
+      try { fs.writeFileSync(okFile(newDir, pack), JSON.stringify({ id: it.id, migrated: true, at: Date.now() })); } catch (e) {}
+      try { fs.rmSync(okFile(legacyDir, pack), { force: true }); } catch (e) {}
+    }
+  }
+  return moved;
+}
+let _resolved = null;
+function resolveModelsDir(userDataDir) {
+  const legacy = path.join(userDataDir, 'models');
+  if (process.platform !== 'win32' || isAscii(userDataDir)) return legacy;
+  if (_resolved && _resolved.key === userDataDir) return _resolved.dir;
+  const cands = [
+    path.join(process.env.PUBLIC || 'C:\\Users\\Public', 'OCansPic', 'models'),
+    path.join(process.env.ProgramData || 'C:\\ProgramData', 'OCansPic', 'models'),
+    'C:\\OCansPicData\\models'
+  ].filter(isAscii);
+  for (const dst of cands) {
+    try {
+      fs.mkdirSync(dst, { recursive: true });
+      const probe = path.join(dst, '.write-probe-' + process.pid);   // 쓰기 권한 확인 (제한된 Public 대비)
+      fs.writeFileSync(probe, '1'); fs.rmSync(probe, { force: true });
+      try { migrateLegacy(legacy, dst); } catch (e) {}
+      _resolved = { key: userDataDir, dir: dst };
+      return dst;
+    } catch (e) {}
+  }
+  _resolved = { key: userDataDir, dir: legacy };
+  return legacy;
 }
 
 /* 지난번에 받다 끊긴 찌꺼기 정리: .part 파일 · .tmp-* 폴더 */
@@ -174,7 +266,7 @@ async function ensure(dir, onProgress, signal) {
           sink = fs.createWriteStream(tmp);
           sink.on('finish', () => {
             if (!ended || (expect && received !== expect)) return;   // 위에서 실패 처리
-            try { fs.renameSync(tmp, path.join(dir, pack.out)); done(); } catch (e) { fail(e); }
+            try { renameRetry(tmp, path.join(dir, pack.out)); done(); } catch (e) { fail(e); }
           });
           sink.on('error', fail);
           res.pipe(sink);
@@ -191,12 +283,12 @@ async function ensure(dir, onProgress, signal) {
               const src = path.join(tdir, pack.top), dst = path.join(dir, pack.top);
               if (!pack.check.every(f => validFile(tdir, f))) throw new Error(pack.name + ' 파일이 완전하지 않습니다. 다시 시도해 주세요.');
               fs.rmSync(dst, { recursive: true, force: true });
-              fs.renameSync(src, dst);
+              renameRetry(src, dst);
               fs.rmSync(tdir, { recursive: true, force: true });
               done();
             } catch (e) { fail(e); }
           };
-          extract.on('finish', finish); extract.on('close', finish); extract.on('error', fail);
+          extract.on('close', finish); extract.on('error', fail);   /* 2026-12-15 'close' 단일 대기: 파일 핸들이 닫힌 뒤에만 옮긴다 (Windows 잠금 경쟁 제거) */
           const un = bz2(); un.on('error', fail);
           res.pipe(un).pipe(extract);
         }
@@ -215,4 +307,4 @@ async function ensure(dir, onProgress, signal) {
   return status(dir);
 }
 
-module.exports = { PACKS, paths, status, ensure, cleanPartial, ensureAsciiEspeak };
+module.exports = { PACKS, MIN_BYTES, paths, status, ensure, cleanPartial, ensureAsciiEspeak, resolveModelsDir, migrateLegacy, isAscii };

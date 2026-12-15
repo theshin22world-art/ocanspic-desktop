@@ -2,6 +2,35 @@
    앱 스크립트보다 먼저 로드된다. */
 (function () {
   'use strict';
+  /* 2026-12-15 v1.8.0 16kHz 리샘플러: 마이크 컨텍스트가 OS 기본 48000Hz · 44100Hz 로 열려도 Whisper 에는 정확히 16000Hz 로 넘긴다.
+     낱말 단위 평균(다운샘플 시 앨리어싱 억제) + 조각 경계 보존용 꼬리 이월. 데스크톱이 아니어도 정의만 해 둔다 (단위 시험용) */
+  function makeResampler(inRate) {
+    var r = (inRate || 16000) / 16000, tail = new Float32Array(0);
+    return function (x) {
+      if (!x || !x.length) return new Float32Array(0);
+      if (Math.abs(r - 1) < 1e-9) return x;
+      var buf = x;
+      if (tail.length) { buf = new Float32Array(tail.length + x.length); buf.set(tail); buf.set(x, tail.length); }
+      var n, out, i;
+      if (r < 1) {   /* 16kHz 보다 낮은 입력: 선형 보간 */
+        n = Math.max(0, Math.floor((buf.length - 1) / r)); out = new Float32Array(n);
+        for (i = 0; i < n; i++) { var p = i * r, k = Math.floor(p), f = p - k; out[i] = buf[k] * (1 - f) + (buf[k + 1] !== undefined ? buf[k + 1] : buf[k]) * f; }
+        tail = buf.slice(Math.min(buf.length, Math.floor(n * r)));
+        return out;
+      }
+      n = Math.floor(buf.length / r); out = new Float32Array(n);
+      for (i = 0; i < n; i++) {
+        var a = Math.floor(i * r), b = Math.min(buf.length, Math.ceil((i + 1) * r)), sum = 0;
+        if (b <= a) b = a + 1;
+        for (var j = a; j < b; j++) sum += buf[j];
+        out[i] = sum / (b - a);
+      }
+      tail = buf.slice(Math.min(buf.length, Math.floor(n * r)));
+      return out;
+    };
+  }
+  function resampleTo16k(f32, inRate) { return makeResampler(inRate)(f32); }
+  try { window.__ocanResampleTo16k = resampleTo16k; window.__ocanMakeResampler = makeResampler; } catch (e0) {}
   if (!window.ocan || !window.ocan.desktop) return;
   var O = window.ocan;
   /* 2026-12-10 v1.5.8: 영구 온라인 모드 판정은 메인 프로세스의 online-voice-v2.flag 하나로 단일화한다.
@@ -9,10 +38,11 @@
   try { localStorage.removeItem('ocan_desktop_online_voice'); } catch (e) {}
   window.IS_DESKTOP = true;
   window.DESKTOP_ONLINE_VOICE = false;
+  window.DESKTOP_OFFLINE_TTS = true;   /* 2026-12-15 false 면 오프라인 음성 합성(Kokoro)이 없다: 받아쓰기(Whisper)만 오프라인이고 문제 읽기는 온라인 음성팩 · 기기 음성 */
 
   /* ---------- 엔진 준비 상태 ---------- */
-  var engineReady = false, readyWaiters = [], engineErr = null, packWarmed = false, onlineNotified = false;
-  function canUseOnline() { return !engineReady; }
+  var engineReady = false, ttsReady = true, readyWaiters = [], engineErr = null, packWarmed = false, onlineNotified = false;
+  function canUseOnline() { return !engineReady || !ttsReady; }   /* 문제 읽기(TTS) 기준: 엔진이 없거나 Kokoro 가 없으면 온라인 음성 */
   function whenEngine() {
     if (engineReady || engineErr || window.DESKTOP_ONLINE_VOICE) return Promise.resolve();
     return new Promise(function (r) {
@@ -52,12 +82,15 @@
     }
   }
 
-  O.engine.onReady(function () {
+  O.engine.onReady(function (m) {
     engineReady = true; engineErr = null;
+    ttsReady = !(m && m.ttsReady === false);
     window.DESKTOP_ONLINE_VOICE = false;
+    window.DESKTOP_OFFLINE_TTS = ttsReady;
+    if (!ttsReady) warmOnlineVoicePacks();
     flushWaiters(); paintSetup();
     try { syncVoiceRow(); } catch (e) {}
-    setTimeout(function () { try { if (!window.DESKTOP_ONLINE_VOICE) { var v = chosen(); O.tts.speak('Hi, welcome back.', v.sid, 1).catch(function () {}); } } catch (e) {} }, 400);
+    setTimeout(function () { try { if (!window.DESKTOP_ONLINE_VOICE && ttsReady) { var v = chosen(); O.tts.speak('Hi, welcome back.', v.sid, 1).catch(function () {}); } } catch (e) {} }, 400);
   });
   O.engine.onExit(function (m) {
     engineReady = false;
@@ -71,7 +104,7 @@
   });
   O.engine.status().then(function (s) {
     if (s.onlineFallback) { enterOnlineMode(true); return; }
-    if (s.ready) { engineReady = true; window.DESKTOP_ONLINE_VOICE = false; flushWaiters(); }
+    if (s.ready) { engineReady = true; ttsReady = s.ttsReady !== false; window.DESKTOP_OFFLINE_TTS = ttsReady; window.DESKTOP_ONLINE_VOICE = false; flushWaiters(); }
     else if (s.error) { engineErr = s.error; enterOnlineMode(false); }
   });
 
@@ -137,7 +170,7 @@
       window.__nativeMicLvl = { v: rms, t: now };
       if (rms > 0.02 && !spokeOnce) { spokeOnce = true; self.onspeechstart && self.onspeechstart({}); }
       if (vad) {
-        if (vad.feed(rms, now, dt) === 'end') self.stop();
+        if (!self.continuous && vad.feed(rms, now, dt) === 'end') self.stop();   /* 2026-12-15 연속 발화(시험)는 1.45초 숨고르기에서 끊지 않는다 */
       }
     }, 40);
 
@@ -174,7 +207,7 @@
   function NativeSR() {
     this.lang = 'en-US'; this.continuous = true; this.interimResults = true; this.maxAlternatives = 1;
     this._sid = 0; this._node = null; this._src = null; this._mrec = null; this._onlIv = null; this._onlSrc = null; this._onlAn = null;
-    this._started = false; this._stopping = false; this._aborted = false;
+    this._started = false; this._stopping = false; this._aborted = false; this._rs = null;
   }
   NativeSR.prototype.start = function () {
     var self = this;
@@ -193,8 +226,10 @@
         var ch = e.inputBuffer.getChannelData(0);
         var s2 = 0; for (var k = 0; k < ch.length; k += 4) s2 += ch[k] * ch[k];
         window.__nativeMicLvl = { v: Math.sqrt(s2 / Math.max(1, Math.ceil(ch.length / 4))), t: Date.now() };
-        O.stt.push(sid, new Float32Array(ch));
+        var pcm16 = self._rs ? self._rs(ch) : new Float32Array(ch);
+        if (pcm16.length) O.stt.push(sid, pcm16.buffer === ch.buffer ? new Float32Array(pcm16) : pcm16);
       };
+      self._rs = makeResampler(micCtx.sampleRate);   /* 컨텍스트가 48000Hz · 44100Hz 로 열려 있어도 엔진에는 16000Hz 만 */
       self._src.connect(self._node); self._node.connect(micCtx.destination);
       O.stt.start(sid);
     }).catch(function (e) {
@@ -209,7 +244,7 @@
     try { if (this._onlSrc) this._onlSrc.disconnect(); if (this._onlAn) this._onlAn.disconnect(); } catch (e) {}
     this._onlSrc = null; this._onlAn = null; this._mrec = null;
     try { if (this._node) { this._node.disconnect(); this._node.onaudioprocess = null; } if (this._src) this._src.disconnect(); } catch (e) {}
-    this._node = null; this._src = null; this._sid = 0; this._started = false;
+    this._node = null; this._src = null; this._sid = 0; this._started = false; this._rs = null;
     window.__nativeMicLvl = null;
     var s0 = micStream;
     if (idleMicT) clearTimeout(idleMicT);
@@ -224,7 +259,10 @@
     if (!this._sid) return;
     this._stopping = true;
     if (this._mrec) { try { if (this._mrec.state !== 'inactive') this._mrec.stop(); } catch (e) {} return; }
-    O.stt.stop(this._sid);
+    var sid = this._sid, self = this;
+    O.stt.stop(sid);
+    /* 엔진 응답(stt-ended)이 끝내 오지 않아도 onend 는 반드시 한 번 불리게 한다 (앱이 마무리 대기에서 멈추지 않게) */
+    setTimeout(function () { if (live[sid] === self) { self._teardown(); delete live[sid]; self.onend && self.onend({}); } }, 5000);
   };
   NativeSR.prototype.abort = function () {
     if (!this._sid) return;
@@ -315,7 +353,7 @@
     var fnPrefetch = function (text) {
       if (!text || canUseOnline()) return;
       var v = chosen(), rate = window.store ? (window.store.s().rate || 0.95) : 0.95;
-      whenEngine().then(function () { if (!engineReady) return; splitSentences(text).forEach(function (s) { O.tts.speak(s, v.sid, rate).catch(function () {}); }); });
+      whenEngine().then(function () { if (!engineReady || !ttsReady) return; splitSentences(text).forEach(function (s) { O.tts.speak(s, v.sid, rate).catch(function () {}); }); });
     };
     var speakFn = function (text, opts) {
       opts = opts || {};
@@ -330,7 +368,7 @@
       function req(i) { if (i < sents.length && !reqs[i]) reqs[i] = O.tts.speak(sents[i], v.sid, rate); return reqs[i]; }
       return whenEngine().then(function () {
         var w2 = getWebTts();
-        if (!engineReady) {
+        if (!engineReady || !ttsReady) {
           window.__ttsBusy = false;
           return (w2 && w2.speak && !w2.speak.__nativeKokoro) ? w2.speak(text, opts) : false;
         }
@@ -406,11 +444,16 @@
     }
     h += '</div>';
     setupEl.innerHTML = h;
-    var onl = document.getElementById('ocsOnline'); if (onl) onl.onclick = function () { enterOnlineMode(false, true); };
+    var onl = document.getElementById('ocsOnline'); if (onl) onl.onclick = function () {
+      /* 내려받는 중에 "먼저 시작"은 받기를 계속하고(끝나면 오프라인 엔진으로 자동 전환), 오류 화면에서 누른 경우에만 온라인 음성을 영구 기록한다 */
+      var persist = !!setupErr || !dlActive;
+      enterOnlineMode(false, true);
+      if (persist && O.engine.setOnline) { try { O.engine.setOnline(true, true).catch(function () {}); } catch (e) {} }
+    };
     var rb = document.getElementById('ocsRetry'); if (rb) rb.onclick = function () { setupErr = null; lastP = null; autoTries = 0; paintSetup(); runSetup(); };
     var ri = document.getElementById('ocsReinstall'); if (ri) ri.onclick = function () {
       ri.disabled = true;
-      try { localStorage.removeItem(ONL_KEY); savedOnline = false; window.DESKTOP_ONLINE_VOICE = false; } catch (e) {}
+      window.DESKTOP_ONLINE_VOICE = false;   /* (v1.8.0) 정의된 적 없는 ONL_KEY · savedOnline 참조가 예외를 내던 자리 정리 */
       O.models.reset().catch(function () {}).then(function () { engineErr = null; setupDone = false; setupErr = null; lastP = null; autoTries = 0; paintSetup(); runSetup(); });
     };
     var ch = document.getElementById('ocsCopyHelp'); if (ch) ch.onclick = function () {
@@ -421,9 +464,27 @@
     };
   }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '"': '&quot;', '>': '&gt;' }[c]; }); }
-  var autoTries = 0, AUTO_WAIT = [5000];
+  var autoTries = 0, AUTO_WAIT = [5000], dlActive = false;
+  /* 받아쓰기(Whisper)만 이미 있으면 화면을 막지 않고 엔진을 켠다. 음성 합성(Kokoro)은 조용히 뒤에서 받고, 실패하면 24시간은 다시 받지 않는다 (무한 재다운로드 방지) */
+  var TTS_BG_KEY = 'ocan_tts_bg_fail_at';
+  function startAsrOnly() {
+    setupDone = true; window.DESKTOP_OFFLINE_TTS = false; ttsReady = false;
+    if (setupEl) { setupEl.remove(); setupEl = null; }
+    warmOnlineVoicePacks();
+    O.engine.start();
+  }
+  function bgTtsDownload() {
+    var last = 0; try { last = +localStorage.getItem(TTS_BG_KEY) || 0; } catch (e) {}
+    if (last && Date.now() - last < 24 * 3600 * 1000) return;
+    dlActive = true;
+    O.models.ensure().then(function () { dlActive = false; try { localStorage.removeItem(TTS_BG_KEY); } catch (e) {} }).catch(function () {
+      dlActive = false;
+      try { localStorage.setItem(TTS_BG_KEY, String(Date.now())); } catch (e) {}
+    });
+  }
   function runSetup() {
-    O.models.ensure().then(function () { setupDone = true; paintSetup(); O.engine.start(); }).catch(function (e) {
+    dlActive = true;
+    O.models.ensure().then(function () { dlActive = false; setupDone = true; paintSetup(); O.engine.start(); }).catch(function (e) {
       var msg = (e && e.message) || String(e);
       msg = msg.replace(/^Error invoking remote method '[^']+': (Error: )?/, '');
       if (autoTries < AUTO_WAIT.length) {
@@ -433,9 +494,14 @@
         setTimeout(runSetup, w);
         return;
       }
-      /* 모델 다운로드 실패 시에도 오류 화면에 가두지 않고 온라인 음성 모드로 자동 전환 */
+      dlActive = false;
+      /* 모델 다운로드 실패 시에도 오류 화면에 가두지 않는다: 받아쓰기 팩이 이미 있으면 그걸로 오프라인 받아쓰기를 켜고, 없으면 온라인 음성을 영구 기록해 다음 실행에 다시 받지 않는다 */
       setupErr = msg;
-      enterOnlineMode(false, true);
+      O.models.status().then(function (st) {
+        if (st && st.asrReady) { try { localStorage.setItem(TTS_BG_KEY, String(Date.now())); } catch (x) {} startAsrOnly(); return; }
+        enterOnlineMode(false, true);
+        if (O.engine.setOnline) { try { O.engine.setOnline(true, true).catch(function () {}); } catch (x) {} }
+      }, function () { enterOnlineMode(false, true); });
     });
   }
   var cssDone = false;
@@ -486,6 +552,9 @@
         setupDone = true;
         /* 모델이 이미 받아진 PC는 메인 INIT_MS(30초) 동안 백그라운드에서 엔진을 깨운다 (6초 조기 영구 포기 타이머 제거) */
         O.engine.start();
+      } else if (st.asrReady) {
+        /* 2026-12-15 말소리 감지 + Whisper 는 있고 음성 합성만 없다: 화면을 막지 않고 받아쓰기는 바로 오프라인으로, 문제 읽기는 온라인 음성으로, 합성 팩은 뒤에서 조용히 */
+        startAsrOnly(); bgTtsDownload();
       } else {
         mountSetup(); runSetup();
       }
@@ -516,6 +585,7 @@
       retryP.then(function (r) {
         if (r && !r.needDownload) {
           sayToast('오프라인 음성 엔진을 다시 시작하고 있습니다.');
+          if (r.ttsMissing) { try { localStorage.removeItem(TTS_BG_KEY); } catch (e) {} window.DESKTOP_OFFLINE_TTS = false; ttsReady = false; bgTtsDownload(); }
           return;
         }
         O.models.reset().catch(function () {}).then(function () { engineErr = null; setupDone = false; setupErr = null; lastP = null; autoTries = 0; mountSetup(); runSetup(); });
@@ -567,6 +637,30 @@
       if (!st.exists) setTimeout(showTip, 4000);
     }).catch(function () {});
   }
+
+  /* ---------- 2026-12-15 로컬 Whisper 2차 구제: 방금 녹음한 Blob 을 16kHz PCM 으로 풀어 내장 엔진에 통째로 맡긴다 ----------
+     클라우드 받아쓰기가 막혔을 때(429 · 끊김 · 서버 오류)만 쓴다. 엔진이 25초 단위로 나눠 처리하므로 2분 답변도 끝까지 받아 적힌다 */
+  window.ocanLocalAsr = {
+    ready: function () { return !!engineReady && !window.DESKTOP_ONLINE_VOICE && !!(O.stt && O.stt.transcribePcm); },
+    transcribeBlob: function (blob) {
+      if (!window.ocanLocalAsr.ready() || !blob || !blob.size) return Promise.resolve(null);
+      var AC = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+      if (!AC) return Promise.resolve(null);
+      return blob.arrayBuffer().then(function (ab) {
+        var c = new AC(1, 16000, 16000);
+        return new Promise(function (res, rej) { var p = c.decodeAudioData(ab, res, rej); if (p && p.then) p.then(res, rej); });
+      }).then(function (buf) {
+        var n = buf.length, ch = buf.numberOfChannels, mono = new Float32Array(n), k, i;
+        for (k = 0; k < ch; k++) { var d = buf.getChannelData(k); for (i = 0; i < n; i++) mono[i] += d[i] / ch; }
+        if (buf.sampleRate !== 16000) mono = resampleTo16k(mono, buf.sampleRate);
+        return O.stt.transcribePcm(mono);
+      }).then(function (r) {
+        if (!r || r.error) return null;
+        var t = String(r.text || '').replace(/\s+/g, ' ').trim();
+        return t ? { text: t, confidence: 0.85, provider: 'local-whisper' } : null;
+      }).catch(function () { return null; });
+    }
+  };
 
   /* ---------- 업데이트 ---------- */
   O.update.onReady(function (info) {

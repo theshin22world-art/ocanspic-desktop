@@ -5,9 +5,14 @@ const path = require('path');
 const fs = require('fs');
 const models = require('./models');
 
-let win = null, engine = null, engineReady = false;
-const pending = new Map();      // tts id → resolve
-const modelsDir = () => path.join(app.getPath('userData'), 'models');
+let win = null, engine = null, engineReady = false, engineTtsReady = false;
+const sttActive = new Set();     // 열려 있는 받아쓰기 세션 (TTS 팩이 늦게 받아져 엔진을 다시 켤 때 말하는 중에는 건드리지 않는다)
+const batchPending = new Map();  // 통째 받아쓰기(stt:transcribePcm) id 별 resolve
+let batchSeq = 0;
+const pending = new Map();      // tts id 별 resolve
+/* 2026-12-15 v1.8.0 한글 윈도우 계정(C:\Users\박희원\...)이면 ASCII 공용 경로로 옮겨 쓴다 (기존에 받은 정상 팩은 자동 이관) */
+const legacyModelsDir = () => path.join(app.getPath('userData'), 'models');
+const modelsDir = () => { try { return models.resolveModelsDir(app.getPath('userData')); } catch (e) { return legacyModelsDir(); } };
 const onlineFlagPath = () => path.join(app.getPath('userData'), 'online-voice-v2.flag');
 const legacyFlagPath = () => path.join(app.getPath('userData'), 'online-voice.flag');
 const hasOnlineFlag = () => { try { return fs.existsSync(onlineFlagPath()); } catch (e) { return false; } };
@@ -81,6 +86,7 @@ function engineFail(msg) {
   const e = engine; engine = null; engineReady = false;
   if (e) { try { e.removeAllListeners('exit'); e.kill(); } catch (x) {} }
   pending.forEach((r) => r({ error: 'engine-failed' })); pending.clear();
+  batchPending.forEach((r) => r({ error: 'engine-failed' })); batchPending.clear(); sttActive.clear(); engineTtsReady = false;
   sendR('engine:exit', { code: -1, initError: engineInitErr, stderr: lastStderr.slice(-500), onlineFallback: true });
 }
 function startEngine() {
@@ -96,9 +102,10 @@ function startEngine() {
   }
   me.on('message', (m) => {
     if (engine !== me) return;
-    if (m.type === 'ready') { clearTimeout(initTimer); initTimer = null; engineReady = true; sendR('engine:ready', { speakers: m.speakers, sampleRate: m.sampleRate, ms: m.ms }); return; }
+    if (m.type === 'ready') { clearTimeout(initTimer); initTimer = null; engineReady = true; engineTtsReady = m.ttsReady !== false; sendR('engine:ready', { speakers: m.speakers, sampleRate: m.sampleRate, ms: m.ms, asrReady: m.asrReady !== false, ttsReady: engineTtsReady, ttsError: m.ttsError || null }); return; }
+    if (m.type === 'batch-result') { const r = batchPending.get(m.id); if (r) { batchPending.delete(m.id); r(m); } return; }
     if (m.type === 'tts') { const r = pending.get(m.id); if (r) { pending.delete(m.id); r(m); } return; }
-    if (m.type && m.type.indexOf('stt-') === 0) { sendR('engine:stt', m); return; }
+    if (m.type && m.type.indexOf('stt-') === 0) { if (m.type === 'stt-ended' || m.type === 'stt-error') sttActive.delete(m.sid); sendR('engine:stt', m); return; }
     if (m.type === 'init-error' || (m.type === 'error' && m.at === 'init')) {
       console.error('[engine] init', m.code || '', m.error, lastStderr);
       const msg = m.code === 'dll'
@@ -112,8 +119,9 @@ function startEngine() {
   me.on('exit', (code) => {
     if (engine !== me) return;
     engine = null; clearTimeout(initTimer); initTimer = null;
-    const wasReady = engineReady; engineReady = false;
+    const wasReady = engineReady; engineReady = false; engineTtsReady = false;
     pending.forEach((r) => r({ error: 'engine-exit' })); pending.clear();
+    batchPending.forEach((r) => r({ error: 'engine-exit' })); batchPending.clear(); sttActive.clear();
     if (lastStderr) console.error('[engine] exit', code, lastStderr);
     const now = Date.now(); crashTimes = crashTimes.filter((t) => now - t < 120000); crashTimes.push(now);
     if (crashTimes.length >= 3) { engineFail(wasReady ? '음성 엔진이 사용 중 반복 종료되어 온라인 음성 모드로 전환했습니다.' : '음성 엔진이 시작 직후 반복 종료되어 온라인 음성 모드로 전환했습니다.'); return; }
@@ -125,48 +133,87 @@ function startEngine() {
 function sendR(ch, data) { if (win && !win.isDestroyed()) win.webContents.send(ch, data); }
 
 /* ---------- IPC ---------- */
+let downloading = null, downloadCtl = null;
+/* 받아온 뒤 엔진 상태 맞추기: 엔진이 없으면 켜고, 받아쓰기만 켜 둔 상태(ttsReady false)였으면 음성팩이 생겼으니 말하는 중이 아닐 때 다시 켠다 */
+function restartEngineWhenIdle(tries) {
+  tries = tries || 0;
+  if (hasOnlineFlag()) return;
+  if (!engine) { startEngine(); return; }
+  if (engineReady && engineTtsReady) return;
+  if (!engineReady) return;   // 아직 켜지는 중이면 그대로 둔다
+  if (sttActive.size && tries < 60) { setTimeout(() => restartEngineWhenIdle(tries + 1), 2000); return; }
+  clearTimeout(initTimer); initTimer = null;
+  const e = engine; engine = null; engineReady = false; engineTtsReady = false;
+  try { e.removeAllListeners('exit'); e.kill(); } catch (x) {}
+  startEngine();
+}
 ipcMain.handle('models:status', () => models.status(modelsDir()));
-let downloading = null;
 ipcMain.handle('models:ensure', async () => {
   if (downloading) return downloading;
   /* 실패하면(시간 초과 · 끊김 · 크기 불일치) downloading 을 비우고 오류를 화면으로 → «다시 시도» 버튼. 다시 부르면 새로 시작한다 */
-  downloading = models.ensure(modelsDir(), (p) => sendR('models:progress', p))
-    .then((st) => { downloading = null; if (st.ready) { engineInitErr = null; crashTimes = []; startEngine(); } return st; })
-    .catch((e) => { downloading = null; throw e; });
+  downloadCtl = new AbortController();
+  const ctl = downloadCtl;
+  downloading = models.ensure(modelsDir(), (p) => sendR('models:progress', p), ctl.signal)
+    .then((st) => { downloading = null; downloadCtl = null; if (st.asrReady) { engineInitErr = null; crashTimes = []; restartEngineWhenIdle(); } return st; })
+    .catch((e) => { downloading = null; downloadCtl = null; throw e; });
   return downloading;
 });
-ipcMain.handle('engine:status', () => ({ ready: engineReady, running: !!engine, error: engineInitErr, onlineFallback: hasOnlineFlag() }));
-ipcMain.handle('engine:start', () => { if (!hasOnlineFlag() && models.status(modelsDir()).ready) startEngine(); return { running: !!engine, error: engineInitErr, onlineFallback: hasOnlineFlag() }; });
+/* 2026-12-15 v1.8.0 온라인 음성 영구 전환: 진행 중인 내려받기를 깨끗이 끊고 online-voice-v2.flag 를 남겨 다음 실행부터 다시 받지 않는다
+   (설정 화면 "오프라인 음성 엔진 다시 시도" 가 on:false 로 풀어 준다) */
+ipcMain.handle('engine:setOnline', (e, arg) => {
+  const on = !!(arg && arg.on), abort = !!(arg && arg.abortDownload);
+  if (on && abort && downloadCtl) { try { downloadCtl.abort(); } catch (x) {} }
+  if (on) {
+    setOnlineFlag(true);
+    clearTimeout(initTimer); initTimer = null;
+    if (engine) { const en = engine; engine = null; engineReady = false; engineTtsReady = false; try { en.removeAllListeners('exit'); en.kill(); } catch (x) {} }
+  } else { setOnlineFlag(false); }
+  return { onlineFallback: hasOnlineFlag() };
+});
+ipcMain.handle('engine:status', () => ({ ready: engineReady, ttsReady: engineTtsReady, running: !!engine, error: engineInitErr, onlineFallback: hasOnlineFlag() }));
+ipcMain.handle('engine:start', () => { if (!hasOnlineFlag() && models.status(modelsDir()).asrReady) { if (engine) restartEngineWhenIdle(); else startEngine(); } return { running: !!engine, error: engineInitErr, onlineFallback: hasOnlineFlag() }; });
 ipcMain.handle('engine:retryOffline', () => {
   clearTimeout(initTimer); initTimer = null;
-  if (engine) { const e = engine; engine = null; engineReady = false; try { e.removeAllListeners('exit'); e.kill(); } catch (x) {} }
+  if (engine) { const e = engine; engine = null; engineReady = false; engineTtsReady = false; try { e.removeAllListeners('exit'); e.kill(); } catch (x) {} }
   engineInitErr = null; crashTimes = [];
   setOnlineFlag(false);
   const st = models.status(modelsDir());
-  if (st.ready) { startEngine(); return { ok: true, needDownload: false }; }
+  if (st.asrReady) { startEngine(); return { ok: true, needDownload: false, ttsMissing: !st.ttsReady }; }
   return { ok: true, needDownload: true };
 });
 let ttsSeq = 0;
 ipcMain.handle('tts:speak', (e, { text, sid, speed }) => new Promise((resolve) => {
-  if (!engine || !engineReady) return resolve({ error: 'engine-not-ready' });
+  if (!engine || !engineReady || !engineTtsReady) return resolve({ error: 'engine-not-ready' });   // 받아쓰기만 켜진 상태면 음성 합성은 앱이 온라인 음성으로 돌린다
   const id = ++ttsSeq;
   pending.set(id, resolve);
   engine.postMessage({ type: 'tts', id, text, sid: sid | 0, speed: speed || 1 });
   setTimeout(() => { if (pending.has(id)) { pending.delete(id); resolve({ error: 'timeout' }); } }, 60000);
 }));
-ipcMain.on('stt:start', (e, sid) => { if (engine && engineReady) engine.postMessage({ type: 'stt-start', sid }); else sendR('engine:stt', { type: 'stt-error', sid, error: 'engine-not-ready' }); });
+ipcMain.on('stt:start', (e, sid) => { if (engine && engineReady) { sttActive.add(sid); engine.postMessage({ type: 'stt-start', sid }); } else sendR('engine:stt', { type: 'stt-error', sid, error: 'engine-not-ready' }); });
 ipcMain.on('stt:push', (e, sid, pcm) => { if (engine) engine.postMessage({ type: 'stt-push', sid, pcm }); });
-ipcMain.on('stt:stop', (e, sid) => { if (engine) engine.postMessage({ type: 'stt-stop', sid }); });
-ipcMain.on('stt:abort', (e, sid) => { if (engine) engine.postMessage({ type: 'stt-abort', sid }); });
+ipcMain.on('stt:stop', (e, sid) => { if (engine) engine.postMessage({ type: 'stt-stop', sid }); else sendR('engine:stt', { type: 'stt-ended', sid }); });   /* 엔진이 이미 없어도 앱이 끝 신호를 기다리다 멈추지 않게 */
+ipcMain.on('stt:abort', (e, sid) => { sttActive.delete(sid); if (engine) engine.postMessage({ type: 'stt-abort', sid }); else sendR('engine:stt', { type: 'stt-ended', sid }); });
+/* 2026-12-15 v1.8.0 녹음 전체(16kHz mono Float32)를 로컬 Whisper 로 한 번에 받아 적는다: 클라우드가 막혔을 때 2차 구제. 긴 녹음은 엔진이 25초 이하로 나눠 처리 */
+ipcMain.handle('stt:transcribePcm', (e, pcm) => new Promise((resolve) => {
+  if (!engine || !engineReady) return resolve({ error: 'engine-not-ready' });
+  let f32 = null;
+  try { f32 = pcm instanceof Float32Array ? pcm : (ArrayBuffer.isView(pcm) ? new Float32Array(pcm.buffer.slice(pcm.byteOffset, pcm.byteOffset + pcm.byteLength)) : new Float32Array(pcm)); } catch (x) { return resolve({ error: 'bad-pcm' }); }
+  if (!f32 || f32.length < 3200) return resolve({ text: '', chunks: 0, dur: 0 });
+  const id = ++batchSeq;
+  batchPending.set(id, resolve);
+  engine.postMessage({ type: 'stt-batch', id, pcm: f32 });
+  setTimeout(() => { if (batchPending.has(id)) { batchPending.delete(id); resolve({ error: 'timeout' }); } }, 240000);
+}));
 ipcMain.handle('app:info', () => ({ version: app.getVersion(), platform: process.platform, modelsDir: modelsDir(), userData: app.getPath('userData') }));
 ipcMain.handle('app:openModels', () => shell.openPath(modelsDir()));
 ipcMain.handle('app:resetModels', () => {
   /* 엔진을 먼저 끄고(파일 잠금 해제) 모델 폴더를 지운다. 이후 화면이 models.ensure 로 다시 받는다 */
   clearTimeout(initTimer); initTimer = null;
-  if (engine) { const e = engine; engine = null; engineReady = false; try { e.removeAllListeners('exit'); e.kill(); } catch (x) {} }
+  if (engine) { const e = engine; engine = null; engineReady = false; engineTtsReady = false; try { e.removeAllListeners('exit'); e.kill(); } catch (x) {} }
   engineInitErr = null; crashTimes = [];
   setOnlineFlag(false);
   try { fs.rmSync(modelsDir(), { recursive: true, force: true }); } catch (e) {}
+  try { fs.rmSync(legacyModelsDir(), { recursive: true, force: true }); } catch (e) {}   /* 옛 경로에 남은 팩이 다시 이관되지 않게 */
   return true;
 });
 
@@ -235,7 +282,7 @@ app.whenReady().then(() => {
   setupPermissions();
   clearLegacyFlag();
   createWindow();
-  if (!hasOnlineFlag() && models.status(modelsDir()).ready) startEngine();
+  if (!hasOnlineFlag() && models.status(modelsDir()).asrReady) startEngine();
   setupUpdater();
   refreshShortcut();
   app.on('activate', () => { if (BrowserWindow.getAllWindows().length === 0) createWindow(); });

@@ -25,6 +25,7 @@ contextBridge.exposeInMainWorld('ocan', {
     status: () => ipcRenderer.invoke('engine:status'),
     start: () => ipcRenderer.invoke('engine:start'),
     retryOffline: () => ipcRenderer.invoke('engine:retryOffline'),
+    setOnline: (on, abortDownload) => ipcRenderer.invoke('engine:setOnline', { on: !!on, abortDownload: !!abortDownload }),
     onReady: (f) => { listeners.ready.add(f); return () => listeners.ready.delete(f); },
     onExit: (f) => { listeners.exit.add(f); return () => listeners.exit.delete(f); }
   },
@@ -36,6 +37,7 @@ contextBridge.exposeInMainWorld('ocan', {
     push: (sid, pcm) => ipcRenderer.send('stt:push', sid, pcm),
     stop: (sid) => ipcRenderer.send('stt:stop', sid),
     abort: (sid) => ipcRenderer.send('stt:abort', sid),
+    transcribePcm: (pcm) => ipcRenderer.invoke('stt:transcribePcm', pcm),
     on: (f) => { listeners.stt.add(f); return () => listeners.stt.delete(f); }
   },
   update: { onReady: (f) => { listeners.update.add(f); return () => listeners.update.delete(f); }, install: () => ipcRenderer.invoke('app:installUpdate') }

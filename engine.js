@@ -26,6 +26,9 @@ function checkReadable(fp, minBytes) {
   }
 }
 
+/* 2026-12-15 v1.8.0 ASR 와 TTS 를 분리해서 올린다:
+   · 말소리 감지(vad) + Whisper(asr)만 정상이면 받아쓰기는 바로 켠다 (TTS 팩이 없거나 깨져도 막지 않음)
+   · TTS(Kokoro)는 따로 시도해서 되면 ttsReady, 안 되면 ttsReady:false 로 알려 앱이 온라인 음성(음성팩 · 기기 음성)으로 읽게 한다 */
 function init(dir, espeakDir) {
   let sh;
   try {
@@ -38,16 +41,8 @@ function init(dir, espeakDir) {
     whisper: path.join(dir, 'sherpa-onnx-whisper-base.en'),
     kokoro: path.join(dir, 'kokoro-en-v0_19')
   };
-  const dataDir = espeakDir || path.join(P.kokoro, 'espeak-ng-data');
-  if (process.platform === 'win32' && /[^\x00-\x7F]/.test(dataDir)) {
-    return send({ type: 'init-error', code: 'non-ascii-path', error: 'espeak-ng-data 경로에 비영문 문자가 포함되어 있습니다: ' + dataDir });
-  }
   try {
     checkReadable(P.vad, 500000);
-    checkReadable(path.join(P.kokoro, 'model.onnx'), 300000000);
-    checkReadable(path.join(P.kokoro, 'voices.bin'), 10000000);
-    checkReadable(path.join(P.kokoro, 'tokens.txt'), 500);
-    checkReadable(path.join(dataDir, 'phontab'), 10000);
     checkReadable(path.join(P.whisper, 'base.en-encoder.int8.onnx'), 15000000);
     checkReadable(path.join(P.whisper, 'base.en-decoder.int8.onnx'), 80000000);
     checkReadable(path.join(P.whisper, 'base.en-tokens.txt'), 100000);
@@ -55,16 +50,27 @@ function init(dir, espeakDir) {
     return send({ type: 'init-error', code: 'corrupt-model', error: String(e && e.message || e) });
   }
   const t0 = Date.now();
-  tts = new sh.OfflineTts({ model: { kokoro: { model: path.join(P.kokoro, 'model.onnx'), voices: path.join(P.kokoro, 'voices.bin'), tokens: path.join(P.kokoro, 'tokens.txt'), dataDir: dataDir }, numThreads: THREADS, debug: 0 }, maxNumSentences: 1 });
   rec = new sh.OfflineRecognizer({ modelConfig: { whisper: { encoder: path.join(P.whisper, 'base.en-encoder.int8.onnx'), decoder: path.join(P.whisper, 'base.en-decoder.int8.onnx'), language: 'en', task: 'transcribe', tailPaddings: 1500 }, tokens: path.join(P.whisper, 'base.en-tokens.txt'), numThreads: THREADS, debug: 0 } });
   vadModel = P.vad;
-  send({ type: 'ready', ms: Date.now() - t0, speakers: tts.numSpeakers, sampleRate: tts.sampleRate });
+  tts = null;
+  let ttsError = null;
+  const dataDir = espeakDir || path.join(P.kokoro, 'espeak-ng-data');
+  try {
+    if (process.platform === 'win32' && /[^\x00-\x7F]/.test(dataDir)) throw new Error('espeak-ng-data 경로에 비영문 문자가 포함되어 있습니다: ' + dataDir);
+    checkReadable(path.join(P.kokoro, 'model.onnx'), 300000000);
+    checkReadable(path.join(P.kokoro, 'voices.bin'), 4500000);
+    checkReadable(path.join(P.kokoro, 'tokens.txt'), 500);
+    checkReadable(path.join(dataDir, 'phontab'), 10000);
+    tts = new sh.OfflineTts({ model: { kokoro: { model: path.join(P.kokoro, 'model.onnx'), voices: path.join(P.kokoro, 'voices.bin'), tokens: path.join(P.kokoro, 'tokens.txt'), dataDir: dataDir }, numThreads: THREADS, debug: 0 }, maxNumSentences: 1 });
+  } catch (e) { tts = null; ttsError = String(e && e.message || e); }
+  send({ type: 'ready', ms: Date.now() - t0, asrReady: true, ttsReady: !!tts, ttsError, speakers: tts ? tts.numSpeakers : 0, sampleRate: tts ? tts.sampleRate : 0 });
 }
 
 /* ---------- TTS ---------- */
 const ttsCache = new Map();   // text|sid|speed → {samples, sampleRate}
 function doTts(m) {
   try {
+    if (!tts) return send({ type: 'tts', id: m.id, error: 'tts-not-ready' });
     const key = m.text + '|' + (m.sid | 0) + '|' + (m.speed || 1);
     let a = ttsCache.get(key);
     if (!a) {
@@ -81,29 +87,65 @@ function doTts(m) {
 }
 
 /* ---------- ASR 세션 (VAD 로 자르고 조각마다 디코드) ---------- */
+/* Whisper 는 한 번에 30초까지만 본다(그 이상은 잘림). 긴 녹음은 25초 이하 조각으로 나눠 디코드한다.
+   자르는 자리는 조각 끝 3초 안에서 가장 조용한 100ms 로 잡아 낱말 중간이 잘리지 않게 하고, 샘플은 한 개도 버리지 않는다 */
+const WHISPER_MAX_SEC = 25, RAW_KEEP_SEC = 150, SR16 = 16000;
+function splitForWhisper(samples, sr, maxSec) {
+  sr = sr || SR16; maxSec = maxSec || WHISPER_MAX_SEC;
+  const maxLen = Math.floor(sr * maxSec), win = Math.floor(sr * 0.1), look = Math.floor(sr * 3);
+  const out = []; let pos = 0;
+  while (samples.length - pos > maxLen) {
+    const lo = Math.max(pos + win, pos + maxLen - look), hi = pos + maxLen;
+    let best = hi, bestE = Infinity;
+    for (let a = lo; a + win <= hi; a += win) {
+      let e = 0; for (let k = a; k < a + win; k++) e += samples[k] * samples[k];
+      if (e < bestE) { bestE = e; best = a + (win >> 1); }
+    }
+    if (best <= pos) best = hi;
+    out.push(samples.subarray(pos, best)); pos = best;
+  }
+  if (samples.length - pos > 0) out.push(samples.subarray(pos));
+  return out;
+}
+function cleanText(text) {
+  text = (text || '').trim();
+  // Whisper 가 무음에서 내는 환청 제거
+  if (/^[\s.,!?\-\u2013\u2014\u2026]*$/.test(text) || /^\(?\s*(music|silence|blank[_ ]audio|inaudible|applause|laughter)\s*\)?\.?$/i.test(text)) return '';
+  return text;
+}
+function decodeText(samples) {
+  const st = rec.createStream();
+  st.acceptWaveform({ samples, sampleRate: SR16 });
+  rec.decode(st);
+  return cleanText(rec.getResult(st).text);
+}
 const sessions = new Map();
 function sttStart(m) {
+  if (!rec || !vadModel) return send({ type: 'stt-error', sid: m.sid, error: 'engine-not-ready' });
   const sh = loadSherpa();
-  const vad = new sh.Vad({ sileroVad: { model: vadModel, threshold: 0.5, minSilenceDuration: 0.55, minSpeechDuration: 0.25, maxSpeechDuration: 25, windowSize: 512 }, sampleRate: 16000, numThreads: 1, debug: 0 }, 90);
-  sessions.set(m.sid, { vad, speaking: false, carry: new Float32Array(0) });
+  /* threshold 0.5 에서 0.38 로: 노트북 내장 마이크처럼 작은 소리도 말로 잡는다 */
+  const vad = new sh.Vad({ sileroVad: { model: vadModel, threshold: 0.38, minSilenceDuration: 0.55, minSpeechDuration: 0.25, maxSpeechDuration: 25, windowSize: 512 }, sampleRate: SR16, numThreads: 1, debug: 0 }, 90);
+  sessions.set(m.sid, { vad, speaking: false, carry: new Float32Array(0), raw: [], rawLen: 0, nSeg: 0, nText: 0 });
   send({ type: 'stt-started', sid: m.sid });
 }
-function decodeSeg(sid, samples) {
-  const st = rec.createStream();
-  st.acceptWaveform({ samples, sampleRate: 16000 });
-  rec.decode(st);
-  const r = rec.getResult(st);
-  let text = (r.text || '').trim();
-  // Whisper 가 무음에서 내는 환청 제거
-  if (/^[\s.,!?\-–—…]*$/.test(text) || /^\(?\s*(music|silence|blank[_ ]audio|inaudible|applause|laughter)\s*\)?\.?$/i.test(text)) text = '';
-  send({ type: 'stt-result', sid, text, final: true, dur: samples.length / 16000 });
+function emitText(sid, samples, s) {
+  let text = '';
+  try { text = decodeText(samples); } catch (e) { send({ type: 'error', error: String(e && e.message || e), at: 'decode' }); }
+  if (s) { s.nSeg++; if (text) s.nText++; }
+  send({ type: 'stt-result', sid, text, final: true, dur: samples.length / SR16 });
 }
 function drain(s, sid) {
-  while (!s.vad.isEmpty()) { const seg = s.vad.front(false); decodeSeg(sid, seg.samples); s.vad.pop(); }
+  while (!s.vad.isEmpty()) { const seg = s.vad.front(false); const sm = seg.samples; s.vad.pop(); splitForWhisper(sm, SR16, WHISPER_MAX_SEC).forEach((c) => emitText(sid, c, s)); }
+}
+function keepRaw(s, pcm) {
+  s.raw.push(pcm); s.rawLen += pcm.length;
+  const cap = RAW_KEEP_SEC * SR16;
+  while (s.rawLen > cap && s.raw.length > 1) { s.rawLen -= s.raw.shift().length; }
 }
 function sttPush(m) {
   const s = sessions.get(m.sid); if (!s) return;
   const pcm = m.pcm instanceof Float32Array ? m.pcm : new Float32Array(m.pcm.buffer, m.pcm.byteOffset, m.pcm.byteLength / 4);
+  keepRaw(s, pcm);
   // 512 샘플 단위로 VAD 에 공급
   let buf = s.carry.length ? concat(s.carry, pcm) : pcm;
   let i = 0;
@@ -113,13 +155,37 @@ function sttPush(m) {
   if (sp !== s.speaking) { s.speaking = sp; send({ type: 'stt-speech', sid: m.sid, speaking: sp }); }
   drain(s, m.sid);
 }
+/* 끝낼 때 VAD 가 한 조각도 못 자른 녹음에 소리가 분명히 있으면(짧은 답 · 작은 마이크) 통째로 조각 내어 한 번 받아 적는다 */
+function rawHasVoice(raw) {
+  let peak = 0, e = 0, n = 0;
+  for (const c of raw) for (let k = 0; k < c.length; k += 4) { const v = c[k] < 0 ? -c[k] : c[k]; if (v > peak) peak = v; e += c[k] * c[k]; n++; }
+  return peak >= 0.012 && n > 0 && Math.sqrt(e / n) >= 0.003;
+}
 function sttStop(m) {
-  const s = sessions.get(m.sid); if (!s) return;
+  const s = sessions.get(m.sid);
+  if (!s) return send({ type: 'stt-ended', sid: m.sid });   // 이미 끝난 세션이어도 앱이 끝 신호를 기다리다 멈추지 않게 항상 알린다
   try { if (s.carry.length) { const pad = new Float32Array(512); pad.set(s.carry.subarray(0, 512)); s.vad.acceptWaveform(pad); } s.vad.flush(); drain(s, m.sid); } catch (e) {}
+  try {
+    if (!s.nSeg && s.rawLen >= SR16 * 0.4 && rawHasVoice(s.raw)) {
+      const all = new Float32Array(s.rawLen); let o = 0; s.raw.forEach((c) => { all.set(c, o); o += c.length; });
+      splitForWhisper(all, SR16, WHISPER_MAX_SEC).forEach((c) => emitText(m.sid, c, s));
+    }
+  } catch (e) {}
   sessions.delete(m.sid);
   send({ type: 'stt-ended', sid: m.sid });
 }
 function concat(a, b) { const o = new Float32Array(a.length + b.length); o.set(a); o.set(b, a.length); return o; }
+
+/* 녹음 전체를 한 번에 받아 적는다 (클라우드 Whisper 가 막혔을 때 2차 구제). pcm 은 16kHz mono Float32 */
+function sttBatch(m) {
+  try {
+    if (!rec) return send({ type: 'batch-result', id: m.id, error: 'engine-not-ready' });
+    const pcm = m.pcm instanceof Float32Array ? m.pcm : new Float32Array(m.pcm.buffer, m.pcm.byteOffset, m.pcm.byteLength / 4);
+    const chunks = splitForWhisper(pcm, SR16, WHISPER_MAX_SEC), parts = [];
+    chunks.forEach((c) => { if (c.length >= SR16 * 0.2) { const t = decodeText(c); if (t) parts.push(t); } });
+    send({ type: 'batch-result', id: m.id, text: parts.join(' ').replace(/\s+/g, ' ').trim(), chunks: chunks.length, dur: pcm.length / SR16 });
+  } catch (e) { send({ type: 'batch-result', id: m.id, error: String(e && e.message || e) }); }
+}
 
 function onMessage(m) {
   try {
@@ -130,10 +196,11 @@ function onMessage(m) {
       case 'stt-start': return sttStart(m);
       case 'stt-push': return sttPush(m);
       case 'stt-stop': return sttStop(m);
+      case 'stt-batch': return sttBatch(m);
       case 'stt-abort': sessions.delete(m.sid); return send({ type: 'stt-ended', sid: m.sid });
     }
   } catch (e) { send({ type: 'error', error: String(e && e.stack || e), at: m && m.type }); }
 }
 if (port) port.on('message', (e) => onMessage(e.data));
 else if (process.send) process.on('message', onMessage);
-module.exports = { onMessage: null, handle: onMessage };
+module.exports = { onMessage: null, handle: onMessage, splitForWhisper, cleanText, WHISPER_MAX_SEC };
