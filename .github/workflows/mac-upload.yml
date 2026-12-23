@@ -6,11 +6,15 @@ on:
         description: 'Release tag to upload Mac assets to'
         required: true
         default: 'v1.9.0'
+      runner:
+        description: 'GitHub macOS runner label (macos-15-intel or macos-26)'
+        required: false
+        default: 'macos-15-intel'
 permissions:
   contents: write
 jobs:
   mac:
-    runs-on: macos-26
+    runs-on: ${{ inputs.runner || 'macos-15-intel' }}
     steps:
       - uses: actions/checkout@v4
         with:
