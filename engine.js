@@ -109,8 +109,9 @@ function splitForWhisper(samples, sr, maxSec) {
 }
 function cleanText(text) {
   text = (text || '').trim();
-  // Whisper 가 무음에서 내는 환청 제거
+  // Whisper 가 무음 · 배경 소음에서 내는 환청 제거
   if (/^[\s.,!?\-\u2013\u2014\u2026]*$/.test(text) || /^\(?\s*(music|silence|blank[_ ]audio|inaudible|applause|laughter)\s*\)?\.?$/i.test(text)) return '';
+  if (/^(thank you( very much)?|thanks( for watching)?|thank you for watching|you|bye( bye)?)[.!?\s]*$/i.test(text)) return '';
   return text;
 }
 function decodeText(samples) {
@@ -155,20 +156,21 @@ function sttPush(m) {
   if (sp !== s.speaking) { s.speaking = sp; send({ type: 'stt-speech', sid: m.sid, speaking: sp }); }
   drain(s, m.sid);
 }
-/* 끝낼 때 VAD 가 한 조각도 못 자른 녹음에 소리가 분명히 있으면(짧은 답 · 작은 마이크) 통째로 조각 내어 한 번 받아 적는다 */
+/* 끝낼 때 VAD 조각에서 글자가 한 줄도 나오지 않았는데(nText === 0) 녹음에 소리가 분명히 있으면 통째로 조각 내어 한 번 받아 적는다 */
 function rawHasVoice(raw) {
   let peak = 0, e = 0, n = 0;
   for (const c of raw) for (let k = 0; k < c.length; k += 4) { const v = c[k] < 0 ? -c[k] : c[k]; if (v > peak) peak = v; e += c[k] * c[k]; n++; }
-  return peak >= 0.012 && n > 0 && Math.sqrt(e / n) >= 0.003;
+  return peak >= 0.035 && n > 0 && Math.sqrt(e / n) >= 0.005;
 }
 function sttStop(m) {
   const s = sessions.get(m.sid);
   if (!s) return send({ type: 'stt-ended', sid: m.sid });   // 이미 끝난 세션이어도 앱이 끝 신호를 기다리다 멈추지 않게 항상 알린다
   try { if (s.carry.length) { const pad = new Float32Array(512); pad.set(s.carry.subarray(0, 512)); s.vad.acceptWaveform(pad); } s.vad.flush(); drain(s, m.sid); } catch (e) {}
   try {
-    if (!s.nSeg && s.rawLen >= SR16 * 0.4 && rawHasVoice(s.raw)) {
+    if (!s.nText && s.rawLen >= SR16 * 0.4 && rawHasVoice(s.raw)) {
       const all = new Float32Array(s.rawLen); let o = 0; s.raw.forEach((c) => { all.set(c, o); o += c.length; });
-      splitForWhisper(all, SR16, WHISPER_MAX_SEC).forEach((c) => emitText(m.sid, c, s));
+      const capped = all.length > SR16 * 120 ? all.subarray(0, SR16 * 120) : all;
+      splitForWhisper(capped, SR16, WHISPER_MAX_SEC).forEach((c) => emitText(m.sid, c, s));
     }
   } catch (e) {}
   sessions.delete(m.sid);

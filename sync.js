@@ -15,4 +15,6 @@ fs.mkdirSync(path.join(__dirname, 'renderer'), { recursive: true });
 fs.writeFileSync(out, html);
 const mediaSrc = path.join(__dirname, '..', 'src', 'media');
 if (fs.existsSync(mediaSrc)) fs.cpSync(mediaSrc, path.join(__dirname, 'renderer', 'media'), { recursive: true, force: true });
+const ttsSrc = path.join(__dirname, '..', 'app', 'tts');
+if (fs.existsSync(ttsSrc)) fs.cpSync(ttsSrc, path.join(__dirname, 'renderer', 'tts'), { recursive: true, force: true });
 console.log('renderer/index.html', (html.length / 1024 | 0) + 'KB');

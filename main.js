@@ -16,8 +16,16 @@ const modelsDir = () => { try { return models.resolveModelsDir(app.getPath('user
 const onlineFlagPath = () => path.join(app.getPath('userData'), 'online-voice-v2.flag');
 const legacyFlagPath = () => path.join(app.getPath('userData'), 'online-voice.flag');
 const hasOnlineFlag = () => { try { return fs.existsSync(onlineFlagPath()); } catch (e) { return false; } };
-const setOnlineFlag = (on) => { try { if (on) fs.writeFileSync(onlineFlagPath(), '1'); else if (fs.existsSync(onlineFlagPath())) fs.unlinkSync(onlineFlagPath()); } catch (e) {} };
-const clearLegacyFlag = () => { try { if (fs.existsSync(legacyFlagPath())) fs.unlinkSync(legacyFlagPath()); } catch (e) {} };
+const setOnlineFlag = (on) => { try { if (on) fs.writeFileSync(onlineFlagPath(), String(app.getVersion() || '1.8.5')); else if (fs.existsSync(onlineFlagPath())) fs.unlinkSync(onlineFlagPath()); } catch (e) {} };
+const clearLegacyFlag = () => {
+  try { if (fs.existsSync(legacyFlagPath())) fs.unlinkSync(legacyFlagPath()); } catch (e) {}
+  try {
+    if (fs.existsSync(onlineFlagPath())) {
+      const v = String(fs.readFileSync(onlineFlagPath(), 'utf8') || '').trim();
+      if (!v || v === '1' || /^(1\.[0-7]\.|1\.8\.[0-4]($|\.))/.test(v)) fs.unlinkSync(onlineFlagPath());
+    }
+  } catch (e) {}
+};
 
 /* 단일 인스턴스 + 딥링크 (ocanspic://auth?...) */
 const PROTO = 'ocanspic';
@@ -56,6 +64,12 @@ function createWindow() {
   win.webContents.on('did-finish-load', () => { if (pendingUrl) { win.webContents.send('auth:callback', pendingUrl); pendingUrl = null; } const u = process.argv.find(a => a.indexOf(PROTO + '://') === 0); if (u) { win.webContents.send('auth:callback', u); } });
 }
 ipcMain.handle('app:openExternal', (e, url) => { if (/^(https?:|mailto:)/i.test(url)) shell.openExternal(url); return true; });
+ipcMain.handle('app:setContentProtection', (e, on) => {
+  if (win && !win.isDestroyed()) {
+    try { win.setContentProtection(!!on); } catch (err) {}
+  }
+  return true;
+});
 
 /* 마이크 권한: 한 번 허용하면 끝 (OS 권한은 별도) */
 function setupPermissions() {

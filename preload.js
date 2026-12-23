@@ -13,6 +13,7 @@ contextBridge.exposeInMainWorld('ocan', {
   desktop: true,
   info: () => ipcRenderer.invoke('app:info'),
   openExternal: (url) => ipcRenderer.invoke('app:openExternal', url),
+  setContentProtection: (on) => ipcRenderer.invoke('app:setContentProtection', !!on),
   onAuthCallback: (f) => { listeners.auth.add(f); return () => listeners.auth.delete(f); },
   models: {
     status: () => ipcRenderer.invoke('models:status'),
