@@ -18,12 +18,15 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - name: Import macOS Developer ID Certificate into Ephemeral Keychain
-        if: ${{ secrets.MAC_CERT_P12_BASE64 != '' }}
         env:
           MAC_CERT_P12_BASE64: ${{ secrets.MAC_CERT_P12_BASE64 }}
           MAC_CERT_PASSWORD: ${{ secrets.MAC_CERT_PASSWORD }}
         run: |
           set -euo pipefail
+          if [ -z "${MAC_CERT_P12_BASE64:-}" ]; then
+            echo "MAC_CERT_P12_BASE64 not set; skipping code-signing keychain setup."
+            exit 0
+          fi
           KEYCHAIN_PATH="$RUNNER_TEMP/ocanspic-mac.keychain-db"
           KEYCHAIN_PASS="$(openssl rand -hex 24)"
           P12_PATH="$RUNNER_TEMP/mac_cert.p12"
