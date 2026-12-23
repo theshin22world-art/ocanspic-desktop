@@ -15,7 +15,7 @@ jobs:
         include:
           - os: windows-latest
             cmd: npx electron-builder --win --publish always
-          - os: macos-26
+          - os: macos-15-intel
             cmd: npx electron-builder --mac --publish always
     runs-on: ${{ matrix.os }}
     continue-on-error: ${{ startsWith(matrix.os, 'macos') }}   # Apple 인증서가 아직 없으면 mac 만 실패로 두고 릴리스는 진행
