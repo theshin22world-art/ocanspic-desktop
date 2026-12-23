@@ -5,31 +5,62 @@ on:
       tag:
         description: 'Release tag to upload Mac assets to'
         required: true
-        default: 'v1.6.0'
+        default: 'v1.9.0'
 permissions:
   contents: write
 jobs:
   mac:
-    runs-on: macos-15
+    runs-on: macos-26
     steps:
       - uses: actions/checkout@v4
         with:
           ref: ${{ inputs.tag }}
       - uses: actions/setup-node@v4
-        with: { node-version: 20 }
+        with: { node-version: 22 }
+      - name: Import macOS Developer ID Certificate into Ephemeral Keychain
+        if: ${{ secrets.MAC_CERT_P12_BASE64 != '' }}
+        env:
+          MAC_CERT_P12_BASE64: ${{ secrets.MAC_CERT_P12_BASE64 }}
+          MAC_CERT_PASSWORD: ${{ secrets.MAC_CERT_PASSWORD }}
+        run: |
+          set -euo pipefail
+          KEYCHAIN_PATH="$RUNNER_TEMP/ocanspic-mac.keychain-db"
+          KEYCHAIN_PASS="$(openssl rand -hex 24)"
+          P12_PATH="$RUNNER_TEMP/mac_cert.p12"
+          CLEAN_B64="$(printf '%s' "$MAC_CERT_P12_BASE64" | sed 's/^data:[^,]*,//' | tr -d '[:space:]')"
+          printf '%s' "$CLEAN_B64" | base64 --decode > "$P12_PATH"
+
+          security create-keychain -p "$KEYCHAIN_PASS" "$KEYCHAIN_PATH"
+          security set-keychain-settings -lut 21600 "$KEYCHAIN_PATH"
+          security unlock-keychain -p "$KEYCHAIN_PASS" "$KEYCHAIN_PATH"
+          security import "$P12_PATH" -P "$MAC_CERT_PASSWORD" -A -t cert -f pkcs12 -k "$KEYCHAIN_PATH"
+          security set-key-partition-list -S apple-tool:,apple:,codesign: -s -k "$KEYCHAIN_PASS" "$KEYCHAIN_PATH"
+          security list-keychain -d user -s "$KEYCHAIN_PATH" login.keychain-db
+          security default-keychain -d user -s "$KEYCHAIN_PATH"
+          security find-identity -v -p codesigning "$KEYCHAIN_PATH"
+
+          echo "CI_KEYCHAIN_PATH=$KEYCHAIN_PATH" >> "$GITHUB_ENV"
       - run: npm ci --no-audit --no-fund || npm install --no-audit --no-fund
       - run: node sync.js
-      - name: Build Mac universal dmg & zip
+      - name: Build & Notarize Mac Universal DMG & ZIP
         run: npx electron-builder --mac --publish never
         env:
           CSC_IDENTITY_AUTO_DISCOVERY: ${{ secrets.MAC_CERT_P12_BASE64 != '' }}
-          CSC_LINK: ${{ secrets.MAC_CERT_P12_BASE64 }}
-          CSC_KEY_PASSWORD: ${{ secrets.MAC_CERT_PASSWORD }}
+          CSC_KEYCHAIN: ${{ env.CI_KEYCHAIN_PATH }}
           APPLE_ID: ${{ secrets.APPLE_ID }}
           APPLE_APP_SPECIFIC_PASSWORD: ${{ secrets.APPLE_APP_SPECIFIC_PASSWORD }}
           APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
-      - name: Upload Mac assets to published release
+      - name: Upload Mac assets to GitHub Release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           gh release upload "${{ inputs.tag }}" release/OCansPic-mac-universal.dmg release/OCansPic-mac-universal.dmg.blockmap release/OCansPic-mac-universal.zip release/OCansPic-mac-universal.zip.blockmap release/latest-mac.yml --clobber
+      - name: Clean up ephemeral keychain
+        if: always()
+        run: |
+          set +e
+          if [ -n "${CI_KEYCHAIN_PATH:-}" ] && [ -f "${CI_KEYCHAIN_PATH}" ]; then
+            security delete-keychain "${CI_KEYCHAIN_PATH}"
+            security list-keychain -d user -s login.keychain-db
+          fi
+          rm -f "$RUNNER_TEMP/mac_cert.p12"

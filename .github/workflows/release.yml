@@ -15,14 +15,39 @@ jobs:
         include:
           - os: windows-latest
             cmd: npx electron-builder --win --publish always
-          - os: macos-15           # macOS 26(latest) 러너에서는 electron-builder 25 의 임시 키체인 생성이 실패(set-key-partition-list) → Sequoia 고정
+          - os: macos-26
             cmd: npx electron-builder --mac --publish always
     runs-on: ${{ matrix.os }}
     continue-on-error: ${{ startsWith(matrix.os, 'macos') }}   # Apple 인증서가 아직 없으면 mac 만 실패로 두고 릴리스는 진행
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
-        with: { node-version: 20 }
+        with: { node-version: 22 }
+
+      - name: Import macOS Developer ID Certificate into Ephemeral Keychain
+        if: startsWith(matrix.os, 'macos') && secrets.MAC_CERT_P12_BASE64 != ''
+        shell: bash
+        env:
+          MAC_CERT_P12_BASE64: ${{ secrets.MAC_CERT_P12_BASE64 }}
+          MAC_CERT_PASSWORD: ${{ secrets.MAC_CERT_PASSWORD }}
+        run: |
+          set -euo pipefail
+          KEYCHAIN_PATH="$RUNNER_TEMP/ocanspic-mac.keychain-db"
+          KEYCHAIN_PASS="$(openssl rand -hex 24)"
+          P12_PATH="$RUNNER_TEMP/mac_cert.p12"
+          CLEAN_B64="$(printf '%s' "$MAC_CERT_P12_BASE64" | sed 's/^data:[^,]*,//' | tr -d '[:space:]')"
+          printf '%s' "$CLEAN_B64" | base64 --decode > "$P12_PATH"
+
+          security create-keychain -p "$KEYCHAIN_PASS" "$KEYCHAIN_PATH"
+          security set-keychain-settings -lut 21600 "$KEYCHAIN_PATH"
+          security unlock-keychain -p "$KEYCHAIN_PASS" "$KEYCHAIN_PATH"
+          security import "$P12_PATH" -P "$MAC_CERT_PASSWORD" -A -t cert -f pkcs12 -k "$KEYCHAIN_PATH"
+          security set-key-partition-list -S apple-tool:,apple:,codesign: -s -k "$KEYCHAIN_PASS" "$KEYCHAIN_PATH"
+          security list-keychain -d user -s "$KEYCHAIN_PATH" login.keychain-db
+          security default-keychain -d user -s "$KEYCHAIN_PATH"
+          security find-identity -v -p codesigning "$KEYCHAIN_PATH"
+
+          echo "CI_KEYCHAIN_PATH=$KEYCHAIN_PATH" >> "$GITHUB_ENV"
 
       # package.json 이 저장소 루트에 있든 ocanspic-desktop/ 하위 폴더에 있든 찾아서 그 안에서 빌드
       - name: Find app folder
@@ -52,11 +77,18 @@ jobs:
         working-directory: ${{ steps.app.outputs.dir }}
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          # 인증서 시크릿이 비어 있으면 electron-builder 가 서명·공증을 건너뛰도록
           CSC_IDENTITY_AUTO_DISCOVERY: ${{ secrets.MAC_CERT_P12_BASE64 != '' }}
-          # macOS 서명·공증 (Apple Developer 계정) — 승인 후 Settings → Secrets 에 추가
-          CSC_LINK: ${{ secrets.MAC_CERT_P12_BASE64 }}
-          CSC_KEY_PASSWORD: ${{ secrets.MAC_CERT_PASSWORD }}
+          CSC_KEYCHAIN: ${{ env.CI_KEYCHAIN_PATH }}
           APPLE_ID: ${{ secrets.APPLE_ID }}
           APPLE_APP_SPECIFIC_PASSWORD: ${{ secrets.APPLE_APP_SPECIFIC_PASSWORD }}
           APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+      - name: Clean up ephemeral keychain
+        if: always() && startsWith(matrix.os, 'macos')
+        shell: bash
+        run: |
+          set +e
+          if [ -n "${CI_KEYCHAIN_PATH:-}" ] && [ -f "${CI_KEYCHAIN_PATH}" ]; then
+            security delete-keychain "${CI_KEYCHAIN_PATH}"
+            security list-keychain -d user -s login.keychain-db
+          fi
+          rm -f "$RUNNER_TEMP/mac_cert.p12"
