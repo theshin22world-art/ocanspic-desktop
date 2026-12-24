@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=5,user-scalable=yes">
-<meta name="theme-color" content="transparent">
+<meta name="theme-color" content="#ECEAF6">
 <title>오캔스픽</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -7252,19 +7252,10 @@ html :is(.xm-spk,.ma-spk,.say:not(.mine),.spk).saying{color:var(--ac2);-webkit-a
 :is(#xmv,#xmvF,#xmvL,#xmvC,#xmvW) .xv-body{padding:calc(7.2px + 4.8px * var(--xvp)) calc(10px + 6px * var(--xvp));position:relative}
 :is(#xmv,#xmvF,#xmvL,#xmvC,#xmvW) .xv-line,:is(#xmv,#xmvF,#xmvL,#xmvC,#xmvW) .xv-progress,:is(#xmv,#xmvF,#xmvL,#xmvC,#xmvW) .xv-action{display:flex;align-items:center;justify-content:space-between}
 :is(#xmv,#xmvF,#xmvL,#xmvC,#xmvW) .xv-line{gap:4px}
-:is(#xmv,#xmvF,#xmvL,#xmvC,#xmvW) .xv-line h3{font-size:calc(13.13px + 1.1px * var(--xvp));font-weight:700;letter-spacing:-.055em;line-height:1.45;word-break:keep-all;color:#15151b}
+:is(#xmv,#xmvF,#xmvL,#xmvC,#xmvW) .xv-line h3{display:inline-flex;align-items:center;flex-wrap:wrap;gap:1px;font-size:calc(13.13px + 1.1px * var(--xvp));font-weight:700;letter-spacing:-.055em;line-height:1.45;word-break:keep-all;color:#15151b}
+:is(#xmv,#xmvF,#xmvL,#xmvC,#xmvW) .xv-line h3 .oc-qtip-btn,.xm-t .oc-qtip-btn{margin-left:5px;transform:translateY(0);flex:none}
 :is(#xmv,#xmvF,#xmvL,#xmvC,#xmvW) .xv-mini{font-size:10.33px;opacity:calc(1 - var(--xvp))}
 :is(#xmv,#xmvF,#xmvL,#xmvC,#xmvW) .xv-detail{height:calc(51px * var(--xvp));opacity:var(--xvp);overflow:hidden}
-#xmv:has(.xv-skills) .xv-detail{height:calc(114px * var(--xvp))}
-#xmv .xv-skills{display:flex;flex-direction:column;gap:3px;margin-top:5px}
-#xmv .xv-sk{display:inline-flex;align-items:center;gap:5px;font-size:10px;line-height:1.35;color:#4C5063;background:#F4F5F8;border-radius:5px;padding:2px 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
-#xmv .xv-sk b{font-weight:750;color:#272A38;flex:none}
-#xmv .xv-sk.is-opic{background:#F2F0FA;color:#4B4180}
-#xmv .xv-sk.is-opic b{color:#5A49B8}
-html:not([data-theme="light"]) #xmv .xv-sk{background:rgba(255,255,255,.08);color:#D5D8E2}
-html:not([data-theme="light"]) #xmv .xv-sk b{color:#fff}
-.xm-skills{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0 6px}
-.xm-skills em{font-style:normal;font-size:10.5px;color:var(--mut);background:var(--panel2);padding:2px 6px;border-radius:5px}
 :is(#xmv,#xmvF,#xmvL,#xmvC,#xmvW) .xv-detail p{color:#62616c;letter-spacing:-.045em;font-size:11.33px;line-height:1.42;margin-top:4px;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
 :is(#xmv,#xmvF,#xmvL,#xmvC,#xmvW) .xv-progress{font-size:10.33px;color:#747587;font-weight:650;margin-top:9px}
 :is(#xmv,#xmvF,#xmvL,#xmvC,#xmvW) .xv-track{height:3px;background:#e8e8ee;border-radius:4px;margin-top:4px;overflow:hidden}
@@ -8375,7 +8366,6 @@ html:not([data-theme="light"]) :is(#xmv,#xmvF,#xmvL,#xmvC,#xmvW) .xv-icwrap{colo
   :is(#xmv,#xmvF) .xv-body{padding:calc(10px + 3px * var(--xvp)) 14px calc(11px + 4px * var(--xvp))}
   :is(#xmv,#xmvF) .xv-line h3{font-size:calc(14px + 1px * var(--xvp));letter-spacing:-0.6px}
   #xmv .xv-detail{height:calc(74px * var(--xvp));opacity:var(--xvp);overflow:hidden}
-  #xmv:has(.xv-skills) .xv-detail{height:calc(160px * var(--xvp))}
   #xmvF .xv-detail{height:calc(52px * var(--xvp));opacity:var(--xvp);overflow:hidden}
   :is(#xmv,#xmvF,#xmvL,#xmvC) .xv-detail p{font-size:12.2px;line-height:1.42;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
   :is(#xmv,#xmvF,#xmvL,#xmvC) .xv-progress,#xmvF .xv-cnt,#xmvC .xv-see{font-size:11.5px}
@@ -8827,10 +8817,12 @@ html body #odalFab#odalFab#odalFab.odfab .odx i{
   height:46px!important;
 }
 @media (max-width:899.98px){
-  html.shell:not(.fr5-on) body #ocvDock{display:grid;position:fixed;left:16px;right:16px;max-width:520px;margin:0 auto;bottom:calc(12px + max(var(--safe-bottom,0px),env(safe-area-inset-bottom,0px)));z-index:44}
+  html.shell:not(.fr5-on) body #ocvDock{display:grid;position:fixed;left:16px;right:16px;max-width:520px;margin:0 auto;bottom:calc(12px + max(var(--safe-bottom,0px),env(safe-area-inset-bottom,0px)));z-index:44;transform:translate3d(0,0,0);opacity:1;transition:transform .34s cubic-bezier(.22,1,.36,1),opacity .24s ease;will-change:transform,opacity}
+  html.shell:not(.fr5-on) body:has(#sc-exp.on,#sc-focus.on,#sc-train.on,#sc-wrong.on,#sc-custom.on,#sc-listen.on) #ocvDock{transform:translate3d(0,calc(100% + 34px + max(var(--safe-bottom,0px),env(safe-area-inset-bottom,0px))),0)!important;opacity:0!important;pointer-events:none!important}
   html.shell:not(.fr5-on) body #tabbar{opacity:0!important;pointer-events:none!important}
   /* 하단 캡슐 독(top=76px) 위로 사진4와 동일한 약 14px 여백만 남김 */
   html.shell:not(.fr5-on) body{padding-bottom:calc(90px + max(var(--safe-bottom,0px),env(safe-area-inset-bottom,0px)))!important}
+  html.shell:not(.fr5-on) body:has(#sc-exp.on,#sc-focus.on,#sc-train.on,#sc-wrong.on,#sc-custom.on,#sc-listen.on){padding-bottom:calc(18px + max(var(--safe-bottom,0px),env(safe-area-inset-bottom,0px)))!important}
   html.shell:not(.fr5-on) body .wrap{padding-bottom:0!important}
   html.shell:not(.fr5-on) body #sc-learn.ocv-on #ocv{padding-bottom:0!important}
   html.shell:not(.fr5-on) body #sc-consult .rp{min-height:0!important}
@@ -8838,10 +8830,10 @@ html body #odalFab#odalFab#odalFab.odfab .odx i{
   html.shell:not(.fr5-on) body #sc-consult #cBody>:not(.rp):last-child{margin-bottom:4px!important}
   html.shell:not(.fr5-on) body .wrap:has(#sc-guide.on[data-mode="opic"]){padding-bottom:4px!important}
   html.shell:not(.fr5-on) body:has(#ocGuideGateBar:not([hidden])) .wrap:has(#sc-guide.on[data-mode="opic"]){padding-bottom:66px!important}
-  html.shell:not(.fr5-on) body :is(#xmv,#xmvF,#xmvL,#xmvC,#xmvW){bottom:calc(80px + max(var(--safe-bottom,0px),env(safe-area-inset-bottom,0px)))!important}
-  html.shell:not(.fr5-on) body :is(#xmv,#xmvF,#xmvL,#xmvC,#xmvW) .xv-foot{padding:6px 76px 8px 14px!important}
+  html.shell:not(.fr5-on) body :is(#xmv,#xmvF,#xmvL,#xmvC,#xmvW){bottom:0!important;transition:bottom .34s cubic-bezier(.22,1,.36,1)}
+  html.shell:not(.fr5-on) body :is(#xmv,#xmvF,#xmvL,#xmvC,#xmvW) .xv-foot{padding:8px 76px calc(14px + max(var(--safe-bottom,0px),env(safe-area-inset-bottom,0px))) 14px!important}
   html.shell:not(.fr5-on) body :is(#xmv,#xmvF,#xmvL,#xmvC,#xmvW) .xv-action{width:100%!important;margin:0!important}
-  /* 모바일 독 활성 전 페이지 오달이 FAB 단일 좌표 고정 */
+  /* 모바일 독 활성 전 페이지 오달이 FAB 단일 좌표 고정 + 필요한 훈련 페이지에서는 하단 독이 내려간 만큼 부드럽게 하단 정렬 */
   html.shell:not(.fr5-on) body #odalFab#odalFab#odalFab.odfab{
     left:auto!important;
     top:auto!important;
@@ -8849,6 +8841,10 @@ html body #odalFab#odalFab#odalFab.odfab .odx i{
     bottom:calc(84px + max(var(--safe-bottom,0px),env(safe-area-inset-bottom,0px)))!important;
     margin:0!important;
     transform:none!important;
+    transition:bottom .34s cubic-bezier(.22,1,.36,1)!important;
+  }
+  html.shell:not(.fr5-on) body:has(#sc-exp.on,#sc-focus.on,#sc-train.on,#sc-wrong.on,#sc-custom.on,#sc-listen.on) #odalFab#odalFab#odalFab.odfab{
+    bottom:calc(16px + max(var(--safe-bottom,0px),env(safe-area-inset-bottom,0px)))!important;
   }
   /* 모바일 공부방(#sc-coach) 등 하단 독이 없는 전체화면: 우측 하단 여백 없이 동일 16px 간격 배치 */
   html:not(.shell) body #odalFab#odalFab#odalFab.odfab{
@@ -10419,8 +10415,14 @@ if (!window.lottie) {
 /* ===== 08_version.js ===== */
 /* ===== 버전 · 변경 내역 ===== */
 window.APP_NAME = '오캔스픽';
-window.APP_VERSION = '1.9.0';
+window.APP_VERSION = '1.9.1';
 window.CHANGELOG = [
+  { v: '1.9.1', d: '2026-12-24', items: [
+    '오픽 단어장 스피드 퀴즈 무지연 음성 인식 및 발음 재생 강화: 퀴즈 시작 즉시 마이크와 공식 실크 파형이 활성화되며 하얀 퀴즈 화면 전체 탭으로 즉시 응답하고 틀린 단어 빠른테스트를 계정별로 분리 보관합니다',
+    '오달이 14일 일일 코칭 2교시 내 이야기 정밀 반영 및 학습 동선 고도화: 직각 입력 카드 개편과 자동 닫힘, 1교시 완료 잠금, 3교시 서재 그래픽 보정 및 D-Day 격려 기록을 적용했습니다',
+    '연말 크리스마스 기간 오달이 특별 스토리 탑재: 12월 31일까지 오달이 채팅창에서 크리스마스 주제로 대화를 나누면 오달이와의 크리스마스 특별 이야기를 즐길 수 있습니다',
+    '설정 내 구매자 전용 수강 일시정지 및 즉시 해제 원클릭 지원을 추가하고 전 페이지 패스 스템프 표기와 필수표현 문법 미니박스를 정돈했습니다'
+  ] },
   { v: '1.9.0', d: '2026-12-23', items: [
     'OCTC 통합 훈련소 및 글로벌 내비게이션 전면 개편: 진입 즉시 OCTC 로 직행하도록 동선을 일원화하고 모바일 통합 캡슐 탭과 PC 좌측 사이드바(다짐 · OCTC · 맞춤 컨설팅 · 실전 모의고사 · 단어장)를 통일했습니다',
     '오달이 14일 일일 코칭 3교시 체제 도입: 매일 수업을 1교시(입풀기 · 핵심 원리), 2교시(내 대본 조립 · 인출 훈련), 3교시(자율 라운지 · 실전 AI 평가)로 재구성하고 PASS 도장 쿠폰과 연속 학습 기념 혜택을 추가했습니다',
@@ -10492,7 +10494,7 @@ window.CHANGELOG = [
     '기존 코칭 진행 학습자 대상 상담실 업데이트 선택 팝업(기존 진도 유지 또는 채점 기록 무손실 보존 후 Day 0 새로 시작) 및 오달이 자유 질문 시스템 프롬프트 현행 UI 명칭 · 기호 정화'
   ] },
   { v: '1.7.3', d: '2026-12-12', items: [
-    '오달이 14일 일일 코칭 단계별 패스 등급 상향 적용: 기초 입 트이기 구간(Day 1 ~ Day 3)은 IM3(68점) 이상, 실전 도약 구간(Day 4 ~ Day 13)은 IH(76점) 이상 달성 시 골드 스탬프 및 다음 일차 해금(Day 14 전야제 완주 패스 및 감점 약점 보충 특별 패스 유지)',
+    '오달이 14일 일일 코칭 단계별 패스 등급 상향 적용: 기초 입 트이기 구간(Day 1 ~ Day 3)은 IM3(68점) 이상, 실전 도약 구간(Day 4 ~ Day 13)은 IH(76점) 이상 달성 시 패스 스템프 및 다음 일차 해금(Day 14 전야제 완주 패스 및 감점 약점 보충 특별 패스 유지)',
     '자율 훈련 라운지(코칭 페이지 본문 및 60fps 라이브 바텀 슬라이드 공통)에 일차별 다음 단계 패스 점수 기준과 보충 패스 안내 2줄 설명 추가'
   ] },
   { v: '1.7.2', d: '2026-12-12', items: [
@@ -12827,12 +12829,12 @@ function safeCloseCtx(c) {
     }
   };
   /* 음향 VAD: 20ms 마다 음량(rms)을 넣으면 말이 시작됐는지(got), 말이 끝나고 settle 만큼 조용했는지('end')를 알려 준다 */
-  function Vad(settleMs) { this.settle = settleMs || 1450; this.floor = 0.004; this.loud = 0; this.got = false; this.last = 0; this.ran = false; }   /* ran: 음량을 실제로 잴 수 있었는가(오디오 컨텍스트가 돌았는가). 부르는 쪽이 켠다 */
+  function Vad(settleMs, minLoudMs) { this.settle = settleMs || 1450; this.minLoud = minLoudMs || 280; this.floor = 0.004; this.loud = 0; this.got = false; this.last = 0; this.ran = false; }   /* ran: 음량을 실제로 잴 수 있었는가(오디오 컨텍스트가 돌았는가). 부르는 쪽이 켠다 */
   Vad.prototype.feed = function (rms, now, dt) {
     this.floor = rms < this.floor ? this.floor * 0.7 + rms * 0.3 : Math.min(0.05, this.floor * 0.998 + rms * 0.002);   /* 배경 소음 바닥: 빨리 내려가고 천천히 올라간다 */
     if (rms > Math.max(0.015, this.floor * 3.2)) { this.loud += dt; this.last = now; }
     else this.loud = Math.max(0, this.loud - dt * 0.3);
-    if (!this.got && this.loud >= 280) this.got = true;                   /* 말소리가 누적 0.28초 넘게 들렸다 */
+    if (!this.got && this.loud >= this.minLoud) this.got = true;          /* 말소리가 누적 기준 시간 넘게 들렸다 */
     return this.got && now - this.last >= this.settle ? 'end' : null;
   };
   window.MicVad = Vad;
@@ -14151,7 +14153,9 @@ function safeCloseCtx(c) {
     if (a.srT) { clearTimeout(a.srT); a.srT = null; }
     if (a.srIv) { clearInterval(a.srIv); a.srIv = null; }
     if (a.endT) { clearTimeout(a.endT); a.endT = null; }   /* (codex UI 감리 P3-3) 취소 때도 2초 안전 타이머를 지운다 */
-    if (a.ctx) { safeCloseCtx(a.ctx); a.ctx = null; }
+    if (a.srcNode) { try { a.srcNode.disconnect(); } catch (e0) {} a.srcNode = null; }
+    if (a.anNode) { try { a.anNode.disconnect(); } catch (e1) {} a.anNode = null; }
+    if (a.ctx) { if (!a.keepCtx) safeCloseCtx(a.ctx); a.ctx = null; }
     if (a.held) { a.held = false; window.andMic.drop(); }
     window.__nativeMicLvl = null;
     if (window.__nativeLevel === a.lvFn) window.__nativeLevel = null;
@@ -14161,7 +14165,9 @@ function safeCloseCtx(c) {
   /* 예외 폴백: 마이크 스트림을 전부 내리고 브라우저 인식만 한 번 */
   function andSr(a) {
     if (a.iv) { clearInterval(a.iv); a.iv = null; }
-    if (a.ctx) { safeCloseCtx(a.ctx); a.ctx = null; }
+    if (a.srcNode) { try { a.srcNode.disconnect(); } catch (e0) {} a.srcNode = null; }
+    if (a.anNode) { try { a.anNode.disconnect(); } catch (e1) {} a.anNode = null; }
+    if (a.ctx) { if (!a.keepCtx) safeCloseCtx(a.ctx); a.ctx = null; }
     a.held = false;
     window.__andSrOnly = true;
     var keepCb = null; try { keepCb = window.micMeter.lastCb(); } catch (e) {}   /* 지금 파형을 그리던 화면 (release 가 지우기 전에) */
@@ -14271,8 +14277,10 @@ function safeCloseCtx(c) {
     var rp = (window.micRec && window.micRec.recording && window.micRec.recording()) ? window.micRec.stop() : Promise.resolve(null);   /* 끝소리 여유 180ms 는 micRec.stop 안에 있다 */
     rp.then(function (blob) {
       if (a.over) return;
-      if (a.ctx) { safeCloseCtx(a.ctx); a.ctx = null; }
-      if (!spoke || !blob || blob.size < 1200) { a.fin({ transcript: '', confidence: null, whisper: true }); return; }
+      if (a.srcNode) { try { a.srcNode.disconnect(); } catch (e0) {} a.srcNode = null; }
+      if (a.anNode) { try { a.anNode.disconnect(); } catch (e1) {} a.anNode = null; }
+      if (a.ctx) { if (!a.keepCtx) safeCloseCtx(a.ctx); a.ctx = null; }
+      if (!spoke || !blob || blob.size < (a.fastVocab ? 850 : 1200)) { a.fin({ transcript: '', confidence: null, whisper: true }); return; }
       window.whisperTranscribe(blob, { mode: a.mode, hint: a.hint }).then(function (w) {
         if (a.over) return;
         if (w) { a.fin({ transcript: w.text, confidence: w.confidence || null, whisper: true }); return; }
@@ -14300,9 +14308,17 @@ function safeCloseCtx(c) {
     opts = opts || {};
     if (AV) AV.fin({ transcript: '', confidence: null, cancelled: true });
     var isLong = (opts.settleMs || 0) >= 4000;   /* 자유 발화(스페셜 퀴즈 · 토스: 말 끝을 길게 기다리는 호출)는 시험용 프롬프트, 나머지는 문장 따라 말하기 */
-    /* 2026-12-04 말 끝 감지는 말한 뒤 최소 2.6초 조용해야 끝낸다 (숨 쉬는 틈에 끊기지 않게) */
-    var a = AV = { settle: Math.max(2600, opts.settleMs || 0), maxMs: Math.max((opts && opts.short) ? 4500 : 15000, (maxSec || 25) * 1000), mode: isLong ? 'exam' : 'quiz',
-      hint: isLong ? null : (opts.hint || window.__sttHint || null), over: false };
+    var fastVocab = !!opts.fastVocab;
+    /* 2026-12-04 말 끝 감지는 문장형 최소 2.6초 · 단어장 단문 스피드퀴즈(fastVocab)는 최소 0.92초 조용하면 즉시 마감 */
+    var a = AV = {
+      fastVocab: fastVocab,
+      settle: fastVocab ? Math.max(920, opts.settleMs || 920) : Math.max(2600, opts.settleMs || 0),
+      maxMs: Math.max((opts && (opts.short || fastVocab)) ? 4500 : 15000, (maxSec || 25) * 1000),
+      mode: isLong ? 'exam' : 'quiz',
+      hint: isLong ? null : (opts.hint || window.__sttHint || null),
+      keepCtx: !!(opts.sharedCtx && opts.sharedCtx.state !== 'closed'),
+      over: false
+    };
     return new Promise(function (resolve) {
       a.fin = function (res) { if (a.over) return; a.over = true; if (AV === a) AV = null; andQuiet(a); try { if (window.stt.state === 'live') window.stt._set('idle'); } catch (e) {} resolve(res); };
       if ((window.IS_DESKTOP && window.DESKTOP_ONLINE_VOICE) || window.IS_IOS_WEB) {
@@ -14333,30 +14349,35 @@ function safeCloseCtx(c) {
           andSr(a); return;
         }
       }
-      /* 2026-12-04 오디오 컨텍스트는 사용자가 누른 그 순간(제스처 안)에 만들고 깨운다: 나중에 만들면 잠든 채(suspended) 0 만 나와 파형이 평평해진다 */
-      try { a.ctx = new (window.AudioContext || window.webkitAudioContext)(); if (a.ctx.state !== 'running') a.ctx.resume().catch(function () {}); } catch (e) { a.ctx = null; }
+      /* 2026-12-04 오디오 컨텍스트는 사용자가 누른 그 순간(제스처 안)에 만들고 깨운다: 연속 단어 퀴즈는 탭 시점에 깨운 sharedCtx 를 재사용해 자동 넘김에서도 잠들지 않게 유지 */
+      try {
+        a.ctx = (opts.sharedCtx && opts.sharedCtx.state !== 'closed') ? opts.sharedCtx : new (window.AudioContext || window.webkitAudioContext)();
+        if (a.ctx.state !== 'running') a.ctx.resume().catch(function () {});
+      } catch (e) { a.ctx = null; a.keepCtx = false; }
       window.andMic.get().then(function (st) {
         if (a.over) { window.andMic.drop(); return; }
         a.held = true;
         var an = null, buf = null;
         try {
-          if (!a.ctx || a.ctx.state === 'closed') a.ctx = new (window.AudioContext || window.webkitAudioContext)();
+          if (!a.ctx || a.ctx.state === 'closed') { a.ctx = new (window.AudioContext || window.webkitAudioContext)(); a.keepCtx = false; }
           an = a.ctx.createAnalyser(); an.fftSize = 1024; an.smoothingTimeConstant = 0;
-          a.ctx.createMediaStreamSource(st).connect(an);
+          var sn = a.ctx.createMediaStreamSource(st);
+          sn.connect(an);
+          a.srcNode = sn; a.anNode = an;
           buf = new Float32Array(an.fftSize);
         } catch (e) { an = null; }
-        a.vad = new window.MicVad(a.settle);
+        a.vad = new window.MicVad(a.settle, fastVocab ? 180 : 280);
         if (window.micRec && window.micRec.usable()) window.micRec.start();
         a.t0 = Date.now(); var prev = a.t0;
         try { window.stt._set('live'); } catch (e) {}
-        /* Whisper 전용 발화 중에도 stt.onInterim 수신처(스피드 퀴즈 · 토스 실시간 창 등)가 있으면 1.1초 주기로 누적 오디오 청크 중간 전사 */
+        /* Whisper 전용 발화 중에도 stt.onInterim 수신처(스피드 퀴즈 · 토스 실시간 창 등)가 있으면 누적 오디오 청크 중간 전사 */
         if (window.allowLiveInterim && window.allowLiveInterim() && window.whisperReady && window.whisperReady()) {
           a.wBusy = false; a.wLastSz = 0;
           a.wIv = setInterval(function () {
             if (a.over || a.sealed || a.wBusy || a.wDead || !(window.stt && window.stt.onInterim)) return;
             if (!window.micRec || !window.micRec.recording || !window.micRec.recording()) return;
             var sz = window.micRec.chunkBytes ? window.micRec.chunkBytes() : 0;
-            if (sz < 600 || sz === a.wLastSz) return;
+            if (sz < (fastVocab ? 450 : 600) || sz === a.wLastSz) return;
             if (sz > 100000) { a.wDead = true; return; }   /* 2026-12-15 누적 25초 넘으면 중간 전사 중단 */
             if (!window.__allowLiveInterim && a.vad && a.vad.ran && !a.vad.got) return;
             var b = window.micRec.peek ? window.micRec.peek() : null;
@@ -14367,7 +14388,7 @@ function safeCloseCtx(c) {
               if (a.over || a.sealed || !(window.stt && window.stt.onInterim)) return;
               if (w && w.text) { try { window.stt.onInterim(w.text, w.text); } catch (e2) {} }
             }, function () { a.wBusy = false; });
-          }, 3500);   /* 2026-12-15 1.1초에서 3.5초로 */
+          }, fastVocab ? 1350 : 3500);
         }
         a.iv = setInterval(function () {
           var now = Date.now(), raw = now - prev, dt = Math.min(200, raw), rms = 0; prev = now;
@@ -17075,10 +17096,30 @@ window.SPK_ICON = '<svg class="spkic" viewBox="0 0 1024 1024" aria-hidden="true"
     return formatDispWithBtnHTML(info.disp, id);
   }
 
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    var b = e.target && e.target.closest ? e.target.closest('.oc-qtip-btn') : null;
+    if (b) {
+      e.preventDefault();
+      e.stopPropagation();
+      openMiniBox(b, +b.dataset.ocqtip);
+    }
+  }, true);
+
+  function renderIconOnly(customMeta) {
+    ensureStyle();
+    if (!customMeta || !customMeta.hd) return '';
+    var id = seq++;
+    if (REG.length > 2500) { REG = []; seq = 0; id = seq++; }
+    REG[id] = { disp: '', hd: customMeta.hd, desc: customMeta.desc || '', ex: customMeta.ex || '' };
+    return '<span role="button" tabindex="0" class="oc-qtip-btn" data-ocqtip="' + id + '" aria-expanded="false" aria-label="카테고리 약점 기준 설명 보기">?</span>';
+  }
+
   window.ocanGramSlot = {
     analyze: analyze,
     render: renderHTML,
     renderTextbook: renderHTML,
+    renderIcon: renderIconOnly,
     close: closeMiniBox
   };
 })();
@@ -20303,7 +20344,9 @@ window.koOf = function (en) {
     /* 2026-12-05 주제별 모범답안 검색: 최근 본 문항 */
     'opic_topic_recents_v1',
     /* 2026-12-10 누락 보조 키 동기화: 홈 모드 · 대본 노트 글자크기 · 검색 기록 · 시크릿 선물 일괄 지급 대상 체크 */
-    'opic_home_mode', 'opic_cunote_fs', 'opic_search', 'opic_secret_gift_wait_v1', 'opic_streak_celeb_v1', 'opic_ai_tune_v1'];   // 계정 데이터 전부 (기기 설정 · 녹음 · 로그인 기록만 기기에 남음)   // 계정(opic_auth_v1)은 기기 간 이동 대상이 아니라 제외
+    'opic_home_mode', 'opic_cunote_fs', 'opic_search', 'opic_secret_gift_wait_v1', 'opic_streak_celeb_v1', 'opic_ai_tune_v1',
+    /* 2026-12-24 오픽단어장 전용 북마크 · 틀린단어 분리 저장소 (문장 오답노트 opic_wrong_v1 과 완전 분리 · 계정별 동기화) */
+    'opic_voc_saved_v1', 'opic_voc_wrong_v1'];   // 계정 데이터 전부 (기기 설정 · 녹음 · 로그인 기록만 기기에 남음)   // 계정(opic_auth_v1)은 기기 간 이동 대상이 아니라 제외
   if (window.MODE_KEYS) KEYS = KEYS.concat(window.MODE_KEYS.all);   /* 2026-11-02: 토스 모드 기록(…_toss)도 계정에 같이 올린다 */
   window.PROGRESS_KEYS = KEYS;
 
@@ -20813,21 +20856,21 @@ window.koOf = function (en) {
     }
     /* 이용권 배너 · 뱃지 */
     var ls = window.licState ? window.licState() : { s: 'none' };
-    var act = ls.s === 'active';
+    var act = ls.s === 'active', psd = ls.s === 'paused';
     if ($('stLicBadge')) {
-      $('stLicBadge').textContent = act ? '이용 중' : (ls.s === 'expired' ? '만료됨' : (ls.s === 'paused' ? '일시정지' : '체험 중'));
+      $('stLicBadge').textContent = act ? '이용 중' : (ls.s === 'expired' ? '만료됨' : (psd ? '일시정지' : '체험 중'));
       $('stLicBadge').classList.toggle('hi', act);
     }
-    if ($('stPassKicker')) $('stPassKicker').textContent = act ? '오캔스픽 이용권 활성 상태' : '목표 등급까지 학습을 이어가세요';
+    if ($('stPassKicker')) $('stPassKicker').textContent = act ? '오캔스픽 이용권 활성 상태' : (psd ? '구매자 전용 수강 일시정지 보관 중' : '목표 등급까지 학습을 이어가세요');
     if ($('stPassTitle')) {
       $('stPassTitle').innerHTML = act
         ? '제한없이 모든 훈련과<br>AI 채점을 이용 중이에요'
-        : '오캔스픽 패스로 전환하고,<br>제한없이 학습하세요';
+        : (psd ? ('남은 ' + (ls.days || 1) + '일이 차감 없이<br>안전하게 보관되어 있어요') : '오캔스픽 패스로 전환하고,<br>제한없이 학습하세요');
     }
     if ($('stPassCta')) {
       var buyBtn = $('setBuy');
-      var canBuy = !act && !(buyBtn && buyBtn.style.display === 'none');
-      $('stPassCta').textContent = act ? '내 이용권 상세보기' : (canBuy ? '무제한 학습 시작하기' : '이용권 상태 확인');
+      var canBuy = !act && !psd && !(buyBtn && buyBtn.style.display === 'none');
+      $('stPassCta').textContent = act ? '내 이용권 · 일시정지 관리' : (psd ? '일시정지 해제 · 이어서 시작' : (canBuy ? '무제한 학습 시작하기' : '이용권 상태 확인'));
     }
     if ($('stRestoreLb')) $('stRestoreLb').textContent = window.IS_IOS_APP ? '구매 복원' : '이용권 상태 새로고침';
     if ($('stAcctVal')) {
@@ -20882,7 +20925,7 @@ window.koOf = function (en) {
   if ($('stPassCta')) $('stPassCta').onclick = function () {
     var ls = window.licState ? window.licState() : { s: 'none' };
     var buyBtn = $('setBuy');
-    if (ls.s !== 'active' && buyBtn && buyBtn.style.display !== 'none') { buyBtn.click(); return; }
+    if (ls.s !== 'active' && ls.s !== 'paused' && buyBtn && buyBtn.style.display !== 'none') { buyBtn.click(); return; }
     showPane('acct');
   };
   if ($('stRowPred')) $('stRowPred').onclick = function () {
@@ -28006,10 +28049,15 @@ window.OCTC_ODAL_IMG = 'data:image/webp;base64,UklGRm57AABXRUJQVlA4WAoAAAAQAAAAL
           ? '<div class="xm-ft"><span class="xm-lk"><i class="lockic" aria-hidden="true"></i>' + (/^t_/.test(c.id) ? '계획 ' : '') + 'Day ' + window.expUnlockDay(c.id) + ' 에 열려요</span></div>'
           : '<div class="xm-ft"><span>' + s.done + ' / ' + s.total + '</span><b>' + s.pct + '%</b></div><div class="xm-bar"><i style="width:' + s.pct + '%"></i></div>';
         var sk0 = (!tm && window.expSkills) ? window.expSkills(c.id) : null;
-        var skRow = sk0 ? '<span class="xm-skills"><em>오픽 · ' + esc(sk0.opic) + '</em><em>일반영어 · ' + esc(sk0.eng) + '</em></span>' : '';
+        var qtip0 = (sk0 && window.ocanGramSlot && window.ocanGramSlot.renderIcon)
+          ? window.ocanGramSlot.renderIcon({
+              hd: c.n + ' · 보완 역량 기준',
+              desc: '<b>오픽 기준</b> · ' + esc(sk0.opic) + '<br><b>일반영어 기준</b> · ' + esc(sk0.eng)
+            })
+          : '';
         cells.push('<button type="button" class="xm-c' + (on ? ' on' : '') + (lock ? ' lock' : '') + '" ' + (lock ? 'data-lock="' + window.expUnlockDay(c.id) + '"' : 'data-cat="' + c.id + '"') + ' aria-expanded="' + on + '">'
           + '<span class="xm-hd"><b>' + p2(no) + '</b>' + stars + '<svg class="xm-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></span>'
-          + '<span class="xm-t">' + esc(c.n) + '</span><span class="xm-d">' + esc(c.d) + '</span>' + skRow + foot + '</button>');
+          + '<span class="xm-t">' + esc(c.n) + qtip0 + '</span><span class="xm-d">' + esc(c.d) + '</span>' + foot + '</button>');
         if (on) cells.push(panel(c, no));
       });
       var n = g.items.length % 3; if (n) for (var k = n; k < 3; k++) cells.push('<span class="xm-fill" aria-hidden="true"></span>');
@@ -28275,10 +28323,15 @@ window.OCTC_ODAL_IMG = 'data:image/webp;base64,UklGRm57AABXRUJQVlA4WAoAAAAQAAAAL
         var lk = '<i class="lockic" aria-hidden="true"></i>' + (/^t_/.test(c.id) ? '계획 ' : '') + 'Day ' + ud + ' 에 열려요';
         b.setAttribute('aria-label', c.n + (lock ? ' ' + (/^t_/.test(c.id) ? '계획 ' : '') + 'Day ' + ud + ' 에 열려요' : ' ' + st.pct + '%'));
         var sk = (!toss && window.expSkills) ? window.expSkills(c.id) : null;
-        var skHTML = sk ? '<div class="xv-skills"><span class="xv-sk is-opic"><b>오픽</b>' + esc(sk.opic) + '</span><span class="xv-sk is-eng"><b>일반영어</b>' + esc(sk.eng) + '</span></div>' : '';
+        var qtipHTML = (sk && window.ocanGramSlot && window.ocanGramSlot.renderIcon)
+          ? window.ocanGramSlot.renderIcon({
+              hd: c.n + ' · 보완 역량 기준',
+              desc: '<b>오픽 기준</b> · ' + esc(sk.opic) + '<br><b>일반영어 기준</b> · ' + esc(sk.eng)
+            })
+          : '';
         b.innerHTML = '<div class="xv-cover" data-slot="exp:' + esc(c.id) + '" data-art="' + esc(c.id) + '"><img draggable="false" alt="" src="' + (window.xmvArt ? window.xmvArt('exp:' + c.id, c.id) : window.XMV_ART(c.id)) + '"><span class="xv-num">' + pad(++serial) + '</span></div>'
-          + '<div class="xv-body"><div class="xv-line"><h3>' + esc(c.n) + '</h3><span class="xv-mini">' + (lock ? '<i class="lockic" aria-hidden="true"></i>' : st.pct + '%') + '</span></div>'
-          + '<div class="xv-detail"><p>' + esc(c.d) + '</p>' + skHTML + '<div class="xv-progress">' + (lock ? '<span class="xv-lk">' + lk + '</span><span></span>' : '<span>' + st.done + ' / ' + st.total + '</span><span>' + st.pct + '%</span>') + '</div>'
+          + '<div class="xv-body"><div class="xv-line"><h3>' + esc(c.n) + qtipHTML + '</h3><span class="xv-mini">' + (lock ? '<i class="lockic" aria-hidden="true"></i>' : st.pct + '%') + '</span></div>'
+          + '<div class="xv-detail"><p>' + esc(c.d) + '</p><div class="xv-progress">' + (lock ? '<span class="xv-lk">' + lk + '</span><span></span>' : '<span>' + st.done + ' / ' + st.total + '</span><span>' + st.pct + '%</span>') + '</div>'
           + '<div class="xv-track"><div class="xv-fill" style="width:' + (lock ? 0 : st.pct) + '%"></div></div></div></div>';
         b.onclick = function () {
           if (lock) { window.toast && window.toast(window.EXP_MODE === 'toss' ? '2주 완성 계획 Day ' + ud + ' 에 열립니다. 그날 집중할 파트를 그날 열어 드려요. 시험일이 가까우면 더 빨리 열려요.' : 'Day ' + ud + ' 에 열립니다. 표현이 방대해서 권장 순서대로 하루에 조금씩 열어 드려요.'); return; }
@@ -31059,8 +31112,8 @@ window.OCTC_ODAL_IMG = 'data:image/webp;base64,UklGRm57AABXRUJQVlA4WAoAAAAQAAAAL
     return '<svg width="' + w + '" height="' + w + '" viewBox="0 0 24 24" stroke="currentColor" stroke-width="' + sw + '" stroke-linecap="round" stroke-linejoin="round" fill="' + fill + '" aria-hidden="true"><path d="' + PATHS[k] + '"/></svg>';
   }
 
-  /* 상단 30단어 빠른 테스트 노트 일러스트 (#387af1/#204da8/#367af3 -> #7762BC 계열, 노란 뒷장 #f9b844/#ffce66 유지) */
-  var HERO_ART = '<svg class="ov-hero-art" viewBox="0 0 128 118" aria-hidden="true">'
+  /* 상단 틀린단어 빠른테스트 노트 일러스트 (기존 디자인 100% 유지 · viewBox 확장으로 좌측 고리/상단 별/하단 모서리 잘림 0건 복원) */
+  var HERO_ART = '<svg class="ov-hero-art" viewBox="-8 -4 138 126" overflow="visible" aria-hidden="true">'
     + '<g transform="rotate(17 65 67)"><rect x="43" y="14" width="70" height="88" rx="10" fill="#f9b844"/><rect x="48" y="14" width="65" height="83" rx="9" fill="#ffce66"/></g>'
     + '<g transform="rotate(-13 61 67)"><rect x="21" y="19" width="76" height="91" rx="10" fill="#59459B"/><rect x="21" y="15" width="76" height="89" rx="10" fill="#7762BC"/><rect x="28" y="22" width="62" height="75" rx="6" fill="#ffffff"/><text x="34" y="63" fill="#2A2050" font-family="Arial,sans-serif" font-size="32" font-weight="bold">Aa</text><path d="M37 74h42m-42 9h28" stroke="#CFC5EE" stroke-width="4" stroke-linecap="round"/><circle cx="33" cy="29" r="4" fill="#46377E"/><path d="M33 29C-1 26 8-2 24 8q11 6 10 10" fill="none" stroke="#968BB8" stroke-width="5" stroke-linecap="round"/></g>'
     + '<path fill="#7762BC" d="M101 0q1 11 11 12-9 2-11 13-1-11-11-13 10-1 11-12"/></svg>';
@@ -31079,7 +31132,7 @@ window.OCTC_ODAL_IMG = 'data:image/webp;base64,UklGRm57AABXRUJQVlA4WAoAAAAQAAAAL
   var TILE_BGS = ['#eaf2ff', '#e6f6f3', '#fff2dc', '#f9eded', '#edf1fa', '#fff2dd', '#eaf4ff', '#eef6ec'];
 
   /* ----- 기존 window.DICT(4,635단어) + window.MWE(1,153숙어) 100% 검증 오픽 전용 320항목 (8주제 x 40개) ----- */
-  var TABS = ['전체', '일상·묘사', '경험·돌발', '롤플레이'];
+  var TABS = ['전체', '일상·묘사', '경험·돌발', '롤플레이', '숙어'];
   var DECKS = [
     {
       title: "집 · 주거 · 동네 묘사",
@@ -31139,30 +31192,57 @@ window.OCTC_ODAL_IMG = 'data:image/webp;base64,UklGRm57AABXRUJQVlA4WAoAAAAQAAAAL
     }
   ];
 
-  /* 파싱 및 고유 ID 부여 */
+  /* 파싱 및 고유 ID 부여 (숙어 = 2단어 이상 구문 구분 포함) */
   var ALL_ITEMS = [];
+  var ALL_IDIOMS = [];
+  var ITEM_BY_ID = {};
   DECKS.forEach(function (d, di) {
     d.idx = di;
+    d.idiomItems = [];
     d.items = d.raw.split('|').map(function (pair, wi) {
       var sp = pair.split(':');
       var en = sp[0].trim();
       var ko = sp.slice(1).join(':').trim();
       if (en === 'used to') ko = '예전에는 종종 하곤 했다';
-      var item = { id: di + ':' + wi, en: en, ko: ko, deckIdx: di };
+      var isIdiom = en.indexOf(' ') > 0;
+      var item = { id: di + ':' + wi, en: en, ko: ko, deckIdx: di, isIdiom: isIdiom };
       ALL_ITEMS.push(item);
+      ITEM_BY_ID[item.id] = item;
+      if (isIdiom) {
+        ALL_IDIOMS.push(item);
+        d.idiomItems.push(item);
+      }
       return item;
     });
   });
 
-  /* 북마크 영구 저장 */
+  /* 북마크(저장한 단어) 및 틀린 단어 전용 분리 저장소 (문장 오답노트 opic_wrong_v1 과 절대 혼합 금지 · 계정별 PROGRESS_KEYS 동기화) */
   var SAVE_KEY = 'opic_voc_saved_v1';
+  var WRONG_KEY = 'opic_voc_wrong_v1';
   var saved = new Set();
-  try {
-    var rawSaved = JSON.parse(localStorage.getItem(SAVE_KEY) || '[]');
-    if (Array.isArray(rawSaved)) rawSaved.forEach(function (k) { saved.add(String(k)); });
-  } catch (e) {}
+  var wrongVoc = new Set();
+  function loadIdSet(key, targetSet) {
+    targetSet.clear();
+    try {
+      var arr = JSON.parse(localStorage.getItem(key) || '[]');
+      if (Array.isArray(arr)) {
+        arr.forEach(function (k) {
+          var id = String(k);
+          if (ITEM_BY_ID[id]) targetSet.add(id);
+        });
+      }
+    } catch (e) {}
+  }
+  function syncStorageSets() {
+    loadIdSet(SAVE_KEY, saved);
+    loadIdSet(WRONG_KEY, wrongVoc);
+  }
+  syncStorageSets();
   function persistSaved() {
     try { localStorage.setItem(SAVE_KEY, JSON.stringify(Array.from(saved))); } catch (e) {}
+  }
+  function persistWrong() {
+    try { localStorage.setItem(WRONG_KEY, JSON.stringify(Array.from(wrongVoc))); } catch (e) {}
   }
 
   /* 상태 */
@@ -31181,6 +31261,12 @@ window.OCTC_ODAL_IMG = 'data:image/webp;base64,UklGRm57AABXRUJQVlA4WAoAAAAQAAAAL
     timer: null,
     paused: false,
     listening: false,
+    liveSaid: '',
+    autoRestarts: 0,
+    settleTimer: null,
+    restartTimer: null,
+    delayTimer: null,
+    pendingSaid: '',
     source: 'home',
     rec: null,
     waveTimer: null,
@@ -31194,11 +31280,14 @@ window.OCTC_ODAL_IMG = 'data:image/webp;base64,UklGRm57AABXRUJQVlA4WAoAAAAQAAAAL
     st.id = 'ovocCss';
     st.textContent =
       '#sc-tvoc.ovoc-on{padding:0!important;margin:0!important}'
+      + 'body:has(#sc-tvoc.on.ovoc-on) .wrap,.wrap:has(#sc-tvoc.on.ovoc-on){padding-top:0!important;margin-top:0!important}'
       + '#sc-tvoc.ovoc-on>.card.tv{display:none!important}'
       + 'html[data-theme="light"] body:has(#sc-tvoc.on.ovoc-on),html[data-theme="light"] #sc-tvoc.on.ovoc-on{background:#ffffff!important;background-image:none!important}'
       + 'html[data-theme="light"] body:has(#sc-tvoc.on.ovoc-on) .appbg{display:none!important}'
       + 'html.ovoc-quiz body #ocvDock,html.ovoc-quiz body #odalFab{display:none!important}'
       + 'html.ovoc-quiz.shell:not(.fr5-on) body{padding-bottom:0!important}'
+      + 'html.ovoc-quiz body:has(#sc-tvoc.on.ovoc-on) .wrap,html.ovoc-quiz .wrap:has(#sc-tvoc.on.ovoc-on){padding:0!important;margin:0!important;max-width:none!important}'
+      + 'html.ovoc-quiz #sc-tvoc.ovoc-on #ovocRoot{width:100%!important;margin:0 auto!important;max-width:480px!important;min-height:100svh!important;padding-bottom:0!important}'
       + '#ovocRoot[hidden],#ovocRoot [hidden]{display:none!important}'
       + '#ovocRoot{box-sizing:border-box;position:relative;width:100%;max-width:520px;min-height:calc(100dvh - 96px);margin:0 auto;background:#ffffff;color:#151e32;font:500 14px "Noto Sans KR","Pretendard Variable",Pretendard,sans-serif;letter-spacing:-.045em}'
       + '@media(max-width:640px){#sc-tvoc.ovoc-on #ovocRoot{width:calc(100% + 28px);margin-left:-14px;margin-right:-14px;max-width:none}}'
@@ -31216,26 +31305,27 @@ window.OCTC_ODAL_IMG = 'data:image/webp;base64,UklGRm57AABXRUJQVlA4WAoAAAAQAAAAL
       + '#ovocRoot b,#ovocRoot strong{font-weight:750}'
       + '#ovocRoot .ov-hd,#ovocRoot .ov-row,#ovocRoot .ov-between,#ovocRoot .ov-action,#ovocRoot .ov-word,#ovocRoot .ov-answer{display:flex;align-items:center}'
       + '#ovocRoot .ov-hd,#ovocRoot .ov-between{justify-content:space-between}'
-      + '#ovocRoot .ov-hd{padding:0 20px;height:65px;position:sticky;top:0;z-index:4;background:#ffffff}'
+      + '#ovocRoot .ov-hd{padding:0 20px;height:50px;position:sticky;top:0;z-index:4;background:#ffffff}'
       + '#ovocRoot .ov-hd strong{font-size:17px;display:flex;align-items:center;gap:10px;color:#151e32}'
       + '#ovocRoot .ov-hd button{min-height:38px}'
       + '#ovocRoot .ov-hd .ov-light{font-size:12px;font-weight:550;color:#58657b;position:relative}'
       + '#ovocRoot .ov-date-in{position:absolute;right:0;bottom:0;opacity:0;width:1px;height:1px;pointer-events:none}'
-      + '#ovocRoot .ov-sec{padding:0 21px 28px}'
-      /* 30단어 빠른 테스트 박스만 라벤더(#EFEBF9), 임의 외곽 테두리 0, 서브타이틀 0 */
+      + '#ovocRoot .ov-sec{padding:6px 21px 28px}'
+      /* 틀린단어 빠른테스트 박스만 라벤더(#EFEBF9), 임의 외곽 테두리 0, 서브타이틀 0, 우측 노트 그래픽 잘림 0 */
       + '#ovocRoot .ov-hero{background:#EFEBF9;border:0!important;outline:0;box-shadow:none!important;border-radius:21px;padding:22px 19px 18px;position:relative;overflow:hidden}'
       + '#ovocRoot .ov-hero h1{font-size:22px;margin:2px 0 5px;color:#151e32}'
       + '#ovocRoot .ov-hero p{color:#656c82}'
-      + '#ovocRoot .ov-hero>.ov-hero-art{position:absolute;right:13px;top:9px;width:30.5%;max-width:122px;transform:rotate(4deg);pointer-events:none}'
+      + '#ovocRoot .ov-hero>.ov-hero-art{position:absolute;right:12px;top:6px;width:28.5%;max-width:104px;height:auto;overflow:visible;transform:rotate(4deg);pointer-events:none}'
       + '#ovocRoot .ov-ac{color:#7762BC}'
       + '#ovocRoot .ov-action{gap:9px;margin-top:20px;position:relative;z-index:1}'
+      + '#ovocRoot .ov-hero .ov-action{margin-top:23px}'
       + '#ovocRoot .ov-action button,#ovocRoot .ov-mainbtn{flex:1;border-radius:13px;background:#182640;color:#ffffff;font-weight:700;height:47px;font-size:14px}'
       + '#ovocRoot .ov-action button+button{background:#ffffff;color:#20314d;box-shadow:inset 0 0 0 1px rgba(23,45,86,.10)}'
-      + '#ovocRoot .ov-tabs{display:flex;gap:14px;border-bottom:1px solid #e8ebf0;margin:14px 0 4px;overflow-x:auto;scrollbar-width:none}'
+      + '#ovocRoot .ov-tabs{display:flex;justify-content:space-between;gap:9px;border-bottom:1px solid #e8ebf0;margin:14px 0 4px;overflow-x:auto;scrollbar-width:none}'
       + '#ovocRoot .ov-tabs::-webkit-scrollbar{display:none}'
-      + '#ovocRoot .ov-tabs button{padding:14px 0;color:#7b8494;font-weight:600;border-bottom:2px solid transparent;font-size:14px;white-space:nowrap;flex:none;gap:4px}'
+      + '#ovocRoot .ov-tabs button{padding:13px 0;color:#7b8494;font-weight:600;border-bottom:2px solid transparent;font-size:13.2px;letter-spacing:-.05em;white-space:nowrap;flex:none;gap:3px}'
       + '#ovocRoot .ov-tabs button.on{color:#182239;border-bottom-color:#1a2339;font-weight:750}'
-      + '#ovocRoot .ov-tabs span{font:600 12px Arial,sans-serif;color:#8893a4}'
+      + '#ovocRoot .ov-tabs span{font:600 11.5px Arial,sans-serif;color:#8893a4}'
       + '#ovocRoot .ov-tabs button.on span{color:#7762BC}'
       + '#ovocRoot .ov-topic{display:flex;align-items:center;gap:13px;width:100%;text-align:left;border-bottom:1px solid #eff1f5;padding:17px 0;justify-content:flex-start}'
       + '#ovocRoot .ov-tile{width:48px;height:48px;display:grid;place-items:center;border-radius:15px;flex:none}'
@@ -31261,23 +31351,25 @@ window.OCTC_ODAL_IMG = 'data:image/webp;base64,UklGRm57AABXRUJQVlA4WAoAAAAQAAAAL
       /* 퀴즈 · 타이핑 시험 */
       + '#ovocRoot .ov-timer{gap:9px;font:700 17px Arial,sans-serif;letter-spacing:.02em;font-variant-numeric:tabular-nums;color:#151e32}'
       + '#ovocRoot .ov-timer button{width:35px;height:35px;min-height:35px;border-radius:50%;background:#f3f5f8;color:#151e32}'
-      + '#ovocRoot .ov-quiz{padding-top:9px;padding-bottom:0}'
+      + '#ovocRoot .ov-quiz{padding-top:9px;padding-bottom:0;min-height:calc(100dvh - 50px);display:flex;flex-direction:column}'
       + '#ovocRoot .ov-quiz>.ov-between{font-size:13px;color:#66748a}'
       + '#ovocRoot .ov-quiz>.ov-between b{color:#7762BC}'
       + '#ovocRoot .ov-track{height:5px;background:#e9eef4;border-radius:5px;margin-top:12px;overflow:hidden}'
       + '#ovocRoot .ov-track div{height:100%;border-radius:5px;background:#7762BC;transition:width .22s ease}'
-      + '#ovocRoot .ov-current{text-align:center;padding:28px 0 22px}'
+      + '#ovocRoot .ov-current{text-align:center;padding:34px 0 24px}'
+      + '#ovocRoot .ov-current.ov-tap-mic{cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none}'
       + '#ovocRoot .ov-current h1{font-size:clamp(26px,7.6vw,35px);letter-spacing:-.05em;margin:8px 0 6px;word-break:keep-all;line-height:1.28}'
       + '#ovocRoot .ov-current p{font-size:14px}'
-      /* 우리 앱 공식 실크 파형 (#ovWvc) */
-      + '#ovocRoot .ov-silk{width:100%;max-width:300px;height:62px;margin:12px auto 10px;position:relative}'
+      /* 우리 앱 공식 실크 파형 (#ovWvc) + 꾸밈 없는 순수 내 대답 텍스트 */
+      + '#ovocRoot .ov-silk{width:100%;max-width:300px;height:62px;margin:16px auto 8px;position:relative}'
       + '#ovocRoot #ovWvc{width:100%;height:100%;display:block}'
-      + '#ovocRoot .ov-listen{width:66px;height:66px;border-radius:50%;background:#7762BC;color:#ffffff;box-shadow:0 0 0 8px rgba(119,98,188,.14);margin:4px auto 14px;display:inline-flex}'
-      + '#ovocRoot .ov-listen.on{background:#634EA8;box-shadow:0 0 0 10px rgba(119,98,188,.22)}'
-      + '#ovocRoot .ov-skip{font-size:13px;color:#586980;height:34px;margin-top:2px}'
-      + '#ovocRoot .ov-answers{background:#f6f8fb;margin:6px -21px 0;padding:21px 21px 40px;min-height:320px;transition:opacity .15s ease,visibility .15s ease}'
+      + '#ovocRoot .ov-said{margin:4px 0 12px;min-height:24px;font:600 18px "Noto Sans","Noto Sans KR",sans-serif;color:#7762BC;letter-spacing:-.02em;line-height:1.4;word-break:break-word}'
+      + '#ovocRoot .ov-skip{font-size:13px;color:#586980;height:34px;margin-top:4px}'
+      + '#ovocRoot .ov-answers{flex:1;background:#f6f8fb;margin:6px -21px 0;padding:21px 21px 40px;min-height:280px;transition:opacity .15s ease,visibility .15s ease}'
       + '#ovocRoot .ov-quiz.is-typing .ov-answers{opacity:0;visibility:hidden;pointer-events:none}'
-      + '#ovocRoot .ov-answers h2{font-size:15px;margin-bottom:6px}'
+      + '#ovocRoot .ov-answers h2{font-size:15px;margin-bottom:8px}'
+      + '#ovocRoot .ov-next-row{display:flex;align-items:center;gap:12px;min-height:42px;padding:6px 0;font-size:14px;color:#46536a}'
+      + '#ovocRoot .ov-next-row small{font:500 12px Arial,sans-serif;color:#96a0b3;min-width:20px}'
       + '#ovocRoot .ov-answer{gap:12px;min-height:49px;padding:8px 0;border-bottom:1px solid #e6eaf0;font-size:14px;color:#151e32}'
       + '#ovocRoot .ov-answer-ko{min-width:0;flex:1;word-break:keep-all}'
       + '#ovocRoot .ov-answer-en{margin-left:auto;font:500 14px Arial,sans-serif;letter-spacing:0;display:inline-flex;align-items:center;gap:6px;max-width:54%;overflow-wrap:anywhere;text-align:right}'
@@ -31290,7 +31382,50 @@ window.OCTC_ODAL_IMG = 'data:image/webp;base64,UklGRm57AABXRUJQVlA4WAoAAAAQAAAAL
       + '#ovocRoot .ov-pause{position:fixed;z-index:80;inset:0;background:rgba(249,251,255,.97);display:grid;place-content:center;text-align:center;gap:16px;padding:24px}'
       + '#ovocRoot .ov-pause .ov-mainbtn{flex:none;padding:0 34px;min-width:180px;margin:0 auto}'
       + '#ovocRoot .ov-toast{position:fixed;bottom:96px;left:50%;transform:translateX(-50%);background:#17223a;color:#ffffff;white-space:nowrap;padding:11px 18px;border-radius:12px;z-index:90;font-size:13px;font-weight:600;box-shadow:0 8px 22px rgba(15,20,38,.22)}'
-      + '@media(max-width:360px){#ovocRoot .ov-sec{padding-inline:16px}#ovocRoot .ov-hero h1{font-size:19px}#ovocRoot .ov-topic strong{font-size:15px}#ovocRoot .ov-action button{font-size:13px}#ovocRoot .ov-tabs{gap:13px}#ovocRoot .ov-answers,#ovocRoot .ov-band{margin-inline:-16px}}';
+      /* ===== 스피드 퀴즈 전용 (speed-quiz.html 디자인 100% 일치 + 공식 실크 파형 #ovWvc + 일시정지 아이콘 정중앙) ===== */
+      + '#ovocRoot .sq-main{margin:0 auto;max-width:480px;width:100%;background:#ffffff;min-height:100svh;padding:0 24px;display:flex;flex-direction:column;color:#171f35;font:15px "Noto Sans KR","Malgun Gothic",sans-serif;letter-spacing:-.045em;cursor:pointer;-webkit-tap-highlight-color:transparent}'
+      + '#ovocRoot .sq-main svg{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;width:20px;height:20px}'
+      + '#ovocRoot .sq-hd,#ovocRoot .sq-flex,#ovocRoot .sq-row{display:flex;align-items:center}'
+      + '#ovocRoot .sq-hd{height:81px;gap:11px;font-size:19px;font-weight:750;color:#171f35;cursor:default}'
+      + '#ovocRoot .sq-back{height:44px;width:32px;margin-left:-8px;display:inline-flex;align-items:center;justify-content:center;gap:0}'
+      + '#ovocRoot .sq-hd>.sq-clk{margin-left:auto;width:18px;height:18px}'
+      + '#ovocRoot .sq-hd time{font:bold 17px Arial,sans-serif;letter-spacing:.03em;font-variant-numeric:tabular-nums}'
+      + '#ovocRoot .sq-pause{width:40px!important;height:40px!important;min-height:40px!important;border-radius:50%!important;background:#f4f5f9!important;display:grid!important;place-items:center!important;padding:0!important;margin:0!important;line-height:0!important;gap:0!important;flex:none;color:#171f35}'
+      + '#ovocRoot .sq-pause svg{width:20px;height:20px;display:block!important;margin:0!important}'
+      + '#ovocRoot .sq-flex{justify-content:space-between;color:#66758b;font-size:13px;font-weight:500}'
+      + '#ovocRoot .sq-flex>b{color:#171f35;font-weight:750}'
+      + '#ovocRoot .sq-accent,#ovocRoot .sq-num{color:#6e62b4;font-weight:750}'
+      + '#ovocRoot .sq-track{height:6px;border-radius:9px;background:#ebeff5;margin:13px 0 22px;overflow:hidden}'
+      + '#ovocRoot .sq-track div{height:100%;background:#7565bb;border-radius:9px;transition:width .2s}'
+      + '#ovocRoot .sq-row{height:39px;gap:13px;font-size:14px;font-weight:500;color:#46536a}'
+      + '#ovocRoot .sq-row small{font:13px Arial,sans-serif;color:#8995a9;min-width:0;font-variant-numeric:tabular-nums}'
+      + '#ovocRoot .sq-row>span.sq-ko{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}'
+      + '#ovocRoot .sq-row>span.sq-en{margin-left:auto;font:15px Arial,sans-serif;letter-spacing:0;color:#247c70;max-width:54%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}'
+      + '#ovocRoot .sq-row svg{width:16px;height:16px;color:#25897d;margin-left:-6px;flex:none}'
+      + '#ovocRoot .sq-past .sq-row:first-child{opacity:.65}'
+      + '#ovocRoot .sq-past{height:117px;overflow:auto;scrollbar-width:none}'
+      + '#ovocRoot .sq-past::-webkit-scrollbar{display:none}'
+      + '#ovocRoot .sq-past .bad,#ovocRoot .sq-past .bad>span.sq-en{color:#ae5642}'
+      + '#ovocRoot .sq-past .bad>span.sq-en{font-size:13px}'
+      + '#ovocRoot .sq-past .bad svg{display:none}'
+      + '#ovocRoot .sq-focus{border-top:1px solid #e9edf3;border-bottom:1px solid #e9edf3;margin:15px 0 13px;position:relative;display:flex;flex-direction:column;justify-content:center;align-items:center;flex:1;min-height:285px}'
+      + '#ovocRoot .sq-speak{width:100%;display:flex!important;flex-direction:column;align-items:center;justify-content:center;flex:1;padding:24px 0 0;gap:0!important;text-align:center}'
+      + '#ovocRoot .sq-num{font:700 15px Arial,sans-serif;letter-spacing:.01em}'
+      + '#ovocRoot .sq-word{font-size:34px;font-weight:750;letter-spacing:-.065em;margin:6px 0 7px;color:#171f35;line-height:1.25;word-break:keep-all}'
+      + '#ovocRoot .sq-hint,#ovocRoot .sq-skip{font-size:14px;font-weight:500;color:#67768c}'
+      + '#ovocRoot .sq-wave{width:79%;max-width:305px;height:54px;margin:10px 0 5px;position:relative}'
+      + '#ovocRoot .sq-wave #ovWvc{width:100%;height:100%;display:block}'
+      + '#ovocRoot .sq-answer{font:600 20px Arial,sans-serif;color:#6e62b4;letter-spacing:-.02em;min-height:25px;word-break:break-word}'
+      + '#ovocRoot .sq-answer:empty{display:none}'
+      + '#ovocRoot .sq-skip{padding:14px 25px 22px!important;font-size:13px;gap:0!important}'
+      + '#ovocRoot .sq-skip svg{width:15px;height:15px;margin-left:4px}'
+      + '#ovocRoot .sq-next{padding-bottom:16px}'
+      + '#ovocRoot .sq-next .sq-row{color:#68768d;height:41px;opacity:1}'
+      + '#ovocRoot .sq-next .sq-row:nth-child(3){opacity:.74}'
+      + '#ovocRoot .sq-next .sq-row:nth-child(4){opacity:.53}'
+      + '#ovocRoot .sq-label{color:#77859a;font-size:12px;font-weight:600;margin-bottom:4px}'
+      + '@media(max-height:740px){#ovocRoot .sq-hd{height:62px}#ovocRoot .sq-track{margin-bottom:12px}#ovocRoot .sq-focus{min-height:245px;margin:9px 0}#ovocRoot .sq-past{height:105px}#ovocRoot .sq-row,#ovocRoot .sq-next .sq-row{height:35px}#ovocRoot .sq-skip{padding:9px 20px 15px!important}#ovocRoot .sq-speak{padding-top:14px}}'
+      + '@media(max-width:360px){#ovocRoot .ov-sec{padding-inline:16px}#ovocRoot .ov-hero h1{font-size:19px}#ovocRoot .ov-topic strong{font-size:15px}#ovocRoot .ov-action button{font-size:13px}#ovocRoot .ov-tabs{gap:13px}#ovocRoot .ov-answers,#ovocRoot .ov-band{margin-inline:-16px}#ovocRoot .sq-main{padding:0 18px}}';
     document.head.appendChild(st);
   }
 
@@ -31326,17 +31461,39 @@ window.OCTC_ODAL_IMG = 'data:image/webp;base64,UklGRm57AABXRUJQVlA4WAoAAAAQAAAAL
     setTimeout(function () { if (t.parentNode) t.remove(); }, 2200);
   }
 
-  function stopQuizVoice() {
+  function stopQuizVoice(fullRelease) {
     ++S.token;
     S.listening = false;
-    window.__qzLvl = 0;
+    S.fastSaid = '';
+    if (fullRelease !== false) window.__qzLvl = 0;
+    if (S.settleTimer) { clearTimeout(S.settleTimer); S.settleTimer = null; }
+    if (S.restartTimer) { clearTimeout(S.restartTimer); S.restartTimer = null; }
+    if (S.delayTimer) { clearTimeout(S.delayTimer); S.delayTimer = null; }
+    if (S.fenceTimer) { clearTimeout(S.fenceTimer); S.fenceTimer = null; }
+    S.pendingSaid = '';
     if (S.waveTimer) { clearInterval(S.waveTimer); S.waveTimer = null; }
     if (S.rec) {
       try { S.rec.onresult = null; S.rec.onerror = null; S.rec.onend = null; S.rec.abort(); } catch (e) {}
       S.rec = null;
     }
-    if (window.voice && window.voice.on) { try { window.voice.stop(false); } catch (e2) {} }
-    if (window.micMeter) { try { window.micMeter.stop(); } catch (e3) {} }
+    if (window.stt && window.stt.onInterim === S._onSttInterim) {
+      try { window.stt.onInterim = null; } catch (e0) {}
+    }
+    if (fullRelease !== false) {
+      S.fence = null;
+      S.prevItem = null;
+      S.meterActive = false;
+      if (S.andSessionHeld) {
+        S.andSessionHeld = false;
+        try { if (window.andMic && window.andMic.drop) window.andMic.drop(); } catch (eAnd) {}
+      }
+      if (S.sharedCtx) {
+        var sc0 = S.sharedCtx; S.sharedCtx = null;
+        try { if (typeof window.safeCloseCtx === 'function') window.safeCloseCtx(sc0); else if (sc0.close) sc0.close(); } catch (eCtx) {}
+      }
+      if (window.voice) { try { window.voice.stop(false); } catch (e2) {} }
+      if (window.micMeter) { try { window.micMeter.stop(); window.micMeter.release(); } catch (e3) {} }
+    }
   }
 
   function clearQuizTimer() {
@@ -31365,6 +31522,7 @@ window.OCTC_ODAL_IMG = 'data:image/webp;base64,UklGRm57AABXRUJQVlA4WAoAAAAQAAAAL
 
   function filteredDecks() {
     if (!S.tab) return DECKS;
+    if (S.tab === 4) return DECKS.filter(function (d) { return d.idiomItems && d.idiomItems.length > 0; });
     return DECKS.filter(function (d) { return d.cat === S.tab; });
   }
 
@@ -31372,11 +31530,16 @@ window.OCTC_ODAL_IMG = 'data:image/webp;base64,UklGRm57AABXRUJQVlA4WAoAAAAQAAAAL
     if (S.onlySaved) {
       return ALL_ITEMS.filter(function (it) { return saved.has(it.id); });
     }
+    if (S.idiomOnly && S.deckIdx === -1) {
+      return ALL_IDIOMS;
+    }
     var dk = DECKS[S.deckIdx] || DECKS[0];
+    if (S.idiomOnly) return dk.idiomItems || [];
     return dk.items;
   }
 
   function renderHome() {
+    syncStorageSets();
     clearQuizTimer();
     stopQuizVoice();
     S.view = 'home';
@@ -31386,10 +31549,18 @@ window.OCTC_ODAL_IMG = 'data:image/webp;base64,UklGRm57AABXRUJQVlA4WAoAAAAQAAAAL
       ALL_ITEMS.length,
       DECKS.filter(function (d) { return d.cat === 1; }).reduce(function (a, b) { return a + b.items.length; }, 0),
       DECKS.filter(function (d) { return d.cat === 2; }).reduce(function (a, b) { return a + b.items.length; }, 0),
-      DECKS.filter(function (d) { return d.cat === 3; }).reduce(function (a, b) { return a + b.items.length; }, 0)
+      DECKS.filter(function (d) { return d.cat === 3; }).reduce(function (a, b) { return a + b.items.length; }, 0),
+      ALL_IDIOMS.length
     ];
     var ddVal = '';
     try { ddVal = (window.dday && window.dday.get && window.dday.get()) || ''; } catch (e) {}
+    var idiomAllCard = S.tab === 4
+      ? ('<button type="button" class="ov-topic" data-ov="deck" data-idx="-1" data-idiom="1">'
+        + '<div class="ov-tile" style="background:#EFEBF9">' + TILE_SVGS[4] + '</div>'
+        + '<span class="ov-topic-tx"><strong>오픽 핵심 숙어 전체 몰아보기</strong><p>주제별 필수 숙어·구문 전체 총정리 · ' + ALL_IDIOMS.length + '개</p></span>'
+        + ic('next', 17)
+        + '</button>')
+      : '';
     root.innerHTML =
       '<header class="ov-hd">'
       + '<strong><button type="button" aria-label="뒤로" data-ov="exit">' + ic('back', 22) + '</button>오픽단어장</strong>'
@@ -31398,8 +31569,8 @@ window.OCTC_ODAL_IMG = 'data:image/webp;base64,UklGRm57AABXRUJQVlA4WAoAAAAQAAAAL
       + '<section class="ov-sec ov-topics">'
       +   '<div class="ov-hero">'
       +     HERO_ART
-      +     '<h1>30단어 빠른 테스트</h1>'
-      +     '<p>원하는 방식으로 시작하세요.</p>'
+      +     '<h1>틀린단어 빠른테스트</h1>'
+      +     '<p id="ovHeroSub">틀린 단어가 ' + wrongVoc.size + '개 있어요.</p>'
       +     actionsHTML(true)
       +   '</div>'
       +   '<div class="ov-between" style="margin-top:27px">'
@@ -31411,10 +31582,15 @@ window.OCTC_ODAL_IMG = 'data:image/webp;base64,UklGRm57AABXRUJQVlA4WAoAAAAQAAAAL
               return '<button type="button" class="' + (i === S.tab ? 'on' : '') + '" data-ov="tab" data-tab="' + i + '">' + esc(t) + ' <span>' + tabCounts[i] + '</span></button>';
             }).join('')
       +   '</div>'
+      +   idiomAllCard
       +   filteredDecks().map(function (d) {
-            return '<button type="button" class="ov-topic" data-ov="deck" data-idx="' + d.idx + '">'
+            var isIdiomTab = (S.tab === 4);
+            var cnt = isIdiomTab ? d.idiomItems.length : d.items.length;
+            var titleTxt = isIdiomTab ? (d.title + ' · 숙어') : d.title;
+            var subTxt = isIdiomTab ? ('실전 회화 필수 숙어 모음 · ' + cnt + '개') : (d.shortDesc + ' · ' + cnt + '개');
+            return '<button type="button" class="ov-topic" data-ov="deck" data-idx="' + d.idx + '"' + (isIdiomTab ? ' data-idiom="1"' : '') + '>'
               + '<div class="ov-tile" style="background:' + TILE_BGS[d.idx % TILE_BGS.length] + '">' + TILE_SVGS[d.idx % TILE_SVGS.length] + '</div>'
-              + '<span class="ov-topic-tx"><strong>' + esc(d.title) + '</strong><p>' + esc(d.shortDesc) + ' · ' + d.items.length + '개</p></span>'
+              + '<span class="ov-topic-tx"><strong>' + esc(titleTxt) + '</strong><p>' + esc(subTxt) + '</p></span>'
               + ic('next', 17)
               + '</button>';
           }).join('')
@@ -31423,6 +31599,7 @@ window.OCTC_ODAL_IMG = 'data:image/webp;base64,UklGRm57AABXRUJQVlA4WAoAAAAQAAAAL
   }
 
   function renderList(onlySaved) {
+    syncStorageSets();
     clearQuizTimer();
     stopQuizVoice();
     S.onlySaved = !!onlySaved;
@@ -31431,8 +31608,9 @@ window.OCTC_ODAL_IMG = 'data:image/webp;base64,UklGRm57AABXRUJQVlA4WAoAAAAQAAAAL
     syncQuizShellClass();
     var items = activeListItems();
     var dk = DECKS[S.deckIdx] || DECKS[0];
-    var title = S.onlySaved ? '저장한 단어' : dk.title;
-    var desc = S.onlySaved ? '다시 볼 단어와 숙어를 모았어요.' : dk.leadDesc;
+    var title = S.onlySaved ? '저장한 단어' : (S.idiomOnly ? (S.deckIdx === -1 ? '오픽 핵심 숙어 전체 몰아보기' : (dk.title + ' · 숙어')) : dk.title);
+    var desc = S.onlySaved ? '다시 볼 단어와 숙어를 모았어요.' : (S.idiomOnly ? '오픽 실전 문장에 바로 꽂아 쓰는 핵심 숙어 모음이에요.' : dk.leadDesc);
+    var listLabel = S.idiomOnly && !S.onlySaved ? '숙어' : '단어';
     root.innerHTML =
       '<header class="ov-hd">'
       + '<strong><button type="button" aria-label="뒤로" data-ov="home">' + ic('back', 22) + '</button>오픽단어장</strong>'
@@ -31444,7 +31622,7 @@ window.OCTC_ODAL_IMG = 'data:image/webp;base64,UklGRm57AABXRUJQVlA4WAoAAAAQAAAAL
       +   (items.length ? actionsHTML(false) : '')
       +   '<div class="ov-band"></div>'
       +   '<div class="ov-between ov-tools">'
-      +     '<h2>단어 <span class="ov-ac">' + items.length + '</span></h2>'
+      +     '<h2>' + listLabel + ' <span class="ov-ac">' + items.length + '</span></h2>'
       +     '<button type="button" data-ov="hide">' + ic('eye', 17) + (S.hideKo ? '뜻 보기' : '뜻 가리기') + '</button>'
       +   '</div>'
       +   items.map(function (it, i) {
@@ -31460,12 +31638,38 @@ window.OCTC_ODAL_IMG = 'data:image/webp;base64,UklGRm57AABXRUJQVlA4WAoAAAAQAAAAL
     try { window.scrollTo(0, 0); } catch (e) {}
   }
 
+  function primeQuizAudioSession() {
+    /* 탭 제스처 시점에 오디오 컨텍스트 · 공용 마이크 스트림을 즉시 깨워 Q.01 0ms 기동 및 Q.02+ 자동 전환 시 컨텍스트 잠김 원천 차단 */
+    try { if (window.ttsCancel) window.ttsCancel(); } catch (e0) {}
+    try { if (window.iosMic && window.iosMic.prime) window.iosMic.prime(); } catch (e1) {}
+    var wOnly = !!(window.isWhisperOnly && window.isWhisperOnly());
+    if (wOnly) {
+      if (!S.sharedCtx || S.sharedCtx.state === 'closed') {
+        try {
+          var AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) {
+            S.sharedCtx = new AC();
+            if (S.sharedCtx.state !== 'running') S.sharedCtx.resume().catch(function () {});
+          }
+        } catch (e2) { S.sharedCtx = null; }
+      } else if (S.sharedCtx.state !== 'running') {
+        try { S.sharedCtx.resume().catch(function () {}); } catch (e3) {}
+      }
+      if (!S.andSessionHeld && window.andMic && window.andMic.get) {
+        S.andSessionHeld = true;
+        window.andMic.get().catch(function () { S.andSessionHeld = false; });
+      }
+    }
+  }
+
   function startQuiz(mode, rand) {
-    stopQuizVoice();
+    syncStorageSets();
+    stopQuizVoice(true);
     clearQuizTimer();
     var pool;
     if (rand) {
-      pool = (S.tab ? ALL_ITEMS.filter(function (it) { return DECKS[it.deckIdx].cat === S.tab; }) : ALL_ITEMS).slice();
+      pool = ALL_ITEMS.filter(function (it) { return wrongVoc.has(it.id); });
+      if (!pool.length) { showToast('틀린 단어가 없어요'); return; }
       for (var i = pool.length - 1; i > 0; i--) {
         var j = Math.floor(Math.random() * (i + 1));
         var tmp = pool[i]; pool[i] = pool[j]; pool[j] = tmp;
@@ -31475,23 +31679,45 @@ window.OCTC_ODAL_IMG = 'data:image/webp;base64,UklGRm57AABXRUJQVlA4WAoAAAAQAAAAL
       pool = activeListItems().slice();
     }
     if (!pool.length) { showToast('출제할 단어가 없어요'); return; }
-    S.mode = +mode ? 1 : 0;
-    S.rand = !!rand;
-    S.set = pool;
-    S.qIdx = 0;
-    S.answers = [];
-    S.secs = 0;
-    S.paused = false;
-    S.view = 'quiz';
-    syncQuizShellClass();
-    S.timer = setInterval(function () {
-      if (!S.paused && S.view === 'quiz') {
-        S.secs += 1;
-        var tEl = $('ovTime');
-        if (tEl) tEl.textContent = fmtTime(S.secs);
+    var isTyping = +mode ? 1 : 0;
+    var launchQuiz = function () {
+      S.mode = isTyping;
+      S.rand = !!rand;
+      S.set = pool;
+      S.qIdx = 0;
+      S.answers = [];
+      S.secs = 0;
+      S.paused = false;
+      S.liveSaid = '';
+      S.fastSaid = '';
+      S.fence = null;
+      S.prevItem = null;
+      S.autoRestarts = 0;
+      S.view = 'quiz';
+      syncQuizShellClass();
+      if (!isTyping) {
+        primeQuizAudioSession();
+        if (window.sttHint) {
+          try { window.sttHint(pool.map(function (x) { return x.en; }), true); } catch (eH) {}
+        }
       }
-    }, 1000);
-    renderQuiz();
+      S.timer = setInterval(function () {
+        if (!S.paused && S.view === 'quiz') {
+          S.secs += 1;
+          var tEl = $('ovTime');
+          if (tEl) tEl.textContent = fmtTime(S.secs);
+        }
+      }, 1000);
+      renderQuiz();
+    };
+    var wOnly = !!(window.isWhisperOnly && window.isWhisperOnly());
+    var asked = false;
+    try { asked = localStorage.getItem('opic_ai_asked') === '2'; } catch (eAsk) {}
+    if (!isTyping && wOnly && window.cloud && window.cloud.enabled && window.aiConsentPopup && !asked) {
+      window.aiConsentPopup(launchQuiz, launchQuiz);
+      return;
+    }
+    launchQuiz();
   }
 
   function normText(s) {
@@ -31516,17 +31742,106 @@ window.OCTC_ODAL_IMG = 'data:image/webp;base64,UklGRm57AABXRUJQVlA4WAoAAAAQAAAAL
   }
 
   function recordAnswer(rawText, isVoice) {
-    stopQuizVoice();
+    var cur0 = S.set[S.qIdx];
+    var goingNext = (S.qIdx + 1 < S.set.length);
+    /* 연속 출제 중에는 마이크 스트림 · 인식 세션을 끊지 않고(stopQuizVoice(false)) 다음 문제로 0ms 직결 */
+    stopQuizVoice(!goingNext);
     if (S.qIdx >= S.set.length) return;
-    var cur = S.set[S.qIdx];
+    var cur = cur0;
     var skipped = (rawText === '건너뜀');
     var ok = !skipped && checkMatch(cur.en, rawText, isVoice);
+    if (isVoice && goingNext) {
+      S.prevItem = cur;
+    }
+    /* 틀린 단어는 오픽단어장 전용 저장소(opic_voc_wrong_v1)에만 계정별로 보관, 맞히면 해제 */
+    if (!ok) {
+      if (!wrongVoc.has(cur.id)) {
+        wrongVoc.add(cur.id);
+        persistWrong();
+      }
+    } else if (wrongVoc.has(cur.id)) {
+      wrongVoc.delete(cur.id);
+      persistWrong();
+    }
     S.answers.push({ item: cur, text: rawText, ok: ok });
+    S.liveSaid = '';
+    S.autoRestarts = 0;
     S.qIdx += 1;
     renderQuiz();
   }
 
+  var SQ_PAUSE_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path stroke-width="3" d="M9 6v12M15 6v12"/></svg>';
+  var SQ_PLAY_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M8.6 6.2c0-.7.8-1.1 1.4-.7l8.4 5.8c.5.4.5 1 0 1.4L10 18.5c-.6.4-1.4 0-1.4-.7V6.2Z"/></svg>';
+  var SQ_CHK_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L20 6"/></svg>';
+
+  function renderSpeedQuiz() {
+    var total = S.set.length;
+    var doneAll = (S.qIdx >= total);
+    if (doneAll) {
+      clearQuizTimer();
+      stopQuizVoice();
+    }
+    var cur = S.set[S.qIdx];
+    var dk = DECKS[S.deckIdx] || DECKS[0];
+    var scopeLabel = S.rand ? '틀린단어 빠른테스트' : (S.onlySaved ? '저장한 단어' : (S.idiomOnly ? (S.deckIdx === -1 ? '오픽 핵심 숙어' : (dk.title + ' · 숙어')) : dk.title));
+    var okCnt = S.answers.filter(function (x) { return x.ok; }).length;
+    var pastHTML = S.answers.map(function (a, j) {
+      return '<div class="sq-row' + (a.ok ? '' : ' bad') + '">'
+        + '<small>' + pad(j + 1) + '</small>'
+        + '<span class="sq-ko">' + esc(a.item.ko) + '</span>'
+        + '<span class="sq-en">' + esc(a.text) + '</span>'
+        + SQ_CHK_SVG
+        + '</div>';
+    }).join('');
+    var upcoming = doneAll ? [] : S.set.slice(S.qIdx + 1, S.qIdx + 4);
+    var nextHTML = upcoming.length
+      ? ('<div class="sq-label">다음 단어</div>'
+        + upcoming.map(function (it, k) {
+            return '<div class="sq-row"><small>' + pad(S.qIdx + k + 2) + '</small><span class="sq-ko">' + esc(it.ko) + '</span></div>';
+          }).join(''))
+      : '';
+
+    root.innerHTML =
+      '<div class="sq-main" id="ovSqMain" data-ov="sq-surface">'
+      + '<header class="sq-hd">'
+      +   '<button type="button" class="sq-back" aria-label="뒤로" data-ov="leave"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 4-8 8 8 8"/></svg></button>'
+      +   '스피드 퀴즈'
+      +   '<svg class="sq-clk" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 6v6l4 2"/></svg>'
+      +   '<time id="ovTime">' + fmtTime(S.secs) + '</time>'
+      +   '<button type="button" class="sq-pause" id="ovPauseBtn" aria-label="' + (S.paused ? '계속하기' : '일시 정지') + '" data-ov="sq-pause">' + (S.paused ? SQ_PLAY_SVG : SQ_PAUSE_SVG) + '</button>'
+      + '</header>'
+      + '<div class="sq-flex"><span>' + esc(scopeLabel) + ' · 1회차</span><span><b class="sq-accent" id="ovCount">' + S.qIdx + '</b> / ' + total + ' 완료</span></div>'
+      + '<div class="sq-track"><div style="width:' + (total ? (S.qIdx / total * 100).toFixed(2) : '0') + '%"></div></div>'
+      + '<div class="sq-flex"><b>내 답안</b><span id="ovScore">정답 ' + okCnt + '개</span></div>'
+      + '<div class="sq-past" id="ovPast">' + pastHTML + '</div>'
+      + '<div class="sq-focus" id="ovFocus">'
+      +   '<button type="button" class="sq-speak" id="ovSpeak" aria-label="영어 답변 녹음" data-ov="listen">'
+      +     '<span class="sq-num">' + (doneAll ? ('Q. ' + pad(total)) : ('Q. ' + pad(S.qIdx + 1))) + '</span>'
+      +     '<strong class="sq-word">' + esc(doneAll ? '퀴즈 완료' : cur.ko) + '</strong>'
+      +     '<span class="sq-hint" id="ovHint">' + (doneAll ? '모든 문제를 풀었어요' : (S.paused ? '일시 정지' : '영어로 말해 보세요')) + '</span>'
+      +     (doneAll ? '' : '<div class="sq-wave"><canvas id="ovWvc"></canvas></div>')
+      +     '<span class="sq-answer" id="ovSaid" aria-live="polite">' + esc(doneAll ? '' : (S.liveSaid || '')) + '</span>'
+      +   '</button>'
+      +   (doneAll
+            ? '<button type="button" class="sq-skip" data-ov="leave">단어장으로<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>'
+            : '<button type="button" class="sq-skip" data-ov="skip">건너뛰기<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>')
+      + '</div>'
+      + '<div class="sq-next" id="ovNext">' + nextHTML + '</div>'
+      + '</div>';
+
+    var pastEl = $('ovPast');
+    if (pastEl) pastEl.scrollTop = pastEl.scrollHeight;
+
+    if (!doneAll && !S.paused && S.view === 'quiz') {
+      startListening(true);
+    }
+  }
+
   function renderQuiz() {
+    if (!S.mode) {
+      renderSpeedQuiz();
+      return;
+    }
     if (S.qIdx >= S.set.length) {
       clearQuizTimer();
       stopQuizVoice();
@@ -31541,24 +31856,25 @@ window.OCTC_ODAL_IMG = 'data:image/webp;base64,UklGRm57AABXRUJQVlA4WAoAAAAQAAAAL
     }
     var cur = S.set[S.qIdx];
     var dk = DECKS[S.deckIdx] || DECKS[0];
-    var scopeLabel = S.rand ? '30단어 빠른 테스트' : (S.onlySaved ? '저장한 단어' : dk.title);
-    var okCnt2 = S.answers.filter(function (x) { return x.ok; }).length;
-    var archiveHTML = S.answers.map(function (a, j) {
-      return '<div class="ov-answer">'
-        + '<small>' + pad(j + 1) + '</small>'
-        + '<span class="ov-answer-ko">' + esc(a.item.ko) + '</span>'
-        + '<span class="ov-answer-en ' + (a.ok ? 'ov-ok' : 'ov-bad') + '">' + esc(a.text) + (a.ok ? ic('chk', 15) : ic('x', 15)) + '</span>'
-        + '</div>';
-    }).reverse().join('');
+    var scopeLabel = S.rand ? '틀린단어 빠른테스트' : (S.onlySaved ? '저장한 단어' : (S.idiomOnly ? (S.deckIdx === -1 ? '오픽 핵심 숙어' : (dk.title + ' · 숙어')) : dk.title));
+    var upcoming = S.set.slice(S.qIdx + 1, S.qIdx + 4);
+    var nextRowsHTML = upcoming.length
+      ? upcoming.map(function (it, k) {
+          return '<div class="ov-next-row" style="opacity:' + (k === 0 ? '1' : (k === 1 ? '.72' : '.48')) + '">'
+            + '<small>' + pad(S.qIdx + k + 2) + '</small>'
+            + '<span class="ov-answer-ko">' + esc(it.ko) + '</span>'
+            + '</div>';
+        }).join('')
+      : '<p style="margin-top:14px">마지막 문제예요.</p>';
 
     var answersSection = '<div class="ov-answers">'
-      + '<div class="ov-between"><h2>내 답안</h2><small>정답 ' + okCnt2 + '개</small></div>'
-      + (archiveHTML || '<p style="margin-top:20px">답을 제출하면 여기에 표시돼요.</p>')
+      + '<div class="ov-between"><h2>다음 문제</h2></div>'
+      + nextRowsHTML
       + '</div>';
 
     root.innerHTML =
       '<header class="ov-hd">'
-      + '<strong><button type="button" aria-label="뒤로" data-ov="leave">' + ic('back', 22) + '</button>' + (S.mode ? '타이핑 시험' : '스피드 퀴즈') + '</strong>'
+      + '<strong><button type="button" aria-label="뒤로" data-ov="leave">' + ic('back', 22) + '</button>타이핑 시험</strong>'
       + '<div class="ov-row ov-timer">' + ic('clock', 17) + '<span id="ovTime">' + fmtTime(S.secs) + '</span><button type="button" aria-label="일시 정지" data-ov="pause">' + ic('pause', 17) + '</button></div>'
       + '</header>'
       + '<section class="ov-sec ov-quiz">'
@@ -31567,113 +31883,254 @@ window.OCTC_ODAL_IMG = 'data:image/webp;base64,UklGRm57AABXRUJQVlA4WAoAAAAQAAAAL
       +   '<div class="ov-current">'
       +     '<b class="ov-ac">Q. ' + pad(S.qIdx + 1) + '</b>'
       +     '<h1>' + esc(cur.ko) + '</h1>'
-      +     '<p>' + (S.mode ? '영어 단어를 입력하세요' : '영어로 말해 보세요') + '</p>'
-      +     (S.mode
-              ? '<div class="ov-entry"><input id="ovInput" type="text" aria-label="영어 답안" autocomplete="off" autocapitalize="off" spellcheck="false"><button type="button" aria-label="제출" data-ov="submit">' + ic('send', 19) + '</button></div>'
-              : '<div class="ov-silk"><canvas id="ovWvc"></canvas></div><button type="button" aria-label="녹음 시작" class="ov-listen' + (S.listening ? ' on' : '') + '" id="ovListenBtn" data-ov="listen">' + ic('mic', 30) + '</button><p id="ovStatus">' + (S.listening ? '듣고 있어요…' : '마이크를 눌러 시작하세요') + '</p>')
+      +     '<p>영어 단어를 입력하세요</p>'
+      +     '<div class="ov-entry"><input id="ovInput" type="text" aria-label="영어 답안" autocomplete="off" autocapitalize="off" spellcheck="false"><button type="button" aria-label="제출" data-ov="submit">' + ic('send', 19) + '</button></div>'
       +     '<button type="button" class="ov-skip" data-ov="skip">건너뛰기 ' + ic('next', 14) + '</button>'
       +   '</div>'
       +   answersSection
       + '</section>';
   }
 
-  function startListening() {
+  function cleanSpeechText(s) {
+    return String(s || '').trim().replace(/[.,!?]+$/g, '').replace(/\s+/g, ' ').trim();
+  }
+
+  function paintLiveSaid(tx) {
+    S.liveSaid = tx;
+    var el = $('ovSaid');
+    if (el) el.textContent = tx;
+  }
+
+  function ensureSilkMeter() {
+    window.__qzLvl = Math.max(window.__qzLvl || 0, 0.22);
+    if (S.meterActive) return;
+    if (window.micMeter && window.micMeter.usable && window.micMeter.usable()) {
+      S.meterActive = true;
+      var smooth = 0.05;
+      window.micMeter.start(function (lv) {
+        if (S.view !== 'quiz' || S.paused || S.mode) return;
+        var nl = window.__iosMicLvl;
+        if (nl && Date.now() - nl.t < 400) lv = Math.max(lv, nl.v);
+        var nl2 = window.__nativeMicLvl;
+        if (nl2 && Date.now() - nl2.t < 350) lv = Math.max(lv, nl2.v);
+        smooth = Math.max(lv, smooth * 0.82);
+        window.__qzLvl = Math.min(1, Math.max(0.16, smooth * 5.2));
+      });
+    } else if (!S.waveTimer) {
+      S.meterActive = true;
+      S.waveTimer = setInterval(function () {
+        if (S.view !== 'quiz' || S.paused || S.mode || !S.listening) return;
+        var nl2 = window.__nativeMicLvl || window.__iosMicLvl;
+        if (nl2 && Date.now() - nl2.t < 350 && nl2.v > 0) {
+          window.__qzLvl = Math.min(1, Math.max(0.18, nl2.v * 5.2));
+        } else {
+          window.__qzLvl = 0.22 + 0.34 * Math.abs(Math.sin(Date.now() / 185));
+        }
+      }, 50);
+    }
+  }
+
+  function startListening(isAuto) {
+    if (!isAuto) {
+      S.autoRestarts = 0;
+      primeQuizAudioSession();
+    }
     if (S.listening) {
-      stopQuizVoice();
-      var b0 = $('ovListenBtn'), s0 = $('ovStatus');
-      if (b0) b0.classList.remove('on');
-      if (s0) s0.textContent = '마이크를 눌러 다시 시도하세요';
+      /* 흰색 페이지 영역 탭: 이미 인식된 내 대답이 있으면 즉시 제출, 진행 중이면 즉시 마감 채점 */
+      if (!isAuto && S.liveSaid) {
+        var nowSaid = S.liveSaid;
+        if (window.voice && window.voice.on && window.voice.finishNow) {
+          try { window.voice.finishNow(); } catch (eFin) {}
+        }
+        recordAnswer(nowSaid, true);
+        return;
+      }
+      if (!isAuto && window.voice && window.voice.on && window.voice.finishNow) {
+        try { window.voice.finishNow(); return; } catch (e0) {}
+      }
       return;
     }
     var cur = S.set[S.qIdx];
-    if (!cur) return;
+    if (!cur || S.paused || S.view !== 'quiz' || S.mode) return;
     var tok = ++S.token;
     S.listening = true;
-    var btn = $('ovListenBtn'), stEl = $('ovStatus');
-    if (btn) btn.classList.add('on');
-    if (stEl) stEl.textContent = '듣고 있어요…';
+    S.fastSaid = '';
+    if (!isAuto) paintLiveSaid('');
 
-    /* 공식 실크 파형(#ovWvc) 실시간 마이크 레벨 연결 */
-    if (window.micMeter && window.micMeter.usable && window.micMeter.usable()) {
-      window.micMeter.start(function (lv) {
-        if (S.token !== tok || !S.listening) return;
-        window.__qzLvl = Math.min(1, Math.max(0.16, lv * 5));
-      });
-    } else {
-      window.__qzLvl = 0.35;
-      S.waveTimer = setInterval(function () {
-        if (S.token !== tok || !S.listening) return;
-        window.__qzLvl = 0.25 + 0.35 * Math.abs(Math.sin(Date.now() / 190));
-      }, 60);
-    }
+    /* 공식 실크 파형(#ovWvc) 실시간 마이크 레벨 즉시 활성화 (문항 간 끊김 없이 유지) */
+    ensureSilkMeter();
 
-    var R = window.SpeechRecognition || window.webkitSpeechRecognition;
-    if (R && !(window.isWhisperOnly && window.isWhisperOnly())) {
-      try {
-        var rec = new R();
-        S.rec = rec;
-        rec.lang = 'en-US';
-        rec.interimResults = false;
-        rec.onresult = function (e) {
-          if (S.token !== tok) return;
-          var said = (e.results && e.results[0] && e.results[0][0] && e.results[0][0].transcript || '').trim().replace(/[.!?]+$/, '');
-          if (said) recordAnswer(said, true);
-        };
-        rec.onerror = function () {
-          if (S.token !== tok) return;
-          stopQuizVoice();
-          if ($('ovListenBtn')) $('ovListenBtn').classList.remove('on');
-          if ($('ovStatus')) $('ovStatus').textContent = '마이크를 눌러 다시 시도하세요';
-        };
-        rec.onend = function () {
-          if (S.token !== tok) return;
-          stopQuizVoice();
-          if ($('ovListenBtn')) $('ovListenBtn').classList.remove('on');
-          if ($('ovStatus')) $('ovStatus').textContent = '마이크를 눌러 다시 시도하세요';
-        };
-        rec.start();
-        return;
-      } catch (e) {}
-    }
+    var fence = S.fence;
+    S.fence = null;
 
-    if (window.voice && window.voice.start) {
-      window.voice.start(8, { hint: [cur.en] }).then(function (r) {
-        if (S.token !== tok) return;
-        var said = (r && r.transcript || '').trim().replace(/[.!?]+$/, '');
-        try { window.voice.stop(true); } catch (e2) {}
-        if (said) recordAnswer(said, true);
-        else {
-          stopQuizVoice();
-          if ($('ovListenBtn')) $('ovListenBtn').classList.remove('on');
-          if ($('ovStatus')) $('ovStatus').textContent = '다시 한 번 또렷하게 말해 보세요';
+    var beginListen = function () {
+      if (S.token !== tok || S.paused || S.view !== 'quiz' || S.mode) return;
+
+      if (window.voice && window.voice.start) {
+        var words = String(cur.en || '').trim().split(/\s+/).filter(Boolean).length;
+        var maxSec = Math.max(5.2, Math.min(9.5, words * 0.85 + 4.4));
+        var startedAt = Date.now();
+        var prevIt = S.prevItem;
+
+        if (window.stt) {
+          S._onSttInterim = function (all) {
+            if (S.token !== tok || !S.listening || S.paused || S.view !== 'quiz') return;
+            var live = cleanSpeechText(all);
+            if (!live) return;
+            /* 시작 직후 1.6초 이내에 이전 정답 잔향이 그대로 들어온 경우 무시 */
+            if (prevIt && Date.now() - startedAt < 1600 && checkMatch(prevIt.en, live, true) && !checkMatch(cur.en, live, true)) {
+              return;
+            }
+            paintLiveSaid(live);
+            /* 목표 단어·숙어가 들리는 즉시 0초 딜레이로 통과 */
+            if (!S.fastSaid && checkMatch(cur.en, live, true)) {
+              S.fastSaid = live;
+              S.fence = { en: cur.en, until: Date.now() + 1200 };
+              try { if (window.voice && window.voice.finishNow) window.voice.finishNow(); } catch (eFast) {}
+            }
+          };
+          try { window.stt.onInterim = S._onSttInterim; } catch (eStt) {}
         }
-      }).catch(function () {
-        if (S.token !== tok) return;
-        stopQuizVoice();
-        if ($('ovListenBtn')) $('ovListenBtn').classList.remove('on');
-        if ($('ovStatus')) $('ovStatus').textContent = '마이크를 눌러 다시 시도하세요';
-      });
-      return;
-    }
 
-    stopQuizVoice();
-    if (btn) btn.classList.remove('on');
-    showToast('음성인식을 사용할 수 없는 환경이에요');
+        window.voice.start(maxSec, {
+          hint: [cur.en],
+          settleMs: 920,
+          short: true,
+          fastVocab: true,
+          sharedCtx: S.sharedCtx || null
+        }).then(function (r) {
+          if (S.token !== tok || S.view !== 'quiz' || S.paused || S.mode) return;
+          if (r && r.cancelled) {
+            S.listening = false;
+            return;
+          }
+          if (r && r.sttError === 'denied') {
+            stopQuizVoice(true);
+            if (window.askMicPermission) {
+              window.askMicPermission(function () {
+                if (S.view === 'quiz' && !S.paused && !S.mode) startListening(false);
+              });
+            } else {
+              showToast('마이크 권한을 허용해 주세요');
+            }
+            return;
+          }
+          if (r && r.sttError === 'consent') {
+            stopQuizVoice(true);
+            if (window.aiConsentPopup) {
+              window.aiConsentPopup(
+                function () { if (S.view === 'quiz' && !S.paused && !S.mode) startListening(false); },
+                function () { showToast('음성인식 동의 후 스피드 퀴즈를 이용할 수 있어요'); }
+              );
+            } else {
+              showToast('설정에서 AI 음성인식 동의를 켜 주세요');
+            }
+            return;
+          }
+          if (r && (r.sttError === 'offline' || r.sttError === 'no_device_stt' || r.sttError === 'mic')) {
+            stopQuizVoice(true);
+            showToast(r.sttError === 'offline' ? '인터넷 연결을 확인해 주세요' : '마이크 상태를 확인하고 화면을 탭해 주세요');
+            return;
+          }
+
+          var said = cleanSpeechText(S.fastSaid || (r && r.transcript) || S.liveSaid || '');
+          /* 직전 문제 발화 찌꺼기가 1.8초 안에 뒤늦게 확정된 경우 버리고 즉시 재청취 */
+          if (!S.fastSaid && prevIt && said && Date.now() - startedAt < 1800 && checkMatch(prevIt.en, said, true) && !checkMatch(cur.en, said, true)) {
+            S.listening = false;
+            S.liveSaid = '';
+            paintLiveSaid('');
+            startListening(true);
+            return;
+          }
+
+          /* 1차 브라우저 인식 불일치 시 녹음본이 있으면 서버 Whisper 로 즉시 2차 구제 대조 */
+          if (said && !checkMatch(cur.en, said, true) && !(r && r.whisper) && window.whisperReady && window.whisperReady() && window.micRec && window.whisperRescue) {
+            var ht = $('ovHint');
+            if (ht) ht.textContent = '발음 확인 중';
+            window.micRec.stop().then(function () { return window.whisperRescue(); }, function () { return null; }).then(function (w) {
+              if (S.token !== tok || S.view !== 'quiz' || S.paused || S.mode) return;
+              if (w && w.text) {
+                var wSaid = cleanSpeechText(w.text);
+                if (wSaid) { said = wSaid; paintLiveSaid(wSaid); }
+              }
+              recordAnswer(said, true);
+            });
+            return;
+          }
+
+          if (said) {
+            paintLiveSaid(said);
+            recordAnswer(said, true);
+            return;
+          }
+
+          /* 무음 타임아웃 시 마이크 끊지 않고 자동 대기 유지 */
+          S.listening = false;
+          if (S.view === 'quiz' && !S.paused && !S.mode && S.autoRestarts < 8) {
+            S.autoRestarts += 1;
+            S.restartTimer = setTimeout(function () {
+              if (S.view === 'quiz' && !S.paused && !S.mode && !S.listening) {
+                startListening(true);
+              }
+            }, 90);
+          } else {
+            var ht2 = $('ovHint');
+            if (ht2) ht2.textContent = '화면을 탭하고 영어로 말해 보세요';
+          }
+        }).catch(function () {
+          if (S.token !== tok) return;
+          stopQuizVoice(true);
+        });
+        return;
+      }
+
+      stopQuizVoice(true);
+      showToast('음성인식을 사용할 수 없는 환경이에요');
+    };
+
+    /* 직전 문제 잔향(preroll)을 즉시 비우고 대기 지연 0ms 로 곧바로 다음 단어 청취 시작 (잔향 유입은 prevIt 필터가 차단) */
+    if (fence) {
+      try { if (window.stt && Array.isArray(window.stt.preroll)) window.stt.preroll = []; } catch (ePr) {}
+    }
+    beginListen();
+  }
+
+  function fallbackBrowserSpeak(clean) {
+    if (!window.speechSynthesis) return;
+    try {
+      window.speechSynthesis.cancel();
+      var u = new SpeechSynthesisUtterance(clean);
+      var v = window.ttsVoice ? window.ttsVoice() : null;
+      if (v) {
+        u.voice = v;
+        u.lang = v.lang || 'en-US';
+      } else {
+        u.lang = 'en-US';
+      }
+      u.rate = (window.store && window.store.s && window.store.s().rate) || 0.95;
+      window.speechSynthesis.speak(u);
+    } catch (e) {}
   }
 
   function speakEn(text) {
-    if (!text) return;
+    var clean = String(text || '').trim();
+    if (!clean) return;
+    try { if (window.ttsCancel) window.ttsCancel(); } catch (e0) {}
     if (window.ttsSpeak) {
-      try { window.ttsSpeak(text); return; } catch (e) {}
-    }
-    if (window.speechSynthesis) {
       try {
-        window.speechSynthesis.cancel();
-        var u = new SpeechSynthesisUtterance(text);
-        u.lang = 'en-US';
-        window.speechSynthesis.speak(u);
-      } catch (e2) {}
+        var p = window.ttsSpeak(clean);
+        if (p && typeof p.then === 'function') {
+          p.then(function (ok) {
+            if (!ok) fallbackBrowserSpeak(clean);
+          }, function () {
+            fallbackBrowserSpeak(clean);
+          });
+          return;
+        }
+        if (p) return;
+      } catch (e1) {}
     }
+    fallbackBrowserSpeak(clean);
   }
 
   function leaveQuiz() {
@@ -31720,7 +32177,7 @@ window.OCTC_ODAL_IMG = 'data:image/webp;base64,UklGRm57AABXRUJQVlA4WAoAAAAQAAAAL
   }
 
   function onClick(e) {
-    var b = e.target.closest('button[data-ov]');
+    var b = e.target.closest('[data-ov]');
     if (!b || !root.contains(b)) return;
     var act = b.dataset.ov;
     if (act === 'exit') { exitToOctc(); return; }
@@ -31748,7 +32205,8 @@ window.OCTC_ODAL_IMG = 'data:image/webp;base64,UklGRm57AABXRUJQVlA4WAoAAAAQAAAAL
       return;
     }
     if (act === 'deck') {
-      S.deckIdx = +b.dataset.idx || 0;
+      S.deckIdx = b.dataset.idx != null ? +b.dataset.idx : 0;
+      S.idiomOnly = b.dataset.idiom === '1';
       renderList(false);
       return;
     }
@@ -31803,14 +32261,46 @@ window.OCTC_ODAL_IMG = 'data:image/webp;base64,UklGRm57AABXRUJQVlA4WAoAAAAQAAAAL
       S.paused = false;
       var ov = $('ovPauseOverlay');
       if (ov) ov.remove();
+      if (!S.mode && S.view === 'quiz' && S.qIdx < S.set.length) startListening(true);
       return;
     }
-    if (act === 'listen') { startListening(); return; }
-    if (act === 'skip') { recordAnswer('건너뜀', false); return; }
+    if (act === 'sq-pause') {
+      if (S.qIdx >= S.set.length) return;
+      stopQuizVoice();
+      S.paused = !S.paused;
+      S.liveSaid = '';
+      var pb = $('ovPauseBtn'), ht = $('ovHint'), sd = $('ovSaid');
+      if (pb) {
+        pb.innerHTML = S.paused ? SQ_PLAY_SVG : SQ_PAUSE_SVG;
+        pb.setAttribute('aria-label', S.paused ? '계속하기' : '일시 정지');
+      }
+      if (ht) ht.textContent = S.paused ? '일시 정지' : '영어로 말해 보세요';
+      if (sd) sd.textContent = '';
+      if (!S.paused && !S.mode && S.view === 'quiz') startListening(true);
+      return;
+    }
+    if (act === 'sq-surface') {
+      /* 헤더(.sq-hd)나 건너뛰기(.sq-skip) 외 하얀 퀴즈 페이지 어디를 눌러도 마이크 버튼으로 작동 */
+      if (e.target.closest('.sq-hd,.sq-skip')) return;
+      if (S.paused || S.qIdx >= S.set.length) return;
+      startListening(false);
+      return;
+    }
+    if (act === 'listen') {
+      if (S.paused || S.qIdx >= S.set.length) return;
+      startListening(false);
+      return;
+    }
+    if (act === 'skip') { e.stopPropagation(); recordAnswer('건너뜀', false); return; }
     if (act === 'submit') { submitTyping(); return; }
   }
 
   function onKeydown(e) {
+    if (e.target && (e.target.id === 'ovMicZone' || e.target.id === 'ovSpeak') && (e.key === ' ' || e.key === 'Enter')) {
+      e.preventDefault();
+      startListening(false);
+      return;
+    }
     if (e.target && e.target.id === 'ovInput') {
       if (e.target.dataset.autoFocus && e.key !== 'Enter' && e.key !== 'Tab') {
         delete e.target.dataset.autoFocus;
@@ -35616,11 +36106,15 @@ window.OC_SMILE_ODARI_URI = "data:image/webp;base64,UklGRr4eAABXRUJQVlA4WAoAAAAw
     var odSrc = window.OC_TRACK_ODARI_URI || '';
     var STAMP_IC = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19h14v2H5zM7 15h10l1 4H6zM10 15V9.5a2 2 0 1 1 4 0V15"/></svg>';
     var hidePartner = !!(window.ocanSecretRewards && window.ocanSecretRewards.isPartnerRegistered && window.ocanSecretRewards.isPartnerRegistered());
+    var srSum = (window.ocanSecretRewards && window.ocanSecretRewards.getMissionSummary) ? window.ocanSecretRewards.getMissionSummary() : null;
+    var canSecret = !!(srSum && srSum.anyUnlocked);
+    var lockCls = canSecret ? '' : ' is-locked';
+    var lockAria = canSecret ? '' : ' aria-disabled="true"';
     var boastHtml = '<div class="r2-boast-wrap">'
       + '<button type="button" class="r2-boast-btn" id="r2BoastBtn" aria-expanded="false">자랑하기</button>'
       + '<div class="r2-boast-menu" id="r2BoastMenu" hidden>'
-      +   '<button type="button" class="r2-boast-item is-bold" data-boast-act="photo">오달이와 기념사진</button>'
-      +   (hidePartner ? '' : '<button type="button" class="r2-boast-item is-bold" data-boast-act="partner">오캔 파트너스</button>')
+      +   '<button type="button" class="r2-boast-item is-bold' + lockCls + '" data-boast-act="photo"' + lockAria + '>오달이와 기념사진</button>'
+      +   (hidePartner ? '' : '<button type="button" class="r2-boast-item is-bold' + lockCls + '" data-boast-act="partner"' + lockAria + '>오캔 파트너스</button>')
       +   '<button type="button" class="r2-boast-item" data-boast-act="coupon">도장만 저장하기</button>'
       + '</div></div>';
     return '<div class="r2-stamp-zone">'
@@ -35980,11 +36474,16 @@ window.OC_SMILE_ODARI_URI = "data:image/webp;base64,UklGRr4eAABXRUJQVlA4WAoAAAAw
         if (act === 'photo') {
           var sm = SR.getMissionSummary();
           if (!sm.anyUnlocked) {
-            if (window.toast) window.toast('7일 연속 학습 · 14일 연속 학습 · 14일 도장 올클리어 달성 시 오달이와 기념사진 프레임이 열려요!');
+            if (window.toast) window.toast('7일 · 14일 연속 출석 또는 오달이 14일 PASS 달성 시 오달이와 기념사진 프레임이 열려요!');
             return;
           }
           SR.openPhotoBooth();
         } else if (act === 'partner') {
+          var smP = SR.getMissionSummary();
+          if (!smP.anyUnlocked && !(SR.isPartnerRegistered && SR.isPartnerRegistered())) {
+            if (window.toast) window.toast('7일 · 14일 연속 출석 또는 오달이 14일 PASS 달성 회원만 오캔 파트너스를 신청할 수 있어요!');
+            return;
+          }
           SR.openPartnersFlow({
             onRegistered: function () {
               if (window.renderConsult) window.renderConsult('track');
@@ -36386,11 +36885,64 @@ window.OC_SMILE_ODARI_URI = "data:image/webp;base64,UklGRr4eAABXRUJQVlA4WAoAAAAw
   }
   function closeModal() { $('qsMask').classList.remove('on'); refresh(); }
 
-  /* 3문항 첫 진단 전 설득 (별도 재응시 공간 없음 안내 정합화) */
+  /* 3문항 첫 진단 전 설득 (2026-12-24 사진4 디자인 100% 일치 + 하단 알약 버튼) */
+  function ensureGateDiagCss() {
+    if ($('qsDiagCss')) return;
+    var st = document.createElement('style');
+    st.id = 'qsDiagCss';
+    st.textContent =
+      '#qsMask:has(.modal.qs-diag){padding:24px 16px!important}'
+      + '#qsMask .modal.qs-diag{background:#ffffff!important;color:#191f36!important;max-width:386px!important;width:100%!important;border:0!important;border-radius:26px!important;padding:26px 24px 24px!important;box-shadow:0 12px 32px -10px rgba(38,56,94,.13),0 1px 5px rgba(38,56,94,.03)!important;font-family:"Noto Sans KR","Pretendard Variable",Pretendard,sans-serif!important;letter-spacing:-.045em!important;text-align:left!important}'
+      + '#qsMask .modal.qs-diag *{box-sizing:border-box}'
+      + '#qsMask .modal.qs-diag .qd-hd{position:relative;display:flex;align-items:center;height:87px;margin:0 0 16px}'
+      + '#qsMask .modal.qs-diag .qd-hd b{display:block;font-size:14px;font-weight:700;color:#6e62b4;line-height:1.3}'
+      + '#qsMask .modal.qs-diag .qd-hd h3{font-size:clamp(21px,6.35vw,26px)!important;font-weight:800!important;line-height:1.36!important;margin:5px 0 0!important;letter-spacing:-.065em!important;color:#191f36!important}'
+      + '#qsMask .modal.qs-diag .qd-hd>svg{width:32%;max-width:112px;height:auto;position:absolute;right:-5px;top:50%;transform:translateY(-48%);overflow:visible;pointer-events:none}'
+      + '#qsMask .modal.qs-diag .qd-sec{background:#f5f7fb;display:flex;border-radius:16px;padding:18px 0;border:0}'
+      + '#qsMask .modal.qs-diag .qd-art{flex:1;display:grid;text-align:center;gap:4px;font-size:20px;font-weight:700;line-height:1.35;color:#191f36}'
+      + '#qsMask .modal.qs-diag .qd-art+.qd-art{border-left:1px solid #dfe4ed}'
+      + '#qsMask .modal.qs-diag .qd-art span{font-size:13px;color:#626d81;display:flex;align-items:center;justify-content:center;gap:4px;font-weight:500}'
+      + '#qsMask .modal.qs-diag .qd-art span svg{width:15px;height:15px;flex:none}'
+      + '#qsMask .modal.qs-diag .qd-p{font-size:clamp(13.5px,3.75vw,15px);color:#485366;line-height:1.75;word-break:keep-all;margin:21px 0 24px;letter-spacing:-.045em}'
+      + '#qsMask .modal.qs-diag #qsGo{position:relative;display:flex;align-items:center;justify-content:center;background:#1e233e!important;color:#ffffff!important;font:inherit;font-size:16px!important;font-weight:700!important;letter-spacing:-.04em!important;border:0!important;box-shadow:none!important;width:100%!important;height:54px!important;padding:0 20px!important;border-radius:9999px!important;cursor:pointer}'
+      + '#qsMask .modal.qs-diag #qsGo:active{background:#303958!important}'
+      + '@media(max-width:375px){#qsMask .modal.qs-diag{padding:20px 16px!important}#qsMask .modal.qs-diag .qd-p{font-size:14px}#qsMask .modal.qs-diag .qd-hd>svg{width:29%}#qsMask .modal.qs-diag .qd-hd h3{font-size:6vw!important}}';
+    document.head.appendChild(st);
+  }
+  var GATE_ODARI_SVG =
+    '<svg viewBox="-41 -37 82 69" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><defs>'
+    + '<radialGradient id="qdCloud" cx=".49" cy=".34" r=".68"><stop stop-color="#fff"/><stop offset=".65" stop-color="#fffefd"/><stop offset=".91" stop-color="#f3f2fd"/><stop offset="1" stop-color="#e6e7f9"/></radialGradient>'
+    + '<linearGradient id="qdCap" x1="0" y1="0" x2=".24" y2="1"><stop stop-color="#57596c"/><stop offset=".57" stop-color="#606275"/><stop offset="1" stop-color="#68697d"/></linearGradient>'
+    + '<linearGradient id="qdEar" x2=".2" y2="1"><stop stop-color="#333647"/><stop offset="1" stop-color="#494b5d"/></linearGradient>'
+    + '<radialGradient id="qdPink"><stop stop-color="#ff9787" stop-opacity=".44"/><stop offset="1" stop-color="#ffb09e" stop-opacity="0"/></radialGradient>'
+    + '</defs><g transform="rotate(8)"><path d="M-28 0a28 29 0 0 1 56 0" fill="none" stroke="#50468d" stroke-width="3.8"/><g fill="url(#qdEar)"><circle cx="-18.5" cy="-16.2" r="4.94"/><circle cx="18.5" cy="-16.2" r="4.94"/></g>'
+    + '<path fill="url(#qdCloud)" d="M-24.55-6.65C-21-17.4-10-23.9 0-23.9S21-17.4 24.55-6.65C28.47 4.5 26.58 15.5 16.34 20.96C11.6 23.74 5.92 24.3 0 24.3S-11.6 23.74-16.34 20.96C-26.58 15.5-28.47 4.5-24.55-6.65Z"/>'
+    + '<path fill="url(#qdCap)" d="M-24.59-6.61C-20.78-18.14-10.4-23.95 0-23.95S20.78-18.14 24.59-6.61Q20.14-2.38 10.73-1.34C13.6 1.38 12.96 6.94 8.69 8.17C5.54 9.13 2.86 7.44 2.38 5.22Q0 8.02-2.38 5.22C-2.86 7.44-5.54 9.13-8.69 8.17C-12.96 6.94-13.6 1.38-10.73-1.34Q-20.14-2.38-24.59-6.61Z"/>'
+    + '<g fill="url(#qdPink)"><ellipse cx="-16" cy="7.15" rx="6.5" ry="3.8"/><ellipse cx="16" cy="7.15" rx="6.5" ry="3.8"/></g>'
+    + '<g fill="none" stroke="#262736" stroke-width="1.48"><path d="M-2.49 5.08C-1.53 7.35 1.45 7.62 2.49 5.08M.07 6.86Q.38 9.5-.34 11.35"/>'
+    + '<path d="M-10.1 4.63Q-17.91 4.52-27.95 6.92M-10.31 7.48Q-18.57 9.8-25.6 14.5M10.1 4.63Q17.95 4.55 26.94 7.39M10.31 7.48Q18.83 10.22 24.46 13.8"/></g>'
+    + '<g transform="translate(-7.55 -.7)"><ellipse rx="3.25" ry="3.98" fill="#222332"/><path d="M-1.78 1.3C-.15 1.54 1.28 .25 1.93-.97C2.55 1.45 1.36 2.68 .06 2.68Q-1.12 2.66-1.78 1.3Z" fill="#fff"/></g>'
+    + '<g transform="translate(7.55 -.7)"><ellipse rx="3.25" ry="3.98" fill="#222332"/><path d="M-1.78 1.3C-.15 1.54 1.28 .25 1.93-.97C2.55 1.45 1.36 2.68 .06 2.68Q-1.12 2.66-1.78 1.3Z" fill="#fff"/></g>'
+    + '<path stroke="#fc8b7b" stroke-width=".84" fill="none" d="M-16 5.1l-1.07 2.28m3.13-2.09-1.05 2.33m3.05-2.14-1 2.2M13 5.12l-1 2.31m3.15-2.16-1 2.32m3.16-2.13-1.06 2.33"/>'
+    + '<path d="M29 3Q29 19 9 18" fill="none" stroke="#50468d" stroke-width="2.3"/><rect x="4" y="15" width="10" height="6" rx="3" fill="#6e62b4"/>'
+    + '<g transform="scale(1 1)"><rect x="23" y="-9" width="9" height="19" rx="4" fill="#50468d"/><rect x="27" y="-8" width="6" height="16" rx="3" fill="#6e62b4"/></g>'
+    + '<g transform="scale(-1 1)"><rect x="23" y="-9" width="9" height="19" rx="4" fill="#50468d"/><rect x="27" y="-8" width="6" height="16" rx="3" fill="#6e62b4"/></g></g>'
+    + '<path d="M-31-17l-5-2m9-4-3-5" stroke="#ffb643" stroke-width="2.5"/></svg>';
   function gateModal(go) {
-    modal('<h3 style="margin:0 0 8px">3문항 첫 진단 테스트를 시작할게!</h3>'
-      + '<p style="font-size:14.5px;line-height:1.7;margin:0">갑자기 시험이라 부담되지? 그래도 문제라도 끝까지 들어 본다는 생각으로 편하게 해 줘. 지금 딱 한 번 보는 첫 진단(제한시간 7분)이라 솔직하게 말해 줘야 내가 제대로 챙겨 줄 수 있거든!</p>'
-      + '<div class="dctl" style="margin-top:18px"><button class="btn" id="qsGo">체험 시작, 끝까지 가 볼게</button></div>');
+    ensureGateDiagCss();
+    modal('<div class="qd-hd"><div><b>첫 진단 테스트</b><h3>편하게 말해 볼까?</h3></div>' + GATE_ODARI_SVG + '</div>'
+      + '<div class="qd-sec">'
+      + '<div class="qd-art"><span><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M6 4h12v16H6zM9 9h6M9 13h4"/></svg>문항 수</span>3문항</div>'
+      + '<div class="qd-art"><span><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 7v5l3 2"/></svg>제한 시간</span>7분</div>'
+      + '<div class="qd-art"><span><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M8 12l3 3 5-6"/></svg>응시 기회</span>1회</div>'
+      + '</div>'
+      + '<p class="qd-p">질문을 끝까지 듣고 아는 만큼만 말해 줘.<br>네 답변을 듣고 어디부터 연습하면 좋을지 알려 줄게.</p>'
+      + '<button type="button" id="qsGo">진단 테스트 시작하기</button>');
+    var md = $('qsMask') && $('qsMask').querySelector('.modal');
+    if (md) {
+      md.classList.add('qs-diag');
+      md.style.maxWidth = '386px';
+    }
     $('qsGo').onclick = function () { closeModal(); go(); };
   }
 
@@ -36434,31 +36986,75 @@ window.OC_SMILE_ODARI_URI = "data:image/webp;base64,UklGRr4eAABXRUJQVlA4WAoAAAAw
       ? { en: "Hi Eva! I'm " + enName + ", nice to meet you today.", ko: '안녕 에바! 저는 ' + enName + '이고 오늘 만나서 반가워요.' }
       : { en: "Hi Eva! It's really nice to meet you today.", ko: '안녕 에바! 오늘 만나서 정말 반가워요.' };
 
-    /* 2문장: 현재 신분 · 전공 · 거주 형태 파악 */
+    /* 2문장: 현재 신분 · 전공 · 거주 형태 · 방/화장실 · 동거인/반려동물 정밀 파악 */
+    var hasJob = false;
     var roleEn = 'I lead a pretty busy everyday life', roleKo = '평소 꽤 바쁜 일상을 보내고 있고';
     if (/대학생|학교|전공|학과|복학|휴학|학부|대학원/.test(s)) {
+      hasJob = true;
       if (/경영|경제/.test(s)) { roleEn = "I'm a college student majoring in business"; roleKo = '저는 경영학을 전공하는 대학생이고'; }
       else if (/컴퓨터|개발|코딩|소프트웨어|공대|공학/.test(s)) { roleEn = "I'm a college student studying engineering"; roleKo = '저는 공학을 전공하는 대학생이고'; }
       else if (/디자인|미대|예술/.test(s)) { roleEn = "I'm a college student studying design"; roleKo = '저는 디자인을 전공하는 대학생이고'; }
       else { roleEn = "I'm a university student focusing on my studies"; roleKo = '저는 학업에 집중하고 있는 대학생이고'; }
     } else if (/취준|취업|이직|구직|면접|준비/.test(s)) {
+      hasJob = true;
       roleEn = "I'm preparing for my next career step"; roleKo = '저는 새로운 커리어를 열심히 준비하고 있고';
     } else if (/직장|회사|출근|근무|마케터|개발자|엔지니어|디자이너|선생|강사|공무원|은행|간호/.test(s)) {
+      hasJob = true;
       if (/마케터|마케팅/.test(s)) { roleEn = 'I work as a marketer at a company'; roleKo = '저는 회사에서 마케터로 일하고 있고'; }
       else if (/개발자|엔지니어|IT/.test(s)) { roleEn = 'I work in the tech industry'; roleKo = '저는 IT 업계에서 일하고 있고'; }
       else { roleEn = 'I work full-time as an office worker'; roleKo = '저는 직장인으로 일하고 있고'; }
     } else if (/프리랜서|자영업|사업|운영/.test(s)) {
+      hasJob = true;
       roleEn = 'I work independently on my own schedule'; roleKo = '저는 자유로운 일정으로 제 일을 하고 있고';
     }
 
-    var liveEn = '', liveKo = '';
-    if (/기숙사/.test(s)) { liveEn = ', and I live in a dorm near campus'; liveKo = ' 학교 근처 기숙사에 살고 있어요.'; }
-    else if (/자취|혼자|원룸|오피스텔/.test(s)) { liveEn = ', and I live alone in a cozy place'; liveKo = ' 아늑한 집에서 혼자 자취하고 있어요.'; }
-    else if (/가족|부모님|엄마|아빠|동생|형|언니|누나|오빠|남편|아내|결혼/.test(s)) { liveEn = ', and I live with my family'; liveKo = ' 가족들과 함께 지내고 있어요.'; }
-    else if (/강아지|고양이|반려/.test(s)) { liveEn = ', and I live with my adorable pet'; liveKo = ' 귀여운 반려동물과 함께 지내고 있어요.'; }
-    else { liveEn = ' right here in Korea'; liveKo = ' 하루하루 알차게 지내고 있어요.'; }
+    var numWords = { 1: 'one', 2: 'two', 3: 'three', 4: 'four', 5: 'five' };
+    var rmM = s.match(/(?:방|침실)\s*(\d+)/), btM = s.match(/(?:화장실|욕실|화)\s*(\d+)/);
+    var rmN = rmM ? +rmM[1] : (/쓰리룸/.test(s) ? 3 : (/투룸/.test(s) ? 2 : (/원룸/.test(s) ? 1 : 0)));
+    var btN = btM ? +btM[1] : 0;
+    var layoutAdjEn = '', layoutAdjKo = '';
+    if (rmN >= 1 && btN >= 1) {
+      layoutAdjEn = (numWords[rmN] || rmN) + '-bedroom, ' + (numWords[btN] || btN) + '-bathroom ';
+      layoutAdjKo = '방 ' + rmN + '개와 화장실 ' + btN + '개가 있는 ';
+    } else if (rmN >= 2) {
+      layoutAdjEn = (numWords[rmN] || rmN) + '-bedroom ';
+      layoutAdjKo = '방 ' + rmN + '개짜리 ';
+    }
+    var homeEn = /기숙사/.test(s) ? 'dorm' : (/복층/.test(s) ? 'loft apartment' : (/오피스텔|원룸/.test(s) ? 'studio apartment' : (/주택|빌라/.test(s) ? 'house' : (/아파트/.test(s) || layoutAdjEn ? 'apartment' : ''))));
+    var homeKo = /기숙사/.test(s) ? '기숙사' : (/복층/.test(s) ? '복층 오피스텔' : (/오피스텔/.test(s) ? '오피스텔' : (/원룸/.test(s) ? '원룸' : (/주택/.test(s) ? '주택' : (/빌라/.test(s) ? '빌라' : (/아파트/.test(s) || layoutAdjKo ? '아파트' : ''))))));
+    var withEn = '', withKo = '';
+    if (/고양이/.test(s) && /강아지/.test(s)) { withEn = ' with my cat and dog'; withKo = '고양이, 강아지와 함께 '; }
+    else if (/고양이|냥이|반려묘/.test(s)) { withEn = ' with my cat'; withKo = '고양이와 함께 '; }
+    else if (/강아지|멍멍|반려견/.test(s)) { withEn = ' with my dog'; withKo = '강아지와 함께 '; }
+    else if (/반려/.test(s)) { withEn = ' with my adorable pet'; withKo = '귀여운 반려동물과 함께 '; }
+    else if (/남편|신랑/.test(s)) { withEn = ' with my husband'; withKo = '남편과 함께 '; }
+    else if (/아내|와이프/.test(s)) { withEn = ' with my wife'; withKo = '아내와 함께 '; }
+    else if (/부모님|본가/.test(s)) { withEn = ' with my parents'; withKo = '부모님과 함께 '; }
+    else if (/가족|엄마|아빠|동생|형|언니|누나|오빠|결혼|아이/.test(s)) { withEn = ' with my family'; withKo = '가족들과 함께 '; }
+    else if (/룸메/.test(s)) { withEn = ' with my roommate'; withKo = '룸메이트와 함께 '; }
+    else if (/자취|혼자/.test(s)) { withEn = ' on my own'; withKo = '혼자 '; }
 
-    var r2 = { en: 'Right now, ' + roleEn + liveEn + '.', ko: '지금 ' + roleKo + liveKo };
+    var r2;
+    if (!hasJob && (homeEn || withEn)) {
+      var art = /^[aeiou]/i.test(layoutAdjEn + (homeEn || 'cozy place')) ? 'an ' : 'a ';
+      var placePhraseEn = 'in ' + art + layoutAdjEn + (homeEn || 'cozy place');
+      var placePhraseKo = layoutAdjKo + (homeKo || '아늑한 집') + '에서 ';
+      r2 = {
+        en: 'Right now, I live ' + placePhraseEn + withEn + ', and I really enjoy my cozy daily life.',
+        ko: '지금 저는 ' + withKo + placePhraseKo + '편안한 일상을 보내고 있어요.'
+      };
+    } else {
+      var liveEn = '', liveKo = '';
+      if (homeEn || withEn) {
+        var art2 = /^[aeiou]/i.test(layoutAdjEn + (homeEn || 'cozy place')) ? 'an ' : 'a ';
+        liveEn = ', and I live in ' + art2 + layoutAdjEn + (homeEn || 'cozy place') + withEn;
+        liveKo = ' ' + withKo + layoutAdjKo + (homeKo || '아늑한 집') + '에 살고 있어요.';
+      } else {
+        liveEn = ' right here in Korea';
+        liveKo = ' 하루하루 알차게 지내고 있어요.';
+      }
+      r2 = { en: 'Right now, ' + roleEn + liveEn + '.', ko: '지금 ' + roleKo + liveKo };
+    }
 
     /* 3문장: 성격 · 여가 취미 파악 */
     var moodEn = '', moodKo = '';
@@ -36468,6 +37064,8 @@ window.OC_SMILE_ODARI_URI = "data:image/webp;base64,UklGRr4eAABXRUJQVlA4WAoAAAAw
 
     var hobEn = 'I love relaxing at home and listening to music', hobKo = '집에서 편하게 쉬며 음악 듣는 걸 좋아해요.';
     if (/카페|커피|디저트/.test(s) && /산책|공원|걷/.test(s)) { hobEn = 'I love grabbing coffee at cafes or taking walks'; hobKo = '카페에서 커피를 마시거나 산책하며 쉬는 걸 좋아해요.'; }
+    else if (/고양이|냥이|반려묘/.test(s) && !/카페|커피|러닝|조깅|헬스|운동|산책|공원|넷플릭스|유튜브|영화|요리|여행|게임|독서/.test(s)) { hobEn = 'I love spending relaxing time at home playing with my cat'; hobKo = '집에서 고양이와 놀아주며 편하게 쉬는 시간을 정말 좋아해요.'; }
+    else if (/강아지|멍멍|반려견/.test(s) && !/카페|커피|러닝|조깅|헬스|운동|넷플릭스|유튜브|영화|요리|여행|게임|독서/.test(s)) { hobEn = 'I love taking relaxing walks and hanging out with my dog'; hobKo = '강아지와 산책하거나 함께 노는 시간을 정말 좋아해요.'; }
     else if (/카페|커피|디저트/.test(s)) { hobEn = 'I love hanging out at cozy cafes with good coffee'; hobKo = '아늑한 카페에서 맛있는 커피 마시는 걸 좋아해요.'; }
     else if (/러닝|조깅|헬스|운동|필라테스|요가|수영|등산/.test(s)) { hobEn = 'I really enjoy working out to clear my head'; hobKo = '머리를 식히려고 운동하는 시간을 정말 즐겨요.'; }
     else if (/산책|공원|걷/.test(s)) { hobEn = 'I love taking peaceful walks in the park'; hobKo = '공원을 여유롭게 산책하는 걸 좋아해요.'; }
@@ -36486,7 +37084,7 @@ window.OC_SMILE_ODARI_URI = "data:image/webp;base64,UklGRr4eAABXRUJQVlA4WAoAAAAw
     var lines = String(txt || '').split(/\r?\n/).map(function (l) { return l.trim(); }).filter(Boolean);
     var map = {};
     lines.forEach(function (l) {
-      var m = l.match(/^(?:[-*\d.)\s]*)?(S[1-4]_(?:EN|KO))\s*[:：]\s*(.+)$/i);
+      var m = l.match(/^(?:[-*\d.)\s]*)?\*{0,2}(S[1-4]_(?:EN|KO))\*{0,2}\s*[:：]\s*\*{0,2}(.+)$/i);
       if (m) map[m[1].toUpperCase()] = m[2].replace(/<\/?[a-z][^>]*>/gi, '').replace(/\*\*([^*]+)\*\*/g, '$1').trim();
     });
     if (!map.S1_EN || !map.S2_EN || !map.S3_EN || !map.S4_EN) return null;
@@ -36508,7 +37106,7 @@ window.OC_SMILE_ODARI_URI = "data:image/webp;base64,UklGRr4eAABXRUJQVlA4WAoAAAAw
       '학습자가 한글로 적은 자기 이야기를 바탕으로, 오픽 1번 자기소개(Let\'s start the interview now. Tell me something about yourself.)에 딱 맞는 20초 분량 영어 자기소개를 만들어줘.',
       '핵심 분량 규칙: 전체 영어 단어 수가 반드시 40~50단어 사이(말했을 때 약 20초)인 자연스러운 구어체 4문장으로 작성해.',
       enName ? ('학습자 영어 이름: ' + enName + ' (1번 인사 문장에 자연스럽게 포함 가능)') : '한글 이름은 영어 문장에 넣지 말고 자연스럽게 인사만 해.',
-      '4문장 흐름: 1) 에바에게 밝은 첫인사 / 2) 현재 하는 일·전공·거주 등 신분 한 줄 / 3) 평소 성격과 여가 취미 한 줄 / 4) 깔끔하고 친근한 한 줄 마무리(예: So yeah, that\'s pretty much me!)',
+      '4문장 흐름: 1) 에바에게 밝은 첫인사 / 2) 현재 하는 일·전공·거주 형태(방·화장실 개수, 아파트·원룸 등)·동거인이나 반려동물(고양이·강아지·가족 등)을 학습자 입력 그대로 정확히 반영한 한 줄 / 3) 평소 성격과 여가 취미 한 줄 / 4) 깔끔하고 친근한 한 줄 마무리(예: So yeah, that\'s pretty much me!)',
       '학습자 한글 이야기: ' + story,
       '이모지, 화살표, 마크다운 별표(**) 없이 순수 텍스트로 아래 8줄 형식으로만 출력해:',
       'S1_EN: 1문장 영어',
@@ -38392,9 +38990,9 @@ window.OC_SMILE_ODARI_URI = "data:image/webp;base64,UklGRr4eAABXRUJQVlA4WAoAAAAw
   function eun(w) { w = String(w || ''); var c = w.charCodeAt(w.length - 1); if (c < 0xAC00 || c > 0xD7A3) return '은'; return (c - 0xAC00) % 28 ? '은' : '는'; }
   function fmtDate(iso) { var d = new Date(iso); return d.getFullYear() + '년 ' + (d.getMonth() + 1) + '월 ' + d.getDate() + '일'; }
 
-  /* ---------- 이용권 판정 (로컬 모드 = 제한 없음 · 만료 시각 실시간 대조) ---------- */
+  /* ---------- 이용권 판정 (로컬 모드 = 제한 없음 · 관리자 theshin22world@gmail.com 상시 허용 · 만료 시각 실시간 대조) ---------- */
   function licLive(l) { return !!(l && l.active && (!l.ends_at || new Date(l.ends_at).getTime() > Date.now())); }
-  window.isPro = function () { if (!enabled) return true; return licLive(cloud.lic); };
+  window.isPro = function () { if (!enabled) return true; if (window.isAdmin && window.isAdmin()) return true; return licLive(cloud.lic); };
   /* 요금제 등급: 'dyn'(오캔 다이나믹 플러스 · 구 3m 포함) | 'pass14'(오캔 14일 패스) | 'plus'(오캔플러스) | null */
   window.planTier = function () { if (!enabled) return 'dyn'; var l = cloud.lic; if (!licLive(l)) return null; if (l.plan === 'pass14' || l.tier === 'pass14') return 'pass14'; return l.tier || ((l.plan === 'plus' || l.plan === 'pass28') ? 'plus' : 'dyn'); };
   window.isDynamic = function () { return window.planTier() === 'dyn'; };
@@ -38619,7 +39217,19 @@ window.OC_SMILE_ODARI_URI = "data:image/webp;base64,UklGRr4eAABXRUJQVlA4WAoAAAAw
     render();
     m.classList.add('on');
   }
-  /* 무제한 연기 해제: odal-chat 함수가 남은 기간을 오늘부터 다시 붙인다 */
+  /* 무제한 연기 실행 · 해제: odal-chat 함수가 남은 기간을 보관하거나 오늘부터 다시 붙인다 */
+  window.licensePause = function () {
+    if (!sb) return Promise.resolve(false);
+    var p = sb.functions.invoke('odal-chat', { body: { kind: 'pause' } }).then(function (r) {
+      var d = r.data || {};
+      if (r.error || d.error) {
+        window.tell('일시정지를 적용하지 못했습니다.\n' + (d.message || d.error || (r.error && r.error.message) || ''));
+        return false;
+      }
+      return cloud.refreshLicense().then(function () { return true; });
+    }).catch(function (e) { window.tell('일시정지를 적용하지 못했습니다.\n' + (e && e.message || e)); return false; });
+    return window.ocanLoader ? window.ocanLoader.wrap('lic-pause', p, { delayMs: 80, maxMs: 8000 }) : p;
+  };
   window.licenseResume = function () {
     if (!sb) return Promise.resolve(false);
     var p = sb.functions.invoke('odal-chat', { body: { kind: 'resume' } }).then(function (r) {
@@ -42149,7 +42759,7 @@ window.OC_SMILE_ODARI_URI = "data:image/webp;base64,UklGRr4eAABXRUJQVlA4WAoAAAAw
     if (!licSec || !licSec.parentNode) return;
     var st = window.licState ? window.licState() : { s: 'none' };
     var sec = $('ocanPerksSec');
-    if (st.s !== 'active') {
+    if (st.s !== 'active' && st.s !== 'paused') {
       if (sec) sec.style.display = 'none';
       return;
     }
@@ -42160,7 +42770,43 @@ window.OC_SMILE_ODARI_URI = "data:image/webp;base64,UklGRr4eAABXRUJQVlA4WAoAAAAw
       licSec.parentNode.insertBefore(sec, licSec.nextSibling);
     }
     sec.style.display = '';
-    var p14 = isPass14Plan(), dyn = isDynPlan(), store = !!window.IS_STORE_APP;
+    var isPsd = st.s === 'paused';
+    var licObj = (window.cloud && window.cloud.lic) || {};
+    var p14 = isPsd ? (licObj.plan === 'pass14') : isPass14Plan();
+    var dyn = isPsd ? (licObj.plan !== 'pass14' && licObj.plan !== 'plus' && licObj.plan !== 'pass28') : isDynPlan();
+    var store = !!window.IS_STORE_APP;
+    var PAUSE_IC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M10 9v6M14 9v6"/></svg>';
+    var PLAY_IC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polygon points="10,8.5 16,12 10,15.5" fill="currentColor" stroke="none"/></svg>';
+    var pauseRow = isPsd
+      ? '<button type="button" class="st-row" id="pkResumeLicBtn">'
+        + '<span class="st-ic c-teal">' + PLAY_IC + '</span>'
+        + '<span class="st-main"><span class="st-lb">수강 일시정지 해제 · 이어서 시작</span><small class="st-sub">남은 ' + (st.days || 1) + '일이 하루도 차감 없이 보관 중입니다</small></span>'
+        + '<span class="st-val hi">해제하기</span>'
+        + '<span class="st-ch">' + PERK_CHEV_SVG + '</span></button>'
+      : (dyn
+        ? '<button type="button" class="st-row" id="pkPauseLicBtn">'
+          + '<span class="st-ic c-indigo">' + PAUSE_IC + '</span>'
+          + '<span class="st-main"><span class="st-lb">구매자 전용 수강 일시정지</span><small class="st-sub">켜두면 다시 해제할 때까지 이용기간이 단 하루도 줄지 않습니다</small></span>'
+          + '<span class="st-val hi">일시정지 켜기</span>'
+          + '<span class="st-ch">' + PERK_CHEV_SVG + '</span></button>'
+        : '');
+    if (isPsd) {
+      sec.innerHTML = '<div class="st-sec-hd"><span class="st-sh">수강 일시정지 관리</span></div>'
+        + '<div class="st-card">' + pauseRow + '</div>';
+      if ($('pkResumeLicBtn')) $('pkResumeLicBtn').onclick = function () {
+        window.ask('보관 중인 남은 ' + (st.days || 1) + '일 이용권을 지금부터 다시 시작할까요?', '이어서 시작하기', '취소').then(function (ok) {
+          if (!ok || !window.licenseResume) return;
+          window.licenseResume().then(function (done) {
+            if (done) {
+              if (window.paintSantaHub) window.paintSantaHub();
+              paintPassPerks();
+              if (window.toast) window.toast('일시정지가 해제되어 오늘부터 남은 수강 기간이 다시 시작됩니다!');
+            }
+          });
+        });
+      };
+      return;
+    }
     var giftOk = !!(window.odalPlan && window.odalPlan.giftOpen && window.odalPlan.giftOpen());
     var exCap = (window.mockCap && window.mockCap.cap && window.mockCap.cap()) || (p14 ? PASS14_EXAM_CAP : null);
     var exUsed = (window.mockCap && window.mockCap.used && window.mockCap.used());
@@ -42193,6 +42839,7 @@ window.OC_SMILE_ODARI_URI = "data:image/webp;base64,UklGRr4eAABXRUJQVlA4WAoAAAAw
     sec.innerHTML = '<div class="st-sec-hd"><span class="st-sh">제공 특전 · 이용 한도</span></div>'
       + quotaStrip
       + '<div class="st-card">'
+      + pauseRow
       + '<button type="button" class="st-row" id="pkMbBtn">'
       + '<span class="st-ic c-indigo">' + PERK_BOOK_SVG + '</span>'
       + '<span class="st-main"><span class="st-lb">영어면접 변환 마스터북 (PDF)</span><small class="st-sub">대기업 · 외국계 실전 면접 답변 변환 바이블</small></span>'
@@ -42206,6 +42853,18 @@ window.OC_SMILE_ODARI_URI = "data:image/webp;base64,UklGRr4eAABXRUJQVlA4WAoAAAAw
       + schRow
       + '</div>';
 
+    if ($('pkPauseLicBtn')) $('pkPauseLicBtn').onclick = function () {
+      window.ask('지금부터 수강 일시정지를 켜둘까요?\n다시 시작할 때까지 남은 이용기간이 단 하루도 줄어들지 않고 보관됩니다.', '일시정지 켜기', '취소').then(function (ok) {
+        if (!ok || !window.licensePause) return;
+        window.licensePause().then(function (done) {
+          if (done) {
+            if (window.paintSantaHub) window.paintSantaHub();
+            paintPassPerks();
+            if (window.toast) window.toast('수강 일시정지가 켜졌습니다. 원하시는 날 언제든 해제하고 시작하세요!');
+          }
+        });
+      });
+    };
     if ($('pkMbBtn')) $('pkMbBtn').onclick = function () {
       closeSettings();
       if (window.masterbook && typeof window.masterbook.open === 'function') window.masterbook.open();
@@ -43626,7 +44285,84 @@ window.OC_SMILE_ODARI_URI = "data:image/webp;base64,UklGRr4eAABXRUJQVlA4WAoAAAAw
   function isPass14() { var c = window.cloud; return !!(c && c.enabled && c.lic && c.lic.active && c.lic.plan === 'pass14'); }
   function isDynUnlim() { var c = window.cloud; if (!(c && c.enabled)) return true; var l = c.lic; return !!(l && l.active && l.plan !== 'pass14'); }
   var ISSUE_EXEMPT_RE = /서베이|설문|혼자|가족|교재|스크립트|대본|다르|틀리|안\s*맞|오류|버그|안\s*돼|이상|문의|결제|환불|업데이트/;
+  var XMAS_TALK_RE = /크리스마스|성탄절|메리\s*크리스|이브|산타|루돌프|캐롤|캐럴|트리|x-?mas|christmas|특별\s*데이트|특별\s*이야기|특별\s*스토리|수상한\s*보충/i;
   function kstYmd(ms) { var d = new Date((ms || Date.now()) + 9 * 3600e3); return d.toISOString().slice(0, 10); }
+  function isXmasPeriod() { var td = kstYmd(); return td >= '2026-12-24' && td <= '2026-12-31'; }
+
+  /* ---- 크리스마스 특별 스토리(Odali-Christmas-v11) 풀스크린 스테이지 ---- */
+  var xmasStage = null, xmasFrame = null, xmasCssDone = false;
+  function ensureXmasCss() {
+    if (xmasCssDone) return;
+    xmasCssDone = true;
+    var st = document.createElement('style');
+    st.id = 'odalXmasCss';
+    st.textContent =
+      'html #dlgMask.xmasask{z-index:2147482000!important}'
+      + '#odalXmasStage{position:fixed;inset:0;z-index:2147483000;background:#0b0a10;display:none;overflow:hidden}'
+      + '#odalXmasStage.on{display:block}'
+      + '#odalXmasStage iframe{width:100%;height:100%;border:0;display:block;background:#0b0a10}';
+    document.head.appendChild(st);
+  }
+  function closeOdaliXmasStory() {
+    if (!xmasStage) return;
+    xmasStage.classList.remove('on');
+    if (xmasFrame) {
+      try { xmasFrame.src = 'about:blank'; } catch (e) {}
+    }
+  }
+  function openOdaliXmasStory() {
+    ensureXmasCss();
+    try { if (window.ttsCancel) window.ttsCancel(); } catch (e0) {}
+    try { if (window.voice && window.voice.on) window.voice.stop(false); } catch (e1) {}
+    if (!xmasStage) {
+      xmasStage = document.createElement('div');
+      xmasStage.id = 'odalXmasStage';
+      xmasFrame = document.createElement('iframe');
+      xmasFrame.setAttribute('allow', 'autoplay; fullscreen');
+      xmasFrame.setAttribute('title', '오달쌤의 수상한 보충수업');
+      xmasStage.appendChild(xmasFrame);
+      document.body.appendChild(xmasStage);
+    }
+    xmasStage.classList.add('on');
+    xmasFrame.onload = function () {
+      try { if (xmasFrame && xmasFrame.contentWindow) xmasFrame.contentWindow.focus(); } catch (e2) {}
+    };
+    xmasFrame.src = 'media/odali-christmas-v11.html';
+  }
+  window.openOdaliXmasStory = openOdaliXmasStory;
+  window.closeOdaliXmasStory = closeOdaliXmasStory;
+  window.addEventListener('message', function (ev) {
+    var d = ev && ev.data;
+    if (!d || typeof d !== 'object') return;
+    if (d.type === 'ocan:close-xmas') {
+      closeOdaliXmasStory();
+      return;
+    }
+    if (d.type === 'ocan:save-xmas-card' && window.IS_STORE_APP && d.dataUrl) {
+      try {
+        fetch(d.dataUrl).then(function (r) { return r.blob(); }).then(function (blob) {
+          var fn = d.name || 'odali-christmas.png';
+          var file = new File([blob], fn, { type: 'image/png' });
+          if (navigator.canShare && navigator.canShare({ files: [file] }) && navigator.share) {
+            navigator.share({ files: [file], title: '오캔스픽 크리스마스' }).catch(function () {});
+          }
+        }).catch(function () {});
+      } catch (e3) {}
+    }
+  });
+  function promptXmasStoryConfirm() {
+    ensureXmasCss();
+    setTimeout(function () {
+      if (!window.ask) { openOdaliXmasStory(); return; }
+      var pAsk = window.ask('크리스마스 특별 이야기를 진행하겠습니까?', '스토리 진행', '취소', { small: true });
+      var dm = $('dlgMask');
+      if (dm) dm.classList.add('xmasask');
+      pAsk.then(function (go) {
+        if (dm) dm.classList.remove('xmasask');
+        if (go) openOdaliXmasStory();
+      });
+    }, 360);
+  }
   var PASS14_DAILY_LINE = '앗 오늘 14일 패스 질문 5개를 다 썼어! 밤 12시(자정) 지나면 다시 5개 열리니까 그동안 오늘 배운 표현 입으로 소리 내서 연습하구 있엉! 횟수 제한 없이 무제한 질문 · 대본 첨삭 받고 싶으면 설정에서 다이나믹 플러스로 업그레이드해두 돼ㅎㅎ';
   function syncTip() {
     var t = $('odTip'); if (!t) return;
@@ -43900,7 +44636,8 @@ window.OC_SMILE_ODARI_URI = "data:image/webp;base64,UklGRr4eAABXRUJQVlA4WAoAAAAw
     return m;
   }
   function parseMarks(text) {
-    var m = { go: [], choice: [], btn: [] };
+    var m = { go: [], choice: [], btn: [], xmas: false };
+    text = text.replace(/\[\[XMAS_STORY\]\]/gi, function () { m.xmas = true; return ''; });
     text = text.replace(/\[\[GO:([^\]]+)\]\]/g, function (_, v) { m.go.push(v.trim()); return ''; });
     text = text.replace(/\[\[CHOICE:([^\]]+)\]\]/g, function (_, v) { m.choice = v.split('|').map(function (s) { return s.trim(); }).filter(Boolean); return ''; });
     text = text.replace(/\[\[BTN:([^\]]+)\]\]/g, function (_, v) { m.btn.push(v.trim()); return ''; });
@@ -43928,7 +44665,13 @@ window.OC_SMILE_ODARI_URI = "data:image/webp;base64,UklGRr4eAABXRUJQVlA4WAoAAAAw
         var th = paint('bot', '', null, { think: true }); return wait(3000).then(function () { th.remove(); add('bot', t); });
       });
     });
-    return p.then(function () { renderActs(pm.m); if (!opt.noHist) hist().push({ role: 'assistant', content: raw }); save(); });
+    return p.then(function () {
+      if (pm.m.xmas) pm.m.go = [];
+      renderActs(pm.m);
+      if (!opt.noHist) hist().push({ role: 'assistant', content: raw });
+      save();
+      if (pm.m.xmas && !opt.noModal) promptXmasStoryConfirm();
+    });
   }
 
   /* ---- 바로가기 ---- */
@@ -44033,10 +44776,11 @@ window.OC_SMILE_ODARI_URI = "data:image/webp;base64,UklGRr4eAABXRUJQVlA4WAoAAAAw
     if (D.refund.reason) { D.refund.reason = false; call({ kind: 'refund_reason', text: text, state: userState() }); }
     if (/환불/.test(text) && !D.refund.seen) { D.refund = { seen: true, turn: 0, reason: true, ymd: kstYmd() }; }
     else if (D.refund.seen && !opt.free) D.refund.turn = (D.refund.turn || 0) + 1;
-    var count = isPass14() ? !opt.free : (!(D.refund.seen && (D.refund.turn || 0) < 4) && !opt.free);
+    var isXmas = isXmasPeriod() && XMAS_TALK_RE.test(text);
+    var count = isXmas ? false : (isPass14() ? !opt.free : (!(D.refund.seen && (D.refund.turn || 0) < 4) && !opt.free));
     /* 2026-12-11: 시간당 5회 기본 한도 및 오픽·영어 질문 미종결 시 최대 8회(+결론 1턴) 연장 판정은 서버(odal-chat) 단일 기준으로 처리 */
     hist().push({ role: 'user', content: text }); save();
-    return askAI({ count: count });
+    return askAI({ count: count, xmas: isXmas });
   }
   function askAI(opt) {
     opt = opt || {};
@@ -44049,6 +44793,9 @@ window.OC_SMILE_ODARI_URI = "data:image/webp;base64,UklGRr4eAABXRUJQVlA4WAoAAAAw
       if (r.first_done) D.firstDone = true;
       if (r.over != null) D.refund.exceeded = !!r.over;
       if (r.open_q != null) D.openQ = !!r.open_q;
+      if (opt.xmas && (r.busy || (r.error && /[?&]odal=mock/.test(location.search)))) {
+        return botSay('헤헿 ' + userState().nick + '~ 메리 크리스마스!! 나한테 크리스마스 인사 건네줘서 넘 설렌당ㅎㅎ [[XMAS_STORY]]', { firstReady: true });
+      }
       if (r.busy) {
         D.openQ = false;
         if (r.daily_cap || isPass14()) { save(); return botSay(PASS14_DAILY_LINE, { noHist: true }); }
@@ -44061,6 +44808,10 @@ window.OC_SMILE_ODARI_URI = "data:image/webp;base64,UklGRr4eAABXRUJQVlA4WAoAAAAw
       var out = String(r.text || '').trim();
       out = out.replace(/^#{1,6}\s*/gm, '').replace(/^>\s?/gm, '').replace(/^\s*[-•]\s+/gm, '');
       if (r.finish === 'length') out = out.replace(/[^\n]*$/, '').trim() + '\n|||\n아 말이 길어졌네, 일단 여기까지 하고 와, 나머지는 하고 나면 알려줄게';
+      if (opt.xmas && out) {
+        out = out.replace(/\s*\[\[GO:[^\]]*\]\]\s*/gi, ' ').trim();
+        if (!/\[\[XMAS_STORY\]\]/i.test(out)) out += ' [[XMAS_STORY]]';
+      }
       if (!out) { add('err', '오달이가 답을 못 만들었어요, 한 번만 다시 물어봐 주세요'); return; }
       return Promise.resolve(botSay(out, { firstReady: true })).then(function () { if (r.reported) add('sys', '오달이가 개발팀에 전달했어요'); });
     });
@@ -45320,7 +46071,7 @@ window.DEFAV = [
       rec: 'I\'m no expert on this matter, but I recently came across an online article about it. In my opinion, one possible solution is to make small changes in daily life!',   /* AL (IH 는 ODAL_V2_IH.recIH[10]) */
       rec2Ask: '15번 이슈 방패가 입에 착 붙었엉!! 이제 **14번 과거·현재 비교 유형**도 입으로 꼭 잡아두쟈!|||14번은 어려운 어휘보다 **예전엔(`Back in the day, people used to ~`)** 이랑 **반면에 요즘은(`On the other hand, these days ~`)** 이 시제 대조 다리만 또렷하게 들려주면 점수가 확 살아나거든!|||이번엔 14번 만능 비교 스위치 문장을 3번 소리 내서 말해봐ㅎㅎ',
       rec2: 'Back in the day, people used to do almost everything offline in person. On the other hand, these days we can handle everything on a smartphone in just a few minutes!',   /* AL (IH 는 ODAL_V2_IH.rec2IH[10]) */
-      close: '두 가지 유형 다 리듬까지 완벽행!! 이제 **5콤보(Q14~Q15) 2연속 실전 평가**만 클리어하면 대망의 15문항 전 범위 진도 완주얌ㅎㅎ|||그리구 하나 따로 꼭 알려줄겡!! 실제 오픽에서도 14·15번 고난도 문제는 AL 판별용 구간이라 완벽하게 논증 못 하고 끊기지 않게 방어만 해내도 전체 IH 받는 데 아무 지장 없거든!|||그래서 오늘 Day 10 실전 평가는 특별히 통과 기준을 IH 말고 **IM3(68점) 이상**으로 낮춰뒀엉! **IM3만 찍어도 바로 골드 스탬프로 통과**되니까 부담 확 내려놓고 배운 방패 문장만 편하게 뱉고 와 내일 첫 실전 풀세트 들고 기다릴겡★',
+      close: '두 가지 유형 다 리듬까지 완벽행!! 이제 **5콤보(Q14~Q15) 2연속 실전 평가**만 클리어하면 대망의 15문항 전 범위 진도 완주얌ㅎㅎ|||그리구 하나 따로 꼭 알려줄겡!! 실제 오픽에서도 14·15번 고난도 문제는 AL 판별용 구간이라 완벽하게 논증 못 하고 끊기지 않게 방어만 해내도 전체 IH 받는 데 아무 지장 없거든!|||그래서 오늘 Day 10 실전 평가는 특별히 통과 기준을 IH 말고 **IM3(68점) 이상**으로 낮춰뒀엉! **IM3만 찍어도 바로 패스 스템프로 통과**되니까 부담 확 내려놓고 배운 방패 문장만 편하게 뱉고 와 내일 첫 실전 풀세트 들고 기다릴겡★',
       lounge: { split: '배운 문장 연습하기', exp: { cat: 'compare', mixCats: [['compare', 3], ['opinion', 2]], label: '필수표현 · 14번 비교 + 15번 이슈 의견 혼합 팩' }, guide: { tab: 'q14', label: '교재 14 · 15번 요약 보기' }, guides: [['q14', '14번 · 과거 대 현재 비교 · 변화 공식'], ['q15', '15번 · 사회 이슈 · 비전문가 방패 공식']] },
       mains: [{ label: '5콤보(Q14~Q15) 어드밴스 2연속 실전 AI 평가', go: 'exam', pri: true }],
       exp15: 'compare',
@@ -45422,7 +46173,8 @@ window.DEFAV = [
     /* [초안] 아래는 설계안에 문구가 없어 오캔이 채움 */
     recAsk: '눈으로만 보면 시험장에서 입 안 떨어지는 거 알지ㅠ 지금 나한테 딱 이 문장만 소리 내서 들려줘바! 이걸 똑같이 3번 말해보쟈ㅎㅎ',
     close: '자 입 다 풀렸으니까 기세 몰아서 바로 가쟈! 뭐부터 할래?',
-    gold: '골드 스탬프 쾅!! {닉아} 진짜 최고얌 다음 진도 열어뒀엉 헤헿',
+    gold: '패스 스템프 쾅!! {닉아} 진짜 최고얌 다음 진도 열어뒀엉 헤헿',
+    day0Done: '{닉아} 첫날 미션까지 진짜 최고얌!! 다음 진도 열어뒀엉 헤헿 앞으로 스탬프를 다 채우면 좋은 일이 있을꺼얌ㅎㅎㅎㅎ.',
     pass: '오달이 특별 패스 도장 쾅!! 약속 지켰지? 다음 진도 열어뒀엉ㅎㅎ',
     early: '기세 좋다!! 오늘 한 번 더 달릴래? 다음 Day 바로 열어줄겡',
     doneToday: '오늘 몫은 끝!! 내일 다시 와줘 기다릴겡 헤헿',
@@ -46621,9 +47373,9 @@ window.DEFAV = [
         state: { nick: '학습자', mode: 'opic' }
       }
     }).then(function (res) {
-      var txt = res && res.data && res.data.text ? String(res.data.text).trim() : '';
-      var enM = txt.match(/EN\s*:\s*(.+)/i);
-      var koM = txt.match(/KO\s*:\s*(.+)/i);
+      var txt = res && res.data && (res.data.text || res.data.reply || res.data.content) ? String(res.data.text || res.data.reply || res.data.content).trim() : '';
+      var enM = txt.match(/\*{0,2}EN\*{0,2}\s*[:：]\s*(.+)/i);
+      var koM = txt.match(/\*{0,2}KO\*{0,2}\s*[:：]\s*(.+)/i);
       if (enM && enM[1] && /[a-zA-Z]{10,}/.test(enM[1])) {
         var cEn = enM[1].trim().replace(/^["']|["']$/g, '');
         var cKo = (koM && koM[1] ? koM[1].trim() : kw + ' 맞춤 문장').replace(/^["']|["']$/g, '');
@@ -46673,14 +47425,115 @@ window.DEFAV = [
 
   function localBuild4StepFallback(bagKey, korStory, curBag) {
     var kw = String(korStory || '').trim();
-    if (bagKey === 'space' && /복층|오피스텔|빈백|노을/.test(kw)) {
+    var numEn = { 1: 'one', 2: 'two', 3: 'three', 4: 'four', 5: 'five', 6: 'six' };
+
+    if (bagKey === 'space') {
+      if (/복층/.test(kw) && /빈백|노을/.test(kw)) {
+        return [
+          ['I live in a <strong>loft apartment</strong>. It has two levels, so the space feels nice and open.', '복층 오피스텔에 살아요. 층이 두 개라 공간이 시원하게 느껴져요.'],
+          ['My favorite spot is <strong>the beanbag by the window</strong>. It is the perfect place to watch the sunset.', '제가 좋아하는 자리는 창가의 빈백이에요. 노을을 감상하기 딱 좋은 곳이죠.'],
+          ['In the evening, I sink into the beanbag and <strong>listen to music as the sun goes down.</strong>', '저녁이면 빈백에 푹 기대어 해가 지는 걸 보며 음악을 들어요.'],
+          ['I love how peaceful it feels. It is <strong>my favorite way to unwind.</strong>', '그 평온한 느낌이 참 좋아요. 제가 가장 좋아하는 휴식 방법이에요.']
+        ];
+      }
+      var rmM = kw.match(/(?:방|침실)\s*(\d+)/), btM = kw.match(/(?:화장실|욕실|화)\s*(\d+)/);
+      var rmN = rmM ? +rmM[1] : (/쓰리룸/.test(kw) ? 3 : (/투룸/.test(kw) ? 2 : (/원룸/.test(kw) ? 1 : 0)));
+      var btN = btM ? +btM[1] : 0;
+      var homeEn = 'an apartment', homeKo = '아파트';
+      if (/복층/.test(kw)) { homeEn = 'a loft-style studio'; homeKo = '복층 오피스텔'; }
+      else if (/오피스텔/.test(kw)) { homeEn = 'a modern studio apartment'; homeKo = '오피스텔'; }
+      else if (/원룸/.test(kw)) { homeEn = 'a cozy studio'; homeKo = '원룸'; }
+      else if (/기숙사/.test(kw)) { homeEn = 'a campus dorm room'; homeKo = '학교 기숙사'; }
+      else if (/단독주택|주택/.test(kw)) { homeEn = 'a cozy house'; homeKo = '주택'; }
+      else if (/빌라/.test(kw)) { homeEn = 'a quiet villa'; homeKo = '빌라'; }
+
+      var whoEn = 'on my own', whoKo = '혼자', hasCat = /고양이|냥이|반려묘/.test(kw), hasDog = /강아지|멍멍|반려견/.test(kw);
+      if (hasCat && hasDog) { whoEn = 'with my cat and dog'; whoKo = '고양이, 강아지와 함께'; }
+      else if (hasCat) { whoEn = 'with my cat'; whoKo = '고양이와 함께'; }
+      else if (hasDog) { whoEn = 'with my dog'; whoKo = '강아지와 함께'; }
+      else if (/반려/.test(kw)) { whoEn = 'with my adorable pet'; whoKo = '반려동물과 함께'; }
+      else if (/남편|신랑/.test(kw)) { whoEn = 'with my husband'; whoKo = '남편과 함께'; }
+      else if (/아내|와이프/.test(kw)) { whoEn = 'with my wife'; whoKo = '아내와 함께'; }
+      else if (/부모님|본가/.test(kw)) { whoEn = 'with my parents'; whoKo = '부모님과 함께'; }
+      else if (/가족|엄마|아빠|동생|형|언니|누나|오빠|아이/.test(kw)) { whoEn = 'with my family'; whoKo = '가족들과 함께'; }
+      else if (/룸메/.test(kw)) { whoEn = 'with my roommate'; whoKo = '룸메이트와 함께'; }
+
+      var locEn = 'in a quiet and convenient neighborhood', locKo = '조용하고 생활하기 편리한 동네의';
+      if (/역세권|지하철|역\s*근처/.test(kw)) { locEn = 'just a short walk from the subway station'; locKo = '지하철역에서 걸어서 금방인'; }
+      else if (/학교|캠퍼스/.test(kw)) { locEn = 'right near my campus'; locKo = '학교 바로 근처의'; }
+      else if (/회사|직장/.test(kw)) { locEn = 'close to my workplace'; locKo = '직장과 가까운'; }
+
+      var s1SpaceEn = '<strong>Well, let me tell you about my place.</strong> I live ' + (whoEn === 'on my own' ? 'alone' : '<strong>' + whoEn + '</strong>') + ' in ' + homeEn + ' ' + locEn + '. As soon as I walk through the door, the whole place feels super warm and comfortable.';
+      var s1SpaceKo = '제가 사는 집을 소개할게요. 저는 ' + locKo + ' ' + homeKo + '에서 ' + whoKo + ' 살고 있어요. 현관문을 열고 들어서자마자 집 전체가 무척 따뜻하고 편안하게 느껴져요.';
+
+      var layoutEn = '', layoutKo = '';
+      if (rmN >= 1 && btN >= 1) {
+        var rWord = (numEn[rmN] || rmN) + ' bedroom' + (rmN > 1 ? 's' : '');
+        var bWord = (numEn[btN] || btN) + ' bathroom' + (btN > 1 ? 's' : '');
+        layoutEn = '<strong>When you walk inside,</strong> my place has <strong>' + rWord + ' and ' + bWord + '</strong>, along with a bright living room and a neat kitchen. The layout is spacious and gets plenty of natural light during the day.';
+        layoutKo = '집 안에 들어서면 방 ' + rmN + '개와 화장실 ' + btN + '개, 그리고 환한 거실과 깔끔한 주방이 있어요. 구조가 여유롭고 낮에는 햇살도 정말 잘 들어와요.';
+      } else if (rmN >= 2) {
+        var rWord2 = (numEn[rmN] || rmN) + ' bedrooms';
+        layoutEn = '<strong>When you walk inside,</strong> my place has <strong>' + rWord2 + '</strong>, a cozy living room, and a clean kitchen. Everything is arranged neatly, so it feels bright and airy.';
+        layoutKo = '집 안에 들어서면 방 ' + rmN + '개와 아늑한 거실, 깔끔한 주방이 있어요. 공간 배치가 정돈되어 있어서 무척 환하고 쾌적해요.';
+      } else if (btN >= 1) {
+        var bWord2 = (numEn[btN] || btN) + ' bathroom' + (btN > 1 ? 's' : '');
+        layoutEn = '<strong>When you walk inside,</strong> my place has a comfortable bedroom area, <strong>' + bWord2 + '</strong>, and a neat kitchen. Even though it is compact, everything fits my lifestyle really well.';
+        layoutKo = '집 안에 들어서면 편안한 침실 공간과 화장실 ' + btN + '개, 깔끔한 주방이 있어요. 아담하지만 제 생활 방식에 꼭 맞게 꾸며져 있어요.';
+      } else if (/원룸|기숙사/.test(kw)) {
+        layoutEn = '<strong>Even though my place isn\'t huge,</strong> my bed, desk, and storage are arranged neatly in one cozy space, and it gets great sunlight through the window.';
+        layoutKo = '집이 아주 크진 않지만 침대와 책상, 수납공간이 한 공간에 깔끔하게 정돈되어 있고 창으로 햇살이 정말 잘 들어와요.';
+      } else {
+        layoutEn = '<strong>When you first walk in,</strong> the whole layout looks super clean and welcoming, with a comfortable living area, a cozy bedroom, and warm lighting.';
+        layoutKo = '처음 집에 들어서면 편안한 거실과 아늑한 침실, 은은한 조명 덕분에 집 전체가 무척 깔끔하고 포근해 보여요.';
+      }
+
+      var spotEn = 'my bedroom', spotKo = '제 침실';
+      if (/거실|소파|티비|TV/i.test(kw)) { spotEn = 'the living room sofa'; spotKo = '거실 소파 공간'; }
+      else if (/책상|서재|작업실|컴퓨터/.test(kw)) { spotEn = 'my desk corner'; spotKo = '제 책상 공간'; }
+      else if (/창가|베란다|발코니|테라스/.test(kw)) { spotEn = 'the sunny spot by the window'; spotKo = '햇살이 드는 창가 자리'; }
+      else if (/주방|부엌|식탁/.test(kw)) { spotEn = 'my dining table in the kitchen'; spotKo = '주방 식탁 공간'; }
+      else if (hasCat || hasDog) { spotEn = 'the sunny living room'; spotKo = '햇살이 잘 드는 거실'; }
+
+      var actEn = 'listening to music and enjoying some quiet time to myself', actKo = '조용히 음악을 들으며 나만의 여유를 즐기는 거예요';
+      if (hasCat) { actEn = 'playing and relaxing on the couch <strong>with my cat</strong> curled up right beside me'; actKo = '바로 옆에 웅크리고 앉은 고양이와 놀아주며 포근하게 쉬는 거예요'; }
+      else if (hasDog) { actEn = 'hanging out and relaxing <strong>with my dog</strong> right next to me'; actKo = '바로 옆에서 반겨주는 강아지와 함께 놀며 편하게 쉬는 거예요'; }
+      else if (/커피|차|티/.test(kw)) { actEn = 'sipping a cup of coffee and unwinding in peace'; actKo = '커피 한 잔을 마시며 조용히 긴장을 푸는 거예요'; }
+      else if (/넷플릭스|유튜브|영화|드라마|영상/.test(kw)) { actEn = 'turning on soft lighting and watching my favorite shows'; actKo = '은은한 조명을 켜두고 좋아하는 영상을 보는 거예요'; }
+      else if (/독서|책/.test(kw)) { actEn = 'reading a good book in complete comfort'; actKo = '편안하게 기대어 좋아하는 책을 읽는 거예요'; }
+
+      var s3SpaceEn = 'My favorite spot at home is definitely <strong>' + spotEn + '</strong>. <strong>What I love most is</strong> ' + actEn + ' after a busy day.';
+      var s3SpaceKo = '집에서 가장 좋아하는 공간은 단연 ' + spotKo + '이에요. 바쁜 하루를 마치고 그곳에서 ' + actKo + '.';
+      var s4SpaceEn = '<strong>Honestly,</strong> spending time there melts all my stress away and recharges my energy. <strong>That\'s why</strong> my home means so much to me!';
+      var s4SpaceKo = '솔직히 그곳에 있으면 하루의 스트레스가 싹 녹아내리고 에너지가 재충전돼요. 그래서 우리 집이 저한테는 정말 소중해요!';
+      return [[s1SpaceEn, s1SpaceKo], [layoutEn, layoutKo], [s3SpaceEn, s3SpaceKo], [s4SpaceEn, s4SpaceKo]];
+    }
+
+    if (bagKey === 'routine') {
+      var busyEn = /학교|수업|과제|공부/.test(kw) ? 'busy with classes and assignments' : 'swamped with work and daily schedules';
+      var busyKo = /학교|수업|과제|공부/.test(kw) ? '수업과 과제로 정신없이 바빠서' : '일과 일정으로 정신없이 바빠서';
+      var mornEn = /아침|일찍/.test(kw) ? 'wake up without an alarm and stretch slowly' : 'sleep in without setting an alarm';
+      var mornKo = /아침|일찍/.test(kw) ? '알람 없이 일어나 천천히 기지개를 켜고' : '알람을 끄고 푹 늦잠을 자고';
+      var bevEn = /커피|아메리카노|라떼|카페/.test(kw) ? 'make myself a big cup of iced coffee' : (/차|티/.test(kw) ? 'brew a warm cup of tea' : 'grab a light brunch and a refreshing drink');
+      var bevKo = /커피|아메리카노|라떼|카페/.test(kw) ? '시원한 아이스커피를 한 잔 내려 마셔요.' : (/차|티/.test(kw) ? '따뜻한 차를 한 잔 우려 마셔요.' : '가벼운 브런치와 음료를 챙겨 먹어요.');
+      var mainActsEn = [], mainActsKo = [];
+      if (/고양이|냥이/.test(kw)) { mainActsEn.push('play with my cat'); mainActsKo.push('고양이와 놀아주거나'); }
+      if (/강아지|산책/.test(kw)) { mainActsEn.push('take a relaxing walk outside'); mainActsKo.push('가볍게 산책을 나가거나'); }
+      if (/넷플릭스|유튜브|영화|드라마|영상/.test(kw)) { mainActsEn.push('binge-watch my favorite shows on the couch'); mainActsKo.push('소파에 누워 밀린 영상을 몰아보며'); }
+      if (/운동|헬스|러닝|요가|필라테스/.test(kw)) { mainActsEn.push('get a good workout in to clear my head'); mainActsKo.push('가볍게 운동으로 땀을 흘리며'); }
+      if (/청소|빨래|정리/.test(kw)) { mainActsEn.push('catch up on laundry and tidy up my room'); mainActsKo.push('밀린 빨래와 방 정리를 하며'); }
+      if (/요리|배달|맛집/.test(kw)) { mainActsEn.push('order or cook something delicious for dinner'); mainActsKo.push('맛있는 저녁을 챙겨 먹으며'); }
+      if (/게임/.test(kw)) { mainActsEn.push('play games comfortably at my desk'); mainActsKo.push('책상에서 편하게 게임을 즐기며'); }
+      if (/독서|책/.test(kw)) { mainActsEn.push('read a book in a quiet corner'); mainActsKo.push('조용히 책을 읽으며'); }
+      if (!mainActsEn.length) { mainActsEn.push('put on my favorite playlist and unwind on the sofa'); mainActsKo.push('좋아하는 음악을 틀어놓고 소파에서 푹 쉬며'); }
       return [
-        ['I live in a <strong>loft apartment</strong>. It has two levels, so the space feels nice and open.', '복층 오피스텔에 살아요. 층이 두 개라 공간이 시원하게 느껴져요.'],
-        ['My favorite spot is <strong>the beanbag by the window</strong>. It is the perfect place to watch the sunset.', '제가 좋아하는 자리는 창가의 빈백이에요. 노을을 감상하기 딱 좋은 곳이죠.'],
-        ['In the evening, I sink into the beanbag and <strong>listen to music as the sun goes down.</strong>', '저녁이면 빈백에 푹 기대어 해가 지는 걸 보며 음악을 들어요.'],
-        ['I love how peaceful it feels. It is <strong>my favorite way to unwind.</strong>', '그 평온한 느낌이 참 좋아요. 제가 가장 좋아하는 휴식 방법이에요.']
+        ['<strong>Honestly, on weekdays,</strong> I\'m usually ' + busyEn + ', so I barely have time to relax at home.', '솔직히 평일에는 ' + busyKo + ' 집에서 여유롭게 쉴 시간이 거의 없어요.'],
+        ['<strong>That\'s why on weekends,</strong> I ' + mornEn + ', and <strong>first of all,</strong> I ' + bevEn + '.', '그래서 주말이 되면 ' + mornKo + ', 가장 먼저 ' + bevKo],
+        ['<strong>After that,</strong> I usually ' + mainActsEn.slice(0, 2).join(' and ') + ' without rushing at all.', '그다음에는 서두르지 않고 ' + mainActsKo.slice(0, 2).join(' ') + ' 여유로운 시간을 보내요.'],
+        ['<strong>To be honest,</strong> this simple weekend routine completely recharges my battery for the upcoming week!', '솔직히 이 소소한 주말 루틴 덕분에 다음 한 주를 버틸 에너지가 완벽하게 충전돼요!']
       ];
     }
+
     if (bagKey === 'trouble') {
       if (/가방|지갑|카페|두고|분실/.test(kw)) {
         return [
@@ -46690,14 +47543,91 @@ window.DEFAV = [
           ['<strong>I felt so relieved!</strong> Ever since that day, I always double-check my belongings before leaving.', '정말 안도했어요! 그날 이후로는 자리를 뜨기 전에 소지품을 꼭 두 번씩 확인해요.']
         ];
       }
+      if (/배터리|휴대폰|폰|방전|결제/.test(kw)) {
+        return [
+          ['<strong>Everything was going great</strong> when I went out to enjoy my day not long ago.', '얼마 전 기분 좋게 외출했을 때까지만 해도 모든 게 순조로웠어요.'],
+          ['Right when I needed to show my screen, my <strong>phone battery suddenly died</strong> completely.', '화면을 보여줘야 하는 순간 갑자기 휴대폰 배터리가 완전히 방전돼 버렸어요.'],
+          ['<strong>At first, I panicked,</strong> because I couldn\'t check anything, <strong>but thankfully</strong> a kind staff member lent me a charger right away.', '아무것도 확인할 수 없어서 처음엔 당황했지만, 다행히 친절한 직원분이 바로 충전기를 빌려주셨어요.'],
+          ['<strong>I felt so relieved!</strong> Ever since that day, I always carry a portable power bank with me.', '정말 안도했어요! 그날 이후로는 항상 보조배터리를 꼭 챙겨 다녀요.']
+        ];
+      }
+      var trWhereEn = /식당|레스토랑|맛집/.test(kw) ? 'at a popular restaurant' : (/지하철|버스|기차|교통/.test(kw) ? 'on my way to an appointment' : (/여행|공항|호텔/.test(kw) ? 'during a recent trip' : (/영화|공연/.test(kw) ? 'at the movie theater' : 'when I went out as planned not long ago')));
+      var trWhereKo = /식당|레스토랑|맛집/.test(kw) ? '인기 있는 식당에 갔을 때' : (/지하철|버스|기차|교통/.test(kw) ? '약속 장소로 이동하던 길에' : (/여행|공항|호텔/.test(kw) ? '최근 여행을 갔을 때' : (/영화|공연/.test(kw) ? '영화관에 갔을 때' : '얼마 전 계획대로 외출했을 때')));
+      var trWhatEn = /예약/.test(kw) ? 'there was a sudden mix-up with my reservation' : (/비|소나기|날씨|우산/.test(kw) ? 'heavy rain suddenly poured down and I didn\'t have an umbrella' : (/길|방향|반대/.test(kw) ? 'I accidentally went the wrong way and almost missed my time' : 'an unexpected problem suddenly came up and my plan got delayed'));
       var cleanTr = kw || '예상치 못한 돌발 해프닝';
       return [
-        ['<strong>Everything was going great</strong> when I went out as planned not long ago.', '얼마 전 계획대로 나섰을 때까지만 해도 모든 게 순조로웠어요.'],
-        ['Out of nowhere, an unexpected issue suddenly came up, and <strong>to make matters worse,</strong> my schedule got delayed.', '갑자기 예상치 못한 상황(' + cleanTr + ')이 터졌고, 설상가상으로 일정까지 꼬여 버렸어요.'],
+        ['<strong>Everything was going great</strong> ' + trWhereEn + '.', trWhereKo + '까지만 해도 모든 게 순조로웠어요.'],
+        ['Out of nowhere, ' + trWhatEn + ', and <strong>to make matters worse,</strong> I was short on time.', '갑자기 예상치 못한 돌발 상황(' + cleanTr + ')이 생겼고, 설상가상으로 시간까지 촉박했어요.'],
         ['<strong>At first, I panicked,</strong> because I was totally caught off guard, <strong>but thankfully</strong> someone nearby helped me sort it out.', '전혀 예상 못 한 일이라 처음엔 당황했지만, 다행히 주변의 도움으로 무사히 해결했어요.'],
-        ['<strong>I felt so relieved</strong> once everything worked out. Ever since that day, I always double-check everything in advance!', '모든 게 해결되니 정말 안도했어요. 그날 이후로는 항상 미리 두 번씩 확인해요!']
+        ['<strong>I felt so relieved</strong> once everything worked out. <strong>Ever since that day,</strong> I always double-check everything in advance!', '모든 게 해결되니 정말 안도했어요. 그날 이후로는 항상 미리 두 번씩 확인해요!']
       ];
     }
+
+    if (bagKey === 'origin') {
+      var actNameEn = /러닝|달리기|조깅/.test(kw) ? 'running outdoors' : (/헬스|웨이트|운동|필라테스|요가/.test(kw) ? 'working out regularly' : (/커피|카페/.test(kw) ? 'exploring local cafes' : (/음악|노래|플레이리스트/.test(kw) ? 'listening to different genres of music' : (/요리|베이킹/.test(kw) ? 'cooking at home' : (/산책|걷기/.test(kw) ? 'taking evening walks' : 'enjoying this hobby')))));
+      var trigEn = /친구|지인|동료/.test(kw) ? 'a close friend recommended it to me' : (/유튜브|영상|인스타|SNS/i.test(kw) ? 'I came across a great video about it online' : (/건강|체력|스트레스/.test(kw) ? 'I wanted to manage my stress and boost my energy' : 'I decided to give it a try to refresh my daily routine'));
+      return [
+        ['<strong>Back in the day,</strong> I wasn\'t really interested in ' + actNameEn + ' because I thought it might be tiring.', '예전에는 피곤할 것 같다는 생각에 이 활동에 큰 관심이 없었어요.'],
+        ['<strong>It all started about two years ago when</strong> ' + trigEn + '.', '그러다 약 2년 전쯤 자연스러운 계기(' + (kw || '우연한 추천') + ')로 처음 시작하게 됐어요.'],
+        ['<strong>At first,</strong> it felt a bit unfamiliar, <strong>but once I got into it,</strong> I realized how refreshing and fun it actually was.', '처음에는 조금 낯설었지만 막상 해보니 생각보다 훨씬 상쾌하고 재미있더라고요.'],
+        ['<strong>Ever since then,</strong> I\'ve become a huge fan, and nowadays it\'s a big part of my weekly routine!', '그 뒤로는 완전히 팬이 되어서 요즘은 매주 빠지지 않고 즐기는 일상이 됐어요!']
+      ];
+    }
+
+    if (bagKey === 'person') {
+      var whoP = /엄마|어머니|부모님|아빠|아버지|동생|언니|오빠|누나|형|남편|아내|가족/.test(kw) ? ['my family member', '제가 정말 아끼는 가족'] : (/동료|선배|후배|회사/.test(kw) ? ['my close coworker', '마음이 잘 맞는 직장 동료'] : ['my best friend', '가장 친한 단짝 친구']);
+      var vibeEn = /유머|재밌|웃|밝|활발/.test(kw) ? 'super bright, funny, and full of positive energy' : (/차분|다정|배려|따뜻|잘\s*들어/.test(kw) ? 'really warm, thoughtful, and a great listener' : 'easygoing, supportive, and fun to be around');
+      var doTogetherEn = /맛집|먹|식당|음식/.test(kw) ? 'explore good restaurants and chat for hours' : (/카페|커피|수다/.test(kw) ? 'grab coffee at cozy cafes and catch up on life' : (/운동|산책|여행/.test(kw) ? 'go for walks or take short weekend trips together' : 'hang out on weekends, grab good food, and talk about everything'));
+      return [
+        ['<strong>Well, let me tell you about</strong> ' + whoP[0] + ', someone I spend a lot of time with.', '제가 평소 시간을 자주 함께 보내는 ' + whoP[1] + ' 이야기를 해볼게요.'],
+        ['We\'ve been really close for years, and personality-wise, this person is <strong>' + vibeEn + '</strong>.', '오랫동안 가깝게 지내고 있는데, 함께 있으면 기분이 좋아지는 든든하고 따뜻한 성격이에요.'],
+        ['<strong>Whenever we meet up,</strong> we usually ' + doTogetherEn + '.', '만날 때마다 주로 함께 맛있는 걸 먹거나 대화를 나누며(' + (kw || '소소한 일상 공유') + ') 즐거운 시간을 보내요.'],
+        ['<strong>Honestly,</strong> having someone like that in my life means the world to me!', '솔직히 제 곁에 이렇게 마음 맞는 사람이 있다는 게 정말 큰 힘이 돼요!']
+      ];
+    }
+
+    if (bagKey === 'rp_ask') {
+      var targetPlaceEn = /클래스|수업|강의|학원/.test(kw) ? 'your class' : (/호텔|숙소|방/.test(kw) ? 'booking a room' : (/티켓|영화|공연|콘서트/.test(kw) ? 'tickets for the show' : (/헬스|피트니스|운동/.test(kw) ? 'your membership program' : 'making a reservation')));
+      return [
+        ['<strong>Hi, I\'m calling because</strong> I\'d like to ask a few questions about ' + targetPlaceEn + '.', '안녕하세요, 문의드릴 사항(' + (kw || '예약 및 이용 조건') + ')이 몇 가지 있어서 전화드렸어요.'],
+        ['<strong>First, could you tell me</strong> what your opening hours and available schedules are this weekend?', '먼저 이번 주말 영업시간과 이용 가능한 일정이 어떻게 되는지 알려주시겠어요?'],
+        ['<strong>Also, how much does it cost,</strong> and do you offer any special discounts or promotions?', '그리고 비용은 얼마인지, 특별 할인이나 혜택도 있는지도 궁금해요.'],
+        ['<strong>Lastly, do I need to book in advance</strong> online, or can I just sign up on the spot? Thanks so much!', '마지막으로 온라인으로 미리 예약해야 하나요, 아니면 현장 신청도 가능한가요? 정말 감사합니다!']
+      ];
+    }
+
+    if (bagKey === 'rp_alt') {
+      var excuseEn = /야근|회사|출장|회의|업무/.test(kw) ? 'an urgent work meeting suddenly came up at my office' : (/몸살|감기|아파|병원/.test(kw) ? 'I suddenly came down with a bad cold today' : (/가족|집안일|급한/.test(kw) ? 'an urgent family matter suddenly came up' : 'something urgent suddenly came up on my schedule'));
+      var altEn = /환불/.test(kw) ? 'reschedule it for next weekend, or would it be possible to get a refund instead?' : (/교환|다른/.test(kw) ? 'switch to another option, or reschedule for a different day next week?' : 'push our plan back to next weekend, or pick another time that works best for you?');
+      return [
+        ['<strong>Hi, I\'m really sorry to call you on such short notice,</strong> but there\'s a slight problem with our plan.', '안녕하세요, 이렇게 급하게 연락드려 정말 죄송한데 일정에 작은 문제가 생겼어요.'],
+        ['<strong>The thing is,</strong> ' + excuseEn + ', so I won\'t be able to make it as planned.', '다름이 아니라 갑작스러운 사정(' + (kw || '급한 일정 변경') + ')이 생겨서 원래 계획대로 가기가 어려워졌어요.'],
+        ['<strong>So I was wondering if we could</strong> ' + altEn, '그래서 일정을 다음 주로 미루거나 다른 대안으로 조정할 수 있을지 여쭤보고 싶어요.'],
+        ['<strong>Either way works for me,</strong> so it\'s totally up to you! Please let me know what you prefer.', '어느 쪽이든 저는 괜찮으니 편하신 대로 결정해서 알려주세요!']
+      ];
+    }
+
+    if (bagKey === 'adv_cmp') {
+      var cmpTopicEn = /은행|금융|송금/.test(kw) ? 'banking services' : (/배달|음식|장보기|쇼핑/.test(kw) ? 'shopping and ordering food' : (/영화|영상|음악|미디어/.test(kw) ? 'enjoying movies and media' : 'how we handle things in daily life'));
+      return [
+        ['<strong>Well, things have changed dramatically</strong> over the past decade when it comes to ' + cmpTopicEn + '.', '지난 10년 동안 이 분야(' + (kw || '일상 속 방식') + ')는 정말 몰라보게 달라졌어요.'],
+        ['<strong>Back in the day,</strong> people used to visit places in person and wait in long lines, which took a lot of time.', '예전에는 직접 현장에 찾아가서 긴 줄을 서야 해서 시간이 정말 많이 걸렸거든요.'],
+        ['<strong>On the other hand, these days,</strong> thanks to smartphone apps, we can take care of everything in just a minute.', '반면에 요즘은 스마트폰 앱 덕분에 언제 어디서나 1분이면 모든 걸 해결할 수 있어요.'],
+        ['<strong>Overall, I\'d say</strong> technology has made our everyday lives way faster and much more convenient!', '전반적으로 기술 발전 덕분에 우리 일상이 훨씬 빠르고 편리해졌다고 생각해요!']
+      ];
+    }
+
+    if (bagKey === 'adv_issue') {
+      var issEn = /쓰레기|일회용|플라스틱|배달|환경/.test(kw) ? 'the huge amount of plastic waste from delivery containers' : (/스마트폰|화면|중독|눈|수면/.test(kw) ? 'spending way too much screen time on smartphones' : 'growing stress and side effects in our fast-paced society');
+      var solEn = /다회용|텀블러|분리수거|친환경/.test(kw) ? 'using reusable containers and cutting down on single-use plastic' : (/시간|줄이|휴식|산책/.test(kw) ? 'setting screen-free hours and taking more breaks offline' : 'making small, mindful changes in our daily habits');
+      return [
+        ['<strong>I\'m no expert on this matter,</strong> but I recently came across an online article about this issue.', '이 분야의 전문가는 아니지만, 최근 온라인 기사에서 이 주제를 접한 적이 있어요.'],
+        ['<strong>These days, a major concern is</strong> ' + issEn + '.', '요즘 많은 사람이 체감하는 가장 큰 고민은 바로 이 문제(' + (kw || '일상 속 사회 현상') + ')예요.'],
+        ['<strong>In fact, even around me,</strong> a lot of friends talk about how often they notice this problem in everyday life.', '실제로 제 주변 친구들만 봐도 일상에서 이 문제를 정말 자주 체감한다고 이야기하곤 해요.'],
+        ['<strong>In my view,</strong> starting with ' + solEn + ' can really make a positive difference!', '제 생각에는 일상 속 작은 실천부터 하나씩 늘려가면 충분히 긍정적인 변화를 만들 수 있다고 봐요!']
+      ];
+    }
+
     var fb = localSmartSlotFallback(bagKey, kw, curBag);
     var s1En = (curBag && curBag.step1En) ? curBag.step1En.replace(/^(Well,\s*[^,.]+,?|Honestly,|Hi,[^.!?]+[.!?]|Back in the day,)/i, '<strong>$1</strong>') : '<strong>Well, let me tell you about</strong> my personal story on this topic.';
     var s1Ko = (curBag && curBag.step1Ko) || '이 주제에 대한 제 실제 이야기를 들려드릴게요.';
@@ -46780,6 +47710,7 @@ window.DEFAV = [
       '오픽 질문: ' + qEn,
       '4단계 구성: 1) ' + labs[0] + ' / 2) ' + labs[1] + ' / 3) ' + labs[2] + ' / 4) ' + labs[3],
       '학습자 한글 이야기: ' + story,
+      '핵심 반영 규칙: 학습자가 적은 주거 구조(예: 방3 화2 -> three bedrooms and two bathrooms), 동거인·반려동물(예: 고양이 -> with my cat, 절대 alone 이라고 모순되게 쓰지 말 것), 구체적 장소·인물·사건 키워드를 빠짐없이 영어와 한국어 해석에 정확히 반영하되, 다른 연관 오픽 문제에도 응용 가능한 4단계 만능 템플릿 흐름을 유지해줘.',
       extraTroubleRule,
       '규칙: 각 단계 영어 문장에서 핵심 연결어나 핵심 표현 1곳을 **굵게** 감싸줘. 이모지나 화살표, 줄표는 절대 쓰지 마.',
       '반드시 아래 8줄 형식으로만 정확히 출력해:',
@@ -46801,11 +47732,11 @@ window.DEFAV = [
         state: { nick: '학습자', mode: 'opic' }
       }
     }).then(function (res) {
-      var txt = res && res.data && res.data.text ? String(res.data.text).trim() : '';
+      var txt = res && res.data && (res.data.text || res.data.reply || res.data.content) ? String(res.data.text || res.data.reply || res.data.content).trim() : '';
       var out = [];
       for (var s = 1; s <= 4; s++) {
-        var reE = new RegExp('S' + s + '_EN\\s*:\\s*(.+)', 'i');
-        var reK = new RegExp('S' + s + '_KO\\s*:\\s*(.+)', 'i');
+        var reE = new RegExp('(?:^|\\n)\\s*(?:[-*\\d.)]+\\s*)?\\*{0,2}S' + s + '_EN\\*{0,2}\\s*[:：]\\s*\\*{0,2}(.+)', 'i');
+        var reK = new RegExp('(?:^|\\n)\\s*(?:[-*\\d.)]+\\s*)?\\*{0,2}S' + s + '_KO\\*{0,2}\\s*[:：]\\s*\\*{0,2}(.+)', 'i');
         var mE = txt.match(reE), mK = txt.match(reK);
         if (mE && mE[1] && /[a-zA-Z]{8,}/.test(mE[1])) {
           out.push([mE[1].trim(), (mK && mK[1] ? mK[1].trim() : '')]);
@@ -52565,6 +53496,15 @@ window.OCAN_ODALI_STAR_URI = "data:image/webp;base64,UklGRth/AQBXRUJQVlA4WAoAAAA
     return !!(p && p.code && p.registeredAt);
   }
 
+  function isSecretAdmin() {
+    try {
+      if (window.isAdmin && window.isAdmin()) return true;
+      var u = (window.auth && window.auth.user && window.auth.user()) || (window.cloud && window.cloud.user && window.cloud.user());
+      if (u && u.email && String(u.email).toLowerCase() === 'theshin22world@gmail.com') return true;
+    } catch (e) {}
+    return false;
+  }
+
   function getNickNoHonorific() {
     var raw = '';
     try { raw = (window.store && window.store.s && window.store.s().userName) || ''; } catch (e) {}
@@ -52602,16 +53542,20 @@ window.OCAN_ODALI_STAR_URI = "data:image/webp;base64,UklGRth/AQBXRUJQVlA4WAoAAAA
 
   function getMissionSummary() {
     var st = syncUnlocks();
+    var adm = isSecretAdmin();
     var keys = ['m7', 'm14', 'mAll'];
-    var unlockedList = keys.filter(function (k) { return !!st.unlocked[k]; });
-    var clearList = keys.filter(function (k) { return !!(st.shotClear[k] || st.unlocked[k]); });
+    var effUnlocked = adm
+      ? { m7: st.unlocked.m7 || 1, m14: st.unlocked.m14 || 1, mAll: st.unlocked.mAll || 1 }
+      : st.unlocked;
+    var unlockedList = keys.filter(function (k) { return !!effUnlocked[k]; });
     return {
-      unlocked: st.unlocked,
+      unlocked: effUnlocked,
       shotClear: st.shotClear,
       unlockedCount: unlockedList.length,
       clearCount: unlockedList.length,
       firstUnlocked: unlockedList[0] || 'm7',
-      anyUnlocked: unlockedList.length > 0
+      anyUnlocked: unlockedList.length > 0,
+      adminBypass: adm
     };
   }
 
@@ -52697,6 +53641,7 @@ window.OCAN_ODALI_STAR_URI = "data:image/webp;base64,UklGRth/AQBXRUJQVlA4WAoAAAA
       + '.rp2 .r2-boast-menu[hidden]{display:none!important}'
       + 'html .rp2 button.r2-boast-item{width:100%;border:0;background:transparent;padding:8px 11px;border-radius:7px;text-align:left;font:500 12.8px "Pretendard Variable",Pretendard,"Noto Sans KR",sans-serif;color:#222634;cursor:pointer;white-space:nowrap}'
       + 'html .rp2 button.r2-boast-item.is-bold{font-weight:800;color:#151823}'
+      + 'html .rp2 button.r2-boast-item.is-locked{opacity:0.44}'
       + 'html .rp2 button.r2-boast-item:hover{background:#F4F5F9}'
       + 'html .rp2 button.r2-dg-photobtn{height:34px;padding:0 13px;border:.75px solid #DCE0EA;border-radius:999px;background:#FFFFFF;color:#171923;font:700 12.4px "Pretendard Variable",Pretendard,"Noto Sans KR",sans-serif;letter-spacing:-0.025em;cursor:pointer;display:inline-flex;align-items:center;gap:5px;white-space:nowrap}'
       + 'html .rp2 button.r2-dg-photobtn:hover{border-color:#20213B}'
@@ -52923,6 +53868,10 @@ window.OCAN_ODALI_STAR_URI = "data:image/webp;base64,UklGRth/AQBXRUJQVlA4WAoAAAA
     opts = opts || {};
     closePhotoBooth();
     var sum = getMissionSummary();
+    if (!sum.anyUnlocked && !opts.allowPreview) {
+      toast('7일 · 14일 연속 출석 또는 오달이 14일 PASS 달성 시 오달이와 기념사진 프레임이 열려요!');
+      return null;
+    }
     var curMission = (initMission && MISSION_META[initMission] && (sum.unlocked[initMission] || opts.allowPreview))
       ? initMission
       : (sum.anyUnlocked ? sum.firstUnlocked : 'm7');
@@ -53215,6 +54164,11 @@ window.OCAN_ODALI_STAR_URI = "data:image/webp;base64,UklGRth/AQBXRUJQVlA4WAoAAAA
     opts = opts || {};
     closePartnersFlow();
     var existing = loadPartner();
+    var sum = getMissionSummary();
+    if (!sum.anyUnlocked && !(existing && existing.code)) {
+      toast('7일 · 14일 연속 출석 또는 오달이 14일 PASS 달성 회원만 오캔 파트너스를 신청할 수 있어요!');
+      return null;
+    }
     var step = (existing && existing.code) ? 3 : 1;
 
     var mask = document.createElement('div');
@@ -53349,6 +54303,7 @@ window.OCAN_ODALI_STAR_URI = "data:image/webp;base64,UklGRth/AQBXRUJQVlA4WAoAAAA
     closePartnersFlow: closePartnersFlow,
     exportStampCouponOnlyPng: exportStampCouponOnlyPng,
     isPartnerRegistered: isPartnerRegistered,
+    isSecretAdmin: isSecretAdmin,
     getMissionSummary: getMissionSummary,
     checkAndTriggerMilestone: checkAndTriggerMilestone,
     smilingSvg: smilingSvg,
@@ -53573,7 +54528,7 @@ window.OCAN_ODALI_STAR_URI = "data:image/webp;base64,UklGRth/AQBXRUJQVlA4WAoAAAA
   /* ---------- 화면 ---------- */
   var sc = document.createElement('section'); sc.id = 'sc-coach'; sc.className = 'screen';
   sc.innerHTML = '<div class="obph"><div class="obtop"><button type="button" class="obx" id="ocBack" aria-label="뒤로">' + IC.back + '</button><div class="obbar"><i id="ocBar"></i></div><button type="button" class="ocday" id="ocDay" aria-label="지난 일차 다시 보기"></button></div>'
-    + '<div class="ochero" id="ocHero"><video class="ochero-vid" id="ocHeroVid" poster="media/odari-lounge-poster.webp?v=175" autoplay loop muted playsinline webkit-playsinline preload="auto"><source src="media/odari-lounge-60fps.webm?v=175" type="video/webm"><source src="media/odari-lounge-60fps.mp4?v=175" type="video/mp4"></video><img class="ochero-vid" id="ocHeroEmpty" src="media/odari-lounge-empty.webp?v=103" alt="" hidden><div class="ochero-topshade" aria-hidden="true"></div><div class="ochero-bub-wrap"><div class="ochero-bub-float"><div class="ochero-bub" id="ocHeroBub"></div><svg class="ochero-tail" viewBox="0 0 10 16" fill="none" aria-hidden="true"><path d="M0 2C3.4 3.2 7.2 5.8 9.2 8C7.2 10.2 3.4 12.8 0 14V2Z" fill="#FFFFFF"/></svg></div></div><div class="ochero-fade" aria-hidden="true"></div><h2 class="ochero-title" id="ocHeroTitle"></h2></div>'
+    + '<div class="ochero" id="ocHero"><video class="ochero-vid" id="ocHeroVid" poster="media/odari-lounge-poster.webp?v=179" autoplay loop muted playsinline webkit-playsinline preload="auto"><source src="media/odari-lounge-60fps.webm?v=179" type="video/webm"><source src="media/odari-lounge-60fps.mp4?v=179" type="video/mp4"></video><img class="ochero-vid" id="ocHeroEmpty" src="media/odari-lounge-empty.webp?v=179" alt="" hidden><div class="ochero-topshade" aria-hidden="true"></div><div class="ochero-bub-wrap"><div class="ochero-bub-float"><div class="ochero-bub" id="ocHeroBub"></div><svg class="ochero-tail" viewBox="0 0 10 16" fill="none" aria-hidden="true"><path d="M0 2C3.4 3.2 7.2 5.8 9.2 8C7.2 10.2 3.4 12.8 0 14V2Z" fill="#FFFFFF"/></svg></div></div><div class="ochero-fade" aria-hidden="true"></div><h2 class="ochero-title" id="ocHeroTitle"></h2></div>'
     + '<div class="ocseg"><button type="button" class="on" data-ocseg="coach" id="ocSegC"></button><button type="button" data-ocseg="free">자유 질문하기</button></div>'
     + '<div class="oc3p-tabs" id="ocPeriodBar"><button type="button" class="on" data-ocper="1"><i class="num">1</i><span>1교시</span></button><button type="button" class="ocper2" data-ocper="2"><i class="num">2</i><span>2교시</span></button><button type="button" class="ocper3" data-ocper="3"><i class="num">3</i><span>3교시</span></button></div>'
     + '<div class="ocrow0"><button type="button" class="ocgift" id="ocGift"></button><button type="button" class="ocgift ocrst" id="ocReset" hidden>테스트: Day 0부터 다시</button></div><div class="oclog" id="ocLog"></div></div>';
@@ -54049,8 +55004,16 @@ window.OCAN_ODALI_STAR_URI = "data:image/webp;base64,UklGRth/AQBXRUJQVlA4WAoAAAA
   function canUse(n) { return (window.isPro && window.isPro()) || trialOK(n) || P.test(); }
   /* 2026-11-27 Day 1 무료 열람 버그: 이용권 확인이 open() 입구에만 있어서, 코칭 화면 안의 «기세 몰아서 Day 1 코칭 바로 열기»(openNext → render)가 그대로 통과했다.
      다음 Day 열기 · 본문 그리기 · 바깥에서 부르는 goSub/goMain 모두 여기서 막는다 */
+  function isCoachAdmin() {
+    try {
+      if (window.isAdmin && window.isAdmin()) return true;
+      var u = (window.auth && window.auth.user && window.auth.user()) || (window.cloud && window.cloud.user && window.cloud.user());
+      if (u && u.email && String(u.email).toLowerCase() === 'theshin22world@gmail.com') return true;
+    } catch (e) {}
+    return false;
+  }
   function payGate(n) {
-    if (canUse(n)) return true;
+    if (isCoachAdmin() || canUse(n)) return true;
     if (window.requirePro) window.requirePro('오달이 일일 코칭', { momentum: !!(window.inTrial && window.inTrial()) });
     return false;
   }
@@ -54590,13 +55553,16 @@ window.OCAN_ODALI_STAR_URI = "data:image/webp;base64,UklGRth/AQBXRUJQVlA4WAoAAAA
     if (mw) { mw.parentNode.replaceChild(mkEl(missionWrapHTML(cur)), mw); ensureCooldownTicker(); }
     paintHead(cur);
   }
-  /* 일차 완수 뒤: (골드 · 패스 배지 상자 없이) 오달이 마지막 멘트 → 그 바로 아래에 처음부터 «오늘의 메인 성취 미션» */
+  /* 일차 완수 뒤: (골드 · 패스 배지 상자 없이) 오달이 마지막 멘트 -> 그 바로 아래에 처음부터 «오늘의 메인 성취 미션» */
   function stampLine(n, instant, cb) {
     var st = P.st(n), d = P.load();
     if (!st.main) { if (cb) cb(); return; }
     log.querySelectorAll('.ocmission-wrap').forEach(function (e) { e.remove(); });   /* 패자부활 등으로 미완료 미션이 떠 있었으면 마무리 멘트 전에 뺀다 */
     var next = n >= 14 ? L.finish : (n <= 1 && d.max > d.cur ? L.early : L.doneToday);
-    say((st.main === 'gold' ? L.gold : L.pass) + '|||' + next, function () { if (!log.querySelector('.oc3p-boss')) missionBarV2(n, instant); if (cb) cb(); }, instant);
+    var lead = n === 0
+      ? (L.day0Done || '{닉아} 첫날 미션까지 진짜 최고얌!! 다음 진도 열어뒀엉 헤헿 앞으로 스탬프를 다 채우면 좋은 일이 있을꺼얌ㅎㅎㅎㅎ.')
+      : (st.main === 'gold' ? L.gold : L.pass);
+    say(lead + '|||' + next, function () { if (!log.querySelector('.oc3p-boss')) missionBarV2(n, instant); if (cb) cb(); }, instant);
   }
 
   /* ================= 2026-11-13 리빌딩: Day 0 ~ 4 (교재 필수 정독 잠금 · 4단 완전체 템플릿 · 자율 훈련 라운지) ================= */
@@ -54781,7 +55747,7 @@ window.OCAN_ODALI_STAR_URI = "data:image/webp;base64,UklGRth/AQBXRUJQVlA4WAoAAAA
     + '#sc-coach .ocb-hd small{display:block;font-weight:700;font-size:12px;color:#2266A6;letter-spacing:0}'
     + '#sc-coach .oc-blue h3.ocb-q{margin:6px 0 0!important;font:700 18.5px/1.32 Arial,sans-serif!important;color:#19283C!important;letter-spacing:-.025em!important;text-wrap:balance}'
     + '#sc-coach .ocb-nav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:18px 0 16px}'
-    + '#sc-coach .oc-blue h4.ocb-sec{font-size:18px!important;font-weight:700!important;letter-spacing:-.055em!important;margin:0!important;color:#19283C!important}'
+    + '#sc-coach .oc-blue h4.ocb-sec{display:block!important;font-size:18px!important;font-weight:700!important;letter-spacing:-.055em!important;margin:0!important;color:#19283C!important}'
     + '#sc-coach .ocb-tabs{display:flex;gap:12px;align-items:center;margin:0}'
     + '#sc-coach .ocb-tabs button{border:0;background:none;padding:5px 0;font:700 14px "Noto Sans KR",sans-serif;color:#63686D;border-bottom:2px solid transparent;cursor:pointer}'
     + '#sc-coach .ocb-tabs button.active{color:#195D9F;border-color:#286DB0}'
@@ -54800,21 +55766,25 @@ window.OCAN_ODALI_STAR_URI = "data:image/webp;base64,UklGRth/AQBXRUJQVlA4WAoAAAA
     + '#sc-coach .ocb-steps:not(.mine) article:nth-child(3) p strong{background:linear-gradient(transparent 73%,#FFE1BD 0)}'
     + '#sc-coach .ocb-steps.mine article p strong{color:#175990;background:linear-gradient(transparent 73%,#DCEEFF 0)}'
     + '#sc-coach .ocb-steps article aside{display:block;font-size:13px;color:#63686D;line-height:1.6;margin-top:5px}'
-    + '#sc-coach .ocb-ft{background:#EFF7FF;box-shadow:inset 0 0 0 .7px #D8E9FA;margin:19px -6px -3px;padding:17px;border-radius:16px}'
-    + '#sc-coach .oc-blue h4.ocb-ft-h{display:flex;align-items:center;gap:6px;font-size:16px!important;font-weight:700!important;color:#19283C!important;margin:0!important}'
-    + '#sc-coach .ocb-ft-h svg{width:19px;height:19px;color:#2877C2;flex:none}'
-    + '#sc-coach .ocb-ft small{font-size:11px;font-weight:600;color:#2266A6}'
-    + '#sc-coach .oc-blue p.ocb-ft-p{font:500 13px/1.6 "Noto Sans KR",sans-serif!important;letter-spacing:-.04em!important;color:#50647A!important;word-break:keep-all;margin:7px 0 12px!important}'
-    + '#sc-coach .oc-blue p.ocb-ft-p:has(+p.ocb-hint:not([hidden])){margin-bottom:8px!important}'
-    + '#sc-coach .oc-blue p.ocb-hint{font:500 11.8px/1.48 "Noto Sans KR",sans-serif!important;letter-spacing:-.035em!important;color:#5A6E85!important;word-break:keep-all;margin:0 0 7px!important;padding:0!important;background:none!important;border:0!important}'
-    + '#sc-coach .ocb-ta{width:100%;background:#FFFFFF;border:1px solid #D7E4F0;resize:none;border-radius:12px;display:block;padding:12px 13px;height:86px;font:500 13.5px/1.55 "Noto Sans KR",sans-serif;color:#19283C;outline-color:#3682C6;word-break:keep-all;box-sizing:border-box}'
-    + '#sc-coach .ocb-ta::placeholder{color:#738195}'
-    + '#sc-coach .ocb-cta{width:100%;margin-top:11px;background:#185997;border:0;border-radius:12px;height:46px;color:#FFFFFF;font:700 15px "Noto Sans KR",sans-serif;box-shadow:0 3px 7px rgba(22,78,134,.08);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:5px}'
+    + '#sc-coach .ocb-ft{background:#FFFFFF;border:1px solid #EAEDF2;margin:20px -4px -2px;padding:20px 18px 18px;border-radius:16px;box-shadow:0 2px 10px rgba(17,24,39,.025)}'
+    + '#sc-coach .oc-blue .ocb-row{display:flex;align-items:center;justify-content:space-between;gap:8px}'
+    + '#sc-coach .oc-blue .ocb-ft-h{display:flex!important;align-items:center;gap:7px;font-size:16.5px!important;font-weight:800!important;letter-spacing:-0.035em!important;color:#141821!important;margin:0!important}'
+    + '#sc-coach .ocb-ft-h svg{width:19px;height:19px;color:#181D27;flex:none}'
+    + '#sc-coach .ocb-ft small.ocb-autosave{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:500;color:#7B8190;letter-spacing:-0.02em;white-space:nowrap}'
+    + '#sc-coach .ocb-ft small.ocb-autosave svg{width:13px;height:13px;color:#7B8190;flex:none}'
+    + '#sc-coach .oc-blue p.ocb-ft-p{font:400 13.5px/1.58 "Noto Sans KR",sans-serif!important;letter-spacing:-.03em!important;color:#5B6270!important;word-break:keep-all;margin:10px 0 16px!important}'
+    + '#sc-coach .oc-blue label.ocb-lbl{display:block;font:700 13.5px/1.35 "Noto Sans KR",sans-serif;letter-spacing:-.03em;color:#141821;margin:0 0 8px}'
+    + '#sc-coach .ocb-ta{width:100%;background:#F5F6F8;border:1px solid #E2E5EC;resize:none;border-radius:0!important;display:block;padding:13px 14px;height:104px;font:400 14px/1.56 "Noto Sans KR",sans-serif;color:#191F28;outline:none;word-break:keep-all;box-sizing:border-box;transition:border-color .16s ease,background-color .16s ease}'
+    + '#sc-coach .ocb-ta:focus{background:#F5F6F8;border-color:#C5CDD9}'
+    + '#sc-coach .ocb-ta::placeholder{color:#8B92A1}'
+    + '#sc-coach .oc-blue p.ocb-tip{display:flex;align-items:flex-start;gap:6px;font:400 12px/1.48 "Noto Sans KR",sans-serif!important;letter-spacing:-.028em!important;color:#7B8190!important;word-break:keep-all;margin:10px 0 14px!important;padding:0!important;background:none!important;border:0!important}'
+    + '#sc-coach .oc-blue p.ocb-tip svg{width:14px;height:14px;color:#8B92A1;flex:none;margin-top:2px}'
+    + '#sc-coach .ocb-cta{width:100%;margin-top:0;background:#185997;border:0;border-radius:8px;height:46px;color:#FFFFFF;font:700 14.5px "Noto Sans KR",sans-serif;letter-spacing:-0.02em;box-shadow:none;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:5px;transition:background-color .15s ease}'
     + '#sc-coach .ocb-cta:active{background:#124574}'
     + '#sc-coach .ocb-cta:disabled{opacity:.6;cursor:default}'
     + '#sc-coach .ocb-out{display:block;font-size:12px;line-height:1.6;color:#285C8A;margin-top:8px}'
     + '#sc-coach .ocb-out:empty,#sc-coach .oc-blue [hidden]{display:none!important}'
-    + '@media(max-width:370px){#sc-coach .occard.oc-blue-host{padding:16px 13px!important}#sc-coach .ocb-steps article p{font-size:15px!important}#sc-coach .ocb-ft{padding:12px}#sc-coach .oc-blue h4.ocb-sec{font-size:16px!important}#sc-coach .ocb-tabs button{font-size:12px}#sc-coach .ocb-line button{font-size:11px}}';
+    + '@media(max-width:370px){#sc-coach .occard.oc-blue-host{padding:16px 13px!important}#sc-coach .ocb-steps article p{font-size:15px!important}#sc-coach .ocb-ft{padding:15px 14px}#sc-coach .oc-blue h4.ocb-sec{font-size:16px!important}#sc-coach .ocb-tabs button{font-size:12px}#sc-coach .ocb-line button{font-size:11px}}';
   document.head.appendChild(cssBlue);
 
   var BLUE_SVG_ROOM = '<svg viewBox="0 0 180 119" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">'
@@ -54839,16 +55809,28 @@ window.OCAN_ODALI_STAR_URI = "data:image/webp;base64,UklGRth/AQBXRUJQVlA4WAoAAAA
     + '<circle cx="90" cy="94" r="3" fill="#9bb8d8"/><circle cx="132" cy="30" r="14" fill="#2877c2"/><path d="M127 30h10M132 25v10" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg>';
 
   var BLUE_SPK_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h4l5-5v16l-5-5H3zM16 8q4 4 0 8M19 4q7 8 0 16"/></svg>';
-  var BLUE_STAR_SVG = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 3Q10 12 18 13Q10 14 9 23Q8 14 0 13Q8 12 9 3M18 0Q19 5 24 6Q19 7 18 12Q17 7 12 6Q17 5 18 0"/></svg>';
+  var BLUE_CHK_SVG = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.2 8.4 6.5 11.6 12.8 4.8"/></svg>';
+  var BLUE_BULB_SVG = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 12.2h4M6.6 14h2.8M8 2.2a4.3 4.3 0 0 0-2.6 7.7c.4.3.7.8.8 1.3h3.6c.1-.5.4-1 .8-1.3A4.3 4.3 0 0 0 8 2.2z"/></svg>';
+  var BLUE_FT_ICONS = {
+    home: '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 9.2 10 3.8l6.5 5.4V16a1 1 0 0 1-1 1h-11a1 1 0 0 1-1-1V9.2z"/></svg>',
+    routine: '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="6.8"/><path d="M10 6.2v4.1l2.7 1.6"/></svg>',
+    trouble: '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 2.8 5.2 10.8h4.5L9 17.2l5.8-8h-4.5L11 2.8z"/></svg>',
+    origin: '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3.2v13.6M10 8.5c-2.8 0-4.8-1.7-4.8-4.2 2.8 0 4.8 1.7 4.8 4.2zM10 11.2c2.8 0 4.8-1.7 4.8-4.2-2.8 0-4.8 1.7-4.8 4.2z"/></svg>',
+    person: '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="6.8" r="3"/><path d="M4.5 16.4c.7-2.7 2.8-4.2 5.5-4.2s4.8 1.5 5.5 4.2"/></svg>',
+    phone: '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="2.8" width="9" height="14.4" rx="1.8"/><path d="M9 14.4h2"/></svg>',
+    trend: '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 14.2 8.2 9.5l3.1 3.1 5.2-5.4"/><path d="M13 7.2h3.5v3.5"/></svg>'
+  };
 
   var BLUE_META = {
     space: {
       tag: 'Q2　집 · 방 묘사',
+      ftTitle: '내가 사는 집',
+      ftIcon: 'home',
       q: 'Can you describe your home and your favorite room in it?',
       labs: ['도입', '구조', '환경', '엔딩'],
       myLabs: ['집의 첫인상', '좋아하는 공간', '그곳에서 하는 일', '좋아하는 이유'],
       prompt: '집의 특징과 좋아하는 공간을 한글로 적어 주세요.<br>AI가 질문에 맞춰 영어 답변을 만들어 드려요.',
-      topicHint: '*원룸 · 아파트 · 침실 · 책상 주제로 내 이야기를 쓰면 활용가능한 질문이 많아져요!',
+      topicHint: '원룸, 아파트, 침실, 책상처럼 구체적으로 쓰면 더 많은 질문에 활용할 수 있어요.',
       ph: '예) 복층 오피스텔에 살아요. 창가 빈백에 앉아 노을을 보며 음악 듣는 걸 좋아해요.',
       catName: 'Q2 집 · 방 묘사 (내 답변)',
       art: BLUE_SVG_ROOM,
@@ -54861,88 +55843,104 @@ window.OCAN_ODALI_STAR_URI = "data:image/webp;base64,UklGRth/AQBXRUJQVlA4WAoAAAA
     },
     routine: {
       tag: 'Q3　평소 주말 루틴',
+      ftTitle: '나만의 주말 루틴',
+      ftIcon: 'routine',
       q: 'What do you usually do at home on weekends?',
       labs: ['대조', '시작', '루틴', '엔딩'],
       myLabs: ['바쁜 평일 배경', '주말 아침 시작', '나만의 메인 루틴', '재충전 마무리'],
       prompt: '평일과 다른 나만의 주말 집콕 루틴을 한글로 적어 주세요.<br>AI가 질문에 맞춰 영어 답변을 만들어 드려요.',
-      topicHint: '*집콕 휴식 · 커피 · 영상 시청 · 산책 주제로 내 이야기를 쓰면 활용가능한 질문이 많아져요!',
+      topicHint: '집콕 휴식, 커피, 영상 시청, 산책처럼 구체적으로 쓰면 더 많은 질문에 활용할 수 있어요.',
       ph: '예) 평일엔 야근하느라 바빠요. 주말엔 늦잠 자고 아이스커피 내려서 넷플릭스를 봐요.',
       catName: 'Q3 평소 주말 루틴 (내 답변)',
       art: BLUE_SVG_CAFE
     },
     trouble: {
       tag: 'Q4　과거 돌발 에피소드',
+      ftTitle: '최근 돌발 해프닝',
+      ftIcon: 'trouble',
       q: 'Tell me about something unexpected that happened to you recently.',
       labs: ['배경', '돌발', '해결', '엔딩'],
       myLabs: ['순조로운 시작', '갑작스러운 돌발', '다행스러운 해결', '느낀 감정과 안도'],
       prompt: '최근 겪었던 당황스러운 해프닝과 해결 과정을 한글로 적어 주세요.<br>AI가 질문에 맞춰 영어 답변을 만들어 드려요.',
-      topicHint: '*카페 · 매장 · 예약 · 외출 주제로 내 이야기를 쓰면 활용가능한 질문이 많아져요!',
+      topicHint: '카페, 매장, 예약, 외출처럼 구체적으로 쓰면 더 많은 질문에 활용할 수 있어요.',
       ph: '예) 카페에 가방을 두고 나왔는데 지갑이 들어 있었어요. 다행히 직원이 보관해 줬어요.',
       catName: 'Q4 과거 돌발 에피소드 (내 답변)',
       art: BLUE_SVG_CAFE
     },
     origin: {
       tag: 'Q6 · 7　입문 계기 · 변화',
+      ftTitle: '입문 계기와 변화',
+      ftIcon: 'origin',
       q: 'How did you first get interested in this activity, and how has it changed?',
       labs: ['예전', '전환', '계기', '엔딩'],
       myLabs: ['시작 전 모습', '우연한 계기', '처음 해본 인상', '지금 달라진 일상'],
       prompt: '처음 이 취미나 활동을 시작하게 된 계기와 요즘 변화를 한글로 적어 주세요.<br>AI가 질문에 맞춰 영어 답변을 만들어 드려요.',
-      topicHint: '*산책 · 러닝 · 음악 · 카페 탐방 주제로 내 이야기를 쓰면 활용가능한 질문이 많아져요!',
+      topicHint: '산책, 러닝, 음악, 카페 탐방처럼 구체적으로 쓰면 더 많은 질문에 활용할 수 있어요.',
       ph: '예) 친구 추천으로 동네 러닝을 시작했어요. 처음엔 숨이 찼지만 지금은 체력이 좋아졌어요.',
       catName: 'Q6 입문 계기와 변화 (내 답변)',
       art: BLUE_SVG_CAFE
     },
     person: {
       tag: 'Q8　주변 인물 · 단짝 묘사',
+      ftTitle: '가까운 주변 인물',
+      ftIcon: 'person',
       q: 'Tell me about a close friend or family member you spend time with.',
       labs: ['소개', '관계', '특징', '엔딩'],
       myLabs: ['인물 소개', '가까워진 계기', '함께 하는 활동', '소중한 이유'],
       prompt: '자주 만나는 친구나 가족의 성격과 함께 하는 일을 한글로 적어 주세요.<br>AI가 질문에 맞춰 영어 답변을 만들어 드려요.',
-      topicHint: '*친한 친구 · 가족 · 동료와의 일상 주제로 내 이야기를 쓰면 활용가능한 질문이 많아져요!',
+      topicHint: '친한 친구, 가족, 동료와의 일상처럼 구체적으로 쓰면 더 많은 질문에 활용할 수 있어요.',
       ph: '예) 대학 동기 민지는 엄청 밝고 유머러스해요. 주말마다 맛집 투어를 같이 다녀요.',
       catName: 'Q8 주변 인물 묘사 (내 답변)',
       art: BLUE_SVG_CAFE
     },
     rp_ask: {
       tag: 'Q11　롤플레이 질문하기',
+      ftTitle: '전화로 질문하기',
+      ftIcon: 'phone',
       q: 'I would like to get some information. Please ask me three or four questions.',
       labs: ['인사', '기본', '세부', '확인'],
       myLabs: ['전화 목적 인사', '일정 · 시간 문의', '비용 · 할인 문의', '예약 방법 확인'],
       prompt: '전화해서 물어보고 싶은 상황과 궁금한 조건을 한글로 적어 주세요.<br>AI가 질문에 맞춰 영어 답변을 만들어 드려요.',
-      topicHint: '*예약 · 영업시간 · 요금 · 할인 문의 주제로 내 이야기를 쓰면 활용가능한 질문이 많아져요!',
+      topicHint: '예약, 영업시간, 요금, 할인 문의처럼 구체적으로 쓰면 더 많은 질문에 활용할 수 있어요.',
       ph: '예) 주말 원데이 클래스 영업시간이랑 수강료, 학생 할인이 되는지 물어보고 싶어요.',
       catName: 'Q11 롤플레이 질문하기 (내 답변)',
       art: BLUE_SVG_PHONE
     },
     rp_alt: {
       tag: 'Q12　롤플레이 문제 해결',
+      ftTitle: '일정 변경과 대안',
+      ftIcon: 'phone',
       q: 'There is a problem with your plan. Explain the situation and offer alternatives.',
       labs: ['상황', '사정', '대안', '엔딩'],
       myLabs: ['문제 상황 알림', '부득이한 사정 사과', '해결 대안 두 가지', '선택권 넘기기'],
       prompt: '갑자기 생긴 사정과 제안하고 싶은 해결 대안 2가지를 한글로 적어 주세요.<br>AI가 질문에 맞춰 영어 답변을 만들어 드려요.',
-      topicHint: '*일정 변경 · 예약 취소 · 교환 요청 주제로 내 이야기를 쓰면 활용가능한 질문이 많아져요!',
+      topicHint: '일정 변경, 예약 취소, 교환 요청처럼 구체적으로 쓰면 더 많은 질문에 활용할 수 있어요.',
       ph: '예) 갑자기 회사 야근이 잡혀서 못 가요. 다음 주말로 미루거나 환불받고 싶어요.',
       catName: 'Q12 롤플레이 대안 제시 (내 답변)',
       art: BLUE_SVG_PHONE
     },
     adv_cmp: {
       tag: 'Q14　과거 · 현재 비교',
+      ftTitle: '예전과 요즘 비교',
+      ftIcon: 'trend',
       q: 'How have things changed compared to the past? Tell me about the differences.',
       labs: ['결론', '과거', '현재', '의견'],
       myLabs: ['한 줄 변화 요약', '예전 오프라인 방식', '요즘 디지털 변화', '내가 느끼는 장점'],
       prompt: '예전과 비교해 요즘 일상에서 가장 크게 달라진 점을 한글로 적어 주세요.<br>AI가 질문에 맞춰 영어 답변을 만들어 드려요.',
-      topicHint: '*스마트폰 앱 · 온라인 예약 · 배달 변화 주제로 내 이야기를 쓰면 활용가능한 질문이 많아져요!',
+      topicHint: '스마트폰 앱, 온라인 예약, 배달 변화처럼 구체적으로 쓰면 더 많은 질문에 활용할 수 있어요.',
       ph: '예) 예전엔 은행 업무 보러 번호표 뽑고 기다렸는데 요즘은 스마트폰 앱으로 1분이면 끝나요.',
       catName: 'Q14 과거 · 현재 비교 (내 답변)',
       art: BLUE_SVG_PHONE
     },
     adv_issue: {
       tag: 'Q15　사회 이슈 · 내 의견',
+      ftTitle: '요즘 이슈와 내 생각',
+      ftIcon: 'trend',
       q: 'What issues do people face regarding this topic today, and what do you think?',
       labs: ['방패', '원인', '사례', '실천'],
       myLabs: ['비전문가 쿠션 도입', '요즘 생기는 문제', '내 주변 체감 사례', '일상 속 작은 해결책'],
       prompt: '요즘 자주 느끼는 사회 현상이나 주변 고민과 내 생각을 한글로 적어 주세요.<br>AI가 질문에 맞춰 영어 답변을 만들어 드려요.',
-      topicHint: '*일회용품 · 스마트폰 의존 · 여가 부족 주제로 내 이야기를 쓰면 활용가능한 질문이 많아져요!',
+      topicHint: '일회용품, 스마트폰 의존, 여가 부족처럼 구체적으로 쓰면 더 많은 질문에 활용할 수 있어요.',
       ph: '예) 배달 음식이 편해진 만큼 일회용 쓰레기가 너무 많이 나와요. 다회용기 사용을 늘리면 좋겠어요.',
       catName: 'Q15 사회 이슈 의견 (내 답변)',
       art: BLUE_SVG_ROOM
@@ -55045,23 +56043,28 @@ window.OCAN_ODALI_STAR_URI = "data:image/webp;base64,UklGRth/AQBXRUJQVlA4WAoAAAA
       return '<article><i>' + (idx + 1) + '</i><b>' + esc(stepLabs[idx] || ('단계 ' + (idx + 1))) + '</b><p>' + pair[0] + '</p><aside' + (showKo ? '' : ' hidden') + '>' + pair[1] + '</aside></article>';
     }).join('');
 
-    var footBadge = hasMine ? '내 대본 자동 저장됨' : (canTune ? '오늘 1회 가능' : '오늘 변환 완료');
-    var footTitle = (hasMine && !isEditing) ? '내가 적은 이야기' : '내 이야기로 바꾸기';
-    var footPrompt = (hasMine && !isEditing) ? esc(o.myStory || '') : M.prompt;
-    var ctaText = (hasMine && !isEditing) ? '입력 내용 확인하기' : 'AI로 내 답변 만들기';
+    var showFooter = !(hasMine && !o.__editingStory);
+    var ftIconSvg = BLUE_FT_ICONS[M.ftIcon] || BLUE_FT_ICONS.home;
+    var ftTitleTxt = M.ftTitle || '내 이야기 대본';
     var ctaDisabled = (!hasMine && !canTune) ? ' disabled' : '';
+    var draftVal = (o && (o.myStory || o.__draftStory)) || '';
+    var cleanTip = String(M.topicHint || '').replace(/^\*/, '');
+    var footerHTML = showFooter
+      ? ('<footer class="ocb-ft"><div class="ocb-row"><h4 class="ocb-ft-h">' + ftIconSvg + '<span>' + esc(ftTitleTxt) + '</span></h4><small class="ocb-autosave">' + BLUE_CHK_SVG + '<span>자동 저장됨</span></small></div>'
+        + '<p class="ocb-ft-p">' + M.prompt + '</p>'
+        + '<label class="ocb-lbl">내 이야기</label>'
+        + '<textarea class="ocb-ta" aria-label="내 이야기 입력" maxlength="240" data-ocbdraft="' + esc(k) + '" placeholder="' + esc(M.ph) + '"' + (!hasMine && !canTune ? ' disabled' : '') + '>' + esc(draftVal) + '</textarea>'
+        + (cleanTip ? '<p class="ocb-tip">' + BLUE_BULB_SVG + '<span>' + esc(cleanTip) + '</span></p>' : '')
+        + '<button type="button" class="ocb-cta" data-ocbbuild="' + esc(k) + '"' + ctaDisabled + '>AI로 내 답변 만들기</button>'
+        + '<output class="ocb-out" aria-live="polite"></output>'
+        + '</footer>')
+      : '';
 
     return '<div class="oc-blue" data-bkey="' + esc(k) + '">'
       + '<header class="ocb-hd"><div><small>' + esc(M.tag) + '</small><h3 class="ocb-q">' + esc(M.q) + '</h3></div>' + M.art + '</header>'
       + '<nav class="ocb-nav">' + navLeft + '<div class="ocb-line"><button type="button" data-ocbplay="' + esc(k) + '">' + BLUE_SPK_SVG + '<span>전체 듣기</span></button><button type="button" data-ocbko="' + esc(k) + '">' + (showKo ? '해석 닫기' : '한글 해석') + '</button></div></nav>'
       + '<section class="ocb-steps' + (viewMine ? ' mine' : '') + '">' + articles + '</section>'
-      + '<footer class="ocb-ft"><div class="ocb-row"><h4 class="ocb-ft-h">' + BLUE_STAR_SVG + '<span>' + footTitle + '</span></h4><small>' + footBadge + '</small></div>'
-      + '<p class="ocb-ft-p">' + footPrompt + '</p>'
-      + (M.topicHint ? '<p class="ocb-hint"' + ((hasMine && !isEditing) ? ' hidden' : '') + '>' + esc(M.topicHint) + '</p>' : '')
-      + '<textarea class="ocb-ta" aria-label="내 이야기 입력" maxlength="240" placeholder="' + esc(M.ph) + '"' + ((hasMine && !isEditing) ? ' hidden' : '') + (!hasMine && !canTune ? ' disabled' : '') + '>' + esc((o && o.myStory) || '') + '</textarea>'
-      + '<button type="button" class="ocb-cta" data-ocbbuild="' + esc(k) + '"' + ctaDisabled + '>' + ctaText + '</button>'
-      + '<output class="ocb-out" aria-live="polite"></output>'
-      + '</footer>'
+      + footerHTML
       + (k === 'routine' && window.odalV2().routine.tips ? '<div style="margin-top:14px">' + tipsHTML(window.odalV2().routine.tips) + '</div>' : '')
       + (k === 'origin' && window.odalV2().origin.tips ? '<span class="lab" style="margin-top:14px">' + esc(window.odalV2().origin.tipsLab) + '</span>' + tipsHTML(window.odalV2().origin.tips) : '')
       + '</div>';
@@ -55148,15 +56151,22 @@ window.OCAN_ODALI_STAR_URI = "data:image/webp;base64,UklGRth/AQBXRUJQVlA4WAoAAAA
       bb.textContent = 'AI가 내 답변을 만드는 중...';
       if (out) out.textContent = '';
       var meta = BLUE_META[k] || BLUE_META.space;
+      var hostCard = box2 ? (box2.closest('.occard') || box2) : null;
       window.ODAL_3P.aiBuildMyAnswer(n, k, story, o, meta).then(function (tuned) {
         tuned.__showKo = !!o.__showKo;
         tuned.__editingStory = false;
+        tuned.activeView = 'mine';
         setObj(tuned);
         P.saveBag(k, tuned);
         P.set(n, { bagOk: P.st(n).bagOk || Date.now() });
         saveMyAnswerToCustomPage(k, tuned, meta);
         repaintFn();
-        toast('내 답변이 완성되어 내 대본 말하기에 자동 저장됐어요!');
+        setTimeout(function () {
+          var targetEl = (hostCard && hostCard.isConnected) ? hostCard : (log ? log.querySelector('.oc-blue[data-bkey="' + k + '"]') : null);
+          if (targetEl && targetEl.scrollIntoView) {
+            try { targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e0) { targetEl.scrollIntoView(); }
+          }
+        }, 40);
       }).catch(function (err) {
         bb.disabled = false;
         bb.textContent = 'AI로 내 답변 만들기';
@@ -55278,6 +56288,10 @@ window.OCAN_ODALI_STAR_URI = "data:image/webp;base64,UklGRth/AQBXRUJQVlA4WAoAAAA
     if (D.bag.tabs) return personTabs(n, D, cb, instant, saved, o);
     var card = block('<div class="occard oc-blue-host">' + v2Card(k, o) + '</div>', instant);
     var repaint = function () { card.innerHTML = v2Card(k, o); };
+    card.addEventListener('input', function (e) {
+      var ta = e.target.closest('[data-ocbdraft]');
+      if (ta && o) { o.__draftStory = ta.value; P.saveBag(k, o); }
+    });
     card.addEventListener('click', function (e) {
       handleBlueCardClick(e, n, k, function () { return o; }, function (nx) { o = nx; }, repaint);
     });
@@ -55306,6 +56320,10 @@ window.OCAN_ODALI_STAR_URI = "data:image/webp;base64,UklGRth/AQBXRUJQVlA4WAoAAAA
       card.querySelectorAll('[data-tab]').forEach(function (x) { x.classList.toggle('on', x.dataset.tab === tab); });
     };
     paint();
+    card.addEventListener('input', function (e) {
+      var ta = e.target.closest('[data-ocbdraft]');
+      if (ta && tab === 'person' && o) { o.__draftStory = ta.value; P.saveBag(k, o); }
+    });
     card.addEventListener('click', function (e) {
       var t = e.target.closest('[data-tab]'); if (t) { stopBlueSpeak(); tab = t.dataset.tab; paint(); return; }
       if (tab === 'person') {
@@ -55333,6 +56351,10 @@ window.OCAN_ODALI_STAR_URI = "data:image/webp;base64,UklGRth/AQBXRUJQVlA4WAoAAAA
       card.querySelectorAll('[data-tab]').forEach(function (x) { x.classList.toggle('on', x.dataset.tab === tab); });
     };
     paint();
+    card.addEventListener('input', function (e) {
+      var ta = e.target.closest('[data-ocbdraft]');
+      if (ta && tab !== 'claim' && curMap[tab] && curMap[tab].o) { curMap[tab].o.__draftStory = ta.value; P.saveBag(tab, curMap[tab].o); }
+    });
     card.addEventListener('click', function (e) {
       var t = e.target.closest('[data-tab]'); if (t) { stopBlueSpeak(); tab = t.dataset.tab; paint(); return; }
       if (tab !== 'claim' && curMap[tab]) {
@@ -55623,14 +56645,47 @@ window.OCAN_ODALI_STAR_URI = "data:image/webp;base64,UklGRth/AQBXRUJQVlA4WAoAAAA
   var viewN = null;
   function daySheet() {
     closeSheet();
-    var d = P.load(), today = P.day(), max = Math.max(d.max || 0, today), el = document.createElement('div'), h = ''; el.className = 'ocsheet';
-    for (var i = 0; i <= Math.min(14, max); i++) h += '<button type="button" data-vd="' + i + '"' + (i === cur ? ' class="now"' : '') + '><span><b>Day ' + i + '</b>' + esc(DAYS[i].q + ' · ' + DAYS[i].title) + '</span>' + (P.st(i).main ? IC.chk : '') + '</button>';
+    var adm = isCoachAdmin();
+    var d = P.load(), today = P.day(), max = adm ? 14 : Math.max(d.max || 0, today), el = document.createElement('div'), h = ''; el.className = 'ocsheet';
+    var ex = window.dday && window.dday.get ? window.dday.get() : '', dd = (ex && window.dday && window.dday.days) ? window.dday.days() : null;
+    var hasCheer = !!(adm || d.cheerUnlocked || d.cheerSeenDate || (ex && dd === 0));
+    var hasAfter = !!(adm || d.afterUnlocked || d.afterExamSeen || (ex && dd != null && dd < 0));
+    for (var i = 0; i <= Math.min(14, max); i++) {
+      var isNowLesson = (curScene === 'lesson' && i === cur);
+      h += '<button type="button" data-vd="' + i + '"' + (isNowLesson ? ' class="now"' : '') + '><span><b>Day ' + i + '</b>' + esc(DAYS[i].q + ' · ' + DAYS[i].title) + '</span>' + (P.st(i).main ? IC.chk : '') + '</button>';
+    }
+    if (hasCheer) {
+      h += '<button type="button" data-vscene="service:cheer"' + (curScene === 'service:cheer' ? ' class="now"' : '') + '><span><b>D-Day 응원</b>오달이의 시험 당일 특별 응원</span>' + IC.chk + '</button>';
+    }
+    if (hasAfter) {
+      h += '<button type="button" data-vscene="service:after"' + (curScene === 'service:after' ? ' class="now"' : '') + '><span><b>시험 후 격려</b>오달이의 시험 후 맞이 · 격려</span>' + IC.chk + '</button>';
+    }
     el.innerHTML = '<div><div class="hd"><b>지난 일차 다시 보기</b><button type="button" data-x aria-label="닫기">' + IC.x + '</button></div><div class="ocdaylist">' + h + '</div></div>';
     sc.appendChild(el);
     el.addEventListener('click', function (e) {
       if (e.target === el || e.target.closest('[data-x]')) { closeSheet(); return; }
+      var scBtn = e.target.closest('[data-vscene]');
+      if (scBtn) {
+        var targetScene = scBtn.getAttribute('data-vscene');
+        closeSheet();
+        viewN = null;
+        sceneOverride = targetScene;
+        resetCoachScroll();
+        render();
+        return;
+      }
       var b = e.target.closest('[data-vd]'); if (!b) return;
-      var k = +b.dataset.vd; closeSheet(); if (!payGate(k)) return; viewN = k === P.day() ? null : k; if (k === P.day()) sceneOverride = 'lesson'; resetCoachScroll(); render();   /* 2026-11-27 상단 Day 칩: 이용권 없으면 지금 화면 그대로 + 결제창 */
+      var k = +b.dataset.vd; closeSheet(); if (!payGate(k)) return;
+      if (curScene === 'service:after' || curScene === 'service:cheer') {
+        var d2 = P.load();
+        if (curScene === 'service:after' && ex) d2.afterExamSeen = ex;
+        if (curScene === 'service:cheer') d2.cheerSeenDate = P.today();
+        P.save(d2);
+      }
+      sceneOverride = 'lesson';
+      viewN = k === P.day() ? null : k;
+      resetCoachScroll();
+      render();
     });
   }
   /* 상단 선물 버튼: 2026-12-13 초라한 2버튼 미니 시트 폐기, 곧바로 전체 화면 시크릿 팜플렛 리더 */
@@ -55802,12 +56857,12 @@ window.OCAN_ODALI_STAR_URI = "data:image/webp;base64,UklGRth/AQBXRUJQVlA4WAoAAAA
   }
   function loungeBodyHTML(n) {
     var p1 = '';
-    if (n === 0) p1 = '교재 뼈대와 템플릿이 준비됐어요!<br>첫날은 방금 마친 3회 즉석 녹음만으로 이미 통과 스탬프가 찍혀 다음 Day가 열려요. 바로 실전 평가로 가도 좋고 아래 도구들로 더 다진 뒤 도전해도 돼요.';
-    else if (n === 14) p1 = '교재 뼈대와 템플릿이 준비됐어요!<br>하단 <b>오늘의 메인 성취 미션</b> 7문항 워밍업 모의고사를 <b>끝까지 완주</b>하면 골드 스탬프와 함께 최종 졸업이 열려요. 바로 실전 평가로 가도 좋고 아래 도구들로 더 다진 뒤 도전해도 돼요.';
-    else if (n === 6) p1 = '교재 뼈대와 템플릿이 준비됐어요!<br>하단 <b>오늘의 메인 성취 미션</b> 돌발 실전 AI 평가를 <b>2회 완주하고 IH(76점) 이상</b>을 받으면 골드 스탬프와 함께 다음 Day가 열려요. 바로 실전 평가로 가도 좋고 아래 도구들로 더 다진 뒤 도전해도 돼요.';
-    else if (n === 10 || n === 11) p1 = '교재 뼈대와 템플릿이 준비됐어요!<br>하단 <b>오늘의 메인 성취 미션</b> 실전 AI 평가에서 <b>IM3(68점) 이상</b>을 받으면 골드 스탬프와 함께 다음 Day가 열려요. 바로 실전 평가로 가도 좋고 아래 도구들로 더 다진 뒤 도전해도 돼요.';
-    else if (n >= 5 && n <= 13) p1 = '교재 뼈대와 템플릿이 준비됐어요!<br>하단 <b>오늘의 메인 성취 미션</b> 실전 AI 평가에서 <b>IH(76점) 이상</b>을 받으면 골드 스탬프와 함께 다음 Day가 열려요. 바로 실전 평가로 가도 좋고 아래 도구들로 더 다진 뒤 도전해도 돼요.';
-    else p1 = '교재 뼈대와 템플릿이 준비됐어요!<br>하단 <b>오늘의 메인 성취 미션</b> 실전 AI 평가에서 <b>IM3(68점) 이상</b>을 받으면 골드 스탬프와 함께 다음 Day가 열려요. 바로 실전 평가로 가도 좋고 아래 도구들로 더 다진 뒤 도전해도 돼요.';
+    if (n === 0) p1 = '교재 뼈대와 템플릿이 준비됐어요!<br>첫날은 가볍게 Q1 자기소개 실전 마이크를 체험하거나 바로 다음 Day 코칭을 열 수 있어요. 아래 도구들로 더 다진 뒤 도전해도 돼요.';
+    else if (n === 14) p1 = '교재 뼈대와 템플릿이 준비됐어요!<br>하단 <b>오늘의 메인 성취 미션</b> 7문항 워밍업 모의고사를 <b>끝까지 완주</b>하면 패스 스템프와 함께 최종 졸업이 열려요. 바로 실전 평가로 가도 좋고 아래 도구들로 더 다진 뒤 도전해도 돼요.';
+    else if (n === 6) p1 = '교재 뼈대와 템플릿이 준비됐어요!<br>하단 <b>오늘의 메인 성취 미션</b> 돌발 실전 AI 평가를 <b>2회 완주하고 IH(76점) 이상</b>을 받으면 패스 스템프와 함께 다음 Day가 열려요. 바로 실전 평가로 가도 좋고 아래 도구들로 더 다진 뒤 도전해도 돼요.';
+    else if (n === 10 || n === 11) p1 = '교재 뼈대와 템플릿이 준비됐어요!<br>하단 <b>오늘의 메인 성취 미션</b> 실전 AI 평가에서 <b>IM3(68점) 이상</b>을 받으면 패스 스템프와 함께 다음 Day가 열려요. 바로 실전 평가로 가도 좋고 아래 도구들로 더 다진 뒤 도전해도 돼요.';
+    else if (n >= 5 && n <= 13) p1 = '교재 뼈대와 템플릿이 준비됐어요!<br>하단 <b>오늘의 메인 성취 미션</b> 실전 AI 평가에서 <b>IH(76점) 이상</b>을 받으면 패스 스템프와 함께 다음 Day가 열려요. 바로 실전 평가로 가도 좋고 아래 도구들로 더 다진 뒤 도전해도 돼요.';
+    else p1 = '교재 뼈대와 템플릿이 준비됐어요!<br>하단 <b>오늘의 메인 성취 미션</b> 실전 AI 평가에서 <b>IM3(68점) 이상</b>을 받으면 패스 스템프와 함께 다음 Day가 열려요. 바로 실전 평가로 가도 좋고 아래 도구들로 더 다진 뒤 도전해도 돼요.';
     var p2 = '실전 AI 평가의 도전 기회는 총 3회인 만큼 충분한 연습이 필요해요. 점수가 아쉽게 모자라도 상심하지 마세요! 오달이는 <b>' + esc(loungeUserNick()) + '님</b>을 많이 아낀대요.';
     return p1 + '<br><br>' + p2;
   }
@@ -55851,7 +56906,7 @@ window.OCAN_ODALI_STAR_URI = "data:image/webp;base64,UklGRth/AQBXRUJQVlA4WAoAAAA
     pop.innerHTML = '<div class="oclpop-dim" data-oclx="1"></div>'
       + '<div class="oclpop-card" data-rows="' + rows.length + '" role="dialog" aria-modal="true" aria-labelledby="oclsHeroTitle">'
       + '<div class="ocls-hero">'
-      + '<img class="ocls-vid" src="media/odari-lounge-sheet-poster.webp?v=178" alt="" decoding="async">'
+      + '<img class="ocls-vid" src="media/odari-lounge-sheet-poster.webp?v=179" alt="" decoding="async">'
       + '<span class="ocls-day">Day ' + n + '</span>'
       + '<button type="button" class="oclpop-x" data-oclx="1" aria-label="닫기">' + IC.x + '</button>'
       + '<div class="ocls-bub-wrap"><div class="ocls-bub-float"><div class="ocls-bub">우리가 방금 공부한 거를 바탕으로 바로 실전 연습을 하는 거야!</div><svg class="ocls-tail" viewBox="0 0 10 16" fill="none" aria-hidden="true"><path d="M0 2C3.4 3.2 7.2 5.8 9.2 8C7.2 10.2 3.4 12.8 0 14V2Z" fill="#FFFFFF"/></svg></div></div>'
@@ -56363,8 +57418,9 @@ window.OCAN_ODALI_STAR_URI = "data:image/webp;base64,UklGRth/AQBXRUJQVlA4WAoAAAA
     /* 3교시 시안 2번 라이트 스킨 원형 진도 링 스테이지 3카드 + STAMP COUPON 보스 박스 */
     + '#sc-coach .ocld-mean svg{width:13.5px;height:13.5px}'
     + '#sc-coach .oc3p-lounge-hd{display:flex;align-items:center;justify-content:space-between;margin:16px 0 8px}'
-    + '#sc-coach .oc3p-lounge-hd b{font-size:13px;font-weight:800;color:#17181E;letter-spacing:-0.25px}'
+    + '#sc-coach .oc3p-lounge-hd b{font-size:15px;font-weight:800;color:#17181E;letter-spacing:-0.3px}'
     + '#sc-coach .oc3p-lounge-hd span{font-size:11.5px;font-weight:700;color:#7A7E8C}'
+    + '#sc-coach #ocPeriodBar button.locked{opacity:.46;cursor:not-allowed}'
     + '#sc-coach .oc3p-lounge-desc{margin:0 0 13px;font-size:12.6px;line-height:1.6;letter-spacing:-0.22px;color:#3A3E4B;word-break:keep-all}'
     + '#sc-coach .oc3p-lounge-desc p{margin:0}'
     + '#sc-coach .oc3p-lounge-desc p+p{margin-top:9px}'
@@ -56452,10 +57508,10 @@ window.OCAN_ODALI_STAR_URI = "data:image/webp;base64,UklGRth/AQBXRUJQVlA4WAoAAAA
   function isP3Done(st) { return !!(st && st.main); }
 
   function pickDefaultPeriod(n, st) {
+    if (!isP1Done(st)) return 1;
     if (pend && pend.n === n) return 3;
     if (st && ((st.main === 'gold' && !st.stampSeen) || (st.rescue && st.main !== 'gold') || (n === 14 && st.main && !st.letter))) return 3;
     if (periodByDay[n]) return periodByDay[n];
-    if (!isP1Done(st)) return 1;
     if (!isP2Done(st)) return 2;
     return 3;
   }
@@ -56466,14 +57522,19 @@ window.OCAN_ODALI_STAR_URI = "data:image/webp;base64,UklGRth/AQBXRUJQVlA4WAoAAAA
     if (curScene !== 'lesson') { bar.hidden = true; return; }
     bar.hidden = false;
     var st = P.st(n);
-    var dones = [isP1Done(st), isP2Done(st), isP3Done(st)];
+    var p1Ok = isP1Done(st);
+    var adm = isCoachAdmin();
+    var dones = [p1Ok, isP2Done(st), isP3Done(st)];
     var btns = bar.querySelectorAll('[data-ocper]');
     Array.prototype.forEach.call(btns, function (b, idx) {
       var p = idx + 1;
       var dn = dones[idx];
       var isOn = (curPeriod === p);
+      var isLocked = (!adm && p >= 2 && !p1Ok);
       b.classList.toggle('on', isOn);
       b.classList.toggle('done', dn && !isOn);
+      b.classList.toggle('locked', isLocked);
+      b.setAttribute('aria-disabled', isLocked ? 'true' : 'false');
       var badgeInner = (dn && !isOn) ? IC.chk : String(p);
       b.innerHTML = '<i class="num">' + badgeInner + '</i><span>' + p + '교시</span>';
     });
@@ -56481,6 +57542,10 @@ window.OCAN_ODALI_STAR_URI = "data:image/webp;base64,UklGRth/AQBXRUJQVlA4WAoAAAA
 
   function switchPeriod(p) {
     p = Math.max(1, Math.min(3, +p || 1));
+    if (!isCoachAdmin() && p >= 2 && cur != null && !isP1Done(P.st(cur))) {
+      toast('1교시 수업을 끝까지 들어야 2교시로 넘어갈 수 있어요!');
+      return;
+    }
     if (cur != null) periodByDay[cur] = p;
     curPeriod = p;
     syncHeroPeriod(p);
@@ -56496,6 +57561,10 @@ window.OCAN_ODALI_STAR_URI = "data:image/webp;base64,UklGRth/AQBXRUJQVlA4WAoAAAA
       if (!b) return;
       var targetP = +b.dataset.ocper;
       if (targetP === curPeriod) return;
+      if (!isCoachAdmin() && targetP >= 2 && cur != null && !isP1Done(P.st(cur))) {
+        toast('1교시 수업을 끝까지 들어야 2교시로 넘어갈 수 있어요!');
+        return;
+      }
       switchPeriod(targetP);
     });
   }
@@ -56728,6 +57797,11 @@ window.OCAN_ODALI_STAR_URI = "data:image/webp;base64,UklGRth/AQBXRUJQVlA4WAoAAAA
     if (D.preBag) {
       steps.push(function (nx) { say(D.preBag, nx, bagDone || briefDone); });
     }
+    var hasAiStoryCard = !!(D.introConfirm || (D.bag && (BLUE_META[D.bag.key] || D.bag.tabs2)));
+    if (hasAiStoryCard) {
+      var aiNoticeLine = '참고로 네가 원하는 이야기를 적으면 AI로 대본을 써주는데, 적은 내용이 일부 반영 안 되는 것도 있을 수 있엉! 그건 오류가 아니라 다른 문제에서도 그대로 돌려쓸 수 있는 만능 템플릿을 유지하려고 우리가 의도적으로 막아둔 어쩔 수 없는 부분이얌ㅎㅎ 진짜 꼭 네가 원하는 전용 템플릿으로 해야겠다 싶으면 다음에 나한테 따로 얘기해 줘!';
+      steps.push(function (nx) { say(aiNoticeLine, nx, bagDone || briefDone); });
+    }
     steps.push(function (nx) {
       var afterBag = function () { paintPeriodTabs(n); nx(); };
       if (D.introConfirm) introConfirm(n, D, afterBag);
@@ -56790,10 +57864,10 @@ window.OCAN_ODALI_STAR_URI = "data:image/webp;base64,UklGRth/AQBXRUJQVlA4WAoAAAA
     var firstLine = '오늘의 수업이 끝났습니다! 최종미션을 통과하면 다음 수업을 들을 수 있어요.';
     var body1 = '';
     if (n === 0) body1 = '하단 <b>오늘의 메인 성취 미션</b>에서 Q1 자기소개 실전 마이크를 가볍게 체험하거나 바로 다음 Day 코칭을 열 수 있어요. 아래 도구들로 더 다진 뒤 도전해도 돼요.';
-    else if (n === 14) body1 = '하단 <b>오늘의 메인 성취 미션</b> 7문항 워밍업 모의고사를 <b>끝까지 완주</b>하면 골드 스탬프와 함께 최종 졸업이 열려요. 바로 실전 평가로 가도 좋고 아래 도구들로 더 다진 뒤 도전해도 돼요.';
-    else if (n === 6) body1 = '하단 <b>오늘의 메인 성취 미션</b> 돌발 실전 AI 평가를 <b>2회 완주하고 IH(76점) 이상</b>을 받으면 골드 스탬프와 함께 다음 Day가 열려요. 바로 실전 평가로 가도 좋고 아래 도구들로 더 다진 뒤 도전해도 돼요.';
-    else if (passMinLv(n) === 'IH') body1 = '하단 <b>오늘의 메인 성취 미션</b> 실전 AI 평가에서 <b>IH(76점) 이상</b>을 받으면 골드 스탬프와 함께 다음 Day가 열려요. 바로 실전 평가로 가도 좋고 아래 도구들로 더 다진 뒤 도전해도 돼요.';
-    else body1 = '하단 <b>오늘의 메인 성취 미션</b> 실전 AI 평가에서 <b>IM3(68점) 이상</b>을 받으면 골드 스탬프와 함께 다음 Day가 열려요. 바로 실전 평가로 가도 좋고 아래 도구들로 더 다진 뒤 도전해도 돼요.';
+    else if (n === 14) body1 = '하단 <b>오늘의 메인 성취 미션</b> 7문항 워밍업 모의고사를 <b>끝까지 완주</b>하면 패스 스템프와 함께 최종 졸업이 열려요. 바로 실전 평가로 가도 좋고 아래 도구들로 더 다진 뒤 도전해도 돼요.';
+    else if (n === 6) body1 = '하단 <b>오늘의 메인 성취 미션</b> 돌발 실전 AI 평가를 <b>2회 완주하고 IH(76점) 이상</b>을 받으면 패스 스템프와 함께 다음 Day가 열려요. 바로 실전 평가로 가도 좋고 아래 도구들로 더 다진 뒤 도전해도 돼요.';
+    else if (passMinLv(n) === 'IH') body1 = '하단 <b>오늘의 메인 성취 미션</b> 실전 AI 평가에서 <b>IH(76점) 이상</b>을 받으면 패스 스템프와 함께 다음 Day가 열려요. 바로 실전 평가로 가도 좋고 아래 도구들로 더 다진 뒤 도전해도 돼요.';
+    else body1 = '하단 <b>오늘의 메인 성취 미션</b> 실전 AI 평가에서 <b>IM3(68점) 이상</b>을 받으면 패스 스템프와 함께 다음 Day가 열려요. 바로 실전 평가로 가도 좋고 아래 도구들로 더 다진 뒤 도전해도 돼요.';
     var body2 = '실전 AI 평가의 도전 기회는 총 3회인 만큼 충분한 연습이 필요해요. 점수가 아쉽게 모자라도 상심하지 마세요! 오달이는 <b>' + esc(loungeUserNick()) + '님</b>을 많이 아낀대요.';
     return '<p>' + firstLine + '<br>' + body1 + '</p><p>' + body2 + '</p>';
   }
@@ -56865,6 +57939,9 @@ window.OCAN_ODALI_STAR_URI = "data:image/webp;base64,UklGRth/AQBXRUJQVlA4WAoAAAA
       });
 
       var needGrade = passMinLv(n) === 'IH' ? 'IH (76점) 이상' : 'IM3 (68점) 이상';
+      lastWho = null;
+      say('여기 과제만으로도 부족하면 OCTC로 넘어가서 **필요한 훈련을 해보세요**에서 공부를 더 할 수 있어! 한번 이용해 봐ㅎㅎ', null, true);
+      lastWho = null;
       var rawMainLabel = (D.mains && D.mains[0] && D.mains[0].label) ? D.mains[0].label : ('Day ' + n + ' 데일리 실전 AI 시험');
       var examTitle = rawMainLabel.replace(/실전 AI 평가 도전$/, '데일리 실전 AI 시험');
       var leftTries = Math.max(0, 3 - (st.fails || 0));
@@ -57169,24 +58246,36 @@ window.OCAN_ODALI_STAR_URI = "data:image/webp;base64,UklGRth/AQBXRUJQVlA4WAoAAAA
     var LF = window.ODAL_LIFE, pd = P.load(), ex = window.dday && window.dday.get();
     var goBtn = function (label, extra, instant) { return block('<div class="occard ocgate">' + (extra || '') + '<button type="button" class="ocp' + (extra ? '' : ' pri') + '" data-go="scene:lesson"><span>' + esc(label) + '</span></button></div>', instant); };
     if (scene === 'service:after') {
-      var seen = pd.afterExamSeen === ex, pick = (pd.afterPickEx === ex || seen) ? pd.afterPick : null;
-      var showEnd = function (i, instant) {
-        var again = (i === 1 || seen) ? '<button type="button" class="ocp pri" data-go="g:dday"><span>다음 시험 D-day 새로 설정하기</span></button>' : '';
-        goBtn(n === 14 && st.main ? '완주생 파이널 라운지 · Day 14 보러 가기' : '내 코칭 수업(' + dayLab(n) + ') 페이지로 이동', again, instant);
-        if (i === 1 || seen) gradLounge(false, instant);
-      };
-      if (pick != null && LF.afterChips[pick] != null) steps.push(function (nx) { say(LF.after, null, true); mine(LF.afterChips[pick], true); say(LF.afterReact[pick], null, true); showEnd(pick, true); nx(); });
-      else steps.push(function (nx) {
+      if (!pd.afterUnlocked) { pd.afterUnlocked = 1; P.save(pd); }
+      var seen = pd.afterExamSeen === ex, pick = (pd.afterPickEx === ex || seen || pd.afterPick != null) ? pd.afterPick : null;
+      var keepNote = '오늘 나눈 시험 후 격려 이야기는 오른쪽 위 Day 목록에도 기록해뒀으니까 언제든 다시 열어볼 수 있엉! 이어서 공부하고 싶을 땐 위쪽 Day 토글에서 원하는 수업을 골라줘ㅎㅎ';
+      if (pick != null && LF.afterChips[pick] != null) {
+        if (ex && pd.afterExamSeen !== ex) { pd.afterExamSeen = ex; P.save(pd); }
+        steps.push(function (nx) { say(LF.after, null, true); mine(LF.afterChips[pick], true); say(LF.afterReact[pick] + '|||' + keepNote, null, true); nx(); });
+      } else steps.push(function (nx) {
         say(LF.after, function () {
           var row = block('<div class="occh">' + LF.afterChips.map(function (c, i) { return '<button type="button" class="ocp" data-i="' + i + '">' + esc(c) + '</button>'; }).join('') + '</div>');
-          row.addEventListener('click', function (e) { var b = e.target.closest('[data-i]'); if (!b) return; var i = +b.dataset.i, d2 = P.load(); d2.afterPick = i; d2.afterPickEx = ex; P.save(d2); row.remove(); mine(LF.afterChips[i]); say(LF.afterReact[i], function () { showEnd(i, false); nx(); }); });
+          row.addEventListener('click', function (e) {
+            var b = e.target.closest('[data-i]'); if (!b) return;
+            var i = +b.dataset.i, d2 = P.load();
+            d2.afterPick = i; d2.afterPickEx = ex; d2.afterUnlocked = 1;
+            if (ex) d2.afterExamSeen = ex;
+            P.save(d2);
+            row.remove();
+            mine(LF.afterChips[i]);
+            say(LF.afterReact[i] + '|||' + keepNote, function () { nx(); });
+          });
         });
       });
     } else if (scene === 'service:cheer') {
+      pd.cheerUnlocked = 1;
+      pd.cheerSeenDate = P.today();
+      P.save(pd);
+      var cheerKeepNote = '오늘의 D-Day 응원 편지는 오른쪽 위 Day 목록에도 기록해뒀엉! 오늘 수업 복습이 필요하면 언제든 위쪽 Day 토글에서 골라 볼 수 있당 파이팅ㅎㅎ';
       steps.push(function (nx) {
-        say(n === 14 ? LF.cheerDay14 : LF.examDay, function () {
-          if (window.ODAL_SECRET_GIFT_LIVE) { P.giftOpen(); giftCard(); paintGift(); }
-          goBtn('오늘의 코칭 수업(' + dayLab(n) + ') 페이지로 이동'); nx();
+        say((n === 14 ? LF.cheerDay14 : LF.examDay) + '|||' + cheerKeepNote, function () {
+          if (window.ODAL_SECRET_GIFT_LIVE) { P.giftOpen(); paintGift(); }
+          nx();
         });
       });
     } else if (scene === 'service:gift') {
@@ -57257,7 +58346,7 @@ window.OCAN_ODALI_STAR_URI = "data:image/webp;base64,UklGRth/AQBXRUJQVlA4WAoAAAA
   window.startSingleCoachingExam = function (no, n) { flag(n); startSingle(no); };
   function goMainV2(n, i) {
     var D = DAYS[n], m = D.mains[i], st = P.st(n);
-    if (!st.guideRead) { toast('1교시 교재 정독부터 완료해 주세요'); switchPeriod(1, true); return; }
+    if (!isCoachAdmin() && !st.guideRead) { toast('1교시 교재 정독부터 완료해 주세요'); switchPeriod(1, true); return; }
     if (m.go === 'trial') { startCoachExam(n, 'trial'); return; }
     if (m.go === 'next') { if (st.main && openNextOK()) { window.scrollTo(0, 0); render(); } return; }
     if (showCooldownModal(n)) return;
@@ -57863,7 +58952,7 @@ window.OCAN_ODALI_STAR_URI = "data:image/webp;base64,UklGRth/AQBXRUJQVlA4WAoAAAA
         it.push({ id: 'coach:sub', t: '[필수 2] ' + D.sub.label, p: '오달이가 정해 준 서브 목표', go: 'coachsub', done: sub, prog: sub ? 100 : 0, sub: sub ? '완료' : '아직' });
       }
       var cdLeft = !main && !st.rescue ? cooldownRemainMs(n) : 0;
-      it.push({ id: 'coach:main', t: '[필수 3] 오늘의 실전 AI 스파링 완주', p: D.main.label, go: 'coachmain', done: main, prog: main ? 100 : 0, sub: main ? (st.main === 'gold' ? '골드 스탬프' : '오달이 패스') : (st.rescue ? '패자부활 대기' : (cdLeft > 0 ? cooldownInlineText(cdLeft) : '아직')) });
+      it.push({ id: 'coach:main', t: '[필수 3] 오늘의 실전 AI 스파링 완주', p: D.main.label, go: 'coachmain', done: main, prog: main ? 100 : 0, sub: main ? (st.main === 'gold' ? '패스 스템프' : '오달이 패스') : (st.rescue ? '패자부활 대기' : (cdLeft > 0 ? cooldownInlineText(cdLeft) : '아직')) });
       var wk = window.diagnoseRecentSparringWeakness ? window.diagnoseRecentSparringWeakness() : null;
       var cat = (wk && wk.cat) ? wk.cat : (D.exp15 || (D.sub && /^exp:/.test(D.sub.go) ? D.sub.go.slice(4) : 'pres_perf'));
       var es = window.expProgress.stats(cat);
