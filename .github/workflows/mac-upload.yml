@@ -7,14 +7,14 @@ on:
         required: true
         default: 'v1.9.0'
       runner:
-        description: 'GitHub macOS runner label (macos-15-intel or macos-26)'
+        description: 'GitHub macOS runner label (macos-26 or macos-15)'
         required: false
-        default: 'macos-15-intel'
+        default: 'macos-26'
 permissions:
   contents: write
 jobs:
   mac:
-    runs-on: ${{ inputs.runner || 'macos-15-intel' }}
+    runs-on: ${{ inputs.runner || 'macos-26' }}
     steps:
       - uses: actions/checkout@v4
         with:
