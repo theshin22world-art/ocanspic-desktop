@@ -61,7 +61,14 @@ function createWindow() {
   /* 2026-11-27 창 제목은 항상 「오캔스픽」 (페이지 <title> 이 바뀌어도 타이틀 바는 그대로) */
   win.on('page-title-updated', (e) => { e.preventDefault(); win.setTitle('오캔스픽'); });
   win.on('closed', () => { win = null; });
-  win.webContents.on('did-finish-load', () => { if (pendingUrl) { win.webContents.send('auth:callback', pendingUrl); pendingUrl = null; } const u = process.argv.find(a => a.indexOf(PROTO + '://') === 0); if (u) { win.webContents.send('auth:callback', u); } });
+  win.webContents.on('did-finish-load', () => {
+    if (process.platform === 'win32') {
+      try { win.webContents.setVisualZoomLevelLimits(1, 4); } catch (e) {}
+    }
+    if (pendingUrl) { win.webContents.send('auth:callback', pendingUrl); pendingUrl = null; }
+    const u = process.argv.find(a => a.indexOf(PROTO + '://') === 0);
+    if (u) { win.webContents.send('auth:callback', u); }
+  });
 }
 ipcMain.handle('app:openExternal', (e, url) => { if (/^(https?:|mailto:)/i.test(url)) shell.openExternal(url); return true; });
 ipcMain.handle('app:setContentProtection', (e, on) => {

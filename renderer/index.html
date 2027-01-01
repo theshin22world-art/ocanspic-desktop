@@ -10254,6 +10254,14 @@ html.storeapp:not([data-theme="light"]) body:has(#sc-guide.on.gd-head-collapsed)
     try {
       var ua = navigator.userAgent || '';
       var isIOS = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      var isWin = !isIOS && (/Win/i.test(navigator.platform || '') || /Windows/i.test(ua));
+      if (isWin) {
+        document.documentElement.classList.add('win-os');
+        var vpMeta = document.querySelector('meta[name="viewport"]');
+        if (vpMeta) {
+          vpMeta.setAttribute('content', 'width=device-width,initial-scale=1,maximum-scale=5,user-scalable=yes,viewport-fit=cover');
+        }
+      }
       var isStandalone = !!(navigator.standalone || (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches));
       if (isIOS && isStandalone) {
         document.documentElement.classList.add('storeapp', 'iospwa');
@@ -10503,8 +10511,11 @@ if (!window.lottie) {
 /* ===== 08_version.js ===== */
 /* ===== 버전 · 변경 내역 ===== */
 window.APP_NAME = '오캔스픽';
-window.APP_VERSION = '1.9.3';
+window.APP_VERSION = '1.9.4';
 window.CHANGELOG = [
+  { v: '1.9.4', d: '2026-12-31', items: [
+    'Windows 환경 전자교재 화면 확대·축소 기능을 지원합니다 (교재 상단 배율 버튼 · Ctrl 및 마우스 휠 · 키보드 단축키 · 터치패드 두 손가락 확대)'
+  ] },
   { v: '1.9.3', d: '2026-12-29', items: [
     '첫 상담 완료 후 스피킹 앱 안내 오달이 팝업 및 시스템 사용법 온보딩 재개 동선 추가: 첫 상담 직후 조용한 환경 안내와 카카오 옐로우 말풍선을 제공하며 우하단 오달이 버튼 360도 회전 모션과 눈동자 렌더링을 보강했습니다',
     '기종별 모바일 상단 안전 여백 및 상태바 배경색 자동 동기화: 최신 아이폰, 상단 여백이 좁은 아이폰, 갤럭시 기종별 상단 간격과 뒤로가기 터치 영역을 정밀 보정하고 흰색 상단 탭 유무에 따라 상태바 배경을 하얀색 또는 투명으로 자동 전환합니다',
@@ -26166,6 +26177,9 @@ window.koOf = function (en) {
     };
 
     mountMobilePdfStage(body);
+    if (typeof applyWinGuideZoom === 'function' && isWinDesktopGuide()) {
+      applyWinGuideZoom(winGuideZoom);
+    }
   }
 
   /* ===== 교재 내 드래그·텍스트 선택 전면 금지 + 모바일(<=700px) PDF 깔 2단 한 페이지 유지 및 핀치 확대 스테이지 ===== */
@@ -26208,7 +26222,14 @@ window.koOf = function (en) {
     var baseScale = 1;
     var effScale = 1;
 
+    function isWindowsOs() {
+      var p = String(navigator.platform || '');
+      var u = String(navigator.userAgent || '');
+      return /Win/i.test(p) || /Windows/i.test(u);
+    }
+
     function isMobilePdf() {
+      if (isWindowsOs() && (!window.screen || window.screen.width > 768)) return false;
       var w = window.innerWidth || document.documentElement.clientWidth || 1024;
       var scEl = $('sc-guide');
       return w <= 700 && (!scEl || scEl.dataset.mode !== 'toss');
@@ -26392,8 +26413,224 @@ window.koOf = function (en) {
 
     wireBody(gBody);
     wireGuideHeaderCollapse();
+    mountWindowsGuideZoom(gBody);
     syncGuideCaptureProtection();
   };
+
+  /* ===== Windows 전용 전자교재(#sc-guide) 확대·축소 (상단 -/100%/+ · Ctrl+휠 · 터치패드 핀치 · Ctrl + / - / 0 · 드래그 이동) ===== */
+  var WIN_ZOOM_KEY = 'opic_win_guide_zoom';
+  var winGuideZoom = 1;
+  var winZoomBound = false;
+  try {
+    var savedWz = parseFloat(localStorage.getItem(WIN_ZOOM_KEY) || '1');
+    if (savedWz >= 0.85 && savedWz <= 2.5) winGuideZoom = Math.round(savedWz * 100) / 100;
+  } catch (eWz) {}
+
+  function isWinDesktopGuide() {
+    var p = String(navigator.platform || '');
+    var u = String(navigator.userAgent || '');
+    var isIos = /iPhone|iPad|iPod/i.test(u) || (p === 'MacIntel' && navigator.maxTouchPoints > 1);
+    if (isIos) return false;
+    var isWin = /Win/i.test(p) || /Windows/i.test(u);
+    if (!isWin) return false;
+    return !window.screen || window.screen.width > 768;
+  }
+
+  function ensureWinGuideZoomCss() {
+    if ($('ocWinGuideZoomCss')) return;
+    var st = document.createElement('style');
+    st.id = 'ocWinGuideZoomCss';
+    st.textContent = ''
+      + '#sc-guide.win-zoom-ready #gBody{overflow-x:auto;overflow-y:visible;position:relative}'
+      + '#sc-guide.win-zoom-active #gBody{cursor:grab}'
+      + '#sc-guide.win-zoom-active.win-zoom-panning #gBody{cursor:grabbing}'
+      + '#sc-guide .oc-wz-bar{display:inline-flex;align-items:center;gap:2px;height:32px;padding:0 4px;border-radius:999px;background:#F3F4F8;border:0;margin-right:8px;flex:none;font-family:"Noto Sans KR","Noto Sans",sans-serif;user-select:none}'
+      + 'html:not([data-theme="light"]) #sc-guide .oc-wz-bar{background:#232734}'
+      + '#sc-guide .oc-wz-btn{width:26px;height:26px;border:0;border-radius:999px;background:transparent;color:#20213B;display:grid;place-items:center;padding:0;cursor:pointer}'
+      + 'html:not([data-theme="light"]) #sc-guide .oc-wz-btn{color:#EEF0F8}'
+      + '#sc-guide .oc-wz-btn:hover:not(:disabled){background:rgba(32,33,59,.07)}'
+      + '#sc-guide .oc-wz-btn:disabled{opacity:.34;cursor:default}'
+      + '#sc-guide .oc-wz-pct{min-width:46px;height:26px;border:0;border-radius:999px;background:transparent;color:#20213B;font:700 12px/1 "Noto Sans","Noto Sans KR",sans-serif;letter-spacing:-0.2px;padding:0 5px;cursor:pointer;font-variant-numeric:tabular-nums}'
+      + 'html:not([data-theme="light"]) #sc-guide .oc-wz-pct{color:#EEF0F8}'
+      + '#sc-guide .oc-wz-pct:hover{background:rgba(32,33,59,.07)}'
+      + '#sc-guide .oc-wz-float{display:none;position:fixed;top:16px;right:24px;z-index:88;box-shadow:0 6px 18px rgba(15,23,42,.12);background:#FFFFFF}'
+      + 'html:not([data-theme="light"]) #sc-guide .oc-wz-float{background:#1D202B}'
+      + '#sc-guide.on.gd-head-collapsed .oc-wz-float{display:inline-flex;top:14px;right:60px}'
+      + '@media(min-width:900px){html.shell-guide #sc-guide.win-zoom-ready #gBody{padding-top:40px}html.shell-guide #sc-guide.on .oc-wz-float{display:inline-flex;top:10px;right:24px}}';
+    document.head.appendChild(st);
+  }
+
+  function buildWinZoomControlsHtml() {
+    return ''
+      + '<button type="button" class="oc-wz-btn" data-wzact="out" aria-label="교재 축소" title="축소 (Ctrl + -)">'
+      +   '<svg width="13" height="13" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 7h8"/></svg>'
+      + '</button>'
+      + '<button type="button" class="oc-wz-pct" data-wzact="reset" aria-label="기본 배율 100%로 초기화" title="100% 기본 크기 (Ctrl + 0)">100%</button>'
+      + '<button type="button" class="oc-wz-btn" data-wzact="in" aria-label="교재 확대" title="확대 (Ctrl + + 또는 Ctrl + 마우스 휠)">'
+      +   '<svg width="13" height="13" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M7 3v8M3 7h8"/></svg>'
+      + '</button>';
+  }
+
+  function applyWinGuideZoom(nextZ) {
+    if (!isWinDesktopGuide()) return;
+    var z = Math.max(0.85, Math.min(2.40, Math.round(nextZ * 100) / 100));
+    if (Math.abs(z - 1) < 0.03) z = 1;
+    winGuideZoom = z;
+    try { localStorage.setItem(WIN_ZOOM_KEY, String(z)); } catch (e) {}
+
+    var sc = $('sc-guide');
+    var gBody = $('gBody');
+    if (sc) {
+      sc.classList.add('win-zoom-ready');
+      sc.classList.toggle('win-zoom-active', z > 1.01);
+    }
+    if (gBody) {
+      var target = gBody.querySelector('.mg-spread') || gBody.firstElementChild;
+      if (target) {
+        if (Math.abs(z - 1) < 0.01) {
+          target.style.zoom = '';
+          target.style.minWidth = '';
+        } else {
+          target.style.zoom = z.toFixed(2);
+          target.style.minWidth = z > 1.01 ? '940px' : '';
+        }
+      }
+    }
+    var pctTxt = Math.round(z * 100) + '%';
+    document.querySelectorAll('#sc-guide .oc-wz-pct').forEach(function (el) {
+      el.textContent = pctTxt;
+    });
+    document.querySelectorAll('#sc-guide .oc-wz-btn[data-wzact="out"]').forEach(function (el) {
+      el.disabled = z <= 0.86;
+    });
+    document.querySelectorAll('#sc-guide .oc-wz-btn[data-wzact="in"]').forEach(function (el) {
+      el.disabled = z >= 2.39;
+    });
+  }
+
+  function mountWindowsGuideZoom(body) {
+    if (!isWinDesktopGuide()) return;
+    ensureWinGuideZoomCss();
+    var sc = $('sc-guide');
+    if (!sc) return;
+
+    var phd = sc.querySelector('.phd');
+    var dday = $('gDdayCollapse');
+    if (phd && !$('gWinZoomBar')) {
+      var bar = document.createElement('div');
+      bar.id = 'gWinZoomBar';
+      bar.className = 'oc-wz-bar nodict';
+      bar.setAttribute('role', 'group');
+      bar.setAttribute('aria-label', '교재 화면 배율 조절');
+      bar.innerHTML = buildWinZoomControlsHtml();
+      if (dday && dday.parentNode === phd) {
+        var rightWrap = document.createElement('div');
+        rightWrap.style.cssText = 'display:inline-flex;align-items:center;margin-left:auto;flex:none';
+        phd.insertBefore(rightWrap, dday);
+        rightWrap.appendChild(bar);
+        rightWrap.appendChild(dday);
+      } else {
+        phd.appendChild(bar);
+      }
+    }
+
+    if (!$('gWinZoomFloat')) {
+      var fl = document.createElement('div');
+      fl.id = 'gWinZoomFloat';
+      fl.className = 'oc-wz-bar oc-wz-float nodict';
+      fl.setAttribute('role', 'group');
+      fl.setAttribute('aria-label', '교재 화면 배율 조절');
+      fl.innerHTML = buildWinZoomControlsHtml();
+      sc.appendChild(fl);
+    }
+
+    if (!winZoomBound) {
+      winZoomBound = true;
+      sc.addEventListener('click', function (e) {
+        var b = e.target && e.target.closest && e.target.closest('[data-wzact]');
+        if (!b) return;
+        e.preventDefault();
+        e.stopPropagation();
+        var act = b.getAttribute('data-wzact');
+        if (act === 'in') applyWinGuideZoom(winGuideZoom + 0.15);
+        else if (act === 'out') applyWinGuideZoom(winGuideZoom - 0.15);
+        else if (act === 'reset') applyWinGuideZoom(1);
+      });
+
+      /* Ctrl + 마우스 휠 및 노트북 터치패드 두 손가락 핀치 확대·축소 */
+      sc.addEventListener('wheel', function (e) {
+        if (!isGuideActive() || !isWinDesktopGuide() || !e.ctrlKey) return;
+        e.preventDefault();
+        var step = Math.abs(e.deltaY) < 18 ? 0.06 : 0.12;
+        applyWinGuideZoom(winGuideZoom + (e.deltaY < 0 ? step : -step));
+      }, { passive: false });
+
+      /* Ctrl + (+ / = / - / 0) 키보드 단축키 */
+      window.addEventListener('keydown', function (e) {
+        if (!isGuideActive() || !isWinDesktopGuide()) return;
+        if (!(e.ctrlKey && !e.altKey && !e.metaKey)) return;
+        var k = String(e.key || '');
+        var c = String(e.code || '');
+        if (k === '+' || k === '=' || c === 'Equal' || c === 'NumpadAdd') {
+          e.preventDefault();
+          applyWinGuideZoom(winGuideZoom + 0.15);
+        } else if (k === '-' || k === '_' || c === 'Minus' || c === 'NumpadSubtract') {
+          e.preventDefault();
+          applyWinGuideZoom(winGuideZoom - 0.15);
+        } else if (k === '0' || c === 'Digit0' || c === 'Numpad0') {
+          e.preventDefault();
+          applyWinGuideZoom(1);
+        }
+      });
+
+      /* 확대 상태(>100%)에서 마우스 드래그로 좌우·상하 편하게 이동 */
+      var dragState = null;
+      sc.addEventListener('mousedown', function (e) {
+        if (!isGuideActive() || !isWinDesktopGuide() || winGuideZoom <= 1.01 || e.button !== 0) return;
+        var t = e.target;
+        if (!t || !t.closest || !t.closest('#gBody')) return;
+        if (t.closest('button, a, input, textarea, select, [role="button"], .ih-cat-tab, .oc-qtip-btn, .xv-artadm')) return;
+        var gb = $('gBody');
+        if (!gb) return;
+        dragState = {
+          sx: e.clientX,
+          sy: e.clientY,
+          sl: gb.scrollLeft,
+          st: window.scrollY,
+          moved: false
+        };
+      });
+      window.addEventListener('mousemove', function (e) {
+        if (!dragState) return;
+        var dx = e.clientX - dragState.sx;
+        var dy = e.clientY - dragState.sy;
+        if (!dragState.moved && Math.abs(dx) < 5 && Math.abs(dy) < 5) return;
+        dragState.moved = true;
+        sc.classList.add('win-zoom-panning');
+        var gb = $('gBody');
+        if (gb) gb.scrollLeft = Math.max(0, dragState.sl - dx);
+        window.scrollTo(window.scrollX, Math.max(0, dragState.st - dy));
+      });
+      window.addEventListener('mouseup', function () {
+        if (!dragState) return;
+        var wasMoved = dragState.moved;
+        dragState = null;
+        sc.classList.remove('win-zoom-panning');
+        if (wasMoved) {
+          var swallow = function (ev) {
+            ev.stopPropagation();
+            ev.preventDefault();
+            sc.removeEventListener('click', swallow, true);
+          };
+          sc.addEventListener('click', swallow, true);
+          setTimeout(function () { sc.removeEventListener('click', swallow, true); }, 60);
+        }
+      });
+    }
+
+    applyWinGuideZoom(winGuideZoom);
+    void body;
+  }
 
   /* ===== 전자교재(#sc-guide) D-day 클릭 시 상단탭 접기 · 검정 반투명 원형 3선 아이콘 펼치기 ===== */
   function setGuideHeadCollapsed(collapsed) {
