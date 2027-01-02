@@ -10511,10 +10511,15 @@ if (!window.lottie) {
 /* ===== 08_version.js ===== */
 /* ===== 버전 · 변경 내역 ===== */
 window.APP_NAME = '오캔스픽';
-window.APP_VERSION = '1.9.4';
+window.APP_VERSION = '1.9.5';
 window.CHANGELOG = [
-  { v: '1.9.4', d: '2026-12-31', items: [
+  { v: '1.9.5', d: '2027-01-02', items: [
+    '오캔오픽 2주스퍼트 전자교재 전 문항의 문법 물음표 안내 예문을 각 문장 패턴의 실제 문맥에 맞게 정밀 교정하고 표시 오류를 바로잡았습니다',
     'Windows 환경 전자교재 화면 확대·축소 기능을 지원합니다 (교재 상단 배율 버튼 · Ctrl 및 마우스 휠 · 키보드 단축키 · 터치패드 두 손가락 확대)'
+  ] },
+  { v: '1.9.4', d: '2026-12-31', items: [
+    '안드로이드 앱 실행 시 시스템 시작 화면의 아이콘 확대 연출을 숨기고 순백색 로딩 바탕과 웹뷰 첫 화면 배경을 매끄럽게 연결했습니다',
+    '오달이 일일 코칭 표현 훈련 완료 상태 표시를 차분한 무채색 톤으로 정돈했습니다'
   ] },
   { v: '1.9.3', d: '2026-12-29', items: [
     '첫 상담 완료 후 스피킹 앱 안내 오달이 팝업 및 시스템 사용법 온보딩 재개 동선 추가: 첫 상담 직후 조용한 환경 안내와 카카오 옐로우 말풍선을 제공하며 우하단 오달이 버튼 360도 회전 모션과 눈동자 렌더링을 보강했습니다',
@@ -16853,10 +16858,485 @@ window.SPK_ICON = '<svg class="spkic" viewBox="0 0 1024 1024" aria-hidden="true"
     }
   };
 
+  /* 2027-01-01 고객 제보 수정: be동사(is / was) 로 끝나는 교재 패턴 48종에 뜻과 무관한 공통 예문
+     (its convenience / that it saves time)이 자동으로 붙던 문제. 예) "Another thing I enjoy is its convenience".
+     패턴마다 교재 본문의 한국어 뜻 · 모범답안에 맞춘 성분 태그와 예문을 따로 적는다 (교재 본문 65_guide.js 는 바꾸지 않는다).
+     종류: N 명사 / NI 명사 또는 -ing / NT 명사 또는 that절 / NTP 명사 또는 that절(과거) / NW 명사 또는 when절(과거) */
+  var BE_KIND = {
+    N: { tag: '[명사]', hd: "be동사 보어 · 뒤에 [명사]",
+      desc: "<b>be동사</b> 뒤 보어 자리예요. 소개하려는 대상을 <b>명사</b>(이름 · 종류 · 물건)로 바로 말해 주세요." },
+    NI: { tag: '[명사/-ing]', hd: "be동사 보어 · 뒤에 [명사] 또는 [동명사 -ing]",
+      desc: "<b>be동사</b> 뒤 보어 자리예요. 대상이면 <b>명사</b>, 활동이면 <b>동명사(-ing)</b>로 말해 주세요." },
+    NT: { tag: '[명사/that 주어+동사]', hd: "be동사 보어 · 뒤에 [명사] 또는 [that 주어+동사]",
+      desc: "<b>be동사</b> 뒤에 핵심 대상인 <b>명사(또는 동명사 -ing)</b>를 놓거나, <b>that + 주어 + 동사</b>로 문장을 길게 풀어 말할 수 있어요." },
+    NTP: { tag: '[명사/that 주어+과거동사]', hd: "be동사 보어 · 뒤에 [명사] 또는 [that 주어+과거동사]",
+      desc: "과거 경험을 말하는 자리예요. <b>was</b> 뒤에 <b>명사</b>를 놓거나, <b>that + 주어 + 과거동사</b>로 풀어 말해 주세요." },
+    NW: { tag: '[명사/when 주어+과거동사]', hd: "be동사 보어 · 뒤에 [명사] 또는 [when 주어+과거동사]",
+      desc: "가장 인상 깊었던 순간을 말하는 자리예요. <b>was</b> 뒤에 <b>명사</b>를 놓거나, <b>when + 주어 + 과거동사</b>로 그 순간을 풀어 말해 주세요." }
+  };
+  var BE_EX = [
+    /* 2번 묘사 */
+    ["What I like most about this place is ~", 'NT', "What I like most about this place is <b>the peaceful atmosphere</b> / <b>that it's so cozy</b>"],
+    ["My favorite thing about the room is ~", 'NT', "My favorite thing about the room is <b>the big window</b> / <b>that it gets a lot of sunlight</b>"],
+    ["The person I'd like to describe is ~", 'N', "The person I'd like to describe is <b>my best friend, Jiwoo</b>"],
+    ["What I admire most about him is ~", 'NT', "What I admire most about him is <b>his patience</b> / <b>that he always makes time for his friends</b>"],
+    ["One thing I really like about him is ~", 'NT', "One thing I really like about him is <b>his sense of humor</b> / <b>that he's a good listener</b>"],
+    ["What makes her special is ~", 'NT', "What makes her special is <b>her positive attitude</b> / <b>that she never gives up</b>"],
+    ["The item I'd like to describe is ~", 'N', "The item I'd like to describe is <b>the sofa in my living room</b>"],
+    ["One of my favorite things at home is ~", 'N', "One of my favorite things at home is <b>my coffee machine</b>"],
+    ["What I like most about it is ~", 'NT', "What I like most about it is <b>its simplicity</b> / <b>that I never get tired of it</b>"],
+    ["One thing I really appreciate is ~", 'NT', "One thing I really appreciate is <b>its durability</b> / <b>that it's easy to clean</b>"],
+    /* 3번 루틴 · 4번 경험 */
+    ["Another thing I enjoy is ~", 'NI', "Another thing I enjoy is <b>watching movies at home</b> / <b>going for a walk</b>"],
+    ["What I enjoyed most was ~", 'NI', "What I enjoyed most was <b>the food</b> / <b>catching up with old friends</b>"],
+    /* 5번 · 6번 선호 대상 */
+    ["My favorite genre is ~", 'N', "My favorite genre is <b>acoustic pop</b>"],
+    ["What makes this genre special is ~", 'NT', "What makes this genre special is <b>the honest lyrics</b> / <b>that it feels really honest</b>"],
+    ["One of its main features is ~", 'NT', "One of its main features is <b>the soft melody</b> / <b>that most songs are emotional</b>"],
+    ["My go-to genre is ~", 'N', "My go-to genre is <b>acoustic pop</b>"],
+    ["My favorite spot is ~", 'N', "My favorite spot is <b>the corner sofa upstairs</b>"],
+    ["My favorite singer is ~", 'N', "My favorite singer is <b>IU</b>"],
+    ["My favorite actor is ~", 'N', "My favorite actor is <b>Song Kang-ho</b>"],
+    ["What makes him / her special is ~.", 'NT', "What makes her special is <b>her unique voice</b> / <b>that she writes her own songs</b>"],
+    ["One of my favorite things is ~", 'N', "One of my favorite things is <b>my wireless earbuds</b>"],
+    ["My favorite artist is ~", 'N', "My favorite artist is <b>Paul Kim</b>"],
+    ["One of my favorite actors is ~", 'N', "One of my favorite actors is <b>Song Kang-ho</b>"],
+    /* 7번 · 10번 과거 경험 */
+    ["The best experience I've ever had was ~", 'NI', "The best experience I've ever had was <b>a dinner at a small restaurant in Jeonju</b> / <b>seeing my favorite band live</b>"],
+    ["One of the most memorable experiences was ~", 'NI', "One of the most memorable experiences was <b>my first live concert</b> / <b>seeing my favorite band live</b>"],
+    ["The highlight of the experience was ~", 'NW', "The highlight of the experience was <b>the last song</b> / <b>when everyone sang along</b>"],
+    ["What made it so special was ~", 'NTP', "What made it so special was <b>the people I was with</b> / <b>that everything went perfectly</b>"],
+    ["The part that impressed me most was ~", 'NW', "The part that impressed me most was <b>the ending</b> / <b>when the main character finally went home</b>"],
+    ["What caught my attention was ~", 'NTP', "What caught my attention was <b>the soundtrack</b> / <b>that the story felt so real</b>"],
+    ["My go-to pair of running shoes is ~", 'N', "My go-to pair of running shoes is <b>a gray pair I bought about a year ago</b>"],
+    ["The best trip I've ever taken was ~", 'N', "The best trip I've ever taken was <b>my trip to Jeju Island</b>"],
+    ["One of my most memorable experiences was ~", 'NI', "One of my most memorable experiences was <b>my trip to Jeju Island</b> / <b>hiking Hallasan with my friends</b>"],
+    ["The highlight of the trip was ~", 'NW', "The highlight of the trip was <b>the sunrise</b> / <b>when we finally reached the top</b>"],
+    /* 10번 · 14번 비교 */
+    ["One major advantage of A is ~", 'NT', "One major advantage of A is <b>the low cost</b> / <b>that it saves time</b>"],
+    ["The biggest benefit is ~", 'NT', "The biggest benefit is <b>convenience</b> / <b>that it saves time</b>"],
+    ["One of the main drawbacks is ~", 'NT', "One of the main drawbacks is <b>the shipping fee</b> / <b>that stores have fewer options</b>"],
+    ["The good thing about A is ~", 'NT', "The good thing about A is <b>the low price</b> / <b>that it's open 24 hours</b>"],
+    ["The problem with B is ~", 'NT', "The problem with B is <b>the long wait</b> / <b>that it takes more time</b>"],
+    ["One difference between the two groups is ~", 'NT', "One difference between the two groups is <b>their travel style</b> / <b>that younger people plan everything online</b>"],
+    /* 15번 사회 이슈 */
+    ["One of the main reasons is ~", 'NT', "One of the main reasons is <b>air pollution</b> / <b>that people use too much plastic</b>"],
+    ["One of the biggest problems today is ~", 'NT', "One of the biggest problems today is <b>traffic congestion</b> / <b>that there are too many cars on the road</b>"],
+    ["A major issue in our society is ~", 'NT', "A major issue in our society is <b>air pollution</b> / <b>that people throw away too much plastic</b>"],
+    ["One of the main causes is ~", 'NT', "One of the main causes is <b>heavy traffic</b> / <b>that too many people drive to work</b>"],
+    ["One possible reason is ~", 'NT', "One possible reason is <b>the lack of public transportation</b> / <b>that people prefer driving</b>"],
+    ["One of the biggest trends these days is ~", 'NI', "One of the biggest trends these days is <b>home workouts</b> / <b>using AI tools in everyday life</b>"],
+    ["A growing trend is ~", 'NI', "A growing trend is <b>remote work</b> / <b>working out at home</b>"],
+    ["One of the main reasons for its popularity is ~", 'NT', "One of the main reasons for its popularity is <b>its convenience</b> / <b>that it saves time</b>"]
+  ];
+  BE_EX.forEach(function (r) {
+    if (EXACT[r[0]]) return;
+    var k = BE_KIND[r[1]], i = r[0].indexOf('~');
+    if (!k || i < 0) return;
+    EXACT[r[0]] = { disp: r[0].slice(0, i).replace(/\s+$/, '') + ' ' + k.tag + ' ~' + r[0].slice(i + 1), hd: k.hd, desc: k.desc, ex: "예) " + r[2] };
+  });
+  /* 대조 구문은 두 자리 모두 형용사 */
+  if (!EXACT["Whereas A is ~, B is ~"]) {
+    EXACT["Whereas A is ~, B is ~"] = {
+      disp: "Whereas A is [형용사] ~, B is [형용사] ~",
+      hd: "대조 보어 · 두 자리 모두 [형용사]",
+      desc: "<b>Whereas</b>(~인 반면)로 두 대상을 대조하는 구문이에요. 두 <b>be동사</b> 뒤에 각각 성질을 나타내는 <b>형용사</b>를 넣어 차이를 보여 주세요.",
+      ex: "예) Whereas A is <b>cheap</b>, B is <b>more convenient</b>."
+    };
+  }
+
   /* 2. 'to ~' 전수 판별: 방향·대상 전치사 to (+ [명사]) vs to부정사 to (+ [동사원형]) */
   var PREP_TO_RE = /\b(?:thanks|compared|next|close|similar|according|due|prior|up|new|married|related|addicted|accustomed|dedicated|committed|exposed|limited|opposed|sensitive|allergic|relevant|essential|key|answer|solution|alternative|access|approach|visit|trip|damage|threat|change|reaction|response|backlash|attitude|attention|eye|eyes|ear|perspective|introduction|pros and cons)\s+to$|\b(?:listen|listening|listened|go|goes|went|gone|going|head|heads|headed|heading|head straight|walk|walks|walked|walking|walk over|drive|drives|drove|driving|move on|moved on|moving on|make my way|made my way|get|gets|got|getting|return|returned|lead|leads|led|leading|contribute|contributes|adapt|adjust|refer|relate|belong|respond|react|reply|apologize|object|look forward|looking forward|looked forward|be used|get used|got used|getting used|am used|is used|are used|was used|were used|take a bus|take a train|take the subway|took a bus|took a train|introduce\s+\w+|introduced\s+\w+|introducing\s+\w+|(?:was|were|got|am|is|are|been)\s+introduced|open(?:ed)?\s+(?:my|our|their)\s+eyes|drawn)\s+to$/i;
 
-  function analyze(raw) {
+  /* 1-2. 자동 규칙의 성분 태그가 틀리던 줄 (2027-01-01 대표 지시: 패턴마다 그 줄의 뜻과 모범답안에 맞춘 태그와 예문을 표로 적는다) */
+  var EXACT_FIX = {
+    "Unlike in the past, ~": { disp: "Unlike in the past, [주어+동사] ~", hd: "대조 도입구 뒤 · [주어+동사]",
+      desc: "<b>Unlike in the past</b>(과거와 달리)는 지금 달라진 모습을 말하는 도입구예요. 콤마 뒤에 지금의 상황을 <b>주어 + 동사</b> 현재시제 문장으로 이어 주세요.",
+      ex: "예) Unlike in the past, <b>I listen to music on a streaming app</b>." },
+    "The article explained that ~": { disp: "The article explained that [주어+동사] ~", hd: "접속사 that · 뒤에 [주어+동사]",
+      desc: "접속사 <b>that</b> 뒤에는 기사 내용을 <b>주어 + 동사</b>가 갖춰진 문장으로 이어 주세요. 지금도 사실인 내용은 현재시제로 말해도 돼요.",
+      ex: "예) The article explained that <b>this issue is largely caused by our lifestyle</b>." },
+    "The report mentioned that ~": { disp: "The report mentioned that [주어+동사] ~", hd: "접속사 that · 뒤에 [주어+동사]",
+      desc: "접속사 <b>that</b> 뒤에는 보도 내용을 <b>주어 + 동사</b>가 갖춰진 문장으로 이어 주세요. 지금도 이어지는 변화는 현재완료로 말해도 돼요.",
+      ex: "예) The report mentioned that <b>food delivery has become much more common</b>." },
+    "The main point was that ~": { disp: "The main point was that [주어+동사] ~", hd: "접속사 that · 뒤에 [주어+동사]",
+      desc: "접속사 <b>that</b> 뒤에는 기사의 핵심 내용을 <b>주어 + 동사</b>가 갖춰진 문장으로 이어 주세요. 지금도 이어지는 문제는 현재완료로 말해도 돼요.",
+      ex: "예) The main point was that <b>single-use plastic has become a serious problem</b>." },
+    "He / She has a very ~ style.": { disp: "He / She has a very [형용사] ~ style.", hd: "명사 수식 · [형용사]",
+      desc: "<b>very</b> 와 명사 <b>style</b> 사이 자리예요. 스타일을 꾸며 주는 <b>형용사</b>를 넣어 주세요.",
+      ex: "예) She has a very <b>unique</b> style." },
+    "I really appreciate the way ~": { disp: "I really appreciate the way [주어+동사] ~", hd: "the way 뒤 · [주어+동사]",
+      desc: "<b>the way</b>(~하는 방식) 뒤에는 그 사람이 하는 행동을 <b>주어 + 동사</b> 문장으로 이어 주세요.",
+      ex: "예) I really appreciate the way <b>she stays humble</b>." },
+    "The first time I ever ~ was ~": { disp: "The first time I ever [과거동사] ~ was [과거 시점] ~", hd: "처음 경험 · [과거동사] + [과거 시점]",
+      desc: "<b>I ever</b> 뒤에는 처음 해 본 일을 <b>과거동사</b>로, <b>was</b> 뒤에는 그때가 언제였는지 <b>과거 시점</b>(또는 when + 주어 + 과거동사)으로 말해 주세요.",
+      ex: "예) The first time I ever <b>went to a live concert</b> was <b>in high school</b>." },
+    "the best ~ I've ever ~": { disp: "the best [명사] ~ I've ever [과거분사] ~", hd: "최상급 + 현재완료 경험",
+      desc: "<b>the best</b> 뒤에는 <b>명사</b>, <b>I've ever</b> 뒤에는 <b>과거분사(p.p.)</b>를 넣어 '지금까지 ~한 것 중 최고'를 말해요.",
+      ex: "예) It was the best <b>meal</b> I've ever <b>had</b>." },
+    "easily one of the best ~": { disp: "easily one of the best [복수 명사] ~", hd: "one of the best · 뒤에 [복수 명사]",
+      desc: "<b>one of the best</b>(최고 중 하나)는 여럿 가운데 하나라는 뜻이라 뒤에 <b>복수 명사</b>가 와야 해요.",
+      ex: "예) It was easily one of the best <b>meals</b> I've ever had." },
+    "Recently, I watched a movie that ~": { disp: "Recently, I watched a movie that [동사] ~", hd: "관계대명사 that · 뒤에 [동사]",
+      desc: "여기서 <b>that</b>은 앞의 <b>movie</b>를 꾸며 주는 관계대명사예요. 주어를 또 쓰지 말고 바로 <b>동사</b>를 이어 주세요.",
+      ex: "예) Recently, I watched a movie that <b>really touched my heart</b>." },
+    "Unlike A, B ~": { disp: "Unlike A, B [동사] ~", hd: "대조 · B 뒤에 [동사]",
+      desc: "<b>Unlike A</b>(A와 달리)로 비교 대상을 먼저 말한 뒤, 주어 <b>B</b> 뒤에 B가 어떻게 다른지 <b>동사</b>로 이어 주세요.",
+      ex: "예) Unlike the gym, the park <b>doesn't cost anything</b>." },
+    "So, does that mean ~?": { disp: "So, does that mean [주어+동사] ~?", hd: "확인 질문 · 뒤에 [주어+동사]",
+      desc: "<b>does that mean</b>(그 말은 ~라는 뜻인가요) 뒤에는 확인하고 싶은 내용을 <b>주어 + 동사</b> 평서문 어순으로 이어 주세요.",
+      ex: "예) So, does that mean <b>breakfast is included</b>?" },
+    "Is it okay if I ~?": { disp: "Is it okay if I [동사] ~?", hd: "허락 구하기 · if I 뒤에 [동사]",
+      desc: "<b>if I</b> 뒤에는 내가 하려는 행동을 <b>동사(현재형)</b>로 바로 이어 주세요. 의문문 어순으로 바꾸지 않아요.",
+      ex: "예) Is it okay if I <b>change my reservation</b>?" },
+    "This could change the way people ~": { disp: "This could change the way people [동사] ~", hd: "the way people 뒤 · [동사]",
+      desc: "<b>the way people</b>(사람들이 ~하는 방식) 뒤에는 사람들이 하는 행동을 <b>동사</b>로 바로 이어 주세요.",
+      ex: "예) This could change the way people <b>order food</b>." },
+    "It has changed the way people ~": { disp: "It has changed the way people [동사] ~", hd: "the way people 뒤 · [동사]",
+      desc: "<b>the way people</b>(사람들이 ~하는 방식) 뒤에는 사람들이 하는 행동을 <b>동사</b>로 바로 이어 주세요.",
+      ex: "예) It has changed the way people <b>search for information</b>." },
+    "I believe we'll see more ~ in the future.": { disp: "I believe we'll see more [명사] ~ in the future.", hd: "more 뒤 · [명사]",
+      desc: "<b>more</b>(더 많은) 뒤에는 앞으로 늘어날 대상을 <b>명사</b>(복수형 또는 셀 수 없는 명사)로 넣어 주세요.",
+      ex: "예) I believe we'll see more <b>AI services</b> in the future." }
+  };
+  Object.keys(EXACT_FIX).forEach(function (k) { if (!EXACT[k]) EXACT[k] = EXACT_FIX[k]; });
+
+  /* 1-3. 줄별 예문표 (2027-01-01): 자동 규칙은 규칙마다 예문 하나를 모든 문장에 똑같이 붙여 뜻이 어긋났다
+     (예: It takes me around twenty minutes to go / check / relax, Before leaving home, I take some time to relax).
+     교재에 나오는 패턴마다 그 줄의 한국어 뜻과 같은 세부 유형의 모범답안에 맞춘 예문을 적는다. 태그와 설명은 자동 규칙 그대로, 예문만 이 표의 것을 쓴다.
+     교재 줄을 새로 넣을 때는 이 표에도 예문을 넣는다. 표에 없는 패턴은 틀린 예문을 붙이느니 예문 없이 보여 준다(analyze). */
+  var LINE_EX = {
+    "within walking distance of ~": "My place is within walking distance of <b>a subway station</b>.",
+    "right next to ~": "My desk is right next to <b>the window</b>.",
+    "He's the kind of person who ~": "He's the kind of person who <b>always helps others</b>.",
+    "She's someone who always ~": "She's someone who always <b>listens to me</b>.",
+    "It allows me to ~": "It allows me to <b>pull out the bottom part</b>.",
+    "On weekends, I usually ~": "On weekends, I usually <b>take it easy at home</b>.",
+    "I tend to spend my weekends ~ing.": "I tend to spend my weekends <b>watching movies at home</b>.",
+    "I make it a habit to ~": "I make it a habit to <b>watch at least one movie every weekend</b>.",
+    "I rarely skip ~": "I rarely skip <b>my weekend movie</b> / <b>working out</b>.",
+    "Besides that, I usually ~": "Besides that, I usually <b>go for a walk in the park</b>.",
+    "It takes me around twenty minutes to ~": "It takes me around twenty minutes to <b>get to work</b>.",
+    "I usually spend about an hour ~ing.": "I usually spend about an hour <b>commuting by subway</b>.",
+    "The first thing I do is ~": "The first thing I do is <b>check the weather</b>.",
+    "Before leaving home, ~": "Before leaving home, <b>I always make sure I have my wallet and my phone</b>.",
+    "After that, ~": "After that, <b>I get off at my stop and walk to my office</b>.",
+    "take a bus to ~": "I take a bus to <b>the subway station</b>.",
+    "Early in the morning, ~": "Early in the morning, <b>I leave home around seven</b>.",
+    "As soon as I wake up, ~": "As soon as I wake up, <b>I check the weather on my phone</b>.",
+    "Right after that, ~": "Right after that, <b>I take the subway downtown</b>.",
+    "A little later, ~": "A little later, <b>I transfer to another line</b>.",
+    "On my way back home, ~": "On my way back home, <b>I stop by the grocery store</b>.",
+    "Once I'm done with ~, ...": "Once I'm done with <b>work</b>, I head straight home.",
+    "As soon as I finish ~, ...": "As soon as I finish <b>breakfast</b>, I leave for work.",
+    "When I cook at home, ~": "When I cook at home, <b>I usually make kimchi stew</b>.",
+    "Whenever I prepare for a trip, ~": "Whenever I prepare for a trip, <b>I make a packing list first</b>.",
+    "First, I prepare ~.": "First, I prepare <b>the ingredients</b>.",
+    "Before getting started, I check ~.": "Before getting started, I check <b>the recipe</b>.",
+    "I start by ~ing.": "I start by <b>chopping the vegetables</b>.",
+    "The first step is to ~": "The first step is to <b>boil some water</b>.",
+    "Once I'm finished, ~": "Once I'm finished, <b>I taste it one last time</b>.",
+    "I always make sure to ~": "I always make sure to <b>serve it while it's hot</b>.",
+    "Once everything is ready, ~": "Once everything is ready, <b>I turn on the stove</b>.",
+    "The next step is to ~": "The next step is to <b>add the tofu and green onions</b>.",
+    "After finishing that, ~": "After finishing that, <b>I let it simmer for ten minutes</b>.",
+    "From there, I move on to ~": "From there, I move on to <b>the next step</b>.",
+    "While I'm doing that, ~": "While I'm doing that, <b>I cook the rice</b>.",
+    "It's important to check ~": "It's important to check <b>the details</b> twice.",
+    "If necessary, I ~": "If necessary, I <b>add a little salt or sugar</b>.",
+    "I double-check ~": "I double-check <b>my passport and tickets</b>.",
+    "I keep doing this until ~": "I keep doing this until <b>the soup starts to boil</b>.",
+    "I pay special attention to ~": "I pay special attention to <b>the cooking time</b>.",
+    "The last thing I do is ~": "The last thing I do is <b>clean up the kitchen</b>.",
+    "When I arrive at ~": "When I arrive at <b>the park</b>, I take a quick look around.",
+    "As soon as I get there, ~": "As soon as I get there, <b>I look around for my favorite seat</b>.",
+    "head toward ~": "I head toward <b>the lake</b>.",
+    "head straight to ~": "I head straight to <b>the bathroom</b>.",
+    "Once I get there, I ~": "Once I get there, I <b>find a seat by the window</b>.",
+    "From there, I usually ~": "From there, I usually <b>take my food to the living room</b>.",
+    "I usually finish my visit at ~": "I usually finish my visit at <b>the cafe near the exit</b>.",
+    "make my way to ~": "I make my way to <b>the kitchen</b>.",
+    "walk over to ~": "I walk over to <b>my bedroom</b>.",
+    "walk past ~": "I walk past <b>the living room</b>.",
+    "walk along ~": "I walk along <b>the river</b>.",
+    "go through ~": "I go through <b>the main gate</b>.",
+    "across from ~": "The cafe is across from <b>the bookstore</b>.",
+    "behind ~": "The parking lot is behind <b>the building</b>.",
+    "After that, I head toward ~": "After that, I head toward <b>the food court</b>.",
+    "While walking along ~, I ~": "While walking along <b>the trail</b>, I <b>listen to music</b>.",
+    "Last weekend, ~": "Last weekend, <b>I got together with my college friends</b>.",
+    "A few days ago, ~": "A few days ago, <b>I went to a friend's birthday party</b>.",
+    "When we arrived, ~": "When we arrived, <b>everyone was already there</b>.",
+    "As soon as everyone arrived, ~": "As soon as everyone arrived, <b>we ordered some food</b>.",
+    "The best part was when ~": "The best part was when <b>my friend lost the game three times in a row</b>.",
+    "A couple of weeks ago, ~": "A couple of weeks ago, <b>I had a small get-together at my place</b>.",
+    "Last Friday evening, ~": "Last Friday evening, <b>I met my friends for dinner</b>.",
+    "The last time I met my friends was ~": "The last time I met my friends was <b>last Saturday</b>.",
+    "I recently attended ~": "I recently attended <b>my cousin's wedding</b>.",
+    "Last Sunday, I decided to ~": "Last Sunday, I decided to <b>rearrange the furniture in my room</b>.",
+    "I started by ~ing.": "I started by <b>moving the bed</b>.",
+    "First, I ~": "First, I <b>took everything out of the closet</b>.",
+    "Before I cleaned it, ~": "Before I cleaned it, <b>my room was a complete mess</b>.",
+    "Afterward, ~": "Afterward, <b>it looked completely different</b>.",
+    "The last time I went on a trip was ~": "The last time I went on a trip was <b>last summer</b>.",
+    "During my last vacation, ~": "During my last vacation, <b>I went to Jeju Island with my family</b>.",
+    "As soon as we got there, ~": "As soon as we got there, <b>we dropped off our bags and went to the beach</b>.",
+    "take a train to ~": "We decided to take a train to <b>Busan</b>.",
+    "drive to ~": "We decided to drive to <b>the coast</b>.",
+    "Before that, I didn't really ~": "Before that, I didn't really <b>cook at home</b>.",
+    "I wasn't interested in ~ at first.": "I wasn't interested in <b>cooking</b> at first.",
+    "I first started ~ing when ~": "I first started <b>cooking</b> when <b>I moved out three years ago</b>.",
+    "I got interested in ~": "I got interested in <b>cooking</b> / <b>trying new recipes</b>.",
+    "Over time, ~": "Over time, <b>my taste slowly changed</b>.",
+    "It all started when ~": "It all started when <b>I moved out about three years ago</b>.",
+    "One of my friends introduced me to ~": "One of my friends introduced me to <b>a cooking channel</b>.",
+    "I struggled with ~": "I struggled with <b>the basic recipes</b> / <b>using a knife</b>.",
+    "I had difficulty ~ing.": "I had difficulty <b>following the recipes</b>.",
+    "Unlike before, ~": "Unlike before, <b>I cook almost every day</b>.",
+    "These days, I ~": "These days, I <b>cook dinner at home four or five times a week</b>.",
+    "Now, I'm much more comfortable with ~": "Now, I'm much more comfortable with <b>cooking for other people</b>.",
+    "For example, I really enjoy ~.": "For example, I really enjoy <b>acoustic pop</b> / <b>listening to ballads</b>.",
+    "I usually listen to / watch it when ~.": "I usually listen to it when <b>I'm on my way to work</b>.",
+    "The main reason I enjoy it is that ~": "The main reason I enjoy it is that <b>it helps me relax</b>.",
+    "I tend to prefer ~": "I tend to prefer <b>calm music</b> / <b>watching comedies</b>.",
+    "I'm particularly drawn to ~": "I'm particularly drawn to <b>songs with meaningful lyrics</b>.",
+    "I've always enjoyed ~": "I've always enjoyed <b>romantic comedies</b> / <b>listening to jazz</b>.",
+    "It's not very big, but it has ~.": "It's not very big, but it has <b>a cozy atmosphere</b>.",
+    "The interior is ~.": "The interior is <b>warm and cozy</b>.",
+    "One thing that stands out about ~ is ~.": "One thing that stands out about <b>her</b> is <b>her powerful voice</b>.",
+    "He / She is really good at ~ing.": "She is really good at <b>connecting with the audience</b>.",
+    "What I admire most about ~ is ~": "What I admire most about <b>her</b> is <b>how hard she works</b>.",
+    "What makes ~ special is ~": "What makes <b>her</b> special is <b>her natural acting</b>.",
+    "I'm impressed by ~": "I'm impressed by <b>her passion for acting</b>.",
+    "When I arrive, ~": "When I arrive, <b>I pick up my tickets first</b>.",
+    "Once I get there, ~": "Once I get there, <b>I pick up a large popcorn and a soda</b>.",
+    "After the movie ends, ~": "After the movie ends, <b>we usually head to a nearby restaurant</b>.",
+    "Once the performance is over, ~": "Once the performance is over, <b>I take a few photos outside</b>.",
+    "Afterward, I usually ~": "Afterward, I usually <b>grab dinner with my friends</b>.",
+    "After walking around for a while, ~": "After walking around for a while, <b>I sit on a bench and rest</b>.",
+    "walk through ~": "I walk through <b>the main hall</b>.",
+    "I usually start by ~ing.": "I usually start by <b>stretching for a few minutes</b>.",
+    "First of all, ~": "First of all, <b>I spend about ten minutes warming up</b>.",
+    "To begin with, ~": "To begin with, <b>I change into my workout clothes</b>.",
+    "Depending on the situation, ~": "Depending on the situation, <b>I change the order a little</b>.",
+    "What I like most about ~ is ~": "What I like most about <b>him</b> is <b>his warm voice</b>.",
+    "One thing that makes ~ special is ~": "One thing that makes <b>his songs</b> special is <b>the honest lyrics</b>.",
+    "I first got interested in ~": "I first got interested in <b>his music</b> about four years ago.",
+    "Ever since then, I've been interested in ~": "Ever since then, I've been interested in <b>his new albums</b>.",
+    "Since then, I've become a big fan of ~": "Since then, I've become a big fan of <b>his music</b>.",
+    "He's especially good at ~": "He's especially good at <b>love songs</b> / <b>singing live</b>.",
+    "She has a talent for ~": "She has a talent for <b>storytelling</b> / <b>writing lyrics</b>.",
+    "His performances always feel ~": "His performances always feel <b>comfortable and sincere</b>.",
+    "I was introduced to ~ by a friend.": "I was introduced to <b>his music</b> by a friend.",
+    "One of my friends recommended ~": "One of my friends recommended <b>one of his albums</b>.",
+    "I came across ~ online.": "I came across <b>one of his live videos</b> online.",
+    "These days, I listen to ~ almost every day.": "These days, I listen to <b>his songs</b> almost every day.",
+    "That's how I became interested in ~": "That's how I became interested in <b>ballads</b>.",
+    "Just last weekend, ~": "Just last weekend, <b>I went to a movie theater with my friend</b>.",
+    "At first, ~": "At first, <b>everything went smoothly</b>.",
+    "Shortly after that, ~": "Shortly after that, <b>something unexpected happened</b>.",
+    "While we were there, ~": "While we were there, <b>it suddenly started raining</b>.",
+    "After spending some time there, ~": "After spending some time there, <b>we went out for dinner</b>.",
+    "I used to listen to ~": "I used to listen to <b>dance songs</b>.",
+    "I was really into ~ back then.": "I was really into <b>idol groups</b> back then.",
+    "Everything changed when ~": "Everything changed when <b>I started my first job</b>.",
+    "As time went by, ~": "As time went by, <b>my taste slowly changed</b>.",
+    "These days, I prefer ~": "These days, I prefer <b>calm acoustic music</b> / <b>listening to ballads</b>.",
+    "Nowadays, I'm more interested in ~": "Nowadays, I'm more interested in <b>the lyrics</b> / <b>finding new artists</b>.",
+    "When I was younger, I preferred ~": "When I was younger, I preferred <b>fast dance music</b>.",
+    "I wasn't particularly interested in ~": "I wasn't particularly interested in <b>ballads</b>.",
+    "I didn't really enjoy ~ at first.": "I didn't really enjoy <b>slow songs</b> at first.",
+    "I rarely watched ~": "I rarely watched <b>documentaries</b>.",
+    "One day, I came across ~": "One day, I came across <b>a playlist of acoustic songs</b>.",
+    "A friend of mine introduced me to ~": "A friend of mine introduced me to <b>an indie band</b>.",
+    "I happened to watch ~": "I happened to watch <b>a live performance on TV</b>.",
+    "Compared to before, ~": "Compared to before, <b>I pay more attention to the lyrics</b>.",
+    "I no longer enjoy ~ as much as I used to.": "I no longer enjoy <b>dance music</b> as much as I used to.",
+    "I've come to enjoy ~": "I've come to enjoy <b>quiet songs</b> / <b>listening to jazz</b>.",
+    "I was supposed to ~": "I was supposed to <b>pick up a cake on the way</b>.",
+    "I had planned to ~": "I had planned to <b>take her to a nice Italian restaurant</b>.",
+    "All of a sudden, ~": "All of a sudden, <b>the power went out</b>.",
+    "Out of nowhere, ~": "Out of nowhere, <b>my phone died</b>.",
+    "To my surprise, ~": "To my surprise, <b>the restaurant had lost my reservation</b>.",
+    "It turned out that ~": "It turned out that <b>they had mixed up my order</b>.",
+    "I was worried that ~": "I was worried that <b>I would be late for the party</b>.",
+    "I still remember the first time I ~": "I still remember the first time I <b>went to a live concert</b>.",
+    "As soon as I walked in, ~": "As soon as I walked in, <b>I was amazed by the huge stage</b>.",
+    "The moment I saw ~": "The moment I saw <b>the stage</b>, I got goosebumps.",
+    "I couldn't wait to ~": "I couldn't wait to <b>hear the songs live</b>.",
+    "I was amazed by ~": "I was amazed by <b>the huge stage and the bright lights</b>.",
+    "That experience got me interested in ~": "That experience got me interested in <b>live music</b> / <b>going to concerts</b>.",
+    "Ever since then, I've enjoyed ~": "Ever since then, I've enjoyed <b>going to concerts</b>.",
+    "It opened my eyes to ~": "It opened my eyes to <b>a whole new world of music</b>.",
+    "It completely changed the way I think about ~": "It completely changed the way I think about <b>live performances</b>.",
+    "I was lucky enough to ~": "I was lucky enough to <b>get the last table that weekend</b>.",
+    "The most unforgettable moment was when ~": "The most unforgettable moment was when <b>the owner came out with a birthday cake</b>.",
+    "I was completely amazed by ~": "I was completely amazed by <b>the food and the service</b>.",
+    "the most impressive ~": "It was the most impressive <b>performance</b> I've ever seen.",
+    "by far the most ~": "It was by far the most <b>delicious</b> meal I've ever had.",
+    "A few days ago, I read a book about ~": "A few days ago, I read a book about <b>a family living in the countryside</b>.",
+    "The story focused on ~": "The story focused on <b>a father and his daughter</b>.",
+    "I was deeply moved by ~": "I was deeply moved by <b>the final scene</b>.",
+    "It made me realize that ~": "It made me realize that <b>people often show love in small ways</b>.",
+    "I was struck by ~": "I was struck by <b>the quiet but powerful ending</b>.",
+    "I found myself thinking about ~": "I found myself thinking about <b>my own family</b>.",
+    "I felt inspired to ~": "I felt inspired to <b>call my parents more often</b>.",
+    "I came to understand that ~": "I came to understand that <b>small actions matter</b>.",
+    "It changed the way I think about ~": "It changed the way I think about <b>family</b>.",
+    "It gave me a new perspective on ~": "It gave me a new perspective on <b>everyday life</b>.",
+    "It reminded me how important ~ is.": "It reminded me how important <b>family</b> is.",
+    "It used to be common to ~": "It used to be common to <b>buy a whole album</b>.",
+    "People used to ~": "People used to <b>buy CDs at music stores</b>.",
+    "These days, ~": "These days, <b>most people use streaming apps</b>.",
+    "Nowadays, ~": "Nowadays, <b>people can listen to almost any song on their phones</b>.",
+    "Thanks to technological advancements, ~": "Thanks to technological advancements, <b>music is much more convenient now</b>.",
+    "In the past, ~": "In the past, <b>people bought CDs to listen to music</b>.",
+    "Back in the day, ~": "Back in the day, <b>I used to buy CDs and play them</b>.",
+    "Years ago, ~": "Years ago, <b>people downloaded songs one by one</b>.",
+    "Ten or twenty years ago, ~": "Ten or twenty years ago, <b>most people carried MP3 players</b>.",
+    "A couple of decades ago, ~": "A couple of decades ago, <b>people listened to music on cassette tapes</b>.",
+    "Unlike before, people can now ~": "Unlike before, people can now <b>listen to any song anytime</b>.",
+    "Instead of ~ing, people now ~": "Instead of <b>buying CDs</b>, people now <b>stream music on their phones</b>.",
+    "I usually wear ~ when I exercise.": "I usually wear <b>a light T-shirt and running shoes</b> when I exercise.",
+    "I usually start with ~": "I usually start with <b>some light stretching</b>.",
+    "Whenever I have some free time, ~": "Whenever I have some free time, <b>I go jogging in the park</b>.",
+    "I usually spend about thirty minutes ~ing.": "I usually spend about thirty minutes <b>jogging along the river</b>.",
+    "Once I'm ready, ~": "Once I'm ready, <b>I do some light stretching</b>.",
+    "Depending on the weather, I ~": "Depending on the weather, I <b>pack a few extra things</b>.",
+    "I finish by ~ing.": "I finish by <b>stretching and cooling down</b>.",
+    "I end my workout with ~": "I end my workout with <b>a quick shower</b>.",
+    "After warming up, ~": "After warming up, <b>I move on to weight training</b>.",
+    "I move on to ~": "I move on to <b>weight training</b>.",
+    "From there, I ~": "From there, I <b>run on the treadmill for twenty minutes</b>.",
+    "While doing that, ~": "While doing that, <b>I listen to my favorite playlist</b>.",
+    "I make sure to ~": "I make sure to <b>drink enough water</b>.",
+    "I pay attention to ~": "I pay attention to <b>my posture</b>.",
+    "Before moving on, I check ~": "Before moving on, I check <b>my heart rate</b>.",
+    "When I arrive at the park, ~": "When I arrive at the park, <b>I usually enter through the main gate</b>.",
+    "That's where I usually ~.": "That's where I usually <b>take a short break</b>.",
+    "Once I'm done, I ~": "Once I'm done, I <b>walk back to the main gate</b>.",
+    "turn left at ~": "I turn left at <b>the bridge</b>.",
+    "turn right at ~": "I turn right at <b>the fountain</b>.",
+    "at the far end of ~": "There's a small garden at the far end of <b>the park</b>.",
+    "The last time I worked out was ~": "The last time I worked out was <b>last Saturday</b>.",
+    "When I arrived, ~": "When I arrived, <b>my friend was already waiting for me</b>.",
+    "I spent about an hour ~ing.": "I spent about an hour <b>jogging along the river</b>.",
+    "Earlier this week, ~": "Earlier this week, <b>I went to the gym after work</b>.",
+    "I recently visited ~": "I recently visited <b>a new gym near my office</b>.",
+    "These days, I usually ~": "These days, I usually <b>go jogging three times a week</b>.",
+    "I was inspired by ~": "I was inspired by <b>a friend who runs marathons</b>.",
+    "I became interested in ~": "I became interested in <b>running</b> / <b>staying in shape</b>.",
+    "I happened to see ~": "I happened to see <b>a running video online</b>.",
+    "Little by little, ~": "Little by little, <b>I got the hang of it</b>.",
+    "As I kept practicing, ~": "As I kept practicing, <b>I could run longer and longer</b>.",
+    "When I was a child, ~": "When I was a child, <b>I lived in a small town</b>.",
+    "When I was little, ~": "When I was little, <b>I lived in a quiet residential area</b>.",
+    "I have fond memories of ~": "I have fond memories of <b>riding my bike around that park</b>.",
+    "the most memorable ~": "It was the most memorable <b>trip</b> of my life.",
+    "I first started working out when ~": "I first started working out when <b>I was in college</b>.",
+    "One of my friends encouraged me to ~": "One of my friends encouraged me to <b>join a gym with her</b>.",
+    "Both A and B are ~": "Both jogging and the gym are <b>good for my health</b>.",
+    "However, ~": "However, <b>a monthly membership can be pretty expensive</b>.",
+    "On the other hand, ~": "On the other hand, <b>outdoor exercise depends on the weather</b>.",
+    "In contrast, ~": "In contrast, <b>a gym isn't affected by the weather</b>.",
+    "By contrast, ~": "By contrast, <b>exercising outdoors is completely free</b>.",
+    "While A offers ~, B provides ~": "While the gym offers <b>a wide range of equipment</b>, the park provides <b>fresh air and open space</b>.",
+    "more convenient than ~": "A gym is more convenient than <b>the park</b> on rainy days.",
+    "less expensive than ~": "Jogging is less expensive than <b>a gym membership</b>.",
+    "more affordable than ~": "Outdoor exercise is more affordable than <b>a personal training session</b>.",
+    "more accessible than ~": "The park is more accessible than <b>the gym</b>.",
+    "more flexible than ~": "Working out at home is more flexible than <b>a group class</b>.",
+    "A is better when ~": "Outdoor exercise is better when <b>the weather is nice</b>.",
+    "B works better for ~": "The gym works better for <b>rainy days</b> / <b>building muscle</b>.",
+    "I prefer A because ~": "I prefer the gym because <b>it's close to my home</b>.",
+    "Hello, I'm calling to ask about ~": "Hello, I'm calling to ask about <b>booking a room for this weekend</b>.",
+    "Hi, I'd like to get some information about ~": "Hi, I'd like to get some information about <b>your room rates</b>.",
+    "Just to make sure, ~": "Just to make sure, <b>check-in starts at three</b>, right?",
+    "How about ~ing?": "How about <b>watching a movie this weekend</b>?",
+    "Why don't we ~?": "Why don't we <b>grab dinner after the movie</b>?",
+    "Do you want to ~?": "Do you want to <b>go see it together</b>?",
+    "We could ~": "We could <b>meet this Sunday for brunch</b>.",
+    "Maybe we can ~": "Maybe we can <b>go to the new cafe downtown</b>.",
+    "Would you like to ~?": "Would you like to <b>join us this Saturday</b>?",
+    "I'd like to know how to ~": "I'd like to know how to <b>make a reservation</b>.",
+    "Am I eligible to ~?": "Am I eligible to <b>sign up for a membership</b>?",
+    "Am I allowed to ~?": "Am I allowed to <b>bring my own food</b>?",
+    "Is there a limit on ~?": "Is there a limit on <b>the number of guests</b>?",
+    "Alternatively, we could ~": "Alternatively, we could <b>meet this Sunday for brunch instead</b>.",
+    "One option is to ~": "One option is to <b>move our dinner to Friday</b>.",
+    "Another possibility is to ~": "Another possibility is to <b>have brunch on Sunday</b>.",
+    "While I was using it, ~": "While I was using it, <b>I accidentally dropped it</b>.",
+    "If that doesn't work, I could ~": "If that doesn't work, I could <b>buy you a new one</b>.",
+    "Alternatively, I can ~": "Alternatively, I can <b>pay for the repair</b>.",
+    "Hello, I'd like to report a problem with ~": "Hello, I'd like to report a problem with <b>my recent order</b>.",
+    "I was expecting ~, but ~": "I was expecting <b>black shoes in size 250</b>, but <b>I received the wrong item</b>.",
+    "While I was getting off the bus, ~": "While I was getting off the bus, <b>I left my bag on the seat</b>.",
+    "As I was walking down the street, ~": "As I was walking down the street, <b>I dropped my phone</b>.",
+    "Just as I was about to leave, ~": "Just as I was about to leave, <b>I realized my wallet was gone</b>.",
+    "When I reached into my pocket, ~": "When I reached into my pocket, <b>my wallet wasn't there</b>.",
+    "A few minutes later, ~": "A few minutes later, <b>they called the lost-and-found center for me</b>.",
+    "The downside is that ~": "The downside is that <b>you can't try anything on</b>.",
+    "Younger people tend to prefer ~": "Younger people tend to prefer <b>traveling on their own</b>.",
+    "Many younger people are interested in ~": "Many younger people are interested in <b>unique local experiences</b>.",
+    "Older generations may prefer ~": "Older generations may prefer <b>package tours with a travel agency</b>.",
+    "In general, ~": "In general, <b>younger people like to plan trips on their phones</b>.",
+    "Generally speaking, ~": "Generally speaking, <b>the two generations plan their trips pretty differently</b>.",
+    "In contrast, older generations may ~": "In contrast, older generations may <b>prefer package tours</b>.",
+    "Compared to younger people, older adults may ~": "Compared to younger people, older adults may <b>choose more relaxing activities</b>.",
+    "Unlike some younger people, older adults may prefer ~": "Unlike some younger people, older adults may prefer <b>guided tours</b>.",
+    "Many people tend to ~": "Many people tend to <b>book everything online</b>.",
+    "Some people prefer ~": "Some people prefer <b>traveling alone</b>.",
+    "In many cases, ~": "In many cases, <b>my parents use travel apps too</b>.",
+    "Recently, I came across an article about ~": "Recently, I came across an article about <b>single-use plastic waste</b>.",
+    "According to the article, ~": "According to the article, <b>plastic waste has increased a lot in recent years</b>.",
+    "This issue is largely caused by ~": "This issue is largely caused by <b>our lifestyle</b>.",
+    "Personally, I think ~": "Personally, I think <b>we should use fewer disposable items</b>.",
+    "In my opinion, ~": "In my opinion, <b>this is something we can't ignore anymore</b>.",
+    "The issue is mainly about ~": "The issue is mainly about <b>plastic waste from food delivery</b>.",
+    "The news covered a problem involving ~": "The news covered a problem involving <b>plastic waste</b>.",
+    "It has had a significant impact on ~": "It has had a significant impact on <b>the environment</b>.",
+    "As a result, ~": "As a result, <b>recycling centers are struggling to handle all the waste</b>.",
+    "Consequently, ~": "Consequently, <b>more cafes are switching to reusable cups</b>.",
+    "This has led to ~": "This has led to <b>a sharp increase in plastic waste</b>.",
+    "Others are concerned about ~": "Others are concerned about <b>higher costs for small businesses</b>.",
+    "Some people believe that ~": "Some people believe that <b>stricter rules are necessary</b>.",
+    "Others argue that ~": "Others argue that <b>the rules are too inconvenient</b>.",
+    "This can lead to ~": "This can lead to <b>heavy traffic during rush hour</b>.",
+    "One possible solution is to ~": "One possible solution is to <b>improve public transportation</b>.",
+    "The government could consider ~": "The government could consider <b>adding more bus routes</b>.",
+    "This would help reduce ~": "This would help reduce <b>traffic congestion</b>.",
+    "This problem is mainly caused by ~": "This problem is mainly caused by <b>too many cars on the road</b>.",
+    "This is partly due to ~": "This is partly due to <b>a lack of public transportation</b>.",
+    "The problem often occurs when ~": "The problem often occurs when <b>everyone travels at the same time</b>.",
+    "Local authorities could ~": "Local authorities could <b>encourage flexible working hours</b>.",
+    "Policymakers should consider ~": "Policymakers should consider <b>expanding the subway system</b>.",
+    "This trend is largely driven by ~": "This trend is largely driven by <b>the rapid growth of AI technology</b>.",
+    "It allows people to ~": "It allows people to <b>save a lot of time</b>.",
+    "It makes it easier to ~": "It makes it easier to <b>find the information you need</b>.",
+    "This is partly because ~": "This is partly because <b>it offers greater convenience</b>.",
+    "As technology continues to improve, ~": "As technology continues to improve, <b>AI will become part of almost every app</b>.",
+    "People are looking for more convenient ways to ~": "People are looking for more convenient ways to <b>get things done</b>.",
+    "Many people are becoming more aware of ~": "Many people are becoming more aware of <b>the benefits of these tools</b>.",
+    "I expect ~ to become more popular.": "I expect <b>AI assistants</b> to become more popular.",
+    "It's likely that ~": "It's likely that <b>AI will become part of almost every app we use</b>.",
+    "In the near future, ~": "In the near future, <b>most people will use AI every day</b>.",
+    "Hi, Eva. I'd like to ask you a few questions about ~": "Hi, Eva. I'd like to ask you a few questions about <b>travel culture in your country</b>.",
+    "I'm curious about ~": "I'm curious about <b>popular vacation spots in your country</b>.",
+    "What's ~ like in your country?": "What's <b>travel culture</b> like in your country?",
+    "How do people in your country usually ~?": "How do people in your country usually <b>plan their trips</b>?",
+    "How is it different from ~?": "How is it different from <b>travel in Korea</b>?",
+    "What do you think about ~?": "What do you think about <b>traveling alone</b>?",
+    "How do you think ~ will change in the future?": "How do you think <b>travel</b> will change in the future?",
+    "I've been wondering about ~": "I've been wondering about <b>travel culture in your country</b>.",
+    "I'd love to know more about ~": "I'd love to know more about <b>the places people visit on vacation</b>.",
+    "Could I ask you something about ~?": "Could I ask you something about <b>your last trip</b>?",
+    "I have a couple of questions about ~": "I have a couple of questions about <b>traveling in your country</b>.",
+    "I'd like to start by asking ~": "I'd like to start by asking <b>how people in your country usually plan their trips</b>.",
+    "Also, I was wondering ~": "Also, I was wondering <b>why some places are so popular with travelers</b>.",
+    "Another thing I'd like to know is ~": "Another thing I'd like to know is <b>how people usually get around</b>."
+  };
+
+  function analyzeAuto(raw) {
     var s = String(raw || '').trim();
     if (!s) return null;
     if (EXACT[s]) return EXACT[s];
@@ -17043,11 +17523,13 @@ window.SPK_ICON = '<svg class="spkic" viewBox="0 0 1024 1024" aria-hidden="true"
           ex: "예) " + pre + " <b>cozy and modern</b>"
         };
       }
+      /* 2027-01-01: 위 BE_EX 에 없는 be동사 패턴은 뜻을 알 수 없으므로 공통 예문(its convenience / that it saves time)을 붙이지 않는다.
+         명사는 어떤 be동사 보어 자리에도 맞으므로 태그는 [명사] 로 두고, 다른 형태는 설명으로만 안내한다. 새 패턴은 BE_EX 에 예문을 적을 것 */
       return {
-        disp: pre + ' [명사/that 주어+동사] ~' + post,
-        hd: "be동사 보어 · 뒤에 [명사] 또는 [that 주어+동사]",
-        desc: "<b>be동사</b> 뒤에 핵심 대상인 <b>명사(또는 동명사 -ing)</b>를 놓거나, <b>that + 주어 + 동사</b>로 문장을 길게 풀어 말할 수 있어요.",
-        ex: "예) " + pre + " <b>its convenience / that it saves time</b>"
+        disp: pre + ' [명사] ~' + post,
+        hd: "be동사 보어 · 뒤에 [명사]",
+        desc: "<b>be동사</b> 뒤 보어 자리이므로 가리키는 대상을 <b>명사</b>로 말해 주세요. 뜻에 따라 <b>동명사(-ing)</b>나 <b>that + 주어 + 동사</b>로 풀어 말할 수도 있어요.",
+        ex: ""
       };
     }
 
@@ -17083,6 +17565,15 @@ window.SPK_ICON = '<svg class="spkic" viewBox="0 0 1024 1024" aria-hidden="true"
     };
   }
 
+  /* 공개 analyze: 손으로 쓴 표(EXACT)는 그대로, 자동 규칙 결과는 예문만 줄별 예문표(LINE_EX)의 것으로 바꾼다.
+     표에 없는 패턴은 공통 예문을 붙이지 않는다 (뜻이 어긋난 예문이 고객에게 다시 나가지 않게) */
+  function analyze(raw) {
+    var s = String(raw || '').trim();
+    var info = analyzeAuto(s);
+    if (!info || EXACT[s]) return info;
+    return { disp: info.disp, hd: info.hd, desc: info.desc, ex: LINE_EX[s] ? '예) ' + LINE_EX[s] : '' };
+  }
+
   /* 3. 스타일 및 미니박스 싱글턴 DOM + 클릭 토글 핸들러 */
   var REG = [], seq = 0, activeIdx = -1, activeBtn = null, boxEl = null;
 
@@ -17094,9 +17585,9 @@ window.SPK_ICON = '<svg class="spkic" viewBox="0 0 1024 1024" aria-hidden="true"
       + '.oc-qtip-wrap{display:inline;font-weight:inherit}'
       + '.oc-qtip-slot{font-weight:800;color:inherit;white-space:nowrap}'
       + '.oc-qtip-tail{white-space:nowrap}'
-      + '.oc-qtip-btn{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;margin-left:5px;padding:0;border:.75px solid #DCE0EA;border-radius:50%;background:#FFFFFF;color:#989FB2;font:600 10.2px/1 "Pretendard Variable",Pretendard,"Noto Sans KR",sans-serif;vertical-align:1px;cursor:pointer;transition:background-color .14s ease,color .14s ease,border-color .14s ease;-webkit-tap-highlight-color:transparent}'
+      + '.oc-qtip-btn{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;margin-left:5px;padding:0;border:.75px solid #DCE0EA;border-radius:50%;background:#FFFFFF;color:#989FB2;font:600 10.2px/1 "Noto Sans KR","Noto Sans","Pretendard Variable",Pretendard,"Noto Sans KR",sans-serif;vertical-align:1px;cursor:pointer;transition:background-color .14s ease,color .14s ease,border-color .14s ease;-webkit-tap-highlight-color:transparent}'
       + '.oc-qtip-btn:hover,.oc-qtip-btn.is-open{background:#20213B;border-color:#20213B;color:#FFFFFF}'
-      + '#ocGramMiniBox{position:fixed;z-index:100050;width:min(292px,calc(100vw - 24px));background:#FFFFFF;border:1px solid #D6DDEC;border-radius:10px;box-shadow:0 12px 30px rgba(17,21,36,.16),0 2px 8px rgba(17,21,36,.06);padding:11px 12.5px;color:#181C29;font-family:"Pretendard Variable",Pretendard,"Noto Sans KR",sans-serif;letter-spacing:-0.025em;animation:ocQtipFade .14s ease-out}'
+      + '#ocGramMiniBox{position:fixed;z-index:100050;width:min(292px,calc(100vw - 24px));background:#FFFFFF;border:1px solid #D6DDEC;border-radius:10px;box-shadow:0 12px 30px rgba(17,21,36,.16),0 2px 8px rgba(17,21,36,.06);padding:11px 12.5px;color:#181C29;font-family:"Noto Sans KR","Noto Sans","Pretendard Variable",Pretendard,"Noto Sans KR",sans-serif;letter-spacing:-0.025em;animation:ocQtipFade .14s ease-out}'
       + '#ocGramMiniBox[hidden]{display:none!important}'
       + '@keyframes ocQtipFade{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:translateY(0)}}'
       + '#ocGramMiniBox .oc-qt-hd{display:flex;align-items:center;justify-content:space-between;gap:8px}'
@@ -17149,8 +17640,8 @@ window.SPK_ICON = '<svg class="spkic" viewBox="0 0 1024 1024" aria-hidden="true"
       document.body.appendChild(boxEl);
     }
     boxEl.innerHTML = '<div class="oc-qt-hd"><b>' + esc(info.hd) + '</b><button type="button" class="oc-qt-x" aria-label="닫기">&times;</button></div>'
-      + '<p class="oc-qt-desc">' + info.desc + '</p>'
-      + (info.ex ? '<div class="oc-qt-ex">' + info.ex + '</div>' : '');
+      + '<p class="oc-qt-desc">' + plainTicks(info.desc) + '</p>'
+      + (info.ex ? '<div class="oc-qt-ex">' + plainTicks(info.ex) + '</div>' : '');
     boxEl.hidden = false;
     activeBtn = btn;
     activeIdx = id;
@@ -17183,6 +17674,9 @@ window.SPK_ICON = '<svg class="spkic" viewBox="0 0 1024 1024" aria-hidden="true"
   }, { passive: true, capture: true });
   window.addEventListener('resize', function () { if (boxEl && !boxEl.hidden) closeMiniBox(); }, { passive: true });
 
+  /* 설명 글의 코드용 기호(백틱)는 화면에 그대로 보이므로 그릴 때 기호만 빼고 글자는 남긴다 */
+  function plainTicks(t) { return String(t || '').replace(/`/g, ''); }
+
   function formatDispWithBtnHTML(disp, id) {
     var btnHtml = '<button type="button" class="oc-qtip-btn" data-ocqtip="' + id + '" aria-expanded="false" aria-label="뒤에 오는 문법 형태 설명 보기">?</button>';
     var html = esc(disp).replace(/\[([^\]]+)\]/g, '<b class="oc-qtip-slot">[$1]</b>');
@@ -17191,7 +17685,10 @@ window.SPK_ICON = '<svg class="spkic" viewBox="0 0 1024 1024" aria-hidden="true"
     if (m) {
       return '<span class="oc-qtip-wrap">' + m[1] + m[2] + '<span class="oc-qtip-tail">' + m[3] + btnHtml + '</span></span>';
     }
-    var m2 = html.match(/^(.*?)(\S+)$/);
+    /* 2027-01-01 버그 수정: 마지막 조각을 공백 기준으로만 자르면 <b class="oc-qtip-slot">[동사원형]</b>-ing. 처럼 태그로 시작하는 꼬리에서
+       태그 속 공백이 잘려 class="oc-qtip-slot"> 글자가 화면에 그대로 보였다 ([동사원형]-ing. / [명사]. 로 끝나는 13줄).
+       꼬리가 [문법성분] 태그로 시작하면 태그째로 묶고, 그 밖에는 태그 바깥 글자만 묶는다 */
+    var m2 = html.match(/^(.*?)((?:<b class="oc-qtip-slot">\[[^\]]+\]<\/b>)?[^\s<>]*)$/);
     if (m2) {
       return '<span class="oc-qtip-wrap">' + m2[1] + '<span class="oc-qtip-tail">' + m2[2] + btnHtml + '</span></span>';
     }
@@ -58194,7 +58691,7 @@ window.OCAN_ODALI_STAR_URI = "data:image/webp;base64,UklGRth/AQBXRUJQVlA4WAoAAAA
     + '#sc-coach .ocld-pill svg{width:14px;height:14px;flex:none}'
     + '#sc-coach .ocld-pill.is-active{background:#6353EE!important;color:#FFFFFF!important;box-shadow:0 4px 12px rgba(99,83,238,.25)!important}'
     + '#sc-coach .ocld-pill.is-active .ocld-dots i{background:#FFFFFF!important}'
-    + '#sc-coach .ocld-pill.is-done{background:#EDF7ED!important;color:#267339!important;font-weight:800!important}'
+    + '#sc-coach .ocld-pill.is-done{background:#F2F3F7!important;color:#8A8E9C!important;font-weight:700!important;box-shadow:none!important;cursor:default}'
     /* 1교시 교재 정독 게이트 시안 동일 스타일 */
     + '#sc-coach .oc3p-gaterow{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:10px;padding:12px 13px;background:#F7F8FA;border:.75px solid #EEF0F4;cursor:pointer}'
     + '#sc-coach .oc3p-cchk{width:22px;height:22px;border-radius:50%;border:1.6px solid #C5C8D2;background:#FFFFFF;color:#FFFFFF;display:grid;place-items:center;flex:none}'
